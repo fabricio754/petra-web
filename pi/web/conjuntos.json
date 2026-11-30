@@ -689,7 +689,11 @@
       ],
       "origen": "massi-db",
       "abreviatura": "SAU",
-      "ciudad": "Zipaquirá"
+      "ciudad": "Zipaquirá",
+      "lat": 5.0267662,
+      "lng": -74.0663157,
+      "direccion": "Carrera 22 # 9-68",
+      "verificar_mapa": "Coordenada tomada con zoom lejano (13z); puede estar a unos cientos de metros. Confirmar."
     },
     {
       "codigo": "1028",
