@@ -136,7 +136,6 @@ Generado el 2026-11-30 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - conjunto sin publicar: falta barrio, direccion
 
 ## Xmall Colina
-- conjunto: falta barrio
 - conjunto: falta enlace de Google Maps
 - conjunto: faltan fotos del conjunto (fachada, zonas comunes)
 - conjunto: faltan videos (YouTube)
