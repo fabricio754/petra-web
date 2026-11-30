@@ -1,0 +1,52 @@
+name: Inventario diario en soypetra.com
+
+# Cada día a las 5:50 a. m. (Bogotá) trae el inventario de massi-db, regenera las páginas
+# y, si cambió el inventario, lo publica en main (Render despliega solo).
+on:
+  schedule:
+    - cron: "50 10 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: inventario-diario
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependencias
+        run: pip install "psycopg[binary]==3.2.3" "pillow==11.0.0"
+
+      - name: Traer inventario de massi-db
+        env:
+          MASSI_DB_URL: ${{ secrets.MASSI_DB_URL }}
+        run: python3 pi/web/sincronizar_inventario.py
+
+      - name: Regenerar páginas
+        run: python3 pi/web/generar_paginas.py
+
+      - name: Publicar si cambió el inventario
+        run: |
+          git add -A
+          # la fecha del sitemap y de FALTANTES.md cambia cada día: sola no justifica publicar
+          if git diff --cached --quiet -- . ':(exclude)sitemap.xml' ':(exclude)pi/web/FALTANTES.md'; then
+            echo "Sin cambios de inventario."
+            exit 0
+          fi
+          git config user.name "petra-inventario[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git commit -m "Inventario diario $(TZ=America/Bogota date +%F)"
+          git push origin HEAD:main
