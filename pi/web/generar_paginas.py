@@ -271,7 +271,13 @@ main.wrap{max-width:1080px}
 .top{position:sticky;top:0;z-index:50;background:var(--bosque);color:#fff;box-shadow:0 1px 0 rgba(156,251,215,.12)}
 .top .nav{display:flex;align-items:center;gap:14px 22px;min-height:64px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
 .brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:#fff;flex:none}
-.brand img{height:22px;width:auto}
+.brand{flex-direction:column;align-items:flex-start;gap:4px}
+.brand img{height:26px;width:auto}
+.brand small{font-size:8.5px;letter-spacing:.32em;color:#CFE6DC;font-weight:600}
+.links a.act{color:#fff;border-color:var(--menta)}
+.top .btn.wa-top{background:var(--naranja);border-color:var(--naranja);color:#fff}
+@media (max-width:640px){.top .btn.wa-top{font-size:0;gap:0;width:44px;height:44px;min-height:44px;padding:0;margin-left:auto}.top .btn.wa-top svg{width:22px;height:22px}}
+.zp .btn{font-size:15px;padding:12px 16px;margin-top:auto}
 .lema{font-size:14px;color:#CFE6DC;padding-left:14px;border-left:1px solid rgba(255,255,255,.25);white-space:nowrap}
 .links{display:flex;gap:4px 20px;font-size:15px;font-weight:600;overflow-x:auto;scrollbar-width:none;margin-left:auto}
 .links::-webkit-scrollbar{display:none}
@@ -371,6 +377,7 @@ ICONOS = {
     "corazon": '<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/>',
     "flecha": '<path d="M5 12h14M13 6l6 6-6 6"/>',
     "chevron": '<path d="M6 9l6 6 6-6"/>',
+    "derecha": '<path d="M9 6l6 6-6 6"/>',
 }
 
 
@@ -474,10 +481,9 @@ NUM_AGENTES = "573181419767"   # Quiero ser Agente PETRA
 
 def encabezado():
     return f"""<header class="top"><div class="wrap nav">
-<a class="brand" href="/"><img src="/img/logo.png" alt="PETRA Plataforma Inmobiliaria" width="126" height="22"></a>
-<span class="lema">Cada edificio, conectado.</span>
-<nav class="links" aria-label="Principal"><a href="/#buscar">Buscar inmueble</a><a href="/#edificios">Edificios</a><a href="/#como-funciona">Cómo funciona</a><a href="/#propietarios">Propietarios</a><a href="/#agentes">Agentes PETRA</a></nav>
-{boton_wa("Hola, vi PETRA {origen}. Quiero información.", "Contáctanos", clase="btn wa")}
+<a class="brand" href="/"><img src="/img/logo.png" alt="PETRA Plataforma Inmobiliaria" width="126" height="22"><small>PLATAFORMA INMOBILIARIA</small></a>
+<nav class="links" aria-label="Principal"><a href="/#buscar" class="act">Buscar inmueble</a><a href="/#edificios">Edificios conectados</a><a href="/#como-funciona">Cómo funciona</a><a href="/#propietarios">Propietarios</a><a href="/#agentes">Agente PETRA</a></nav>
+{boton_wa("Hola, vi PETRA {origen}. Quiero información.", "Escríbenos por WhatsApp", clase="btn nar wa-top")}
 </div></header>"""
 
 
@@ -954,7 +960,7 @@ def landing():
         f'<em>{len(c["inmuebles"]) or "—"}</em></button></li>' for c in sorted(conjuntos, key=lambda c: -len(c["inmuebles"])))
     ciudad_top = max(cdes, key=lambda x: sum(1 for c in con_coord if c["ciudad_slug"] == x[0]))[0] if con_coord else ""
     puntos = [{"slug": c["slug"], "n": c["corto"], "nm": c["nombre"], "lat": c["lat"], "lng": c["lng"], "k": len(c["inmuebles"]), "u": c["url"],
-               "b": ", ".join(x for x in [c.get("barrio"), c["ciudad"]] if x), "c": c["ciudad_slug"],
+               "b": ", ".join(x for x in [c.get("barrio"), c["ciudad"]] if x), "c": c["ciudad_slug"], "z": c.get("barrio") or c["corto"],
                "f": (c.get("fotos_ok") or [{}])[0].get("src_s", ""), "w": msg_conj(c)} for c in con_coord]
     mapa = (f'<div id="mapa" class="mapa-home" role="region" aria-label="Mapa de conjuntos conectados" data-inicio="{ciudad_top}" '
             f'data-puntos="{e(json.dumps(puntos, ensure_ascii=False))}"><noscript>Activa JavaScript para ver el mapa.</noscript></div>'
@@ -979,6 +985,17 @@ def landing():
     tipos_ed = sorted({c["tipo_plural"] for c in conjuntos})
     filtros_tipo = "".join(f'<button type="button" data-f="tipo" data-v="{slug(t)}" aria-pressed="false">{e(t)}</button>' for t in tipos_ed)
 
+    def fila_zona(c):
+        k = len(c["inmuebles"])
+        f = (c.get("fotos_ok") or [None])[0]
+        foto = f'<img src="{f["src_s"]}" alt="" loading="lazy" width="96" height="72">' if f else icono("casa" if c.get("tipo_conjunto") == "casas" else "edificio")
+        zona = c.get("barrio_slug") or c["ciudad_slug"]
+        return (f'<li><button type="button" class="zr" data-conj="{c["slug"]}" data-zona="{zona}" data-zn="{e(c.get("barrio") or c["ciudad"])}" '
+                f'data-ciu="{e(c["ciudad"])}" data-nom="{e(slug(" ".join([c["nombre"], c.get("barrio") or "", c.get("localidad") or "", c["ciudad"], c.get("direccion") or ""])).replace("-", " "))}" data-k="{k}" aria-pressed="false">'
+                f'<span class="zr-f">{foto}</span><span class="zr-t"><b>{e(c["corto"])}</b><small>{icono("casa")}<i>{(str(k) + " disponible" + ("s" if k != 1 else "")) if k else "Pregunta por la oferta"}</i></small></span>'
+                f'<span class="zr-a">{icono("derecha")}</span></button></li>')
+    filas_zona = "".join(fila_zona(c) for c in sorted(conjuntos, key=lambda c: -len(c["inmuebles"])))
+
     paso = lambda n, ic, t, d: f'<li class="paso"><span class="num">{n}</span>{icono(ic, "grande")}<h3>{t}</h3><p>{d}</p></li>'
     beneficio = lambda ic, t, d: f'<li>{icono(ic)}<span><b>{t}</b>{d}</span></li>'
 
@@ -986,42 +1003,42 @@ def landing():
 <section id="buscar" class="hh" aria-labelledby="h1">
 <div class="wrap hh-grid">
 <div class="hh-txt">
-<p class="eyebrow">{icono('pin')} {e(ciudades_txt)}</p>
-<h1 id="h1">Apartamentos y casas en arriendo y venta <span>por zona o conjunto.</span></h1>
-<p class="hh-lead">Explora en el mapa los conjuntos conectados con PETRA y descubre su oferta real y verificada.</p>
-<ul class="hh-cifras"><li><b>{n_conj}</b> conjuntos conectados</li><li><b>{n_inm}</b> inmuebles publicados hoy</li></ul>
-<button type="button" class="ubic" id="mi-ubicacion">{icono('objetivo')}<span>Usar mi ubicación</span></button>
+<h1 id="h1">Encuentra tu próximo hogar <span>en tu zona favorita</span></h1>
+<p class="hh-lead">Explora en el mapa los conjuntos conectados con PETRA y descubre su portafolio disponible.</p>
 </div>
 <div class="mapa-card">
 <form class="filtros" role="search">
 <div class="mbusca"><label class="q">{icono('lupa')}<span class="sr">Buscar</span><input name="q" type="search" placeholder="Busca una zona, barrio, conjunto o dirección…" autocomplete="off"></label><button type="submit" class="btn nar">Buscar</button></div>
 <input type="hidden" name="ciudad" value="">
 <div class="fchips" role="group" aria-label="Filtros">
-{''.join(f'<button type="button" class="fc fciu" data-ciudad="{s_}" aria-pressed="false">{icono("pin")}{e(n_)}</button>' for s_, n_ in cdes)}
-<button type="button" class="fc fop" data-op="arriendo" aria-pressed="false">Arriendo</button><button type="button" class="fc fop" data-op="venta" aria-pressed="false">Venta</button>
+{''.join(f'<button type="button" class="fc fciu" data-ciudad="{s_}" aria-pressed="false">{icono("pin")}{e(n_)}{icono("chevron")}</button>' for s_, n_ in cdes)}
+<button type="button" class="fc fop" data-op="arriendo" aria-pressed="false">Arriendo{icono('chevron')}</button><button type="button" class="fc fop" data-op="venta" aria-pressed="false">Venta{icono('chevron')}</button>
 <label class="fc fsel"><span class="sr">Tipo de inmueble</span><select name="tipo"><option value="">Tipo de inmueble</option>{opts(tipos)}</select>{icono('chevron')}</label>
-<label class="fc fsel"><span class="sr">Habitaciones</span><select name="hab"><option value="">Habitaciones</option><option value="1">1+ hab</option><option value="2">2+ hab</option><option value="3">3+ hab</option></select>{icono('chevron')}</label>
 </div>
 </form>
 <div class="mapa-wrap">
 {mapa}
-<div class="capas" role="group" aria-label="Tipo de mapa"><button type="button" data-capa="calles" aria-pressed="true">Mapa</button><button type="button" data-capa="sat" aria-pressed="false">Satélite</button></div>
 </div>
 </div>
-<div class="hh-panel hh-zona" id="resultados">
-<h2 class="hh-t">Inmuebles en la zona</h2>
+<aside class="hh-panel zp" aria-labelledby="zp-t">
+<h2 class="zp-t" id="zp-t">Conjuntos conectados</h2>
+<p class="zp-l">{icono('pin')}<span id="zp-c">{e(ciudades_txt)}</span></p>
+<p class="zp-l">{icono('edificio')}<span id="zp-nc">{n_conj} conjuntos conectados</span></p>
+<p class="zp-l">{icono('casa')}<span id="zp-ni">{n_inm} inmuebles disponibles</span></p>
+<ul class="zrs">{filas_zona}</ul>
+<a class="btn nar ancho" href="#portafolio" id="ver-portafolio">Ver portafolio de la zona {icono('flecha')}</a>
+</aside>
+</div>
+</section>
+
+<section id="portafolio" class="portafolio" aria-labelledby="pf-t">
+<div class="wrap">
+<h2 id="pf-t">Portafolio <span id="pf-z">disponible</span></h2>
 <p class="conteo" aria-live="polite">{n_inm} inmuebles en {n_conj} conjuntos</p>
 <div class="zona">{''.join(tarjeta_inm(c, i, True) for c, i in todos_inm)}</div>
-<p class="vermas" hidden><button type="button" class="btn borde ancho">Ver todos los inmuebles {icono('flecha')}</button></p>
+<p class="vermas" hidden><button type="button" class="btn borde">Ver todos los inmuebles {icono('flecha')}</button></p>
 <p class="sin" hidden>No encontramos inmuebles con esos filtros. {boton_wa("Hola, vi {origen} y estoy buscando un inmueble. ¿Me ayudas?", 'Cuéntanos qué buscas', '', '', '')}</p>
 </div>
-</div>
-<div class="wrap"><ul class="franja">
-{beneficio('qr', 'Conéctate por edificio', 'Escanea el QR del conjunto y ve toda su oferta por WhatsApp.')}
-{beneficio('calendario', 'Agenda tu visita', 'En el chat, fácil y rápido.')}
-{beneficio('personas', 'Te acompaña una Agente PETRA', 'Mamás del conjunto o cerca que te muestran el inmueble.')}
-{beneficio('casa', 'También para propietarios', 'Arrienda, vende o administra tu inmueble con PETRA.')}
-</ul></div>
 </section>
 
 <section id="edificios" class="osc" aria-labelledby="ed-t">
@@ -1171,12 +1188,12 @@ main>section{padding:72px 0}
 .ancho{width:100%}
 /* inicio */
 .hh{background:var(--bosque);padding:26px 0 48px;color:#fff}
-.hh-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;grid-template-areas:"txt" "mapa" "zona" "cjs"}
-@media (min-width:1080px){.hh-grid{grid-template-columns:minmax(240px,270px) minmax(0,1fr) minmax(300px,340px);grid-template-areas:"txt mapa zona" "cjs cjs cjs";align-items:start}}
-.hh-txt{grid-area:txt}.mapa-card{grid-area:mapa;min-width:0}.hh-zona{grid-area:zona}.hh-cjs{grid-area:cjs;min-width:0}
+.hh-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;grid-template-areas:"txt" "mapa" "zona"}
+@media (min-width:1080px){.hh-grid{grid-template-columns:minmax(230px,270px) minmax(0,1fr) minmax(270px,300px);grid-template-areas:"txt mapa zona";align-items:center}}
+.hh-txt{grid-area:txt}.mapa-card{grid-area:mapa;min-width:0}.zp{grid-area:zona}
 .hh-txt .eyebrow{color:var(--naranja)}
-.hh-txt h1{color:#fff;font-size:clamp(28px,2.4vw,36px);margin:0 0 14px}
-.hh-lead{color:#CFE6DC;margin:0 0 16px}
+.hh-txt h1{color:#fff;font-size:clamp(34px,3vw,46px);line-height:1.05;margin:0 0 14px}
+.hh-lead{color:#E3F1EB;margin:0;font-size:18px}
 .hh-cifras{display:flex;gap:8px;flex-wrap:wrap;list-style:none;padding:0;margin:0 0 6px;font-size:14px;color:#CFE6DC}
 .hh-cifras li{background:rgba(156,251,215,.12);border-radius:999px;padding:4px 12px}
 .hh-cifras b{color:var(--menta)}
@@ -1191,14 +1208,14 @@ main>section{padding:72px 0}
 .fchips{display:flex;gap:8px;overflow-x:auto;padding:12px 2px;scrollbar-width:none}
 .fchips::-webkit-scrollbar{display:none}
 @media (min-width:1080px){.fchips{flex-wrap:wrap}}
-.fc{flex:none;font:inherit;font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;box-shadow:0 2px 6px rgba(0,21,16,.07)}
+.fc{flex:none;font:inherit;font-weight:700;font-size:13.5px;display:inline-flex;align-items:center;gap:5px;min-height:38px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;box-shadow:0 2px 6px rgba(0,21,16,.07)}
 .fc .ico{width:17px;height:17px}
 .fc[aria-pressed=true]{background:var(--bosque);border-color:var(--bosque);color:var(--menta)}
-.fsel{position:relative;padding:0 12px 0 16px}
-.fsel select{appearance:none;-webkit-appearance:none;border:0;background:transparent;font:inherit;font-weight:700;font-size:14px;color:var(--ink);padding:0 22px 0 0;min-height:38px;cursor:pointer;width:auto}
+.fsel{position:relative;padding:0 10px 0 12px}
+.fsel select{appearance:none;-webkit-appearance:none;border:0;background:transparent;font:inherit;font-weight:700;font-size:13.5px;color:var(--ink);padding:0 22px 0 0;min-height:38px;cursor:pointer;width:auto}
 .fsel .ico{position:absolute;right:12px;pointer-events:none}
 .mapa-wrap{position:relative;border-radius:20px;overflow:hidden;background:#EEF3F0}
-.mapa-home{height:min(68vh,640px);min-height:440px;z-index:1;background:#EEF3F0}
+.mapa-home{height:min(62vh,560px);min-height:420px;z-index:1;background:#EEF3F0}
 @media (max-width:640px){.mapa-home{height:440px;min-height:0}.mapa-card{padding:10px;border-radius:22px}.mbusca .btn{padding:0 16px}}
 .capas{position:absolute;left:12px;bottom:12px;z-index:500;display:flex;gap:2px;background:#fff;border-radius:999px;padding:3px;box-shadow:var(--shadow)}
 .capas button{font:inherit;font-weight:700;font-size:13px;border:0;background:transparent;border-radius:999px;min-height:34px;padding:0 12px;cursor:pointer;color:var(--ink)}
@@ -1228,7 +1245,7 @@ main>section{padding:72px 0}
 .pop .btn.wa{color:#04210F!important}
 .pop .ver{background:var(--menta2);border-color:var(--menta2);color:var(--bosque)}
 .pop a.ir{display:block;margin-top:8px;font-size:13px;text-align:center;color:var(--muted)}
-.hh-panel{background:var(--card);border-radius:28px;padding:20px;box-shadow:0 24px 60px rgba(0,0,0,.25);color:var(--ink)}
+.hh-panel{background:var(--card);border-radius:24px;padding:20px;box-shadow:0 24px 60px rgba(0,0,0,.25);color:var(--ink)}
 .hh-t{display:flex;align-items:center;gap:8px;font-size:22px;margin:0 0 4px}
 .hh-cjs .hh-t{color:#fff;font-size:18px;margin:4px 0 10px}
 .cjs{list-style:none;padding:0;margin:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
@@ -1241,21 +1258,29 @@ main>section{padding:72px 0}
 .cj small{color:#A9C9BC;font-size:13px}
 .cj em{font-style:normal;font-weight:800;background:var(--naranja);color:#fff;border-radius:999px;min-width:30px;text-align:center;padding:2px 8px;font-size:13px}
 .conteo{color:var(--muted);font-size:14px;margin:0 0 12px}
-.zona{display:grid;gap:12px}
-@media (min-width:1080px){.zona{max-height:calc(min(68vh,640px) + 110px);overflow:auto;padding-right:4px;scrollbar-width:thin}}
-@media (min-width:640px) and (max-width:1079px){.zona{grid-template-columns:1fr 1fr}}
-.zona .card{display:grid;grid-template-columns:108px minmax(0,1fr);column-gap:14px;padding:12px;box-shadow:none;border-color:var(--line)}
-.zona .card>*{grid-column:2}
-.zona .card[hidden],.ed-lista .card[hidden]{display:none}
-.zona .card>.foto{grid-column:1;grid-row:1/span 6;margin:0;border-radius:14px;aspect-ratio:1;align-self:start}
-.zona .card .badge{top:6px;left:6px;font-size:11px;padding:2px 8px}
-.zona .card .precio{font-size:17px}
-.zona .card h3{font-size:16px}
-.zona .card .meta{font-size:13px;margin:0 0 4px}
-.zona .card .fila{font-size:14px;gap:4px 10px}
-.zona .card .chips{display:none}
-.zona .card .btns{margin:8px 0 0}
-.zona .card .btn{min-height:38px;padding:6px 12px;font-size:14px}
+.zona{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
+.portafolio{background:var(--bg)}
+.portafolio h2 span{color:var(--naranja)}
+.zp{padding:18px;align-self:stretch;display:flex;flex-direction:column}
+.zp-t{font-size:24px;margin:0 0 6px;line-height:1.15}
+.zp-l{display:flex;align-items:center;gap:8px;margin:2px 0;font-size:15px;color:var(--ink)}
+.zp-l .ico{width:18px;height:18px;color:var(--bosque)}
+.zrs{list-style:none;padding:0;margin:12px 0;display:grid;align-content:start;gap:8px;overflow:auto;max-height:330px;flex:1;scrollbar-width:thin}
+.zr{width:100%;display:grid;grid-template-columns:72px 1fr 30px;gap:10px;align-items:center;text-align:left;font:inherit;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:6px;cursor:pointer;color:var(--ink)}
+.zr[hidden]{display:none}
+.zr:hover{border-color:var(--menta)}
+.zr[aria-pressed=true]{border-color:var(--naranja);background:#FFF5EF}
+.zr-f{width:72px;height:54px;border-radius:10px;overflow:hidden;display:grid;place-items:center;background:linear-gradient(135deg,var(--bosque2),#14523F);color:var(--menta)}
+.zr-f img{width:100%;height:100%;object-fit:cover}
+.zr-f .ico{width:26px;height:26px}
+.zr-t b{display:block;font-size:15px;line-height:1.2}
+.zr-t small{display:flex;align-items:center;gap:4px;color:var(--muted);font-size:13px;margin-top:2px}
+.zr-t small .ico{width:14px;height:14px}
+.zr-t i{font-style:normal}
+.zr-a{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--menta2);color:var(--bosque)}
+.zr-a .ico{width:16px;height:16px}
+
+
 .vermas{margin:12px 0 0}
 .sin .btn{margin-top:10px}
 .franja{list-style:none;margin:26px 0 0;color:var(--ink);padding:20px;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));background:var(--card);border-radius:24px;box-shadow:var(--shadow)}
@@ -1353,26 +1378,32 @@ main>section{padding:72px 0}
 
 JS_LANDING = """
 (function(){
-var f=document.querySelector('.filtros'),cards=[].slice.call(document.querySelectorAll('.zona .card')),out=document.querySelector('.conteo'),sin=document.querySelector('.hh-zona .sin'),vm=document.querySelector('.hh-zona .vermas'),todo=false,op='',cj='';
-var segs=[].slice.call(document.querySelectorAll('.fop')),ciu=[].slice.call(document.querySelectorAll('.fciu')),cjs=[].slice.call(document.querySelectorAll('.cj'));
-var nombres={},mp=document.getElementById('mapa');if(mp)JSON.parse(mp.dataset.puntos).forEach(function(x){nombres[x.slug]=x.n});
-function n(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim()}
-var movil=window.matchMedia('(max-width:1079px)');
-function go(){var q=n(f.q.value),ti=f.tipo.value,ci=f.ciudad.value,h=+f.hab.value||0,k=0,filtro=q||op||ti||ci||h||cj,conjs={},cm={};
- cards.forEach(function(c){var d=c.dataset,base=(!op||d.op==op)&&(!ti||d.tipo==ti)&&(!ci||d.ciudad==ci)&&(!h||(+d.hab||0)>=h)&&(!q||q.split(' ').every(function(w){return d.q.indexOf(w)>-1}));if(base)cm[d.conj]=(cm[d.conj]||0)+1;var ok=base&&(!cj||d.conj==cj);if(ok){k++;conjs[d.conj]=1}c.hidden=!ok||(movil.matches&&!filtro&&!todo&&k>6)});
- window.petraEstado={cm:cm,q:q,ci:ci,activo:!!(q||op||ti||ci||h),cj:cj};window.petraPintar&&petraPintar();
- segs.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.op==op)});ciu.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.ciudad==ci)});cjs.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.conj==cj)});
- var nc=Object.keys(conjs).length;out.textContent=k+(k==1?' inmueble':' inmuebles')+(cj?' en '+nombres[cj]:' en '+nc+(nc==1?' conjunto':' conjuntos'));
- sin.hidden=k>0;vm.hidden=!movil.matches||filtro||todo||k<=6;}
+var f=document.querySelector('.filtros'),cards=[].slice.call(document.querySelectorAll('.zona .card')),out=document.querySelector('.conteo'),sin=document.querySelector('.portafolio .sin'),vm=document.querySelector('.portafolio .vermas'),todo=false,op='',cj='';
+var segs=[].slice.call(document.querySelectorAll('.fop')),ciu=[].slice.call(document.querySelectorAll('.fciu')),zr=[].slice.call(document.querySelectorAll('.zr'));
+var Z={};zr.forEach(function(b){Z[b.dataset.conj]=b.dataset});
+var T0=document.getElementById('zp-t').textContent,C0=document.getElementById('zp-c').textContent;
+function n(s){return (s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,' ').trim()}
+function go(){var q=n(f.q.value),ti=f.tipo.value,ci=f.ciudad.value,k=0,activo=!!(q||op||ti||ci),zona=cj?Z[cj].zona:'',conjs={},cm={};
+ cards.forEach(function(c){var d=c.dataset,base=(!op||d.op==op)&&(!ti||d.tipo==ti)&&(!ci||d.ciudad==ci)&&(!q||q.split(' ').every(function(w){return d.q.indexOf(w)>-1}));if(base)cm[d.conj]=(cm[d.conj]||0)+1;
+  var ok=base&&(!zona||(Z[d.conj]&&Z[d.conj].zona==zona));if(ok){k++;conjs[d.conj]=1}c.hidden=!ok||(!activo&&!zona&&!todo&&k>8)});
+ window.petraEstado={cm:cm,q:q,ci:ci,activo:activo,cj:cj};window.petraPintar&&petraPintar();
+ var nv=0,ni=0;zr.forEach(function(b){var d=b.dataset,kk=activo?(cm[d.conj]||0):+d.k,nom=q&&q.split(' ').every(function(w){return d.nom.indexOf(w)>-1}),
+  ver=(zona?d.zona==zona:true)&&(!activo||kk>0||nom)&&(!ci||n(d.ciu)==ci.replace(/-/g,' '));b.hidden=!ver;b.parentNode.hidden=!ver;if(ver){nv++;ni+=kk}
+  b.querySelector('i').textContent=kk?kk+(kk==1?' disponible':' disponibles'):'Pregunta por la oferta';b.setAttribute('aria-pressed',d.conj==cj)});
+ document.getElementById('zp-t').textContent=cj?Z[cj].zn:T0;document.getElementById('zp-c').textContent=cj?Z[cj].ciu:(ci?ciu.filter(function(b){return b.dataset.ciudad==ci})[0].textContent:C0);
+ document.getElementById('zp-nc').textContent=nv+(nv==1?' conjunto conectado':' conjuntos conectados');document.getElementById('zp-ni').textContent=ni+(ni==1?' inmueble disponible':' inmuebles disponibles');
+ document.getElementById('pf-z').textContent=cj?'en '+Z[cj].zn:'disponible';
+ segs.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.op==op)});ciu.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.ciudad==ci)});
+ var nc=Object.keys(conjs).length;out.textContent=k+(k==1?' inmueble':' inmuebles')+' en '+nc+(nc==1?' conjunto':' conjuntos');
+ sin.hidden=k>0;vm.hidden=activo||!!zona||todo||k<=8;}
+function elegir(s){cj=cj==s?'':s;go();if(cj&&window.petraAbrir)petraAbrir(cj)}
 segs.forEach(function(b){b.addEventListener('click',function(){op=op==b.dataset.op?'':b.dataset.op;go()})});
-ciu.forEach(function(b){b.addEventListener('click',function(){f.ciudad.value=f.ciudad.value==b.dataset.ciudad?'':b.dataset.ciudad;go();window.petraEncuadrar&&petraEncuadrar()})});
-cjs.forEach(function(b){b.addEventListener('click',function(){cj=cj==b.dataset.conj?'':b.dataset.conj;go();if(cj&&window.petraAbrir)petraAbrir(cj)})});
-f.addEventListener('submit',function(ev){ev.preventDefault();go();window.petraEncuadrar&&petraEncuadrar()});
-document.getElementById('mi-ubicacion').addEventListener('click',function(){var b=this;if(!navigator.geolocation){b.querySelector('span').textContent='Tu navegador no permite ubicarte';return}
- navigator.geolocation.getCurrentPosition(function(p){window.petraYo&&petraYo(p.coords.latitude,p.coords.longitude);var w=document.querySelector('.mapa-wrap');w&&w.scrollIntoView({behavior:'smooth',block:'start'})},function(){b.querySelector('span').textContent='No pudimos ubicarte'})});
+ciu.forEach(function(b){b.addEventListener('click',function(){f.ciudad.value=f.ciudad.value==b.dataset.ciudad?'':b.dataset.ciudad;cj='';go();window.petraEncuadrar&&petraEncuadrar()})});
+zr.forEach(function(b){b.addEventListener('click',function(){elegir(b.dataset.conj)})});
+f.addEventListener('submit',function(ev){ev.preventDefault();cj='';go();window.petraEncuadrar&&petraEncuadrar()});
 vm.querySelector('button').addEventListener('click',function(){todo=true;go()});
-f.addEventListener('input',go);f.addEventListener('change',go);movil.addEventListener&&movil.addEventListener('change',go);go();
-window.petraElegir=function(s){cj=s;go();if(movil.matches)document.getElementById('resultados').scrollIntoView({behavior:'smooth',block:'start'})};
+f.addEventListener('input',go);f.addEventListener('change',go);go();
+window.petraElegir=function(s){if(cj!=s)elegir(s)};
 // edificios
 var ef={ciudad:'',tipo:''},eb=[].slice.call(document.querySelectorAll('.ed-filtros button')),ec=[].slice.call(document.querySelectorAll('.ed-lista .card'));
 eb.forEach(function(b){b.addEventListener('click',function(){var t=b.dataset.f;ef[t]=(t=='tipo'&&ef.tipo==b.dataset.v)?'':b.dataset.v;
@@ -1385,26 +1416,23 @@ if(tel&&'IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-m
 })();
 var petraM,petraMk={},petraP=[];
 function petraEsc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function petraIcono(x,k,clase){var sel=(clase||'').indexOf('sel')>-1,t=sel?58:40;return L.divIcon({className:'pin'+(clase||''),html:'<span class="pn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v16M14 9h5a1 1 0 0 1 1 1v11M3 21h18M8 8h2M8 12h2M8 16h2M17 13h0M17 17h0"/></svg></span><span class="pl">'+petraEsc(x.n)+'</span>',iconSize:[t,t],iconAnchor:[t/2,Math.round(t/2+t*.71)],popupAnchor:[0,-Math.round(t*.75)]})}
+function petraIcono(x,k,clase){var sel=(clase||'').indexOf('sel')>-1,t=sel?58:40;return L.divIcon({className:'pin'+(clase||''),html:'<span class="pn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v16M14 9h5a1 1 0 0 1 1 1v11M3 21h18M8 8h2M8 12h2M8 16h2M17 13h0M17 17h0"/></svg></span><span class="pl">'+petraEsc(sel?(x.z||x.n):x.n)+'</span>',iconSize:[t,t],iconAnchor:[t/2,Math.round(t/2+t*.71)],popupAnchor:[0,-Math.round(t*.75)]})}
 function petraPop(x,k){var foto=x.f?'<img src="'+x.f+'" alt="" loading="lazy">':'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 21V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v16M14 9h5a1 1 0 0 1 1 1v11M3 21h18M8 8h2M8 12h2M8 16h2"/></svg>';
  return '<div class="ph">'+foto+'</div><div class="pc"><h3>'+petraEsc(x.nm)+'</h3><p>'+petraEsc(x.b)+'</p><p>'+(k?'<b>'+k+(k==1?' inmueble disponible':' inmuebles disponibles')+'</b>':'Pregunta por la oferta disponible')+'</p>'+
  '<div class="bts"><button type="button" class="btn ver" data-s="'+x.slug+'">Ver inventario</button><a class="btn wa" target="_blank" rel="noopener" data-wa="'+petraEsc(x.w)+'" data-conjunto="'+petraEsc(x.nm)+'" data-inmueble="" data-op="">Consultar por WhatsApp</a></div><a class="ir" href="'+x.u+'">Ver la página del conjunto →</a></div>'}
 function petraPintar(){if(!petraM)return;var E=window.petraEstado||{cm:{},activo:false};
  petraP.forEach(function(x){var k=E.activo?(E.cm[x.slug]||0):x.k,nombre=E.q&&(x.n+' '+x.b).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').indexOf(E.q)>-1;
-  var vacio=E.activo&&!k&&!nombre&&!(E.ci&&E.ci==x.c&&!E.q),m=petraMk[x.slug];m._k=k;m._v=vacio;m.setIcon(petraIcono(x,k,(vacio?' vacio':'')+(E.cj==x.slug?' sel':'')));m.setPopupContent(petraPop(x,k))})}
+  var vacio=E.activo&&!k&&!nombre&&!(E.ci&&E.ci==x.c&&!E.q),m=petraMk[x.slug];m._k=k;m._v=vacio;m.setIcon(petraIcono(x,k,(vacio?' vacio':'')+(E.cj==x.slug?' sel':'')))})}
 function petraEncuadrar(){if(!petraM)return;var b=petraP.filter(function(x){return !petraMk[x.slug]._v}).map(function(x){return[x.lat,x.lng]});if(!b.length)b=petraP.map(function(x){return[x.lat,x.lng]});
  b.length>1?petraM.flyToBounds(b,{padding:[70,70],maxZoom:15,duration:.8}):petraM.flyTo(b[0],15,{duration:.8})}
-function petraAbrir(s){var m=petraMk[s];if(!m)return;petraM.flyTo(m.getLatLng(),15,{duration:.6});setTimeout(function(){m.openPopup()},650)}
+function petraAbrir(s){var m=petraMk[s];if(!m)return;petraM.flyTo(m.getLatLng(),14,{duration:.6})}
 function petraYo(lat,lng){if(!petraM)return;L.marker([lat,lng],{icon:L.divIcon({className:'',html:'<div class="yo"></div>',iconSize:[18,18]}),title:'Tu ubicación'}).addTo(petraM);petraM.flyTo([lat,lng],13)}
 function petraMapa(){var el=document.getElementById('mapa');if(!el||!window.L)return;petraP=JSON.parse(el.dataset.puntos);
- petraM=L.map(el,{scrollWheelZoom:false,zoomControl:false});L.control.zoom({position:'topright'}).addTo(petraM);
+ petraM=L.map(el,{scrollWheelZoom:false,zoomControl:false});L.control.zoom({position:'bottomright'}).addTo(petraM);
  var calles=L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{maxZoom:19,subdomains:'abcd',attribution:'&copy; OpenStreetMap &copy; CARTO'}),
      sat=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Imágenes &copy; Esri'});
  calles.addTo(petraM);
- document.querySelectorAll('.capas button').forEach(function(b){b.addEventListener('click',function(){var s=b.dataset.capa=='sat';petraM.removeLayer(s?calles:sat);(s?sat:calles).addTo(petraM);
-  document.querySelectorAll('.capas button').forEach(function(x){x.setAttribute('aria-pressed',x===b)})})});
- petraP.forEach(function(x){var m=L.marker([x.lat,x.lng],{icon:petraIcono(x,x.k),title:x.n,riseOnHover:true}).addTo(petraM);m.bindPopup(petraPop(x,x.k),{className:'pop',maxWidth:270,minWidth:270,autoPanPadding:[30,30]});m.on('click',function(){window.petraElegir&&petraElegir(x.slug)});petraMk[x.slug]=m});
- petraM.on('popupopen',function(e){var r=e.popup.getElement();window.petraWA&&petraWA(r);var v=r.querySelector('.ver');v&&v.addEventListener('click',function(){petraElegir(v.dataset.s)})});
+ petraP.forEach(function(x){var m=L.marker([x.lat,x.lng],{icon:petraIcono(x,x.k),title:x.n,riseOnHover:true}).addTo(petraM);m.on('click',function(){window.petraElegir&&petraElegir(x.slug)});petraMk[x.slug]=m});
  
  var ini=petraP.filter(function(x){return x.c==el.dataset.inicio}),b=(ini.length?ini:petraP).map(function(x){return[x.lat,x.lng]});
  b.length>1?petraM.fitBounds(b,{padding:[60,60]}):petraM.setView(b[0],14);petraPintar()}
