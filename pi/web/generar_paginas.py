@@ -1015,10 +1015,6 @@ def landing():
 <p class="vermas" hidden><button type="button" class="btn borde ancho">Ver todos los inmuebles {icono('flecha')}</button></p>
 <p class="sin" hidden>No encontramos inmuebles con esos filtros. {boton_wa("Hola, vi {origen} y estoy buscando un inmueble. ¿Me ayudas?", 'Cuéntanos qué buscas', '', '', '')}</p>
 </div>
-<div class="hh-cjs">
-<h2 class="hh-t">{icono('edificio')} Conjuntos conectados</h2>
-<ul class="cjs">{btn_conj}</ul>
-</div>
 </div>
 <div class="wrap"><ul class="franja">
 {beneficio('qr', 'Conéctate por edificio', 'Escanea el QR del conjunto y ve toda su oferta por WhatsApp.')}
@@ -1359,7 +1355,7 @@ JS_LANDING = """
 (function(){
 var f=document.querySelector('.filtros'),cards=[].slice.call(document.querySelectorAll('.zona .card')),out=document.querySelector('.conteo'),sin=document.querySelector('.hh-zona .sin'),vm=document.querySelector('.hh-zona .vermas'),todo=false,op='',cj='';
 var segs=[].slice.call(document.querySelectorAll('.fop')),ciu=[].slice.call(document.querySelectorAll('.fciu')),cjs=[].slice.call(document.querySelectorAll('.cj'));
-var nombres={};cjs.forEach(function(b){nombres[b.dataset.conj]=b.querySelector('b').textContent});
+var nombres={},mp=document.getElementById('mapa');if(mp)JSON.parse(mp.dataset.puntos).forEach(function(x){nombres[x.slug]=x.n});
 function n(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim()}
 var movil=window.matchMedia('(max-width:1079px)');
 function go(){var q=n(f.q.value),ti=f.tipo.value,ci=f.ciudad.value,h=+f.hab.value||0,k=0,filtro=q||op||ti||ci||h||cj,conjs={},cm={};
