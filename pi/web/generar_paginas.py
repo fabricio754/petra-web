@@ -148,6 +148,7 @@ for c in D["conjuntos"]:
         if i.get("piso") is not None:
             partes.append(f"piso {i['piso']}")
         i["ubic"] = ", ".join(partes)
+        i["codigo"] = str(i.get("codigo") or i["ref"])
         base = f"{t1.lower()}-en-{i['operacion']}"
         extra = []
         if i.get("habitaciones"):
@@ -246,13 +247,13 @@ def webp_landing():
 # ------------------------------------------------------------------ plantilla
 
 CSS = """
-:root{--bg:#F8F8FB;--ink:#111318;--muted:#555B69;--card:#fff;--line:#E9EAF0;--acc:#3F7FE6;--wa:#25D366;--grad:linear-gradient(90deg,#7B5CF0 0%,#3F7FE6 50%,#0A9CC0 100%);--shadow:0 10px 30px rgba(17,19,24,.07),0 1px 4px rgba(17,19,24,.04)}
+:root{--bg:#F4F8F6;--ink:#001510;--muted:#43564F;--card:#fff;--line:#DCE6E1;--verde:#001510;--menta:#8DFAD1;--coral:#F88357;--shadow:0 10px 30px rgba(0,21,16,.07),0 1px 4px rgba(0,21,16,.04)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px;line-height:1.6}
 img{max-width:100%;height:auto;display:block}
 a{color:inherit}
 .wrap{max-width:1040px;margin:0 auto;padding:0 16px}
-header{background:rgba(248,248,251,.95);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+header{background:rgba(244,248,246,.95);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
 nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;flex-wrap:wrap}
 .brand img{height:22px;width:auto}
 .links{display:flex;gap:6px 18px;flex-wrap:wrap;font-size:15px}
@@ -267,7 +268,7 @@ section{padding:30px 0;border-top:1px solid var(--line)}
 .hero{padding:0 0 24px}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 20px;border-radius:999px;font-weight:700;text-decoration:none;background:var(--card);border:1px solid var(--line)}
-.btn.wa{background:var(--wa);border-color:var(--wa);color:#052E16}
+.btn.wa{background:var(--coral);border-color:var(--coral);color:var(--verde)}
 .btn svg{width:20px;height:20px;fill:currentColor}
 .datos{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:16px 0}
 .dato{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
@@ -278,7 +279,7 @@ section{padding:30px 0;border-top:1px solid var(--line)}
 .galeria figure{margin:0;background:var(--card);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
 .galeria img{width:100%;aspect-ratio:4/3;object-fit:cover}
 .galeria figcaption{font-size:14px;color:var(--muted);padding:8px 12px}
-.mapa{width:100%;aspect-ratio:16/10;border:0;border-radius:16px;background:#e9eaf0}
+.mapa{width:100%;aspect-ratio:16/10;border:0;border-radius:16px;background:var(--line)}
 .video{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:16px;overflow:hidden;background:#000;cursor:pointer;padding:0}
 .video img{width:100%;height:100%;object-fit:cover;opacity:.85}
 .video span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:18px}
@@ -292,7 +293,13 @@ section{padding:30px 0;border-top:1px solid var(--line)}
 .card .btns{margin:10px 0 0}
 .card .btn{min-height:42px;padding:9px 16px;font-size:15px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:8px 0;list-style:none}
-.chips li{background:#EEF2FB;border-radius:999px;padding:3px 10px;font-size:14px}
+.chips li{background:#DDFDF1;border-radius:999px;padding:3px 10px;font-size:14px}
+.card .foto{display:block;margin:-16px -16px 12px;border-radius:18px 18px 0 0;overflow:hidden;position:relative}
+.card .foto img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.card .foto .op{position:absolute;top:10px;left:10px;background:var(--verde);color:var(--menta);font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;text-transform:capitalize}
+.card .precio{font-size:21px;font-weight:800;margin:0 0 4px}
+.card .codigo{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.04em;background:var(--verde);color:var(--menta);border-radius:6px;padding:1px 7px}
+.card .btn.wa{width:100%}
 .lista{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
 .nota{color:var(--muted);font-size:14px}
 footer{padding:28px 0 40px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
@@ -394,7 +401,7 @@ def pagina(ruta, titulo, desc, cuerpo, ld=(), og_img=None, tipo_pagina="", og_ti
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {meta_head(titulo, desc, ruta, og_img or S['og_imagen_defecto'], og_tipo)}
-<meta name="theme-color" content="#F8F8FB">
+<meta name="theme-color" content="#001510">
 <link rel="icon" type="image/png" href="/favicon.png">
 <style>{CSS}</style>
 {ga_head()}
@@ -409,8 +416,8 @@ def pagina(ruta, titulo, desc, cuerpo, ld=(), og_img=None, tipo_pagina="", og_ti
 {cuerpo}
 </main>
 <footer><div class="wrap">
-<p>{e(S['marca'])} Plataforma Inmobiliaria · Te atiende {e(S['whatsapp_nombre'])} por WhatsApp al {e(S['telefono_visible'])}, {e(S['horario'].rstrip('.'))}.</p>
-<p><a href="/">Inicio</a><a href="/conjuntos/">Edificios conectados</a><a href="/#agentes">Agentes PETRA</a></p>
+<p>{e(S['marca'])} Plataforma Inmobiliaria · Contáctanos por WhatsApp al {e(S['telefono_visible'])}, {e(S['horario'].rstrip('.'))}.</p>
+<p><a href="/inmobiliaria/">Inmuebles disponibles</a><a href="/conjuntos/">Edificios conectados</a><a href="/#agentes">Agentes PETRA</a></p>
 </div></footer>
 {JS}
 </body>
@@ -443,7 +450,7 @@ for c, i in todos_inm:
 for c, i in todos_inm:
     t = titulo_inm(c, i)
     if _cuenta[t] > 1:
-        t += f" · {cap(i['ubic'])}" if i["ubic"] else f" · Ref. {i['ref']}"
+        t += f" · {cap(i['ubic'])}" if i["ubic"] else f" · Código {i['codigo']}"
     i["titulo"] = t
 
 
@@ -455,13 +462,18 @@ def precio_txt(i):
 
 def msg_inm(c, i):
     ub = f", {i['ubic']}" if i["ubic"] else ""
-    return (f"Hola {S['whatsapp_nombre']}, vi {{origen}} el {i['tipo_txt'].lower()} en {i['operacion']} de "
-            f"{c['corto']}{ub} (ref. {i['ref']}). ¿Me das más información?")
+    return (f"Hola, vi {{origen}} el {i['tipo_txt'].lower()} en {i['operacion']} de "
+            f"{c['corto']}{ub} (código {i['codigo']}). ¿Me das más información?")
 
 
 def msg_conj(c, op=None):
     pregunta = f"¿Qué tienen en {op}?" if op else "¿Qué tienen disponible?"
-    return f"Hola {S['whatsapp_nombre']}, vi {c['corto']} {{origen}}. {pregunta}"
+    return f"Hola, vi {c['corto']} {{origen}}. {pregunta}"
+
+
+def foto_inm(c, i):
+    """Foto de la tarjeta: la del inmueble si existe; si no, la primera del conjunto."""
+    return (i.get("fotos_ok") or c.get("fotos_ok") or [None])[0]
 
 
 def tarjeta_inm(c, i, con_conjunto=False):
@@ -471,18 +483,22 @@ def tarjeta_inm(c, i, con_conjunto=False):
     if i.get("banos"):
         fila.append(f"<span>{i['banos']} baños</span>")
     fila.append(f"<span>{i['m2']} m²</span>" if i.get("m2") else '<span class="consultar">m²: consultar</span>')
-    fila.append(f"<b>{pr}</b>" if pr else '<b class="consultar">Precio: consultar</b>')
     lugar = f"{c['corto']} · {c['barrio']}" if con_conjunto and c.get("barrio") else (c["corto"] if con_conjunto else "")
-    meta = " · ".join(x for x in [lugar, cap(i["ubic"]) if i["ubic"] else "", f"Ref. {i['ref']}"] if x)
+    meta = " · ".join(x for x in [lugar, cap(i["ubic"]) if i["ubic"] else ""] if x)
     chips = "".join(f"<li>{e(x)}</li>" for x in i.get("caracteristicas", []))
-    filtros = (f'data-op="{i["operacion"]}" data-tipo="{i["tipo"]}" data-ciudad="{c["ciudad_slug"]}" '
-               f'data-hab="{i.get("habitaciones") or ""}" data-q="{e(slug(" ".join([c["nombre"], c.get("barrio", ""), c.get("localidad", ""), c["ciudad"], i["tipo_txt"], i["operacion"]])).replace("-", " "))}"')
+    filtros = (f'data-op="{i["operacion"]}" data-tipo="{i["tipo"]}" data-ciudad="{c["ciudad_slug"]}" data-conj="{c["slug"]}" '
+               f'data-hab="{i.get("habitaciones") or ""}" data-q="{e(slug(" ".join([c["nombre"], c.get("barrio", ""), c.get("localidad", ""), c["ciudad"], i["tipo_txt"], i["operacion"], i["codigo"]])).replace("-", " "))}"')
+    f = foto_inm(c, i)
+    foto = (f'<a class="foto" href="{i["url"]}" tabindex="-1" aria-hidden="true"><img src="{f["src_s"]}" alt="" loading="lazy" decoding="async" width="600" height="450" '
+            f'style="width:100%;aspect-ratio:4/3;object-fit:cover"><span class="op">{e(i["operacion"])}</span></a>') if f else ""
+    precio = e(pr) if pr else '<span class="consultar">Precio: consultar</span>'
     return f"""<article class="card" {filtros}>
+{foto}<p class="precio">{precio}</p>
 <h3><a href="{i['url']}">{e(i['tipo_txt'])} en {e(i['operacion'])}{(' · ' + str(i['habitaciones']) + ' hab') if i.get('habitaciones') else ''}{(' · ' + str(i['m2']) + ' m²') if i.get('m2') else ''}</a></h3>
-<p class="meta">{e(meta)}</p>
+<p class="meta">{e(meta)}{' · ' if meta else ''}<span class="codigo">{e(i['codigo'])}</span></p>
 <div class="fila">{''.join(fila)}</div>
 {'<ul class="chips">' + chips + '</ul>' if chips else ''}
-<div class="btns">{boton_wa(msg_inm(c, i), 'Preguntar por WhatsApp', c['nombre'], i['ref'], i['operacion'])}<a class="btn" href="tel:+{S['whatsapp']}" data-conjunto="{e(c['nombre'])}">Tel. {e(S['telefono_visible'])}</a><a class="btn" href="{i['url']}">Ver ficha</a></div>
+<div class="btns">{boton_wa(msg_inm(c, i), 'Contáctanos', c['nombre'], i['codigo'], i['operacion'])}</div>
 </article>"""
 
 
@@ -543,9 +559,7 @@ for c in conjuntos:
         items.append((c["barrio"], f"/barrios/{c['barrio_slug']}/"))
     items.append((c["nombre"], ruta))
     mig, mig_ld = migas(items)
-    ops_btn = [o for o in ("arriendo", "venta") if o in c["ops"]]
-    botones = "".join(boton_wa(msg_conj(c, o), f"Ver {'arriendos' if o == 'arriendo' else 'ventas'} por WhatsApp", c["nombre"], "", o,
-                               "btn wa" if k == 0 else "btn") for k, o in enumerate(ops_btn))
+    botones = boton_wa(msg_conj(c), "Contáctanos", c["nombre"], "", "")
     fotos = c["fotos_ok"]
     galeria = ('<div class="galeria">' + "".join(foto_html(f, k == 0) for k, f in enumerate(fotos)) + "</div>") if fotos else \
         '<p class="nota">Aún no tenemos fotos publicadas de este conjunto. Pídelas por WhatsApp.</p>'
@@ -569,8 +583,8 @@ for c in conjuntos:
 <div class="hero">
 <h1>{e(c['tipo_plural'])} en {e(c['ops'])} en {e(c['nombre'])}</h1>
 <p class="lead">{e(c.get('direccion') or '')}{' · ' if c.get('direccion') else ''}{e(', '.join(x for x in [c.get('barrio'), c.get('localidad'), c['ciudad']] if x))}</p>
-<div class="btns">{botones}{boton_tel(c['nombre'])}</div>
-<p class="nota">Te responde {e(S['whatsapp_nombre'])}, {e(S['horario'].rstrip('.'))}.</p>
+<div class="btns">{botones}</div>
+<p class="nota">Te respondemos por WhatsApp, {e(S['horario'].rstrip('.'))}.</p>
 </div>
 <section aria-labelledby="inv-t"><h2 id="inv-t">Inventario disponible</h2>{inv}</section>
 <section aria-labelledby="fotos-t"><h2 id="fotos-t">Fotos y videos</h2>{galeria}{videos}</section>
@@ -624,10 +638,10 @@ for c in conjuntos:
         cuerpo = f"""{mig}
 <div class="hero">
 <h1>{e(i['titulo'])}</h1>
-<p class="lead">{e(c['nombre'])} · {e(c.get('direccion') or '')}{', ' if c.get('direccion') else ''}{e(lugar)} · Ref. {e(i['ref'])}</p>
+<p class="lead">{e(c['nombre'])} · {e(c.get('direccion') or '')}{', ' if c.get('direccion') else ''}{e(lugar)} · Código {e(i['codigo'])}</p>
 <div class="datos">{datos}</div>
 {'<ul class="chips">' + chips + '</ul>' if chips else ''}
-<div class="btns">{boton_wa(msg_inm(c, i), 'Preguntar por WhatsApp', c['nombre'], i['ref'], i['operacion'])}{boton_tel(c['nombre'])}</div>
+<div class="btns">{boton_wa(msg_inm(c, i), 'Contáctanos', c['nombre'], i['codigo'], i['operacion'])}</div>
 <p class="nota">Te mandamos fotos del inmueble y agendamos la visita con una Agente PETRA del conjunto.</p>
 </div>
 <section aria-labelledby="conj-t"><h2 id="conj-t">El conjunto: {e(c['nombre'])}</h2>
@@ -659,7 +673,7 @@ def pagina_lista(ruta, h1, titulo, desc, conjs, migas_items, intro, tipo_pagina,
     inm = [(c, i) for c in conjs for i in c["inmuebles"]]
     cuerpo = f"""{mig}
 <div class="hero"><h1>{e(h1)}</h1><p class="lead">{e(intro)}</p>
-<div class="btns">{boton_wa("Hola " + S['whatsapp_nombre'] + ", vi {origen} los inmuebles" + (" de " + zona if zona else "") + ". ¿Qué tienen disponible?", 'Preguntar por WhatsApp', zona, '', '')}</div></div>
+<div class="btns">{boton_wa("Hola, vi {origen} los inmuebles" + (" de " + zona if zona else "") + ". ¿Qué tienen disponible?", 'Contáctanos', zona, '', '')}</div></div>
 <section aria-labelledby="ed-t"><h2 id="ed-t">Edificios y conjuntos conectados</h2><div class="lista">{''.join(tarjeta_conj(c) for c in conjs)}</div></section>
 {('<section aria-labelledby="in-t"><h2 id="in-t">Inmuebles publicados</h2><div class="inv">' + ''.join(tarjeta_inm(c, i, True) for c, i in inm) + '</div></section>') if inm else ''}
 {extra}"""
@@ -713,6 +727,72 @@ pagina_lista("/conjuntos/", "Edificios y conjuntos conectados a PETRA",
              conjuntos, [("Inicio", "/"), ("Edificios", "/conjuntos/")],
              "En cada conjunto hay un QR de PETRA. Aquí ves la misma oferta: elige el edificio y escríbenos por WhatsApp.", "conjuntos")
 
+# --- /inmobiliaria/: página del link de la bio (IG, FB, TikTok, YouTube)
+CSS_BIO = """
+.bio-hero{background:var(--verde);color:#fff;margin:0 -16px;padding:28px 16px 22px;border-radius:0 0 26px 26px}
+.bio-hero h1{color:#fff;margin:0 0 8px}
+.bio-hero h1 span{color:var(--menta)}
+.bio-hero .lead{color:#CFE3DB;margin:0}
+.bio-filtros{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0 6px}
+.bio-filtros button{font:inherit;font-size:15px;font-weight:700;min-height:42px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.bio-filtros button[aria-pressed=true]{background:var(--verde);border-color:var(--verde);color:var(--menta)}
+.bio-filtros select{font:inherit;font-size:15px;min-height:42px;padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);max-width:100%}
+.bio-conteo{color:var(--muted);font-size:14px;margin:4px 2px 12px}
+.bio-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px}
+.bio-grid .card[hidden]{display:none}
+.bio-sin{margin:14px 0}
+"""
+inm_bio = sorted(todos_inm, key=lambda x: (0 if x[1].get("precio") else 1, completitud(x[1])))
+sin_inv = [c for c in conjuntos if not c["inmuebles"]]
+opciones_conj = "".join(f'<option value="{c["slug"]}">{e(c["corto"])}</option>' for c in conjuntos if c["inmuebles"])
+
+
+def tarjeta_conj_bio(c):
+    f = (c.get("fotos_ok") or [None])[0]
+    foto = (f'<a class="foto" href="{c["url"]}" tabindex="-1" aria-hidden="true"><img src="{f["src_s"]}" alt="" loading="lazy" decoding="async" width="600" height="450" '
+            f'style="width:100%;aspect-ratio:4/3;object-fit:cover"></a>') if f else ""
+    lugar = ", ".join(x for x in [c.get("barrio"), c.get("localidad")] if x)
+    return f"""<article class="card" data-conj="{c['slug']}">
+{foto}<h3><a href="{c['url']}">{e(c['corto'])}</a></h3>
+<p class="meta">{e(lugar)} · {e(c['tipo_plural'])}</p>
+<p class="fila"><span>Pregúntanos qué hay disponible</span></p>
+<div class="btns">{boton_wa(msg_conj(c), 'Contáctanos', c['nombre'], '', '')}</div>
+</article>"""
+
+
+cuerpo_bio = f"""<div class="bio-hero">
+<h1>Inmuebles disponibles <span>hoy</span></h1>
+<p class="lead">Apartamentos y casas en arriendo y venta en {e(", ".join(sorted({c["ciudad"] for c in conjuntos})))}. Toca «Contáctanos» y te respondemos por WhatsApp.</p>
+</div>
+<div class="bio-filtros" role="group" aria-label="Filtrar">
+<button type="button" data-op="" aria-pressed="true">Todos</button><button type="button" data-op="arriendo" aria-pressed="false">Arriendo</button><button type="button" data-op="venta" aria-pressed="false">Venta</button>
+<select aria-label="Conjunto"><option value="">Todos los conjuntos</option>{opciones_conj}</select>
+</div>
+<p class="bio-conteo" aria-live="polite"></p>
+<div class="bio-grid inv-bio">{''.join(tarjeta_inm(c, i, True) for c, i in inm_bio)}</div>
+<p class="bio-sin" hidden>No hay inmuebles con ese filtro ahora. {boton_wa("Hola, vi {origen} los inmuebles. ¿Qué tienen disponible?", 'Contáctanos', '', '', '')}</p>
+{('<section aria-labelledby="mas-t"><h2 id="mas-t">Más conjuntos</h2><div class="bio-grid">' + ''.join(tarjeta_conj_bio(c) for c in sin_inv) + '</div></section>') if sin_inv else ''}
+<style>{CSS_BIO}</style>
+<script>
+(function(){{
+var q=new URLSearchParams(location.search),op=q.get('op')||'',cj=q.get('conjunto')||'';
+var bs=[].slice.call(document.querySelectorAll('.bio-filtros button')),sel=document.querySelector('.bio-filtros select');
+var cards=[].slice.call(document.querySelectorAll('.inv-bio .card')),out=document.querySelector('.bio-conteo'),sin=document.querySelector('.bio-sin');
+function go(){{var k=0;bs.forEach(function(b){{b.setAttribute('aria-pressed',b.dataset.op==op)}});sel.value=cj;
+cards.forEach(function(c){{var ok=(!op||c.dataset.op==op)&&(!cj||c.dataset.conj==cj);c.hidden=!ok;if(ok)k++}});
+out.textContent=k+(k==1?' inmueble':' inmuebles');sin.hidden=k>0;}}
+bs.forEach(function(b){{b.addEventListener('click',function(){{op=b.dataset.op;go()}})}});
+sel.addEventListener('change',function(){{cj=sel.value;go()}});
+if(!sel.querySelector('option[value="'+cj+'"]'))cj='';go();
+}})();
+</script>"""
+pagina("/inmobiliaria/",
+       "Inmuebles en arriendo y venta hoy: " + ", ".join(c["corto"] for c in conjuntos) + " | PETRA",
+       "Apartamentos y casas disponibles hoy en arriendo y venta en los conjuntos conectados a PETRA, con foto, precio y código. "
+       "Toca «Contáctanos» y te respondemos por WhatsApp.",
+       cuerpo_bio, [{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Inmuebles disponibles", "url": url_abs("/inmobiliaria/")}],
+       tipo_pagina="bio")
+
 # --- redirecciones de las URL del PR 6
 for viejo, nuevo in D.get("redirecciones", {}).items():
     destino = "/" + nuevo.strip("/") + "/"
@@ -759,7 +839,7 @@ def landing():
 <p class="conteo" aria-live="polite"></p>
 <div class="resultados">{''.join(tarjeta_inm(c, i, True) for c, i in todos_inm)}</div>
 <p class="vermas" hidden><button type="button" class="btn">Ver todos los inmuebles</button></p>
-<p class="sin" hidden>No encontramos inmuebles con esos filtros. {boton_wa("Hola " + S['whatsapp_nombre'] + ", vi {origen} y estoy buscando un inmueble. ¿Me ayudas?", 'Cuéntanos qué buscas', '', '', '', 'btn wa')}</p>
+<p class="sin" hidden>No encontramos inmuebles con esos filtros. {boton_wa("Hola, vi {origen} y estoy buscando un inmueble. ¿Me ayudas?", 'Contáctanos', '', '', '', 'btn wa')}</p>
 <h2 class="sub" id="edificios">Edificios conectados</h2>
 <div class="edificios">{''.join(tarjeta_conj(c) for c in conjuntos)}</div>
 <p class="mas"><a href="/conjuntos/">Ver todos los edificios</a>{''.join(f' · <a href="/ciudades/{s}/">{e(n)}</a>' for s, n in cdes)}{''.join(f' · <a href="/barrios/{s}/">{e(cs[0]["barrio"])}</a>' for s, cs in barrios.items())}</p>
