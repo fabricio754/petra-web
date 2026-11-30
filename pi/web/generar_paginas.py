@@ -378,6 +378,9 @@ ICONOS = {
     "flecha": '<path d="M5 12h14M13 6l6 6-6 6"/>',
     "chevron": '<path d="M6 9l6 6 6-6"/>',
     "derecha": '<path d="M9 6l6 6-6 6"/>',
+    "estrella": '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+    "portatil": '<path d="M4 6h16v10H4zM2 19h20"/>',
+    "tarjeta": '<path d="M3 6h18v12H3zM3 10h18M7 15h3"/>',
 }
 
 
@@ -968,22 +971,14 @@ def landing():
 
     # --- demo del chat con datos reales del conjunto con más inventario
     cd = max(conjuntos, key=lambda c: len(c["inmuebles"]))
-    a, v = conteo_ops(cd)
-    op_demo = "arriendo" if a else "venta"
-    chat = [
-        ("yo", f"Hola, escaneé el QR de {cd['corto']} 👋"),
-        ("petra", f"¡Hola! En {cd['corto']} tenemos {len(cd['inmuebles'])} inmuebles publicados: {a} en arriendo y {v} en venta. ¿Qué buscas?"),
-        ("yo", f"Busco en {op_demo}"),
-        ("petra", "Te envío las opciones con fotos y código 👇 ¿Quieres agendar una visita?"),
-        ("yo", "Sí, el sábado en la mañana"),
-        ("petra", "¡Listo! ✅ Una Agente PETRA del conjunto te recibe y te muestra el inmueble."),
-    ]
-    burbujas = "".join(f'<li class="msg {q}">{e(t)}</li>' for q, t in chat)
-
-    filtros_ed = ('<button type="button" data-f="ciudad" data-v="" aria-pressed="true">Todos ({})</button>'.format(n_conj)
-                  + "".join(f'<button type="button" data-f="ciudad" data-v="{s}" aria-pressed="false">{e(n)} ({sum(1 for c in conjuntos if c["ciudad_slug"] == s)})</button>' for s, n in cdes))
-    tipos_ed = sorted({c["tipo_plural"] for c in conjuntos})
-    filtros_tipo = "".join(f'<button type="button" data-f="tipo" data-v="{slug(t)}" aria-pressed="false">{e(t)}</button>' for t in tipos_ed)
+    a_cd, v_cd = conteo_ops(cd)
+    tipo_cd = {}
+    for i in cd["inmuebles"]:
+        tipo_cd[i["tipo_txt"]] = tipo_cd.get(i["tipo_txt"], 0) + 1
+    t_top = max(tipo_cd.items(), key=lambda x: x[1]) if tipo_cd else ("Inmuebles", 0)
+    plural = {v[0]: v[1] for v in TIPOS.values()}
+    tel_filas = [("edificio", f"{plural.get(t_top[0], t_top[0])} ({t_top[1]})"), ("casa", f"Arriendos ({a_cd})"), ("llave", f"Ventas ({v_cd})")]
+    tel_html = "".join(f'<li>{icono(ic)}<span>{e(t)}</span>{icono("derecha")}</li>' for ic, t in tel_filas)
 
     def fila_zona(c):
         k = len(c["inmuebles"])
@@ -995,6 +990,25 @@ def landing():
                 f'<span class="zr-f">{foto}</span><span class="zr-t"><b>{e(c["corto"])}</b><small>{icono("casa")}<i>{(str(k) + " disponible" + ("s" if k != 1 else "")) if k else "Pregunta por la oferta"}</i></small></span>'
                 f'<span class="zr-a">{icono("derecha")}</span></button></li>')
     filas_zona = "".join(fila_zona(c) for c in sorted(conjuntos, key=lambda c: -len(c["inmuebles"])))
+
+    top_conj = max(conjuntos, key=lambda c: len(c["inmuebles"]))
+    def tarjeta_edif(c):
+        n = len(c["inmuebles"]); a, v = conteo_ops(c)
+        f = (c.get("fotos_ok") or [None])[0]
+        foto = (f'<img src="{f["src_s"]}" alt="{e(f["alt"])}" loading="lazy" width="600" height="450">' if f
+                else f'<span class="ph">{icono("casa" if c.get("tipo_conjunto") == "casas" else "edificio")}</span>')
+        lugar = ", ".join(x for x in [c.get("barrio"), c["ciudad"]] if x)
+        det = " | ".join(x for x in [f"{a} Arriendo" if a else "", f"{v} Venta" if v else ""] if x) if (a and v) else "Disponible"
+        num = f"{n} inmueble{'s' if n != 1 else ''}" if n else "Conectado"
+        mas = f'<span class="mas-of">{icono("estrella")}Más oferta</span>' if c is top_conj and n else ""
+        return (f'<article class="ed" data-ciudad="{c["ciudad_slug"]}" data-tipo="{slug(c["tipo_plural"])}" data-ar="{1 if a else 0}" data-ve="{1 if v else 0}">'
+                f'<a class="ed-f" href="{c["url"]}" tabindex="-1" aria-hidden="true">{foto}{mas}</a>'
+                f'<h3><a href="{c["url"]}">{e(c["nombre"])}</a></h3><p class="ed-l">{icono("pin")}{e(lugar)}</p>'
+                f'<a class="ed-n" href="{c["url"]}">{icono("casa")}<span><b>{num}</b><small>{e(det if n else "Pregunta por la oferta")}</small></span><i>{icono("derecha")}</i></a></article>')
+    edif_html = "".join(tarjeta_edif(c) for c in sorted(conjuntos, key=lambda c: -len(c["inmuebles"])))
+    chips_ciu = "".join(f'<button type="button" class="ec" data-f="ciudad" data-v="{s_}" aria-pressed="false">{icono("pin")}{e(n_)}</button>' for s_, n_ in cdes)
+    tipos_ed = sorted({c["tipo_plural"] for c in conjuntos})
+    sel_tipo = '<label class="ec es"><span class="sr">Tipo</span><select data-f="tipo"><option value="">Todos los tipos</option>' + "".join(f'<option value="{slug(t)}">{e(t)}</option>' for t in tipos_ed) + f'</select>{icono("chevron")}</label>'
 
     paso = lambda n, ic, t, d: f'<li class="paso"><span class="num">{n}</span>{icono(ic, "grande")}<h3>{t}</h3><p>{d}</p></li>'
     beneficio = lambda ic, t, d: f'<li>{icono(ic)}<span><b>{t}</b>{d}</span></li>'
@@ -1041,129 +1055,104 @@ def landing():
 </div>
 </section>
 
-<section id="edificios" class="osc" aria-labelledby="ed-t">
-<div class="wrap ed-grid">
-<div class="ed-intro">
-{icono('edificio', 'grande menta')}
-<h2 id="ed-t">Edificios conectados <span>con PETRA</span></h2>
-<p>Conjuntos con oferta real y verificada. Explora por ciudad o tipo de inmueble.</p>
-<a class="btn menta" href="#buscar">{icono('pin')}Buscar en los conjuntos</a>
-<p class="mas"><a href="/conjuntos/">Ver todos los edificios</a>{''.join(f' · <a href="/ciudades/{s}/">{e(n)}</a>' for s, n in cdes)}</p>
+<section id="edificios" class="k-sec" aria-labelledby="ed-t">
+<div class="wrap"><div class="k-ed">
+<div class="k-ed-i">
+{icono('edificio', 'k-big')}
+<h2 id="ed-t">Edificios conectados</h2>
+<p>Conoce los conjuntos que ya tienen su oferta con PETRA y encuentra el hogar que buscas.</p>
+<a class="btn nar" href="#buscar">{icono('pin')}Ver en el mapa</a>
 </div>
-<div>
-<div class="ed-filtros" role="group" aria-label="Filtrar edificios">{filtros_ed}<span class="sep"></span>{filtros_tipo}</div>
-<div class="ed-lista">{''.join(tarjeta_conj(c) for c in conjuntos)}</div>
+<div class="k-ed-p">
+<div class="ed-chips" role="group" aria-label="Filtrar edificios">
+<button type="button" class="ec todos" data-f="todos" aria-pressed="true">Todos</button>{chips_ciu}<span class="sep"></span>{sel_tipo}<button type="button" class="ec" data-f="ar" aria-pressed="false">Arriendo{icono('chevron')}</button><button type="button" class="ec" data-f="ve" aria-pressed="false">Venta{icono('chevron')}</button>
 </div>
+<div class="ed-fila">{edif_html}</div>
 </div>
+</div></div>
 </section>
 
-<section id="problema" aria-labelledby="pr-t">
-<div class="wrap">
-<p class="eyebrow">El problema</p>
-<h2 id="pr-t">Buscar vivienda hoy es <span>una búsqueda del tesoro.</span></h2>
-<p class="sec-lead">La oferta de cada edificio está regada en muchos lugares, y casi nunca está actualizada.</p>
-<div class="fotos4">
-<figure><img loading="lazy" src="/img/portales.webp" alt="Mujer revisando portales inmobiliarios en un portátil" width="700" height="910"><figcaption>Portales desactualizados</figcaption></figure>
-<figure><img loading="lazy" src="/img/redes.webp" alt="Celular mostrando publicaciones en redes sociales" width="700" height="957"><figcaption>Redes y grupos dispersos</figcaption></figure>
-<figure><img loading="lazy" src="/img/barrio.webp" alt="Persona frente a un cartel de Se arrienda en una reja" width="700" height="919"><figcaption>Carteles en la calle</figcaption></figure>
-<figure><img loading="lazy" src="/img/porteria.webp" alt="Persona preguntando en la portería de un edificio" width="700" height="919"><figcaption>Preguntar en porterías</figcaption></figure>
-</div>
-<p class="solucion">{icono('chat')}<span><b>Con PETRA,</b> la oferta y la demanda se cruzan donde ya se encuentran: en el lobby. Un QR y todo el edificio en un solo chat.</span></p>
-</div>
-</section>
-
-<section id="como-funciona" class="claro" aria-labelledby="cf-t">
-<div class="wrap cf-grid">
-<div>
-<p class="eyebrow">Qué es PETRA</p>
+<section id="como-funciona" class="k-sec" aria-labelledby="cf-t">
+<div class="wrap"><div class="k-cf">
+<div class="k-cf-i">
+<img src="/img/whatsapp.webp" alt="Celular con el chat de PETRA por WhatsApp y el QR del edificio" loading="lazy" width="1300" height="1341">
+<div class="k-cf-tx">
 <h2 id="cf-t">¿Cómo funciona <span>PETRA?</span></h2>
-<p class="sec-lead">PETRA conecta la oferta de vivienda de cada conjunto residencial por WhatsApp. Sin descargar apps.</p>
-<ol class="pasos">
-{paso(1, 'qr', 'Escanea el QR de tu edificio', 'En la portería o la cartelera del conjunto.')}
-{paso(2, 'chat', 'Recibe la oferta por WhatsApp', 'Opciones reales y verificadas, con fotos y código.')}
-{paso(3, 'calendario', 'Agenda tu visita', 'Elige la fecha y la hora que mejor te convengan.')}
-{paso(4, 'personas', 'Conoce el inmueble con una Agente PETRA', 'Te acompaña de principio a fin.')}
+<p>Encuentra, agenda y conoce tu próximo hogar dentro de tu edificio, en 4 pasos muy simples.</p>
+<i class="rayita"></i>
+</div>
+<p class="burbuja"><span class="wa-i">{WA_SVG}</span><b>Todo tu edificio en un solo chat por WhatsApp</b></p>
+</div>
+<ol class="k-pasos">
+<li><h3><span class="num">1</span>Escanea el QR de tu edificio.</h3><div class="k-img"><img src="/img/qr.webp" alt="QR de PETRA en la recepción de un edificio" loading="lazy" width="1000" height="1087"></div><p>{icono('edificio')}En la portería o cartelera del conjunto.</p></li>
+<li><h3><span class="num">2</span>Recibe la oferta por WhatsApp.</h3><div class="k-img k-tel"><div class="k-tel-h"><span class="av">{WA_SVG}</span><span><b>PETRA</b><small>{e(cd['corto'])}</small></span></div><ul>{tel_html}</ul></div><p>{WA_SVG}Opciones reales y verificadas.</p></li>
+<li><h3><span class="num">3</span>Agenda tu visita.</h3><div class="k-img k-cal"><svg viewBox="0 0 120 110" aria-hidden="true"><rect x="10" y="18" width="84" height="76" rx="12" fill="none" stroke="#0F5C45" stroke-width="7"/><path d="M10 40h84M34 8v20M70 8v20" stroke="#0F5C45" stroke-width="7" stroke-linecap="round"/><g fill="#9CFBD7"><rect x="26" y="52" width="12" height="10" rx="2"/><rect x="46" y="52" width="12" height="10" rx="2"/><rect x="66" y="52" width="12" height="10" rx="2"/><rect x="26" y="70" width="12" height="10" rx="2"/><rect x="46" y="70" width="12" height="10" rx="2"/></g><circle cx="90" cy="80" r="22" fill="#E87C48"/><path d="M80 80l7 7 13-14" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><p>{icono('calendario')}Elige la fecha y hora que mejor te convenga.</p></li>
+<li><h3><span class="num">4</span>Conoce el inmueble con una Agente PETRA.</h3><div class="k-img"><img src="/img/agente_visita.webp" alt="Agente PETRA mostrando un apartamento a una pareja" loading="lazy" width="900" height="885"></div><p>{icono('personas')}Una mamá del conjunto o de tu zona, que te acompaña de principio a fin.</p></li>
 </ol>
-</div>
-<figure class="demo" aria-label="Ejemplo del chat de PETRA por WhatsApp">
-<div class="tel"><div class="tel-top"><img src="/favicon.png" alt="" width="28" height="28"><span><b>PETRA</b><small>en línea</small></span></div>
-<ol class="chat">{burbujas}</ol></div>
-<figcaption>Así se ve el chat (ejemplo con el inventario real de {e(cd['corto'])}).</figcaption>
-</figure>
-</div>
+</div></div>
 </section>
 
-<section id="propietarios" aria-labelledby="pp-t">
-<div class="wrap pp-grid">
-<div class="pp-foto"><img loading="lazy" src="/img/casa.webp" alt="Casa moderna iluminada de noche" width="1300" height="875">
-<div class="pp-tx"><h2 id="pp-t">¿Tienes un inmueble <span>en el conjunto?</span></h2><p>Arriéndalo, véndelo o déjanos la administración. Conectamos tu inmueble con personas que realmente quieren vivir en tu edificio.</p></div></div>
-<div class="pp-card">
-<h3>¿Por qué con PETRA?</h3>
-<ul class="lst">
-{beneficio('objetivo', 'Más interesados reales', 'de tu mismo edificio y la zona.')}
-{beneficio('chat', 'Todo en un solo canal', 'WhatsApp. Sin apps.')}
-{beneficio('manos', 'Te acompañamos', 'de principio a fin.')}
-{beneficio('edificio', 'Conocemos el conjunto', 'y su comunidad.')}
+<section id="propietarios" class="k-sec" aria-labelledby="pp-t">
+<div class="wrap"><div class="k-pp">
+<div class="k-pp-i">
+<img src="/img/casa.webp" alt="Casa moderna iluminada de noche" loading="lazy" width="1300" height="875">
+<div class="k-pp-tx">
+<h2 id="pp-t">¿Tienes un inmueble en el <span>conjunto</span>?</h2>
+<p>Arriéndalo, véndelo o déjanos la administración con PETRA. Conectamos tu inmueble con personas que realmente quieren vivir en tu edificio.</p>
+<i class="rayita"></i>
+</div>
+</div>
+<div class="k-card">
+<h3 class="pill menta">¿Por qué con PETRA?</h3>
+<ul class="k-lst">
+<li><span class="ic">{icono('objetivo')}</span><span><b>Más interesados</b> reales de tu mismo edificio.</span></li>
+<li><span class="ic">{WA_SVG}</span><span><b>Todo en un solo canal:</b> WhatsApp. Sin apps.</span></li>
+<li><span class="ic">{icono('personas')}</span><span><b>Te acompañamos</b> de principio a fin.</span></li>
+<li><span class="ic">{icono('edificio')}</span><span><b>Conocemos el conjunto</b> y su comunidad.</span></li>
 </ul>
 </div>
-<div class="pp-card tarifas">
-<h3>Nuestras tarifas</h3>
-<ul class="lst">
-{beneficio('llave', 'Arriendo', 'Comisión de un (1) canon.')}
-{beneficio('monedas', 'Administración', '8 % mensual.')}
-{beneficio('manos', 'Venta', '3 % del valor de venta.')}
-{beneficio('casa', 'Financiación', 'Con aliados.')}
+<div class="k-card k-tar">
+<h3 class="pill nar">Nuestras tarifas</h3>
+<ul class="k-tarifas">
+<li><span class="ic">{icono('llave')}</span><span><b>Arriendo</b>Comisión de un (1) canon.</span></li>
+<li><span class="ic">{icono('monedas')}</span><span><b>Administración</b>8 % mensual.</span></li>
+<li><span class="ic">{icono('manos')}</span><span><b>Venta</b>3 % del valor de venta.</span></li>
 </ul>
-{boton_wa("Hola PETRA, quiero publicar mi inmueble", 'Publica tu inmueble por WhatsApp', clase='btn nar ancho', num=NUM_PETRA)}
+<div class="k-fin"><span class="fi">{icono('tarjeta')}<span><b>Financiación</b>Con aliados.</span></span>{boton_wa("Hola PETRA, quiero publicar mi inmueble", "Publica tu inmueble por WhatsApp", clase="btn nar", num=NUM_PETRA)}</div>
 </div>
-</div>
+</div></div>
 </section>
 
-<section id="agentes" class="claro" aria-labelledby="ag-t">
-<div class="wrap ag-grid">
-<div class="ag-foto"><img loading="lazy" src="/img/madre.webp" alt="Agente PETRA trabajando desde casa en su portátil junto a su hijo" width="859" height="1279"></div>
-<div>
-<p class="eyebrow">Trabaja con nosotros</p>
+<section id="agentes" class="k-sec" aria-labelledby="ag-t">
+<div class="wrap"><div class="k-ag">
+<div class="k-ag-i">
+<img src="/img/madre.webp" alt="Agente PETRA trabajando desde casa en su portátil junto a su hijo" loading="lazy" width="859" height="1279">
+<div class="k-ag-tx">
 <h2 id="ag-t">Conviértete en <span>Agente PETRA</span></h2>
-<p class="sec-lead">Genera ingresos mostrando inmuebles en tu conjunto o tu zona, con el respaldo y la capacitación de PETRA.</p>
-<ul class="lst">
-{beneficio('monedas', 'Ingresos por tus visitas', 'Ganas por los inmuebles que muestras.')}
-{beneficio('reloj', 'Horario flexible', 'Ideal para mamás.')}
-{beneficio('casa', 'Trabaja cerca de tu familia', 'En tu conjunto o tu barrio.')}
-{beneficio('birrete', 'Capacitación y acompañamiento', 'Te enseñamos paso a paso.')}
-{beneficio('corazon', 'Una red de mamás', 'como tú.')}
-</ul>
-<div class="btns">{boton_wa("Hola, soy mamá y quiero saber más sobre ser Agente PETRA", 'Quiero ser Agente PETRA', clase='btn nar', num=NUM_AGENTES)}<a class="btn" href="/capacitacion/">Ver la capacitación</a></div>
-<div class="fotos2">
-<figure><img loading="lazy" src="/img/agente_lobby.webp" alt="Agente PETRA instalando el QR en la recepción de un edificio" width="900" height="761"><figcaption>Activa edificios con el QR</figcaption></figure>
-<figure><img loading="lazy" src="/img/agente_visita.webp" alt="Agente PETRA mostrando un apartamento a una pareja" width="900" height="885"><figcaption>Muestra inmuebles y genera ingresos</figcaption></figure>
+<p>Genera ingresos mostrando inmuebles en tu conjunto o zona, con el respaldo y la capacitación de PETRA.</p>
+<i class="rayita"></i>
 </div>
 </div>
-</div>
-<div class="wrap"><ul class="cifras">
-<li>{icono('edificio', 'grande')}<b>{n_conj}</b><span>conjuntos conectados</span></li>
-<li>{icono('casa', 'grande')}<b>{n_inm}</b><span>inmuebles publicados hoy</span></li>
-<li>{icono('pin', 'grande')}<b>{e(ciudades_txt)}</b><span>y más ciudades en expansión</span></li>
-</ul></div>
-</section>
-
-<section id="mercado" aria-labelledby="mk-t">
-<div class="wrap">
-<h2 id="mk-t">Un gran mercado, <span>un solo canal.</span></h2>
-<ul class="mercado">
-<li><b>7,73 M</b><span>hogares arrendatarios en Colombia</span><small>DANE, ECV 2025</small></li>
-<li><b>~574.000</b><span>compraventas de vivienda al año</span><small>Camacol y Habi, estimación</small></li>
-<li><b>182.578</b><span>viviendas financiadas en 2025</span><small>DANE – FIVI</small></li>
+<div class="k-card">
+<h3 class="pill menta">¿Qué ganas como Agente PETRA?</h3>
+<ul class="k-lst">
+<li><span class="ic">{icono('monedas')}</span><span><b>Ingresos reales</b> y por tus visitas.</span></li>
+<li><span class="ic">{icono('calendario')}</span><span><b>Horario flexible,</b> ideal para mamás.</span></li>
+<li><span class="ic">{icono('portatil')}</span><span><b>Trabaja desde casa</b> y cerca de tu familia.</span></li>
+<li><span class="ic">{icono('birrete')}</span><span><b>Capacitación y</b> acompañamiento constante.</span></li>
+<li><span class="ic">{icono('personas')}</span><span><b>Haz parte de una red</b> de mamás como tú.</span></li>
 </ul>
 </div>
-</section>
-
-<section id="contacto" class="osc cta" aria-labelledby="ct-t">
-<div class="wrap">
-<h2 id="ct-t">Tu próximo hogar <span>está a un chat.</span></h2>
-<p>Buscar, publicar o ser Agente PETRA: todo empieza en WhatsApp.</p>
-<div class="btns">{boton_wa("Hola, vi {origen} y quiero buscar un inmueble", 'Buscar inmueble por WhatsApp')}{boton_wa("Hola PETRA, quiero publicar mi inmueble", 'Publicar mi inmueble', clase='btn menta', num=NUM_PETRA)}</div>
+<div class="k-ag-d">
+<a class="k-cap" href="/capacitacion/"><img src="/img/agente_lobby.webp" alt="Agente PETRA instalando el QR en la recepción de un edificio" loading="lazy" width="900" height="761"><span><b>Capacitación paso a paso</b>Mira cómo trabaja una Agente PETRA {icono('flecha')}</span></a>
+{boton_wa("Hola, soy mamá y quiero saber más sobre ser Agente PETRA", "Quiero ser Agente PETRA", clase="btn nar k-quiero", num=NUM_AGENTES)}
 </div>
+<ul class="k-cifras">
+<li>{icono('edificio')}<b>{n_conj}</b><span>conjuntos<br>conectados</span></li>
+<li>{icono('casa')}<b>{n_inm}</b><span>inmuebles<br>publicados hoy</span></li>
+<li>{icono('pin')}<span><b class="t">{e(ciudades_txt)}</b>(y más ciudades en expansión)</span></li>
+</ul>
+</div></div>
 </section>
 </main>
 <style>{CSS_LANDING}</style>
@@ -1289,91 +1278,138 @@ main>section{padding:72px 0}
 .franja b,.lst b{display:block;line-height:1.25}
 .franja span,.lst span{font-size:15px;color:var(--muted)}
 .lst b{color:var(--ink)}
+/* secciones del kit */
+main>section.k-sec{padding:36px 0;background:var(--bg)}
+.k-big{width:58px;height:58px;color:var(--menta)}
+.rayita{display:block;width:90px;height:6px;border-radius:9px;background:var(--naranja);margin-top:16px}
+.pill{display:inline-block;margin:0 0 14px;padding:6px 18px;border-radius:999px;font-size:20px;line-height:1.2}
+.pill.menta{background:var(--menta);color:var(--bosque)}
+.pill.nar{background:var(--naranja);color:#fff}
+.ic{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--menta2);color:#0F5C45;flex:none}
+.ic .ico,.ic svg{width:24px;height:24px}
+.ic svg{fill:currentColor}
+.ic .ico{fill:none}
 /* edificios */
-.osc{background:var(--bosque);color:#fff}
-.osc p{color:#CFE6DC}
-.ed-grid{display:grid;gap:28px}
-@media (min-width:1080px){.ed-grid{grid-template-columns:300px 1fr;align-items:start}}
-.ed-intro .ico.menta{color:var(--menta);width:54px;height:54px}
-.ed-intro h2{font-size:clamp(30px,4vw,42px);margin:10px 0}
-.ed-intro .mas a{color:var(--menta)}
-.ed-filtros{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;align-items:center}
-.ed-filtros button{font:inherit;font-size:15px;font-weight:700;min-height:42px;padding:6px 16px;border-radius:999px;border:1.5px solid rgba(255,255,255,.25);background:transparent;color:#fff;cursor:pointer}
-.ed-filtros button[aria-pressed=true]{background:var(--menta);border-color:var(--menta);color:var(--bosque)}
-.ed-filtros .sep{width:1px;height:26px;background:rgba(255,255,255,.25);margin:0 4px}
-.ed-lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}
-.ed-lista .card{color:var(--ink);border:0}
-.ed-lista .card .meta{display:flex;gap:4px;align-items:center}
-.ed-lista .card .fila{font-size:14px;color:var(--muted)}
-.ed-lista .card .tipo{background:var(--menta2);color:var(--bosque);font-weight:700;border-radius:999px;padding:2px 10px}
-.ed-lista .card .btn.wa{font-size:14px}
-/* problema */
-.fotos4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
-.fotos4 figure,.fotos2 figure{margin:0;background:var(--card);border-radius:22px;padding:8px;box-shadow:var(--shadow)}
-.fotos4 img{width:100%;height:240px;object-fit:cover;border-radius:16px}
-.fotos4 figcaption,.fotos2 figcaption{padding:10px 8px 4px;font-weight:700;font-size:15px}
-.solucion{display:flex;gap:14px;align-items:center;margin:28px 0 0;background:var(--bosque);color:#fff;border-radius:22px;padding:18px 22px;font-size:18px}
-.solucion .ico{width:40px;height:40px;color:var(--menta)}
-.solucion b{color:var(--menta)}
+.k-ed{background:var(--bosque);border-radius:30px;padding:22px;display:grid;gap:22px;color:#fff}
+@media (min-width:1000px){.k-ed{grid-template-columns:280px minmax(0,1fr);align-items:center}}
+.k-ed-i{padding:8px}
+.k-ed-i h2{font-size:clamp(30px,3vw,40px);color:#fff;margin:8px 0 12px}
+.k-ed-i p{color:#E3F1EB;font-size:18px;margin:0 0 20px}
+.k-ed-p{background:#fff;border-radius:24px;padding:16px;color:var(--ink);min-width:0}
+.ed-chips{display:flex;gap:8px;align-items:center;overflow-x:auto;scrollbar-width:none;padding:2px 2px 14px}
+.ed-chips::-webkit-scrollbar{display:none}
+.ec{flex:none;font:inherit;font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;box-shadow:0 2px 6px rgba(0,21,16,.07)}
+.ec .ico{width:16px;height:16px}
+.ec[aria-pressed=true]{background:var(--menta);border-color:var(--menta);color:var(--bosque)}
+.ec.todos{padding:0 22px}
+.es{position:relative;padding:0 10px 0 14px}
+.es select{appearance:none;-webkit-appearance:none;border:0;background:transparent;font:inherit;font-weight:700;font-size:14px;color:var(--ink);padding:0 22px 0 0;min-height:38px;cursor:pointer}
+.es .ico{position:absolute;right:12px;pointer-events:none}
+.ed-chips .sep{flex:none;width:1px;height:28px;background:var(--line)}
+.ed-fila{display:grid;align-items:start;grid-auto-flow:column;grid-auto-columns:minmax(230px,calc((100% - 42px)/4));gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:thin}
+.ed{scroll-snap-align:start;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.ed[hidden]{display:none}
+.ed-f{display:block;position:relative;height:150px;overflow:hidden;background:linear-gradient(135deg,var(--bosque2),#14523F)}
+.ed-f img{width:100%;height:100%;object-fit:cover}
+.ed-f .ph{position:absolute;inset:0;display:grid;place-items:center;color:var(--menta)}
+.ed-f .ph .ico{width:56px;height:56px;opacity:.6}
+.mas-of{position:absolute;top:0;left:0;display:inline-flex;align-items:center;gap:5px;background:var(--naranja);color:#fff;font-weight:700;font-size:14px;padding:5px 12px;border-radius:0 0 14px 0}
+.mas-of .ico{width:15px;height:15px;fill:#fff}
+.ed h3{font-size:18px;margin:12px 14px 2px;line-height:1.2}
+.ed h3 a{text-decoration:none}
+.ed-l{display:flex;align-items:center;gap:4px;margin:0 14px;font-size:13.5px;color:var(--muted)}
+.ed-l .ico{width:15px;height:15px;color:#0F5C45}
+.ed-n{margin:12px;display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;background:var(--menta2);border-radius:14px;padding:9px 10px;text-decoration:none;margin-top:auto}
+.ed h3+.ed-l+.ed-n{margin-top:12px}
+.ed-n>.ico{width:26px;height:26px;color:var(--bosque)}
+.ed-n b{display:block;font-size:16px;line-height:1.15}
+.ed-n small{color:var(--muted);font-size:12.5px;white-space:nowrap}
+.ed-n i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#2BD38A;color:#fff}
+.ed-n i .ico{width:16px;height:16px}
 /* cómo funciona */
-.claro{background:linear-gradient(180deg,#E9F7F0,var(--bg))}
-.cf-grid{display:grid;gap:32px}
-@media (min-width:1000px){.cf-grid{grid-template-columns:1.3fr .9fr;align-items:center}}
-.pasos{list-style:none;padding:0;margin:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
-@media (min-width:1000px){.pasos{grid-template-columns:1fr 1fr}}
-.paso{background:var(--card);border-radius:22px;padding:20px;box-shadow:var(--shadow);position:relative}
-.paso .num{position:absolute;top:16px;right:16px;width:34px;height:34px;border-radius:50%;background:var(--naranja);color:#fff;font-weight:800;display:grid;place-items:center}
-.paso .ico{color:var(--bosque)}
-.paso h3{font-size:18px;margin:12px 0 4px;line-height:1.25}
-.paso p{margin:0;color:var(--muted);font-size:15px}
-.demo{margin:0;justify-self:center;width:min(360px,100%)}
-.tel{background:#E7DDD3;border:10px solid var(--bosque);border-radius:40px;overflow:hidden;box-shadow:0 30px 70px rgba(0,21,16,.25)}
-.tel-top{display:flex;align-items:center;gap:10px;background:#075E54;color:#fff;padding:12px 14px}
-.tel-top img{border-radius:50%;background:#fff}
-.tel-top small{display:block;font-size:12px;opacity:.8}
-.chat{list-style:none;margin:0;padding:14px;display:flex;flex-direction:column;gap:8px;min-height:420px}
-.msg{max-width:84%;padding:9px 12px;border-radius:14px;font-size:15px;line-height:1.4;box-shadow:0 1px 1px rgba(0,0,0,.08)}
-.msg.yo{align-self:flex-end;background:#D9FDD3;border-top-right-radius:4px}
-.msg.petra{align-self:flex-start;background:#fff;border-top-left-radius:4px}
-.anim .msg{opacity:0;transform:translateY(10px);transition:opacity .45s ease,transform .45s ease}
-.anim .msg.ver{opacity:1;transform:none}
-.demo figcaption{text-align:center;color:var(--muted);font-size:13px;margin-top:12px}
+.k-cf{background:linear-gradient(180deg,#DDF9EE,#EAFBF4);border-radius:30px;padding:16px;display:grid;gap:16px}
+@media (min-width:1100px){.k-cf{grid-template-columns:300px minmax(0,1fr);align-items:stretch}}
+.k-cf-i{position:relative;border-radius:24px;overflow:hidden;background:var(--bosque);min-height:420px;color:#fff}
+.k-cf-i>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% center;opacity:.55}
+.k-cf-i:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,21,16,.96) 35%,rgba(0,21,16,.55) 70%,rgba(0,21,16,.2))}
+.k-cf-tx{position:relative;z-index:1;padding:26px 24px}
+.k-cf-tx h2{color:#fff;font-size:clamp(30px,2.8vw,40px);margin:0 0 12px}
+.k-cf-tx h2 span,.k-ag-tx h2 span,.k-pp-tx h2 span{color:var(--menta)}
+.k-cf-tx p{color:#E3F1EB;font-size:17px;margin:0;max-width:260px}
+.burbuja{position:absolute;z-index:1;left:18px;bottom:18px;right:18px;display:flex;align-items:center;gap:12px;background:#fff;color:var(--ink);border-radius:20px;padding:12px 16px;margin:0;box-shadow:var(--shadow);max-width:270px}
+.burbuja b{font-size:15px;line-height:1.25}
+.wa-i{width:44px;height:44px;border-radius:50%;background:var(--wa);display:grid;place-items:center;flex:none}
+.wa-i svg{width:26px;height:26px;fill:#fff}
+.k-pasos{list-style:none;margin:0;padding:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));counter-reset:p}
+.k-pasos li{position:relative;min-width:0;background:#fff;border-radius:22px;padding:16px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+@media (min-width:1100px){.k-pasos{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:1100px){.k-pasos li:not(:last-child):after{content:"›";position:absolute;right:-21px;top:50%;width:28px;height:28px;border-radius:50%;background:var(--naranja);color:#fff;font-weight:800;font-size:22px;line-height:25px;text-align:center;z-index:2}}
+.k-pasos h3{display:flex;gap:10px;align-items:flex-start;font-size:16px;line-height:1.2;margin:0 0 12px;min-height:44px}
+.num{flex:none;width:36px;height:36px;border-radius:50%;background:var(--naranja);color:#fff;font-weight:800;display:grid;place-items:center;font-size:18px}
+.k-img{border-radius:14px;overflow:hidden;aspect-ratio:4/3;background:var(--menta2);display:grid;place-items:center}
+.k-img img{width:100%;height:100%;object-fit:cover}
+.k-pasos p{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;margin:12px 0 0;line-height:1.35}
+.k-pasos p .ico,.k-pasos p svg{width:26px;height:26px;flex:none;color:#0F5C45}
+.k-pasos p svg{fill:#0F5C45}
+.k-pasos p .ico{fill:none}
+.k-tel{background:#fff;border:6px solid var(--bosque);border-bottom:0;border-radius:22px 22px 0 0;align-self:end;display:block;aspect-ratio:auto;height:100%;max-height:170px;margin:0 14px}
+.k-tel-h{display:flex;gap:8px;align-items:center;background:#0F5C45;color:#fff;padding:8px 10px}
+.k-tel-h .av{width:28px;height:28px;border-radius:50%;background:var(--wa);display:grid;place-items:center}
+.k-tel-h .av svg{width:17px;height:17px;fill:#fff}
+.k-tel-h b{display:block;font-size:14px;line-height:1.1}.k-tel-h small{font-size:11px;opacity:.85}
+.k-tel ul{list-style:none;margin:0;padding:6px;display:grid;gap:5px}
+.k-tel li{display:grid;grid-template-columns:20px 1fr 14px;align-items:center;gap:6px;background:var(--bg);border-radius:8px;padding:5px 8px;font-size:13px;font-weight:700}
+.k-tel li .ico{width:18px;height:18px;color:#0F5C45}
+.k-cal{background:#fff}
+.k-cal svg{width:62%;height:auto}
 /* propietarios */
-.pp-grid{display:grid;gap:16px}
-@media (min-width:1000px){.pp-grid{grid-template-columns:1.2fr 1fr 1fr}}
-.pp-foto{position:relative;border-radius:26px;overflow:hidden;min-height:380px;background:var(--bosque)}
-.pp-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
-.pp-tx{position:relative;padding:28px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;height:100%}
-.pp-tx h2{font-size:clamp(28px,3.4vw,38px)}
-.pp-tx h2 span{color:var(--menta)}
-.pp-tx p{color:#E7F3EE;margin:0}
-.pp-card{background:var(--card);border-radius:26px;padding:24px;box-shadow:var(--shadow)}
-.pp-card h3{font-size:22px;margin:0 0 16px;display:inline-block;background:var(--menta2);border-radius:999px;padding:4px 14px}
-.tarifas h3{background:var(--naranja);color:#fff}
-.lst{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:16px}
+.k-pp{background:linear-gradient(180deg,#DDF9EE,#EAFBF4);border-radius:30px;padding:16px;display:grid;gap:16px}
+@media (min-width:1100px){.k-pp{grid-template-columns:1.15fr 1fr 1fr;align-items:stretch}}
+.k-pp-i,.k-ag-i{position:relative;border-radius:24px;overflow:hidden;background:var(--bosque);min-height:400px;color:#fff;display:flex;align-items:flex-start}
+.k-pp-i>img,.k-ag-i>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85}
+.k-pp-i:after,.k-ag-i:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,21,16,.95) 25%,rgba(0,21,16,.55) 60%,rgba(0,21,16,.1))}
+.k-pp-tx,.k-ag-tx{position:relative;z-index:1;padding:28px 26px;max-width:340px}
+.k-pp-tx h2,.k-ag-tx h2{color:#fff;font-size:clamp(30px,3vw,42px);margin:0 0 14px;line-height:1.05}
+.k-pp-tx p,.k-ag-tx p{color:#F0F7F4;font-size:17px;margin:0}
+.k-card{background:#fff;border-radius:24px;padding:22px;box-shadow:var(--shadow);color:var(--ink)}
+.k-lst{list-style:none;padding:0;margin:0;display:grid}
+.k-lst li{display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.3}
+.k-lst li:last-child{border-bottom:0}
+.k-tar{display:flex;flex-direction:column}
+.k-tar .pill{align-self:flex-start}
+.k-tarifas{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:10px}
+.k-tarifas li{display:grid;grid-template-columns:60px 1fr;align-items:center;gap:14px;background:var(--menta2);border-radius:16px;padding:12px 14px}
+.k-tarifas .ic{background:transparent;width:56px;height:46px;border-right:1px solid #BFE9D7;border-radius:0}
+.k-tarifas .ic .ico{width:34px;height:34px}
+.k-tarifas b{display:block;font-size:19px}
+.k-fin{margin-top:auto;background:var(--bosque);border-radius:18px;padding:10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.k-fin .fi{display:flex;gap:10px;align-items:center;color:#fff;padding:0 6px;flex:1 1 150px;font-size:14px}
+.k-fin .fi .ico{width:34px;height:34px;color:var(--menta)}
+.k-fin .fi b{display:block;font-size:16px}
+.k-fin .btn{flex:1 1 200px;font-size:15px}
+.k-fin .btn svg{fill:#fff}
 /* agentes */
-.ag-grid{display:grid;gap:32px}
-@media (min-width:1000px){.ag-grid{grid-template-columns:.8fr 1.2fr;align-items:center}}
-.ag-foto img{border-radius:28px;width:100%;max-height:640px;object-fit:cover;box-shadow:var(--shadow)}
-.fotos2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
-.fotos2 img{width:100%;height:180px;object-fit:cover;border-radius:16px}
-.cifras{list-style:none;margin:40px 0 0;padding:22px;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));background:var(--bosque);color:#fff;border-radius:26px}
-.cifras li{display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:center}
-.cifras .ico{grid-row:1/span 2;color:var(--menta)}
-.cifras b{font-size:clamp(24px,3vw,34px);line-height:1.1}
-.cifras span{color:#CFE6DC;font-size:15px}
-
-/* mercado y cta */
-.mercado{list-style:none;padding:0;margin:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
-.mercado li{background:var(--card);border-radius:22px;padding:24px;box-shadow:var(--shadow)}
-.mercado b{display:block;font-size:clamp(30px,4vw,42px);font-weight:800;color:var(--bosque);line-height:1.1}
-.mercado span{display:block;font-weight:600;margin:6px 0}
-.mercado small{color:var(--muted)}
-.cta{text-align:center}
-.cta h2{font-size:clamp(30px,4.6vw,48px)}
-.cta .btns{justify-content:center}
-@media (max-width:640px){main>section{padding:52px 0}.hh-panel{border-radius:22px;padding:18px}.fotos4 img{height:200px}}
-@media (prefers-reduced-motion:reduce){.anim .msg{opacity:1;transform:none;transition:none}}
+.k-ag{background:var(--bosque);border-radius:30px;padding:16px;display:grid;gap:16px}
+@media (min-width:1100px){.k-ag{grid-template-columns:1.2fr 1fr 1fr;align-items:stretch}}
+.k-ag-i{min-height:420px}
+.k-ag-i>img{object-position:right center}
+.k-ag-d{display:grid;gap:14px;align-content:start}
+.k-cap{display:block;position:relative;border-radius:22px;overflow:hidden;background:#fff;text-decoration:none;color:var(--ink);box-shadow:var(--shadow)}
+.k-cap img{width:100%;height:190px;object-fit:cover}
+.k-cap span{display:block;padding:14px 16px;font-size:15px;color:var(--muted)}
+.k-cap b{display:block;color:var(--ink);font-size:18px}
+.k-cap .ico{width:16px;height:16px;vertical-align:-3px}
+.k-quiero{min-height:84px;font-size:22px;border-radius:22px;justify-content:flex-start;padding:0 24px}
+.k-quiero svg{width:34px!important;height:34px!important;fill:#fff}
+.k-cifras{grid-column:1/-1;list-style:none;margin:0;padding:14px 10px;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));color:#fff}
+.k-cifras li{display:flex;align-items:center;gap:12px;justify-content:center}
+.k-cifras li+li{border-left:1px solid rgba(156,251,215,.25)}
+@media (max-width:700px){.k-cifras li+li{border-left:0}.k-cifras li{justify-content:flex-start}}
+.k-cifras .ico{width:44px;height:44px;color:var(--menta)}
+.k-cifras b{font-size:clamp(34px,3.4vw,48px);color:var(--menta);line-height:1}
+.k-cifras span{font-size:15px;line-height:1.25;color:#E3F1EB}
+.k-cifras b.t{display:block;font-size:22px;color:#fff}
+@media (max-width:640px){main>section{padding:44px 0}.hh-panel{border-radius:22px;padding:18px}.k-ed,.k-cf,.k-pp,.k-ag{border-radius:22px;padding:12px}}
 """
 
 JS_LANDING = """
@@ -1405,14 +1441,12 @@ vm.querySelector('button').addEventListener('click',function(){todo=true;go()});
 f.addEventListener('input',go);f.addEventListener('change',go);go();
 window.petraElegir=function(s){if(cj!=s)elegir(s)};
 // edificios
-var ef={ciudad:'',tipo:''},eb=[].slice.call(document.querySelectorAll('.ed-filtros button')),ec=[].slice.call(document.querySelectorAll('.ed-lista .card'));
-eb.forEach(function(b){b.addEventListener('click',function(){var t=b.dataset.f;ef[t]=(t=='tipo'&&ef.tipo==b.dataset.v)?'':b.dataset.v;
- eb.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.f=='ciudad'?x.dataset.v==ef.ciudad:x.dataset.v==ef.tipo)});
- ec.forEach(function(c){c.hidden=(ef.ciudad&&c.dataset.ciudad!=ef.ciudad)||(ef.tipo&&c.dataset.tipo!=ef.tipo)})})});
-// chat animado
-var tel=document.querySelector('.demo'),ms=[].slice.call(document.querySelectorAll('.chat .msg'));
-if(tel&&'IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){tel.classList.add('anim');
- var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();ms.forEach(function(m,i){setTimeout(function(){m.classList.add('ver')},400+i*900)})}},{threshold:.4});io.observe(tel)}
+var ef={ciudad:'',tipo:'',ar:0,ve:0},eb=[].slice.call(document.querySelectorAll('.ed-chips button')),es=document.querySelector('.ed-chips select'),ec=[].slice.call(document.querySelectorAll('.ed-fila .ed'));
+function edir(){var todo=!ef.ciudad&&!ef.tipo&&!ef.ar&&!ef.ve;
+ eb.forEach(function(b){var t=b.dataset.f;b.setAttribute('aria-pressed',t=='todos'?todo:t=='ciudad'?b.dataset.v==ef.ciudad:!!ef[t])});
+ ec.forEach(function(c){var d=c.dataset;c.hidden=(ef.ciudad&&d.ciudad!=ef.ciudad)||(ef.tipo&&d.tipo!=ef.tipo)||(ef.ar&&d.ar!='1')||(ef.ve&&d.ve!='1')})}
+eb.forEach(function(b){b.addEventListener('click',function(){var t=b.dataset.f;if(t=='todos'){ef={ciudad:'',tipo:'',ar:0,ve:0};es.value=''}else if(t=='ciudad')ef.ciudad=ef.ciudad==b.dataset.v?'':b.dataset.v;else ef[t]=ef[t]?0:1;edir()})});
+es&&es.addEventListener('change',function(){ef.tipo=es.value;edir()});
 })();
 var petraM,petraMk={},petraP=[];
 function petraEsc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
