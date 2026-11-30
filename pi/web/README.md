@@ -20,3 +20,14 @@ Inmueble: `ref`, `codigo` (código corto que va en la tarjeta y en el mensaje de
 ## Link de la bio
 
 `/inmobiliaria/` es la página para el link de la bio de IG, FB, TikTok y YouTube: todos los inmuebles con foto, precio, código y un solo botón «Contáctanos». Usa `?fuente=ig|fb|tiktok|yt` para medir cada red; `?op=arriendo|venta` y `?conjunto=<slug>` abren la página ya filtrada.
+
+## Inventario diario (massi-db)
+
+`.github/workflows/inventario-diario.yml` corre cada día a las 5:50 a. m. (Bogotá): `sincronizar_inventario.py` trae de massi-db los inmuebles activos, reemplaza los `inmuebles` de cada conjunto en `conjuntos.json` y `generar_paginas.py` regenera todo. Si cambió el inventario, publica directo en `main` (Render despliega solo); las páginas de inmuebles que ya no están activos se borran.
+
+- Necesita el secreto `MASSI_DB_URL` (External Database URL de massi-db en Render) en GitHub → Settings → Secrets → Actions.
+- Lo editorial del conjunto (texto, fotos, zonas comunes, videos, `publicar`) se edita a mano en `conjuntos.json` y la sincronización lo respeta.
+- Un conjunto nuevo en la base entra con `publicar` = QR instalado. Para mostrar uno sin QR (ej. Mitika), pon `"publicar": true`.
+- No se publican inmuebles marcados `es_inmobiliaria` ni datos del propietario.
+- Freno de seguridad: si la base trae menos de la mitad de los inmuebles que hay en la web, no toca nada.
+- Para correrlo a mano: GitHub → Actions → «Inventario diario» → Run workflow.

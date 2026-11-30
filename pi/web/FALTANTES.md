@@ -6,51 +6,102 @@ Generado el 2026-11-30 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 ## Torres de Sevilla II
 - conjunto: faltan videos (YouTube)
 - conjunto: faltan zonas comunes
-- TS2-V01: falta precio
-- TS2-V01: falta m²
-- TS2-V01: falta habitaciones
-- TS2-V01: falta baños
-- TS2-V01: verificar: Código leído del cuaderno como «Bg-704»; confirmar bloque.
-- TS2-V02: falta precio
-- TS2-V02: falta m²
-- TS2-V02: falta habitaciones
-- TS2-V02: falta baños
-- TS2-V02: verificar: Código leído del cuaderno como «BS-801»; confirmar bloque.
-- TS2-V03: falta precio
-- TS2-V03: falta m²
-- TS2-V03: falta habitaciones
-- TS2-V03: falta baños
-- TS2-V04: falta precio
-- TS2-V04: falta m²
-- TS2-V04: falta habitaciones
-- TS2-V04: falta baños
-- TS2-V04: verificar: Código leído del cuaderno como «Bs-303»; confirmar bloque.
-- TS2-V05: falta precio
-- TS2-V05: falta m²
-- TS2-V05: falta habitaciones
-- TS2-V05: falta baños
-- TS2-V05: verificar: Código leído del cuaderno como «AA-703»; confirmar bloque.
-- TS2-V06: falta precio
-- TS2-V06: falta m²
-- TS2-V06: falta habitaciones
-- TS2-V06: falta baños
-- TS2-V06: verificar: Código leído del cuaderno como «A1 304»; confirmar bloque.
-- TS2-V07: falta precio
-- TS2-V07: falta m²
-- TS2-V07: falta habitaciones
-- TS2-V07: falta baños
-- TS2-A01: falta precio
-- TS2-A01: verificar: En el cuaderno no tiene bloque ni piso.
-- TS2-A02: falta precio
-- TS2-A02: falta m²
-- TS2-A03: falta precio
-- TS2-A04: falta precio
-- TS2-A04: falta m²
+- TS2-56: falta precio
+- TS2-56: falta habitaciones
+- TS2-56: falta baños
+- TS2-57: falta precio
+- TS2-57: falta habitaciones
+- TS2-57: falta baños
+- TS2-60: falta precio
+- TS2-60: falta habitaciones
+- TS2-60: falta baños
+- TS2-61: falta precio
+- TS2-61: falta habitaciones
+- TS2-61: falta baños
+- TS2-62: falta precio
+- TS2-62: falta habitaciones
+- TS2-62: falta baños
+- TS2-64: falta precio
+- TS2-64: falta m²
+- TS2-64: falta habitaciones
+- TS2-64: falta baños
+- TS2-66: falta precio
+- TS2-66: falta habitaciones
+- TS2-66: falta baños
+- TS2-67: falta precio
+- TS2-67: falta habitaciones
+- TS2-67: falta baños
+- TS2-119: falta habitaciones
+- TS2-119: falta baños
 
 ## Ciudad Tintal SM3 SL1
 - conjunto: faltan videos (YouTube)
 - conjunto: faltan zonas comunes
-- conjunto: no hay inventario cargado
+- CT1-141: falta m²
+- CT1-141: falta habitaciones
+- CT1-141: falta baños
+- CT1-142: falta precio
+- CT1-142: falta m²
+- CT1-142: falta habitaciones
+- CT1-142: falta baños
+- CT1-143: falta precio
+- CT1-143: falta m²
+- CT1-143: falta habitaciones
+- CT1-143: falta baños
+- CT1-144: falta precio
+- CT1-144: falta m²
+- CT1-144: falta habitaciones
+- CT1-144: falta baños
+- CT1-145: falta precio
+- CT1-145: falta m²
+- CT1-145: falta habitaciones
+- CT1-145: falta baños
+- CT1-146: falta precio
+- CT1-146: falta m²
+- CT1-146: falta habitaciones
+- CT1-146: falta baños
+- CT1-148: falta precio
+- CT1-148: falta m²
+- CT1-148: falta habitaciones
+- CT1-148: falta baños
+- CT1-150: falta precio
+- CT1-150: falta m²
+- CT1-150: falta habitaciones
+- CT1-150: falta baños
+- CT1-151: falta precio
+- CT1-151: falta m²
+- CT1-151: falta habitaciones
+- CT1-151: falta baños
+- CT1-152: falta precio
+- CT1-152: falta m²
+- CT1-152: falta habitaciones
+- CT1-152: falta baños
+- CT1-154: falta precio
+- CT1-154: falta m²
+- CT1-154: falta habitaciones
+- CT1-154: falta baños
+- CT1-155: falta precio
+- CT1-155: falta m²
+- CT1-155: falta habitaciones
+- CT1-155: falta baños
+- CT1-156: falta precio
+- CT1-156: falta m²
+- CT1-156: falta habitaciones
+- CT1-156: falta baños
+- CT1-157: falta precio
+- CT1-157: falta m²
+- CT1-157: falta habitaciones
+- CT1-157: falta baños
+- CT1-172: falta precio
+- CT1-172: falta m²
+- CT1-172: falta habitaciones
+- CT1-172: falta baños
+- CT1-174: falta habitaciones
+- CT1-174: falta baños
+- CT1-175: falta precio
+- CT1-175: falta m²
+- CT1-175: falta habitaciones
+- CT1-175: falta baños
 
 ## Alameda del Parque
 - conjunto: falta localidad
@@ -79,4 +130,113 @@ Generado el 2026-11-30 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - conjunto sin publicar: falta barrio, direccion
 
 ## Parque Residencial Sabana Grande
+- conjunto sin publicar: falta barrio, direccion
+
+## Conjunto Arrayanes
+- conjunto sin publicar: falta barrio, direccion
+
+## Xmall Colina
+- conjunto: falta barrio
+- conjunto: falta localidad
+- conjunto: falta enlace de Google Maps
+- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- XC-217: falta precio
+- XC-217: falta m²
+- XC-217: falta habitaciones
+- XC-217: falta baños
+- XC-218: falta precio
+- XC-218: falta m²
+- XC-218: falta habitaciones
+- XC-218: falta baños
+- XC-219: falta habitaciones
+- XC-219: falta baños
+- XC-220: falta habitaciones
+- XC-220: falta baños
+- XC-36403: falta precio
+- XC-36403: falta m²
+- XC-36403: falta habitaciones
+- XC-36403: falta baños
+
+## Parque Residencial Sabana Grande 1D
+- conjunto: falta barrio
+- conjunto: falta localidad
+- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- SG1D-137: falta habitaciones
+- SG1D-137: falta baños
+
+## Los Sauces
+- conjunto: falta barrio
+- conjunto: falta localidad
+- conjunto: falta enlace de Google Maps
+- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- SAU-197: falta precio
+- SAU-197: falta m²
+- SAU-197: falta habitaciones
+- SAU-197: falta baños
+- SAU-198: falta precio
+- SAU-198: falta m²
+- SAU-198: falta habitaciones
+- SAU-198: falta baños
+- SAU-199: falta precio
+- SAU-199: falta m²
+- SAU-199: falta habitaciones
+- SAU-199: falta baños
+- SAU-201: falta habitaciones
+- SAU-201: falta baños
+- SAU-202: falta precio
+- SAU-202: falta m²
+- SAU-202: falta habitaciones
+- SAU-202: falta baños
+- SAU-203: falta precio
+- SAU-203: falta m²
+- SAU-203: falta habitaciones
+- SAU-203: falta baños
+- SAU-205: falta precio
+- SAU-205: falta m²
+- SAU-205: falta habitaciones
+- SAU-205: falta baños
+- SAU-206: falta precio
+- SAU-206: falta m²
+- SAU-206: falta habitaciones
+- SAU-206: falta baños
+- SAU-207: falta habitaciones
+- SAU-207: falta baños
+- SAU-208: falta habitaciones
+- SAU-208: falta baños
+- SAU-209: falta habitaciones
+- SAU-209: falta baños
+- SAU-212: falta precio
+- SAU-212: falta habitaciones
+- SAU-212: falta baños
+- SAU-213: falta precio
+- SAU-213: falta m²
+- SAU-213: falta habitaciones
+- SAU-213: falta baños
+- SAU-214: falta habitaciones
+- SAU-214: falta baños
+
+## Mitika
+- conjunto sin publicar: falta barrio, direccion
+
+## Ciudad Tintal SM5 SL3
+- conjunto: falta barrio
+- conjunto: falta localidad
+- conjunto: falta enlace de Google Maps
+- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- CTSM5-221: falta habitaciones
+- CTSM5-221: falta baños
+
+## Prados 1
 - conjunto sin publicar: falta barrio, direccion

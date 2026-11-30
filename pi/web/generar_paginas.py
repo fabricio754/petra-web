@@ -78,6 +78,10 @@ TIPOS = {
     "penthouse": ("Penthouse", "Penthouses", "Apartment"),
     "casa": ("Casa", "Casas", "House"),
     "local": ("Local", "Locales", "Accommodation"),
+    "oficina": ("Oficina", "Oficinas", "Accommodation"),
+    "habitacion": ("Habitación", "Habitaciones", "Room"),
+    "parqueadero": ("Parqueadero", "Parqueaderos", "Accommodation"),
+    "lote": ("Lote", "Lotes", "Accommodation"),
 }
 FUENTES = {
     "qr": "en el QR del conjunto", "tiktok": "en TikTok", "ig": "en Instagram",
@@ -116,7 +120,7 @@ for c in D["conjuntos"]:
     c["url"] = f"/conjuntos/{c['slug']}/"
     c["ciudad_slug"] = slug(c["ciudad"])
     c["barrio_slug"] = slug(f"{c['barrio']} {c['ciudad']}") if c.get("barrio") else ""
-    c["tipo_plural"] = "Casas" if c.get("tipo_conjunto") == "casas" else "Apartamentos"
+    c["tipo_plural"] = {"casas": "Casas", "locales": "Locales"}.get(c.get("tipo_conjunto"), "Apartamentos")
     ops = sorted({i["operacion"] for i in c["inmuebles"]})
     c["ops"] = ops_texto(ops)
     if not c.get("barrio"):
@@ -159,7 +163,8 @@ for c in D["conjuntos"]:
             extra.append(f"bloque-{i['bloque']}")
         if i.get("piso") is not None:
             extra.append(f"piso-{i['piso']}")
-        i["slug"] = slug("-".join([base] + extra))
+        # inmuebles de massi-db: URL estable con el código (no cambia si cambian m² o precio)
+        i["slug"] = slug(f"{base}-{i['codigo']}") if i.get("id_db") else slug("-".join([base] + extra))
         for campo, txt in (("precio", "precio"), ("m2", "m²"), ("habitaciones", "habitaciones"), ("banos", "baños")):
             if not i.get(campo):
                 FALTA.append((nombre, i["ref"], f"falta {txt}"))
@@ -619,6 +624,7 @@ for c in conjuntos:
         if dets:
             partes.append(dets[0].upper() + dets[1:] + ".")
         partes.append(f"Precio: {pr}." if pr else "Precio: consultar.")
+        partes.append(f"Código {i['codigo']}.")
         partes.append("Escríbenos por WhatsApp y agenda tu visita.")
         d = " ".join(partes)
         it = items + [(i["tipo_txt"] + (" · " + i["ubic"] if i["ubic"] else ""), r)]
@@ -742,6 +748,10 @@ CSS_BIO = """
 .bio-grid .card[hidden]{display:none}
 .bio-sin{margin:14px 0}
 """
+def ops_texto_ciudades(cs):
+    return cs[0] if len(cs) == 1 else ", ".join(cs[:-1]) + " y " + cs[-1]
+
+
 inm_bio = sorted(todos_inm, key=lambda x: (0 if x[1].get("precio") else 1, completitud(x[1])))
 sin_inv = [c for c in conjuntos if not c["inmuebles"]]
 opciones_conj = "".join(f'<option value="{c["slug"]}">{e(c["corto"])}</option>' for c in conjuntos if c["inmuebles"])
@@ -762,7 +772,7 @@ def tarjeta_conj_bio(c):
 
 cuerpo_bio = f"""<div class="bio-hero">
 <h1>Inmuebles disponibles <span>hoy</span></h1>
-<p class="lead">Apartamentos y casas en arriendo y venta en {e(", ".join(sorted({c["ciudad"] for c in conjuntos})))}. Toca «Contáctanos» y te respondemos por WhatsApp.</p>
+<p class="lead">Apartamentos y casas en arriendo y venta en {e(ops_texto_ciudades(sorted({c["ciudad"] for c in conjuntos})))}. Toca «Contáctanos» y te respondemos por WhatsApp.</p>
 </div>
 <div class="bio-filtros" role="group" aria-label="Filtrar">
 <button type="button" data-op="" aria-pressed="true">Todos</button><button type="button" data-op="arriendo" aria-pressed="false">Arriendo</button><button type="button" data-op="venta" aria-pressed="false">Venta</button>
@@ -929,6 +939,20 @@ for conj, cosa, que in FALTA:
         actual = conj
     lineas.append(f"- {cosa}: {que}")
 escribir("pi/web/FALTANTES.md", "\n".join(lineas) + "\n")
+
+# borra páginas de inmuebles, conjuntos, barrios y ciudades que ya no existen (vendidos, arrendados, retirados)
+generadas = {r.strip("/") for r, _, _ in PAGINAS}
+borradas = 0
+for carpeta in ("conjuntos", "barrios", "ciudades"):
+    for dirpath, _, archivos in sorted(os.walk(os.path.join(RAIZ, carpeta)), reverse=True):
+        rel = os.path.relpath(dirpath, RAIZ).replace(os.sep, "/")
+        if "index.html" in archivos and rel not in generadas:
+            os.remove(os.path.join(dirpath, "index.html"))
+            borradas += 1
+        if not os.listdir(dirpath):
+            os.rmdir(dirpath)
+if borradas:
+    print(f"Páginas retiradas: {borradas}")
 
 print(f"Listo: {len(PAGINAS)} páginas, {len(todos_inm)} inmuebles, {len(conjuntos)} conjuntos publicados.")
 print(f"Faltantes: {len(FALTA)} (ver pi/web/FALTANTES.md)")

@@ -1,0 +1,186 @@
+#!/usr/bin/env python3
+"""Trae el inventario diario de massi-db y lo vuelca en pi/web/conjuntos.json.
+
+Uso (desde la raíz del repo):
+    MASSI_DB_URL=postgres://... python3 pi/web/sincronizar_inventario.py
+    python3 pi/web/sincronizar_inventario.py --desde volcado.json   # sin base: usa un volcado
+
+Después corre `python3 pi/web/generar_paginas.py` para regenerar las páginas.
+
+Reglas:
+- Solo inmuebles activos de conjuntos activos. Se excluyen los marcados es_inmobiliaria.
+- Nunca se publican teléfonos ni datos del propietario: la consulta no los pide.
+- Los inmuebles de un conjunto se reemplazan por los de la base. Lo editorial del conjunto
+  (texto, fotos, zonas comunes, videos, publicar) se conserva tal cual está en el JSON.
+- Un conjunto nuevo en la base se agrega con publicar = qr_instalado. Para publicar uno sin QR
+  instalado, pon "publicar": true a mano; la sincronización respeta lo que haya en el JSON.
+- Precios absurdos (arriendo > $50 M, venta < $20 M), 0 habitaciones o áreas < 15 m²
+  se tratan como dato faltante («Consultar»).
+- Código corto de cada inmueble: <abreviatura del conjunto>-<id en massi-db>, ej. TS2-119.
+"""
+import json
+import os
+import re
+import sys
+import unicodedata
+
+ANTES = 0
+RAIZ = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+DATOS = os.path.join(RAIZ, "pi", "web", "conjuntos.json")
+
+SQL_INMUEBLES = """
+SELECT c.codigo AS conjunto_codigo, i.id, i.tipo, i.operacion, i.habitaciones, i.banos, i.m2, i.precio,
+       i.creado_en::date::text AS creado
+FROM inmuebles_visitante i JOIN conjuntos_visitante c ON c.id = i.conjunto_id
+WHERE i.activo AND c.estado = 'activo' AND NOT COALESCE(i.es_inmobiliaria, false)
+ORDER BY c.codigo, i.id
+"""
+SQL_CONJUNTOS = """
+SELECT codigo, nombre, ciudad, barrio, direccion, ubicacion_maps, COALESCE(qr_instalado, false) AS qr_instalado
+FROM conjuntos_visitante WHERE estado = 'activo' ORDER BY codigo
+"""
+SQL_MEDIA = """
+SELECT c.codigo AS conjunto_codigo, m.tipo, m.url, m.nota
+FROM petra_conjunto_media m JOIN conjuntos_visitante c ON c.id = m.conjunto_id
+WHERE m.inmueble_id IS NULL AND m.tipo NOT IN ('inventario', 'otro') AND m.mime LIKE 'image/%'
+ORDER BY c.codigo, m.id
+"""
+
+CIUDADES = {"bogota": "Bogotá", "zipaquira": "Zipaquirá", "medellin": "Medellín", "chia": "Chía"}
+TIPOS_OK = {"apartamento", "apartaestudio", "penthouse", "casa", "local", "habitacion", "parqueadero", "oficina", "lote"}
+
+
+def leer_base(url):
+    import psycopg  # pip install "psycopg[binary]"
+    with psycopg.connect(url, connect_timeout=30) as con, con.cursor() as cur:
+        out = {}
+        for clave, sql in (("inmuebles", SQL_INMUEBLES), ("conjuntos", SQL_CONJUNTOS), ("media", SQL_MEDIA)):
+            cur.execute(sql)
+            cols = [d.name for d in cur.description]
+            out[clave] = [dict(zip(cols, fila)) for fila in cur.fetchall()]
+        return out
+
+
+def sin_tildes(t):
+    return unicodedata.normalize("NFKD", t or "").encode("ascii", "ignore").decode().lower().strip()
+
+
+def ciudad(t):
+    return CIUDADES.get(sin_tildes(t), (t or "").strip())
+
+
+def abreviatura(nombre, usadas):
+    palabras = [p for p in re.split(r"[^A-Za-z0-9ÁÉÍÓÚÑáéíóúñ]+", nombre) if p and p.lower() not in ("de", "del", "la", "el", "los", "las", "y", "conjunto", "parque", "residencial")]
+    if len(palabras) == 1:
+        base = sin_tildes(palabras[0])[:3].upper()
+    else:
+        base = "".join(sin_tildes(p) if any(ch.isdigit() for ch in p) else sin_tildes(p)[0] for p in palabras[:3]).upper()
+    base = base or "PI"
+    abrev, n = base, 2
+    while abrev in usadas:
+        abrev, n = f"{base}{n}", n + 1
+    return abrev
+
+
+def limpio(v, minimo=None, maximo=None):
+    if v in (None, "", 0):
+        return None
+    v = int(v)
+    if (minimo is not None and v < minimo) or (maximo is not None and v > maximo):
+        return None
+    return v
+
+
+def inmueble(fila, abrev):
+    tipo = sin_tildes(fila["tipo"]) or "apartamento"
+    op = sin_tildes(fila["operacion"])
+    if op not in ("venta", "arriendo") or tipo not in TIPOS_OK:
+        return None
+    precio = limpio(fila.get("precio"), *( (100_000, 50_000_000) if op == "arriendo" else (20_000_000, 20_000_000_000) ))
+    sin_alcobas = tipo in ("parqueadero", "local", "lote", "oficina")
+    i = {
+        "ref": f"{abrev}-{fila['id']}",
+        "codigo": f"{abrev}-{fila['id']}",
+        "id_db": fila["id"],
+        "tipo": tipo,
+        "operacion": op,
+        "precio": precio,
+        "m2": limpio(fila.get("m2"), 8 if tipo == "parqueadero" else 15, 5000),
+        "habitaciones": None if sin_alcobas else limpio(fila.get("habitaciones"), 1, 12),
+        "banos": None if tipo == "parqueadero" else limpio(fila.get("banos"), 1, 10),
+        "publicado": fila.get("creado"),
+    }
+    return {k: v for k, v in i.items() if v is not None}
+
+
+def sincronizar(dump):
+    with open(DATOS, encoding="utf-8") as f:
+        D = json.load(f)
+    global ANTES
+    ANTES = sum(len(c.get("inmuebles", [])) for c in D["conjuntos"] if c.get("publicar"))
+    por_codigo = {c["codigo"]: c for c in D["conjuntos"] if c.get("codigo")}
+    usadas = {c.get("abreviatura") for c in D["conjuntos"] if c.get("abreviatura")}
+    inm_por_conj = {}
+    for fila in dump["inmuebles"]:
+        inm_por_conj.setdefault(fila["conjunto_codigo"], []).append(fila)
+    media_por_conj = {}
+    for m in dump.get("media", []):
+        media_por_conj.setdefault(m["conjunto_codigo"], []).append(m)
+
+    nuevos, cambios = [], 0
+    for base in dump["conjuntos"]:
+        cod = base["codigo"]
+        filas = inm_por_conj.get(cod, [])
+        c = por_codigo.get(cod)
+        if c is None:
+            if not filas:
+                continue  # conjunto sin inventario y sin página: nada que mostrar
+            c = {"codigo": cod, "publicar": bool(base.get("qr_instalado")), "nombre": base["nombre"].strip(),
+                 "tipo_conjunto": "casas" if all(sin_tildes(f["tipo"]) == "casa" for f in filas) else
+                 "locales" if all(sin_tildes(f["tipo"]) == "local" for f in filas) else "apartamentos",
+                 "zonas_comunes": [], "fotos": [], "videos": [], "texto": [], "inmuebles": [], "origen": "massi-db"}
+            D["conjuntos"].append(c)
+            por_codigo[cod] = c
+            nuevos.append(c["nombre"])
+        if not c.get("abreviatura"):
+            c["abreviatura"] = abreviatura(c["nombre"], usadas)
+            usadas.add(c["abreviatura"])
+        # completa (sin pisar) los datos editoriales del conjunto
+        for campo, valor in (("ciudad", ciudad(base.get("ciudad"))), ("barrio", (base.get("barrio") or "").strip()),
+                             ("direccion", (base.get("direccion") or "").strip()), ("mapa", (base.get("ubicacion_maps") or "").strip())):
+            if valor and not c.get(campo):
+                c[campo] = valor
+        if not c.get("fotos"):
+            c["fotos"] = [{"origen": m["url"], "alt": (m.get("nota") or f"Foto de {c['nombre']}").strip()} for m in media_por_conj.get(cod, [])[:3]]
+        nuevos_inm = [x for x in (inmueble(f, c["abreviatura"]) for f in filas) if x]
+        if nuevos_inm != c.get("inmuebles"):
+            cambios += 1
+        c["inmuebles"] = nuevos_inm
+
+    # conjuntos del JSON que ya no tienen inventario activo en la base
+    activos = {b["codigo"] for b in dump["conjuntos"]}
+    for c in D["conjuntos"]:
+        if c.get("codigo") in activos and c["codigo"] not in inm_por_conj and c.get("inmuebles"):
+            c["inmuebles"] = []
+            cambios += 1
+
+    total = sum(len(c["inmuebles"]) for c in D["conjuntos"] if c.get("publicar"))
+    if total < ANTES * 0.5 and "--forzar" not in sys.argv:
+        sys.exit(f"Freno de seguridad: la base trae {total} inmuebles publicables y la web tiene {ANTES}. "
+                 "No se toca nada. Si la baja es real, corre con --forzar.")
+    with open(DATOS, "w", encoding="utf-8") as f:
+        json.dump(D, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+    print(f"Sincronizado: {total} inmuebles publicados; {cambios} conjuntos con cambios; nuevos: {', '.join(nuevos) or 'ninguno'}")
+
+
+if __name__ == "__main__":
+    if "--desde" in sys.argv:
+        with open(sys.argv[sys.argv.index("--desde") + 1], encoding="utf-8") as f:
+            volcado = json.load(f)
+    else:
+        url = os.environ.get("MASSI_DB_URL")
+        if not url:
+            sys.exit("Falta MASSI_DB_URL (o usa --desde volcado.json)")
+        volcado = leer_base(url)
+    sincronizar(volcado)

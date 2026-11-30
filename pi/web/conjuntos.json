@@ -41,17 +41,87 @@
         "La administración del conjunto trabaja con PETRA: en la cartelera y en la oficina de administración hay un código QR para ver los apartamentos que están en arriendo y en venta. Abajo encuentras el inventario actualizado. Si un precio aparece como «consultar», escríbenos por WhatsApp y te contamos el valor, te enviamos fotos y te agendamos la visita con una Agente PETRA del conjunto."
       ],
       "inmuebles": [
-        {"ref": "TS2-V01", "tipo": "apartamento", "operacion": "venta", "bloque": "B9", "piso": 7, "verificar": "Código leído del cuaderno como «Bg-704»; confirmar bloque."},
-        {"ref": "TS2-V02", "tipo": "apartamento", "operacion": "venta", "bloque": "B5", "piso": 8, "verificar": "Código leído del cuaderno como «BS-801»; confirmar bloque."},
-        {"ref": "TS2-V03", "tipo": "apartamento", "operacion": "venta", "bloque": "B6", "piso": 4},
-        {"ref": "TS2-V04", "tipo": "apartamento", "operacion": "venta", "bloque": "B5", "piso": 3, "verificar": "Código leído del cuaderno como «Bs-303»; confirmar bloque."},
-        {"ref": "TS2-V05", "tipo": "apartamento", "operacion": "venta", "bloque": "AA", "piso": 7, "verificar": "Código leído del cuaderno como «AA-703»; confirmar bloque."},
-        {"ref": "TS2-V06", "tipo": "apartamento", "operacion": "venta", "bloque": "A1", "piso": 3, "verificar": "Código leído del cuaderno como «A1 304»; confirmar bloque."},
-        {"ref": "TS2-V07", "tipo": "apartamento", "operacion": "venta", "bloque": "A2", "piso": 5},
-        {"ref": "TS2-A01", "tipo": "apartamento", "operacion": "arriendo", "habitaciones": 3, "banos": 2, "m2": 107, "caracteristicas": ["Balcón"], "verificar": "En el cuaderno no tiene bloque ni piso."},
-        {"ref": "TS2-A02", "tipo": "penthouse", "operacion": "arriendo", "bloque": "B10", "piso": 8, "habitaciones": 3, "banos": 3, "caracteristicas": ["Exterior", "2 parqueaderos", "3 balcones", "Depósito"]},
-        {"ref": "TS2-A03", "tipo": "apartamento", "operacion": "arriendo", "bloque": "B6", "piso": 2, "habitaciones": 3, "banos": 2, "m2": 83, "caracteristicas": ["Interior", "Parqueadero", "2 balcones", "Depósito"]},
-        {"ref": "TS2-A04", "tipo": "apartamento", "operacion": "arriendo", "bloque": "B9", "piso": 4, "habitaciones": 3, "banos": 2, "caracteristicas": ["Parqueadero", "2 balcones", "Depósito"]}
+        {
+          "ref": "TS2-56",
+          "codigo": "TS2-56",
+          "id_db": 56,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "m2": 82,
+          "publicado": "2026-11-04"
+        },
+        {
+          "ref": "TS2-57",
+          "codigo": "TS2-57",
+          "id_db": 57,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "m2": 140,
+          "publicado": "2026-11-04"
+        },
+        {
+          "ref": "TS2-60",
+          "codigo": "TS2-60",
+          "id_db": 60,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "m2": 106,
+          "publicado": "2026-11-04"
+        },
+        {
+          "ref": "TS2-61",
+          "codigo": "TS2-61",
+          "id_db": 61,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "m2": 107,
+          "publicado": "2026-11-04"
+        },
+        {
+          "ref": "TS2-62",
+          "codigo": "TS2-62",
+          "id_db": 62,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "m2": 107,
+          "publicado": "2026-11-04"
+        },
+        {
+          "ref": "TS2-64",
+          "codigo": "TS2-64",
+          "id_db": 64,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "publicado": "2026-11-04"
+        },
+        {
+          "ref": "TS2-66",
+          "codigo": "TS2-66",
+          "id_db": 66,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "m2": 160,
+          "publicado": "2026-11-04"
+        },
+        {
+          "ref": "TS2-67",
+          "codigo": "TS2-67",
+          "id_db": 67,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "m2": 83,
+          "publicado": "2026-11-04"
+        },
+        {
+          "ref": "TS2-119",
+          "codigo": "TS2-119",
+          "id_db": 119,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "precio": 720000000,
+          "m2": 106,
+          "publicado": "2026-11-10"
+        }
       ]
     },
     {
@@ -80,7 +150,147 @@
         "Muy cerca está la Biblioteca Pública El Tintal Manuel Zapata Olivella, sobre la Avenida Ciudad de Cali, con programas para niños, jóvenes y adultos, y el centro comercial Tintal Plaza, con supermercado, cine, bancos y restaurantes. Alrededor también hay parques de barrio, ciclorrutas, colegios, jardines infantiles, droguerías y comercio de todo tipo.",
         "Es un conjunto buscado por familias que necesitan más espacio que el de un apartamento y quieren seguir en una zona con servicios a la mano. En la cartelera de la portería suele haber casas en venta y habitaciones en arriendo. La administración trabaja con PETRA, y en la portería hay un código QR para ver la oferta del conjunto. Escríbenos por WhatsApp, cuéntanos si buscas comprar o arrendar, y te enviamos lo disponible con fotos, precio y horario de visita con una Agente PETRA."
       ],
-      "inmuebles": []
+      "inmuebles": [
+        {
+          "ref": "CT1-141",
+          "codigo": "CT1-141",
+          "id_db": 141,
+          "tipo": "habitacion",
+          "operacion": "arriendo",
+          "precio": 550000,
+          "publicado": "2026-11-24"
+        },
+        {
+          "ref": "CT1-142",
+          "codigo": "CT1-142",
+          "id_db": 142,
+          "tipo": "casa",
+          "operacion": "venta",
+          "publicado": "2026-11-24"
+        },
+        {
+          "ref": "CT1-143",
+          "codigo": "CT1-143",
+          "id_db": 143,
+          "tipo": "casa",
+          "operacion": "venta",
+          "publicado": "2026-11-24"
+        },
+        {
+          "ref": "CT1-144",
+          "codigo": "CT1-144",
+          "id_db": 144,
+          "tipo": "casa",
+          "operacion": "venta",
+          "publicado": "2026-11-24"
+        },
+        {
+          "ref": "CT1-145",
+          "codigo": "CT1-145",
+          "id_db": 145,
+          "tipo": "casa",
+          "operacion": "venta",
+          "publicado": "2026-11-24"
+        },
+        {
+          "ref": "CT1-146",
+          "codigo": "CT1-146",
+          "id_db": 146,
+          "tipo": "casa",
+          "operacion": "venta",
+          "publicado": "2026-11-24"
+        },
+        {
+          "ref": "CT1-148",
+          "codigo": "CT1-148",
+          "id_db": 148,
+          "tipo": "casa",
+          "operacion": "venta",
+          "publicado": "2026-11-24"
+        },
+        {
+          "ref": "CT1-150",
+          "codigo": "CT1-150",
+          "id_db": 150,
+          "tipo": "casa",
+          "operacion": "venta",
+          "publicado": "2026-11-24"
+        },
+        {
+          "ref": "CT1-151",
+          "codigo": "CT1-151",
+          "id_db": 151,
+          "tipo": "casa",
+          "operacion": "venta",
+          "publicado": "2026-11-24"
+        },
+        {
+          "ref": "CT1-152",
+          "codigo": "CT1-152",
+          "id_db": 152,
+          "tipo": "casa",
+          "operacion": "venta",
+          "publicado": "2026-11-24"
+        },
+        {
+          "ref": "CT1-154",
+          "codigo": "CT1-154",
+          "id_db": 154,
+          "tipo": "casa",
+          "operacion": "venta",
+          "publicado": "2026-11-24"
+        },
+        {
+          "ref": "CT1-155",
+          "codigo": "CT1-155",
+          "id_db": 155,
+          "tipo": "casa",
+          "operacion": "venta",
+          "publicado": "2026-11-24"
+        },
+        {
+          "ref": "CT1-156",
+          "codigo": "CT1-156",
+          "id_db": 156,
+          "tipo": "casa",
+          "operacion": "venta",
+          "publicado": "2026-11-24"
+        },
+        {
+          "ref": "CT1-157",
+          "codigo": "CT1-157",
+          "id_db": 157,
+          "tipo": "casa",
+          "operacion": "venta",
+          "publicado": "2026-11-24"
+        },
+        {
+          "ref": "CT1-172",
+          "codigo": "CT1-172",
+          "id_db": 172,
+          "tipo": "casa",
+          "operacion": "venta",
+          "publicado": "2026-11-25"
+        },
+        {
+          "ref": "CT1-174",
+          "codigo": "CT1-174",
+          "id_db": 174,
+          "tipo": "casa",
+          "operacion": "venta",
+          "precio": 200000000,
+          "m2": 53,
+          "publicado": "2026-11-25"
+        },
+        {
+          "ref": "CT1-175",
+          "codigo": "CT1-175",
+          "id_db": 175,
+          "tipo": "casa",
+          "operacion": "venta",
+          "publicado": "2026-11-25"
+        }
+      ]
     },
     {
       "codigo": "1024",
@@ -132,7 +342,12 @@
       "barrio": "",
       "direccion": "Carrera 77 # 52B-34",
       "mapa": "",
-      "zonas_comunes": [], "fotos": [], "videos": [], "texto": [], "inmuebles": []
+      "zonas_comunes": [],
+      "fotos": [],
+      "videos": [],
+      "texto": [],
+      "inmuebles": [],
+      "abreviatura": "A2"
     },
     {
       "codigo": "1030",
@@ -143,7 +358,12 @@
       "barrio": "",
       "direccion": "",
       "mapa": "",
-      "zonas_comunes": [], "fotos": [], "videos": [], "texto": [], "inmuebles": []
+      "zonas_comunes": [],
+      "fotos": [],
+      "videos": [],
+      "texto": [],
+      "inmuebles": [],
+      "abreviatura": "A3"
     },
     {
       "codigo": "1026",
@@ -154,7 +374,12 @@
       "barrio": "",
       "direccion": "",
       "mapa": "",
-      "zonas_comunes": [], "fotos": [], "videos": [], "texto": [], "inmuebles": []
+      "zonas_comunes": [],
+      "fotos": [],
+      "videos": [],
+      "texto": [],
+      "inmuebles": [],
+      "abreviatura": "A4"
     },
     {
       "codigo": "1008",
@@ -166,7 +391,675 @@
       "barrio": "",
       "direccion": "",
       "mapa": "https://maps.app.goo.gl/vTbD4C6GZX2PTK2w8",
-      "zonas_comunes": [], "fotos": [], "videos": [], "texto": [], "inmuebles": []
+      "zonas_comunes": [],
+      "fotos": [],
+      "videos": [],
+      "texto": [],
+      "inmuebles": [
+        {
+          "ref": "SG-136",
+          "codigo": "SG-136",
+          "id_db": 136,
+          "tipo": "casa",
+          "operacion": "venta",
+          "publicado": "2026-11-12"
+        }
+      ],
+      "abreviatura": "SG"
+    },
+    {
+      "codigo": "1001",
+      "publicar": false,
+      "nombre": "Conjunto Arrayanes",
+      "tipo_conjunto": "apartamentos",
+      "zonas_comunes": [],
+      "fotos": [],
+      "videos": [],
+      "texto": [],
+      "inmuebles": [
+        {
+          "ref": "ARR-46",
+          "codigo": "ARR-46",
+          "id_db": 46,
+          "tipo": "casa",
+          "operacion": "arriendo",
+          "precio": 1500000,
+          "m2": 85,
+          "banos": 1,
+          "publicado": "2026-11-03"
+        },
+        {
+          "ref": "ARR-47",
+          "codigo": "ARR-47",
+          "id_db": 47,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "precio": 450000000,
+          "m2": 78,
+          "banos": 1,
+          "publicado": "2026-11-03"
+        },
+        {
+          "ref": "ARR-48",
+          "codigo": "ARR-48",
+          "id_db": 48,
+          "tipo": "parqueadero",
+          "operacion": "arriendo",
+          "m2": 8,
+          "publicado": "2026-11-03"
+        }
+      ],
+      "origen": "massi-db",
+      "abreviatura": "ARR",
+      "ciudad": "Bogotá"
+    },
+    {
+      "codigo": "1006",
+      "publicar": true,
+      "nombre": "Xmall Colina",
+      "tipo_conjunto": "locales",
+      "zonas_comunes": [],
+      "fotos": [],
+      "videos": [],
+      "texto": [],
+      "inmuebles": [
+        {
+          "ref": "XC-217",
+          "codigo": "XC-217",
+          "id_db": 217,
+          "tipo": "local",
+          "operacion": "arriendo",
+          "publicado": "2026-11-27"
+        },
+        {
+          "ref": "XC-218",
+          "codigo": "XC-218",
+          "id_db": 218,
+          "tipo": "local",
+          "operacion": "arriendo",
+          "publicado": "2026-11-27"
+        },
+        {
+          "ref": "XC-219",
+          "codigo": "XC-219",
+          "id_db": 219,
+          "tipo": "local",
+          "operacion": "arriendo",
+          "precio": 3700000,
+          "m2": 23,
+          "publicado": "2026-11-27"
+        },
+        {
+          "ref": "XC-220",
+          "codigo": "XC-220",
+          "id_db": 220,
+          "tipo": "local",
+          "operacion": "arriendo",
+          "precio": 4087000,
+          "m2": 25,
+          "publicado": "2026-11-27"
+        },
+        {
+          "ref": "XC-36403",
+          "codigo": "XC-36403",
+          "id_db": 36403,
+          "tipo": "local",
+          "operacion": "arriendo",
+          "publicado": "2026-11-28"
+        }
+      ],
+      "origen": "massi-db",
+      "abreviatura": "XC",
+      "ciudad": "Bogotá"
+    },
+    {
+      "codigo": "1009",
+      "publicar": true,
+      "nombre": "Parque Residencial Sabana Grande 1D",
+      "tipo_conjunto": "casas",
+      "zonas_comunes": [],
+      "fotos": [],
+      "videos": [],
+      "texto": [],
+      "inmuebles": [
+        {
+          "ref": "SG1D-137",
+          "codigo": "SG1D-137",
+          "id_db": 137,
+          "tipo": "casa",
+          "operacion": "venta",
+          "precio": 230000000,
+          "m2": 54,
+          "publicado": "2026-11-12"
+        }
+      ],
+      "origen": "massi-db",
+      "abreviatura": "SG1D",
+      "ciudad": "Bogotá",
+      "mapa": "https://maps.app.goo.gl/6iZSEwYtv7DrD31t7"
+    },
+    {
+      "codigo": "1025",
+      "publicar": true,
+      "nombre": "Los Sauces",
+      "tipo_conjunto": "apartamentos",
+      "zonas_comunes": [],
+      "fotos": [],
+      "videos": [],
+      "texto": [],
+      "inmuebles": [
+        {
+          "ref": "SAU-197",
+          "codigo": "SAU-197",
+          "id_db": 197,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "publicado": "2026-11-26"
+        },
+        {
+          "ref": "SAU-198",
+          "codigo": "SAU-198",
+          "id_db": 198,
+          "tipo": "habitacion",
+          "operacion": "arriendo",
+          "publicado": "2026-11-26"
+        },
+        {
+          "ref": "SAU-199",
+          "codigo": "SAU-199",
+          "id_db": 199,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "publicado": "2026-11-26"
+        },
+        {
+          "ref": "SAU-201",
+          "codigo": "SAU-201",
+          "id_db": 201,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "precio": 1400000,
+          "m2": 67,
+          "publicado": "2026-11-26"
+        },
+        {
+          "ref": "SAU-202",
+          "codigo": "SAU-202",
+          "id_db": 202,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "publicado": "2026-11-26"
+        },
+        {
+          "ref": "SAU-203",
+          "codigo": "SAU-203",
+          "id_db": 203,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-11-26"
+        },
+        {
+          "ref": "SAU-205",
+          "codigo": "SAU-205",
+          "id_db": 205,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-11-26"
+        },
+        {
+          "ref": "SAU-206",
+          "codigo": "SAU-206",
+          "id_db": 206,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-11-26"
+        },
+        {
+          "ref": "SAU-207",
+          "codigo": "SAU-207",
+          "id_db": 207,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "precio": 250000000,
+          "m2": 72,
+          "publicado": "2026-11-26"
+        },
+        {
+          "ref": "SAU-208",
+          "codigo": "SAU-208",
+          "id_db": 208,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "precio": 290000000,
+          "m2": 73,
+          "publicado": "2026-11-26"
+        },
+        {
+          "ref": "SAU-209",
+          "codigo": "SAU-209",
+          "id_db": 209,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "precio": 260000000,
+          "m2": 72,
+          "publicado": "2026-11-26"
+        },
+        {
+          "ref": "SAU-212",
+          "codigo": "SAU-212",
+          "id_db": 212,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "m2": 72,
+          "publicado": "2026-11-26"
+        },
+        {
+          "ref": "SAU-213",
+          "codigo": "SAU-213",
+          "id_db": 213,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-11-26"
+        },
+        {
+          "ref": "SAU-214",
+          "codigo": "SAU-214",
+          "id_db": 214,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "precio": 249000000,
+          "m2": 72,
+          "publicado": "2026-11-26"
+        }
+      ],
+      "origen": "massi-db",
+      "abreviatura": "SAU",
+      "ciudad": "Zipaquirá"
+    },
+    {
+      "codigo": "1028",
+      "publicar": false,
+      "nombre": "Mitika",
+      "tipo_conjunto": "apartamentos",
+      "zonas_comunes": [],
+      "fotos": [],
+      "videos": [],
+      "texto": [],
+      "inmuebles": [
+        {
+          "ref": "MIT-70",
+          "codigo": "MIT-70",
+          "id_db": 70,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "publicado": "2026-11-06"
+        },
+        {
+          "ref": "MIT-71",
+          "codigo": "MIT-71",
+          "id_db": 71,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "precio": 1600000,
+          "m2": 72,
+          "publicado": "2026-11-06"
+        },
+        {
+          "ref": "MIT-76",
+          "codigo": "MIT-76",
+          "id_db": 76,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "precio": 1820000,
+          "m2": 72,
+          "publicado": "2026-11-06"
+        },
+        {
+          "ref": "MIT-78",
+          "codigo": "MIT-78",
+          "id_db": 78,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "precio": 380000000,
+          "m2": 80,
+          "publicado": "2026-11-06"
+        },
+        {
+          "ref": "MIT-79",
+          "codigo": "MIT-79",
+          "id_db": 79,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "precio": 350000000,
+          "m2": 65,
+          "publicado": "2026-11-06"
+        },
+        {
+          "ref": "MIT-80",
+          "codigo": "MIT-80",
+          "id_db": 80,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "precio": 370000000,
+          "m2": 73,
+          "publicado": "2026-11-06"
+        },
+        {
+          "ref": "MIT-81",
+          "codigo": "MIT-81",
+          "id_db": 81,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-11-06"
+        },
+        {
+          "ref": "MIT-82",
+          "codigo": "MIT-82",
+          "id_db": 82,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "precio": 400000000,
+          "m2": 83,
+          "publicado": "2026-11-06"
+        },
+        {
+          "ref": "MIT-84",
+          "codigo": "MIT-84",
+          "id_db": 84,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-11-06"
+        },
+        {
+          "ref": "MIT-85",
+          "codigo": "MIT-85",
+          "id_db": 85,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-11-06"
+        },
+        {
+          "ref": "MIT-87",
+          "codigo": "MIT-87",
+          "id_db": 87,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "precio": 390000000,
+          "m2": 73,
+          "publicado": "2026-11-06"
+        },
+        {
+          "ref": "MIT-88",
+          "codigo": "MIT-88",
+          "id_db": 88,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "precio": 1350000,
+          "m2": 48,
+          "publicado": "2026-11-06"
+        },
+        {
+          "ref": "MIT-90",
+          "codigo": "MIT-90",
+          "id_db": 90,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "precio": 415000000,
+          "m2": 80,
+          "publicado": "2026-11-06"
+        },
+        {
+          "ref": "MIT-91",
+          "codigo": "MIT-91",
+          "id_db": 91,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "precio": 360000000,
+          "m2": 72,
+          "publicado": "2026-11-06"
+        },
+        {
+          "ref": "MIT-92",
+          "codigo": "MIT-92",
+          "id_db": 92,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "precio": 1600000,
+          "m2": 72,
+          "publicado": "2026-11-06"
+        },
+        {
+          "ref": "MIT-93",
+          "codigo": "MIT-93",
+          "id_db": 93,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "precio": 365000000,
+          "m2": 80,
+          "publicado": "2026-11-06"
+        },
+        {
+          "ref": "MIT-94",
+          "codigo": "MIT-94",
+          "id_db": 94,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "precio": 365000000,
+          "m2": 74,
+          "publicado": "2026-11-06"
+        },
+        {
+          "ref": "MIT-98",
+          "codigo": "MIT-98",
+          "id_db": 98,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "precio": 415000000,
+          "m2": 82,
+          "publicado": "2026-11-06"
+        },
+        {
+          "ref": "MIT-99",
+          "codigo": "MIT-99",
+          "id_db": 99,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "m2": 83,
+          "publicado": "2026-11-06"
+        },
+        {
+          "ref": "MIT-100",
+          "codigo": "MIT-100",
+          "id_db": 100,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "precio": 380000000,
+          "m2": 83,
+          "publicado": "2026-11-06"
+        },
+        {
+          "ref": "MIT-105",
+          "codigo": "MIT-105",
+          "id_db": 105,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "precio": 1480000,
+          "m2": 64,
+          "publicado": "2026-11-10"
+        },
+        {
+          "ref": "MIT-108",
+          "codigo": "MIT-108",
+          "id_db": 108,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "publicado": "2026-11-10"
+        },
+        {
+          "ref": "MIT-111",
+          "codigo": "MIT-111",
+          "id_db": 111,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "precio": 410000000,
+          "m2": 80,
+          "publicado": "2026-11-10"
+        },
+        {
+          "ref": "MIT-114",
+          "codigo": "MIT-114",
+          "id_db": 114,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "m2": 72,
+          "publicado": "2026-11-10"
+        },
+        {
+          "ref": "MIT-115",
+          "codigo": "MIT-115",
+          "id_db": 115,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-11-10"
+        },
+        {
+          "ref": "MIT-117",
+          "codigo": "MIT-117",
+          "id_db": 117,
+          "tipo": "parqueadero",
+          "operacion": "arriendo",
+          "publicado": "2026-11-10"
+        },
+        {
+          "ref": "MIT-118",
+          "codigo": "MIT-118",
+          "id_db": 118,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "precio": 310000000,
+          "m2": 59,
+          "publicado": "2026-11-10"
+        },
+        {
+          "ref": "MIT-121",
+          "codigo": "MIT-121",
+          "id_db": 121,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "publicado": "2026-11-10"
+        },
+        {
+          "ref": "MIT-122",
+          "codigo": "MIT-122",
+          "id_db": 122,
+          "tipo": "parqueadero",
+          "operacion": "arriendo",
+          "publicado": "2026-11-10"
+        },
+        {
+          "ref": "MIT-126",
+          "codigo": "MIT-126",
+          "id_db": 126,
+          "tipo": "parqueadero",
+          "operacion": "arriendo",
+          "publicado": "2026-11-10"
+        },
+        {
+          "ref": "MIT-129",
+          "codigo": "MIT-129",
+          "id_db": 129,
+          "tipo": "parqueadero",
+          "operacion": "arriendo",
+          "publicado": "2026-11-10"
+        },
+        {
+          "ref": "MIT-130",
+          "codigo": "MIT-130",
+          "id_db": 130,
+          "tipo": "parqueadero",
+          "operacion": "arriendo",
+          "publicado": "2026-11-10"
+        }
+      ],
+      "origen": "massi-db",
+      "abreviatura": "MIT",
+      "ciudad": "Zipaquirá"
+    },
+    {
+      "codigo": "1033",
+      "publicar": true,
+      "nombre": "Ciudad Tintal SM5 SL3",
+      "tipo_conjunto": "casas",
+      "zonas_comunes": [],
+      "fotos": [],
+      "videos": [],
+      "texto": [],
+      "inmuebles": [
+        {
+          "ref": "CTSM5-221",
+          "codigo": "CTSM5-221",
+          "id_db": 221,
+          "tipo": "casa",
+          "operacion": "venta",
+          "precio": 250000000,
+          "m2": 56,
+          "publicado": "2026-11-27"
+        }
+      ],
+      "origen": "massi-db",
+      "abreviatura": "CTSM5",
+      "ciudad": "Bogotá"
+    },
+    {
+      "codigo": "2530",
+      "publicar": false,
+      "nombre": "Prados 1",
+      "tipo_conjunto": "apartamentos",
+      "zonas_comunes": [],
+      "fotos": [],
+      "videos": [],
+      "texto": [],
+      "inmuebles": [
+        {
+          "ref": "P1-36072",
+          "codigo": "P1-36072",
+          "id_db": 36072,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "precio": 1250000,
+          "m2": 55,
+          "habitaciones": 2,
+          "banos": 1,
+          "publicado": "2026-11-28"
+        },
+        {
+          "ref": "P1-36073",
+          "codigo": "P1-36073",
+          "id_db": 36073,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "precio": 1650000,
+          "m2": 70,
+          "habitaciones": 3,
+          "banos": 2,
+          "publicado": "2026-11-28"
+        },
+        {
+          "ref": "P1-36074",
+          "codigo": "P1-36074",
+          "id_db": 36074,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "precio": 185000000,
+          "m2": 60,
+          "habitaciones": 2,
+          "banos": 1,
+          "publicado": "2026-11-28"
+        }
+      ],
+      "origen": "massi-db",
+      "abreviatura": "P1",
+      "ciudad": "Zipaquirá"
     }
   ],
   "redirecciones": {
