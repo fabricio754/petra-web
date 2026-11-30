@@ -259,64 +259,124 @@ def webp_landing():
 # ------------------------------------------------------------------ plantilla
 
 CSS = """
-:root{--bg:#F4F8F6;--ink:#001510;--muted:#43564F;--card:#fff;--line:#DCE6E1;--verde:#001510;--menta:#8DFAD1;--coral:#F88357;--shadow:0 10px 30px rgba(0,21,16,.07),0 1px 4px rgba(0,21,16,.04)}
+:root{--bosque:#001510;--bosque2:#0A2A20;--menta:#9CFBD7;--menta2:#E3FDF3;--naranja:#E87C48;--naranja2:#D9692F;--blanco:#fff;--bg:#F3F8F5;--ink:#001510;--muted:#4A5E57;--card:#fff;--line:#DCE8E2;--wa:#25D366;--verde:var(--bosque);--coral:var(--naranja);--shadow:0 14px 34px rgba(0,21,16,.08),0 2px 6px rgba(0,21,16,.05);--r:22px}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px;line-height:1.6}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px;line-height:1.6;overflow-x:hidden}
 img{max-width:100%;height:auto;display:block}
 a{color:inherit}
-.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
-header{background:rgba(244,248,246,.95);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;flex-wrap:wrap}
+:focus-visible{outline:3px solid var(--naranja);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+main.wrap{max-width:1080px}
+.top{position:sticky;top:0;z-index:50;background:var(--bosque);color:#fff;box-shadow:0 1px 0 rgba(156,251,215,.12)}
+.top .nav{display:flex;align-items:center;gap:14px 22px;min-height:64px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:#fff;flex:none}
 .brand img{height:22px;width:auto}
-.links{display:flex;gap:6px 18px;flex-wrap:wrap;font-size:15px}
-.links a{text-decoration:none;color:var(--muted)}
+.lema{font-size:14px;color:#CFE6DC;padding-left:14px;border-left:1px solid rgba(255,255,255,.25);white-space:nowrap}
+.links{display:flex;gap:4px 20px;font-size:15px;font-weight:600;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+.links::-webkit-scrollbar{display:none}
+.links a{text-decoration:none;color:#DDEEE7;padding:8px 0;white-space:nowrap;border-bottom:2px solid transparent}
+.links a:hover{color:var(--menta);border-color:var(--menta)}
+.top .btn.wa{min-height:42px;padding:8px 16px;font-size:15px}
+@media (max-width:980px){.lema{display:none}.links{order:3;width:100%;margin:0}.top .nav{gap:6px 14px}.top .btn.wa{margin-left:auto}}
 .miga{font-size:14px;color:var(--muted);margin:18px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:4px}
 .miga li+li:before{content:"›";margin-right:4px}
 .miga a{text-decoration:none}
-h1{font-size:clamp(28px,5.2vw,42px);line-height:1.12;letter-spacing:-.025em;margin:14px 0 10px}
-h2{font-size:clamp(22px,3.4vw,28px);letter-spacing:-.02em;margin:0 0 14px;line-height:1.2}
+h1,h2,h3{letter-spacing:-.025em}
+h1{font-size:clamp(30px,5.2vw,46px);line-height:1.08;margin:14px 0 10px;font-weight:800}
+h2{font-size:clamp(24px,3.6vw,36px);margin:0 0 14px;line-height:1.12;font-weight:800}
 .lead{color:var(--muted);font-size:18px;margin:0 0 18px}
-section{padding:30px 0;border-top:1px solid var(--line)}
+main section{padding:30px 0;border-top:1px solid var(--line)}
 .hero{padding:0 0 24px}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 20px;border-radius:999px;font-weight:700;text-decoration:none;background:var(--card);border:1px solid var(--line)}
-.btn.wa{background:var(--coral);border-color:var(--coral);color:var(--verde)}
-.btn svg{width:20px;height:20px;fill:currentColor}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:999px;font:inherit;font-weight:700;text-decoration:none;background:var(--card);color:var(--ink);border:1px solid var(--line);cursor:pointer;transition:transform .15s ease,box-shadow .15s ease}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(0,21,16,.14)}
+.btn.wa{background:var(--wa);border-color:var(--wa);color:#04210F}
+.btn.nar{background:var(--naranja);border-color:var(--naranja);color:#fff}
+.btn.menta{background:var(--menta);border-color:var(--menta);color:var(--bosque)}
+.btn.osc{background:var(--bosque);border-color:var(--bosque);color:var(--menta)}
+.btn.borde{background:transparent;border-color:var(--naranja);color:var(--naranja2)}
+.btn svg{width:20px;height:20px;fill:currentColor;flex:none}
 .datos{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:16px 0}
-.dato{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.dato{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
 .dato small{display:block;color:var(--muted);font-size:13px}
 .dato b{font-size:19px}
 .consultar{color:#B4541F}
 .galeria{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
-.galeria figure{margin:0;background:var(--card);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+.galeria figure{margin:0;background:var(--card);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
 .galeria img{width:100%;aspect-ratio:4/3;object-fit:cover}
 .galeria figcaption{font-size:14px;color:var(--muted);padding:8px 12px}
-.mapa{width:100%;aspect-ratio:16/10;border:0;border-radius:16px;background:var(--line)}
-.video{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:16px;overflow:hidden;background:#000;cursor:pointer;padding:0}
+.mapa{width:100%;aspect-ratio:16/10;border:0;border-radius:18px;background:var(--line)}
+.video{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:18px;overflow:hidden;background:#000;cursor:pointer;padding:0}
 .video img{width:100%;height:100%;object-fit:cover;opacity:.85}
 .video span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:18px}
 .texto p{margin:0 0 14px}
-.inv{display:grid;gap:12px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow)}
-.card h3{margin:0 0 4px;font-size:19px;line-height:1.3}
+.inv{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--shadow);position:relative}
+.card[hidden]{display:none}
+.card h3{margin:0 0 4px;font-size:18px;line-height:1.25}
 .card h3 a{text-decoration:none}
-.card .meta{color:var(--muted);font-size:15px;margin:0 0 8px}
-.card .fila{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;margin:0 0 6px}
-.card .btns{margin:10px 0 0}
+.card h3 a:hover{text-decoration:underline}
+.card .meta{color:var(--muted);font-size:14px;margin:0 0 8px}
+.card .fila{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:15px;margin:0 0 6px;align-items:center}
+.card .fila span{display:inline-flex;align-items:center;gap:5px}
+.card .fila svg{width:17px;height:17px;stroke:var(--muted);fill:none;stroke-width:1.8}
+.card .btns{margin:12px 0 0}
 .card .btn{min-height:42px;padding:9px 16px;font-size:15px}
-.chips{display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:8px 0;list-style:none}
-.chips li{background:#DDFDF1;border-radius:999px;padding:3px 10px;font-size:14px}
-.card .foto{display:block;margin:-16px -16px 12px;border-radius:18px 18px 0 0;overflow:hidden;position:relative}
-.card .foto img{width:100%;aspect-ratio:4/3;object-fit:cover}
-.card .foto .op{position:absolute;top:10px;left:10px;background:var(--verde);color:var(--menta);font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;text-transform:capitalize}
-.card .precio{font-size:21px;font-weight:800;margin:0 0 4px}
-.card .codigo{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.04em;background:var(--verde);color:var(--menta);border-radius:6px;padding:1px 7px}
 .card .btn.wa{width:100%}
-.lista{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:8px 0;list-style:none}
+.chips li{background:var(--menta2);border-radius:999px;padding:3px 10px;font-size:14px}
+.card .foto{display:block;margin:-16px -16px 12px;border-radius:var(--r) var(--r) 0 0;overflow:hidden;position:relative;aspect-ratio:4/3;background:linear-gradient(135deg,var(--menta2),#BFF5DF)}
+.card .foto img{width:100%;height:100%;object-fit:cover}
+.card .foto .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.card .foto .ph .ico{width:34%;height:auto;max-width:96px;color:var(--bosque);opacity:.35;stroke-width:1.2}
+.card .foto.osc{background:linear-gradient(135deg,var(--bosque2),#14523F)}
+.card .foto.osc .ph .ico{color:var(--menta);opacity:.55}
+.card.conj .badge{text-transform:none}
+.badge{position:absolute;top:10px;left:10px;font-size:13px;font-weight:700;padding:3px 11px;border-radius:999px;text-transform:capitalize;background:var(--menta);color:var(--bosque)}
+.badge.venta{background:var(--naranja);color:#fff}
+.card .precio{font-size:20px;font-weight:800;margin:0 0 2px}
+.card .codigo{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.04em;background:var(--bosque);color:var(--menta);border-radius:6px;padding:1px 7px}
+.lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px}
 .nota{color:var(--muted);font-size:14px}
-footer{padding:28px 0 40px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
-footer a{margin-right:14px}
+.pie{background:var(--bosque);color:#CFE6DC;padding:40px 0 30px;font-size:15px;border-top:1px solid rgba(156,251,215,.15)}
+main.wrap{padding-bottom:48px}
+.pie .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
+.pie img{height:20px;width:auto;margin-bottom:12px}
+.pie b{color:#fff;display:block;margin-bottom:8px}
+.pie a{display:block;text-decoration:none;padding:3px 0}
+.pie a:hover{color:var(--menta)}
+.pie .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding-top:16px;font-size:13px;color:#8FB3A5}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 """
+
+ICONOS = {
+    "cama": '<path d="M3 18V7M3 13h18v5M21 13a3 3 0 0 0-3-3h-7v3M7 11.5a1.5 1.5 0 1 0 0-.01"/>',
+    "bano": '<path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM6 12V6a2 2 0 0 1 4 0M7 19l-1 2M17 19l1 2"/>',
+    "area": '<path d="M4 4h16v16H4zM4 9h5M15 4v5M9 20v-6h11"/>',
+    "casa": '<path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-5h4v5"/>',
+    "edificio": '<path d="M4 21V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v16M14 9h5a1 1 0 0 1 1 1v11M3 21h18M8 8h2M8 12h2M8 16h2M17 13h0M17 17h0"/>',
+    "qr": '<path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/>',
+    "chat": '<path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3L3 21z"/><path d="M9 10h.01M12 10h.01M15 10h.01"/>',
+    "calendario": '<path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5M9 15l2 2 4-4"/>',
+    "personas": '<circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.2a5 5 0 0 1 5.5 5.8"/>',
+    "pin": '<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+    "lupa": '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
+    "llave": '<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/>',
+    "monedas": '<ellipse cx="9" cy="7" rx="6" ry="3"/><path d="M3 7v4c0 1.7 2.7 3 6 3s6-1.3 6-3V7M3 11v4c0 1.7 2.7 3 6 3 1 0 2-.1 2.8-.4"/><ellipse cx="17" cy="15" rx="4" ry="2"/><path d="M13 15v3c0 1.1 1.8 2 4 2s4-.9 4-2v-3"/>',
+    "manos": '<path d="M2 12l4-4 4 2 4-4 4 2 4 4M6 8v6l4 4 2-2M18 10l-4 4-2-2"/>',
+    "objetivo": '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+    "reloj": '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    "birrete": '<path d="M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5M22 9v6"/>',
+    "corazon": '<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/>',
+    "flecha": '<path d="M5 12h14M13 6l6 6-6 6"/>',
+}
+
+
+def icono(nombre, clase=""):
+    return (f'<svg class="ico {clase}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" '
+            f'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{ICONOS[nombre]}</svg>')
+
 
 WA_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2.1 1.3 2.4 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>'
 
@@ -360,10 +420,10 @@ JS = """<script>
 (function(){
 var F=%s,D=%s;
 var f=(new URLSearchParams(location.search).get('fuente')||'').toLowerCase();
-var o=F[f]||D;
+var o=F[f]||D,N='%s';
 document.querySelectorAll('a[data-wa]').forEach(function(a){
   var m=a.getAttribute('data-wa').replace('{origen}',o);
-  a.href='https://wa.me/%s?text='+encodeURIComponent(m);
+  a.href='https://wa.me/'+(a.dataset.num||N)+'?text='+encodeURIComponent(m);
   a.addEventListener('click',function(){
     gtag('event','whatsapp_click',{conjunto:a.dataset.conjunto||'',inmueble:a.dataset.inmueble||'',operacion:a.dataset.op||'',tipo_pagina:document.body.dataset.pagina||'',fuente:f||'web',transport_type:'beacon'});
   });
@@ -383,13 +443,14 @@ document.querySelectorAll('button.video').forEach(function(b){
 </script>""" % (json.dumps(FUENTES, ensure_ascii=False), json.dumps(ORIGEN_DEFECTO), S["whatsapp"])
 
 
-def wa_href(msg):
-    return f"https://wa.me/{S['whatsapp']}?text=" + urllib.parse.quote(msg.replace("{origen}", ORIGEN_DEFECTO))
+def wa_href(msg, num=None):
+    return f"https://wa.me/{num or S['whatsapp']}?text=" + urllib.parse.quote(msg.replace("{origen}", ORIGEN_DEFECTO))
 
 
-def boton_wa(msg, texto, conjunto="", inmueble="", op="", clase="btn wa"):
-    return (f'<a class="{clase}" href="{wa_href(msg)}" target="_blank" rel="noopener" data-wa="{e(msg)}" '
-            f'data-conjunto="{e(conjunto)}" data-inmueble="{e(inmueble)}" data-op="{e(op)}">{WA_SVG}{e(texto)}</a>')
+def boton_wa(msg, texto, conjunto="", inmueble="", op="", clase="btn wa", num=None):
+    extra = f' data-num="{e(num)}"' if num else ""
+    return (f'<a class="{clase}" href="{wa_href(msg, num)}" target="_blank" rel="noopener" data-wa="{e(msg)}" '
+            f'data-conjunto="{e(conjunto)}" data-inmueble="{e(inmueble)}" data-op="{e(op)}"{extra}>{WA_SVG}{e(texto)}</a>')
 
 
 def boton_tel(conjunto=""):
@@ -405,36 +466,59 @@ def migas(items):
     return '<ol class="miga">' + "".join(li) + "</ol>", ld
 
 
-def pagina(ruta, titulo, desc, cuerpo, ld=(), og_img=None, tipo_pagina="", og_tipo="website"):
+NUM_PETRA = "573001278631"     # Asistente PETRA: buscar o publicar inmueble
+NUM_AGENTES = "573181419767"   # Quiero ser Agente PETRA
+
+
+def encabezado():
+    return f"""<header class="top"><div class="wrap nav">
+<a class="brand" href="/"><img src="/img/logo.png" alt="PETRA Plataforma Inmobiliaria" width="126" height="22"></a>
+<span class="lema">Cada edificio, conectado.</span>
+<nav class="links" aria-label="Principal"><a href="/#buscar">Buscar inmueble</a><a href="/#edificios">Edificios</a><a href="/#como-funciona">Cómo funciona</a><a href="/#propietarios">Propietarios</a><a href="/#agentes">Agentes PETRA</a></nav>
+{boton_wa("Hola, vi PETRA {origen}. Quiero información.", "Contáctanos", clase="btn wa")}
+</div></header>"""
+
+
+def pie():
+    ciudades_pie = "".join(f'<a href="/ciudades/{s}/">Inmuebles en {e(n)}</a>' for s, n in sorted({(c['ciudad_slug'], c['ciudad']) for c in conjuntos}))
+    return f"""<footer class="pie"><div class="wrap">
+<div><img src="/img/logo.png" alt="PETRA" width="115" height="20" loading="lazy"><p>Cada edificio, conectado. Toda la oferta inmobiliaria de tu conjunto en un solo canal: WhatsApp.</p></div>
+<div><b>Inmuebles</b><a href="/#buscar">Buscar inmueble</a><a href="/inmobiliaria/">Disponibles hoy</a><a href="/conjuntos/">Edificios conectados</a>{ciudades_pie}</div>
+<div><b>PETRA</b><a href="/#como-funciona">Cómo funciona</a><a href="/#propietarios">Propietarios</a><a href="/#agentes">Agentes PETRA</a><a href="/capacitacion/">Capacitación de Agentes</a></div>
+<div><b>Contacto</b><span>WhatsApp {e(S['telefono_visible'])}</span><br><span>{e(cap(S['horario']))}</span></div>
+<p class="legal">© {HOY[:4]} PETRA Plataforma Inmobiliaria · Bogotá, Colombia</p>
+</div></footer>"""
+
+
+def documento(ruta, titulo, desc, main_html, ld=(), og_img=None, tipo_pagina="", og_tipo="website", head_extra=""):
     ld_html = "".join(jsonld(x) for x in ld)
-    doc = f"""<!doctype html>
+    return f"""<!doctype html>
 <html lang="es-CO">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+{head_extra}
 {meta_head(titulo, desc, ruta, og_img or S['og_imagen_defecto'], og_tipo)}
 <meta name="theme-color" content="#001510">
 <link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <style>{CSS}</style>
 {ga_head()}
 {ld_html}
 </head>
 <body data-pagina="{tipo_pagina}">
-<header><div class="wrap"><nav aria-label="Principal">
-<a class="brand" href="/"><img src="/img/logo-dark.png" alt="PETRA Plataforma Inmobiliaria" width="104" height="22"></a>
-<div class="links"><a href="/#buscar">Buscar inmueble</a><a href="/conjuntos/">Edificios</a>{''.join(f'<a href="/ciudades/{x}/">{e(n)}</a>' for x, n in sorted({(c['ciudad_slug'], c['ciudad']) for c in conjuntos}))}</div>
-</nav></div></header>
-<main class="wrap">
-{cuerpo}
-</main>
-<footer><div class="wrap">
-<p>{e(S['marca'])} Plataforma Inmobiliaria · Contáctanos por WhatsApp al {e(S['telefono_visible'])}, {e(S['horario'].rstrip('.'))}.</p>
-<p><a href="/inmobiliaria/">Inmuebles disponibles</a><a href="/conjuntos/">Edificios conectados</a><a href="/#agentes">Agentes PETRA</a></p>
-</div></footer>
+{encabezado()}
+{main_html}
+{pie()}
 {JS}
 </body>
 </html>
 """
+
+
+def pagina(ruta, titulo, desc, cuerpo, ld=(), og_img=None, tipo_pagina="", og_tipo="website"):
+    doc = documento(ruta, titulo, desc, f'<main class="wrap">\n{cuerpo}\n</main>', ld, og_img, tipo_pagina, og_tipo)
     assert doc.count("<h1") == 1, f"{ruta} debe tener un solo H1"
     escribir(ruta.lstrip("/") + "index.html", doc)
     PAGINAS.append((ruta, titulo, desc))
@@ -488,44 +572,58 @@ def foto_inm(c, i):
     return (i.get("fotos_ok") or c.get("fotos_ok") or [None])[0]
 
 
+def tipo_icono(tipo):
+    return "casa" if tipo in ("casa", "lote") else "edificio"
+
+
 def tarjeta_inm(c, i, con_conjunto=False):
     pr = precio_txt(i)
     fila = []
-    fila.append(f"<span>{i['habitaciones']} hab</span>" if i.get("habitaciones") else '<span class="consultar">Hab: consultar</span>')
+    fila.append(f"<span>{icono('cama')}{i['habitaciones']} hab</span>" if i.get("habitaciones") else f'<span class="consultar">{icono("cama")}Hab: consultar</span>')
     if i.get("banos"):
-        fila.append(f"<span>{i['banos']} baños</span>")
-    fila.append(f"<span>{i['m2']} m²</span>" if i.get("m2") else '<span class="consultar">m²: consultar</span>')
+        fila.append(f"<span>{icono('bano')}{i['banos']} baños</span>")
+    fila.append(f"<span>{icono('area')}{i['m2']} m²</span>" if i.get("m2") else f'<span class="consultar">{icono("area")}m²: consultar</span>')
     lugar = f"{c['corto']} · {c['barrio']}" if con_conjunto and c.get("barrio") else (c["corto"] if con_conjunto else "")
     meta = " · ".join(x for x in [lugar, cap(i["ubic"]) if i["ubic"] else ""] if x)
     chips = "".join(f"<li>{e(x)}</li>" for x in i.get("caracteristicas", []))
     filtros = (f'data-op="{i["operacion"]}" data-tipo="{i["tipo"]}" data-ciudad="{c["ciudad_slug"]}" data-conj="{c["slug"]}" '
-               f'data-hab="{i.get("habitaciones") or ""}" data-q="{e(slug(" ".join([c["nombre"], c.get("barrio", ""), c.get("localidad", ""), c["ciudad"], i["tipo_txt"], i["operacion"], i["codigo"]])).replace("-", " "))}"')
+               f'data-hab="{i.get("habitaciones") or ""}" data-q="{e(slug(" ".join([c["nombre"], c.get("barrio") or "", c.get("localidad") or "", c["ciudad"], i["tipo_txt"], i["operacion"], i["codigo"]])).replace("-", " "))}"')
     f = foto_inm(c, i)
-    foto = (f'<a class="foto" href="{i["url"]}" tabindex="-1" aria-hidden="true"><img src="{f["src_s"]}" alt="" loading="lazy" decoding="async" width="600" height="450" '
-            f'style="width:100%;aspect-ratio:4/3;object-fit:cover"><span class="op">{e(i["operacion"])}</span></a>') if f else ""
+    dentro = (f'<img src="{f["src_s"]}" alt="" loading="lazy" decoding="async" width="600" height="450">' if f
+              else f'<span class="ph">{icono(tipo_icono(i["tipo"]))}</span>')
+    foto = f'<a class="foto" href="{i["url"]}" tabindex="-1" aria-hidden="true">{dentro}<span class="badge {i["operacion"]}">{e(i["operacion"])}</span></a>'
     precio = e(pr) if pr else '<span class="consultar">Precio: consultar</span>'
-    return f"""<article class="card" {filtros}>
+    return f"""<article class="card inm" {filtros}>
 {foto}<p class="precio">{precio}</p>
 <h3><a href="{i['url']}">{e(i['tipo_txt'])} en {e(i['operacion'])}{(' · ' + str(i['habitaciones']) + ' hab') if i.get('habitaciones') else ''}{(' · ' + str(i['m2']) + ' m²') if i.get('m2') else ''}</a></h3>
 <p class="meta">{e(meta)}{' · ' if meta else ''}<span class="codigo">{e(i['codigo'])}</span></p>
 <div class="fila">{''.join(fila)}</div>
 {'<ul class="chips">' + chips + '</ul>' if chips else ''}
-<div class="btns">{boton_wa(msg_inm(c, i), 'Contáctanos', c['nombre'], i['codigo'], i['operacion'])}</div>
+<div class="btns">{boton_wa(msg_inm(c, i), 'Consultar por WhatsApp', c['nombre'], i['codigo'], i['operacion'])}</div>
 </article>"""
+
+
+def conteo_ops(c):
+    a = sum(1 for i in c["inmuebles"] if i["operacion"] == "arriendo")
+    v = sum(1 for i in c["inmuebles"] if i["operacion"] == "venta")
+    return a, v
 
 
 def tarjeta_conj(c):
     n = len(c["inmuebles"])
-    inv = f"{n} inmueble{'s' if n != 1 else ''} publicado{'s' if n != 1 else ''}" if n else "Pregunta por la oferta"
-    lugar = ", ".join(x for x in [c.get("barrio"), c.get("localidad"), c["ciudad"]] if x)
-    img = ""
-    if c.get("fotos_ok"):
-        f0 = c["fotos_ok"][0]
-        img = f'<img src="{f0["src_s"]}" alt="{e(f0["alt"])}" loading="lazy" decoding="async" width="600" height="450" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;margin:0 0 10px">'
-    return f"""<article class="card" data-ciudad="{c['ciudad_slug']}">
-{img}<h3><a href="{c['url']}">{e(c['nombre'])}</a></h3>
-<p class="meta">{e(lugar)}</p>
-<p class="fila"><span>{e(c['tipo_plural'])} en {e(c['ops'])}</span><span>{inv}</span></p>
+    a, v = conteo_ops(c)
+    lugar = ", ".join(x for x in [c.get("barrio"), c["ciudad"]] if x)
+    f = (c.get("fotos_ok") or [None])[0]
+    dentro = (f'<img src="{f["src_s"]}" alt="{e(f["alt"])}" loading="lazy" decoding="async" width="600" height="450">' if f
+              else f'<span class="ph">{icono("casa" if c.get("tipo_conjunto") == "casas" else "edificio")}</span>')
+    badge = f"{n} inmueble{'s' if n != 1 else ''}" if n else "Conectado"
+    ops = " | ".join(x for x in [f"{a} en arriendo" if a else "", f"{v} en venta" if v else ""] if x) or "Pregunta por la oferta"
+    return f"""<article class="card conj" data-ciudad="{c['ciudad_slug']}" data-tipo="{slug(c['tipo_plural'])}">
+<a class="foto{'' if f else ' osc'}" href="{c['url']}" tabindex="-1" aria-hidden="true">{dentro}<span class="badge{' venta' if n else ''}">{e(badge)}</span></a>
+<h3><a href="{c['url']}">{e(c['nombre'])}</a></h3>
+<p class="meta">{icono('pin')} {e(lugar)}</p>
+<p class="fila"><span class="tipo">{icono('casa' if c.get('tipo_conjunto') == 'casas' else 'edificio')}{e(c['tipo_plural'])}</span><span>{e(ops)}</span></p>
+<div class="btns">{boton_wa(msg_conj(c), 'Ver inmuebles por WhatsApp', c['nombre'], '', '')}</div>
 </article>"""
 
 
@@ -823,102 +921,424 @@ for viejo, nuevo in D.get("redirecciones", {}).items():
 
 # --------------------------------------------------------------- landing
 
+def lista_txt(xs):
+    xs = list(xs)
+    return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " y " + xs[-1]
+
+
 def landing():
-    ruta = os.path.join(RAIZ, "index.html")
-    doc = open(ruta, encoding="utf-8").read()
-    ciudades_txt = ", ".join(sorted({c["ciudad"] for c in conjuntos}))
-    titulo = f"Apartamentos y casas en venta y arriendo en {ciudades_txt} | PETRA Plataforma Inmobiliaria"
-    desc = ("Busca apartamentos y casas en venta y arriendo en conjuntos conectados de " + ciudades_txt + ": "
-            + ", ".join(c["corto"] for c in conjuntos) + ". Inventario real y visitas por WhatsApp con una Agente PETRA.")
+    ciudades_l = sorted({c["ciudad"] for c in conjuntos})
+    ciudades_txt = lista_txt(ciudades_l)
+    n_conj, n_inm = len(conjuntos), len(todos_inm)
+    titulo = f"Apartamentos y casas en arriendo y venta en {ciudades_txt} | PETRA Plataforma Inmobiliaria"
+    desc = (f"Encuentra apartamentos y casas en arriendo y venta por zona o conjunto en {ciudades_txt}: "
+            + ", ".join(c["corto"] for c in conjuntos[:6]) + ". Inventario real, visitas por WhatsApp con una Agente PETRA.")
     web_ld = {"@context": "https://schema.org", "@type": "WebSite", "name": "PETRA Plataforma Inmobiliaria", "url": DOM + "/", "inLanguage": "es-CO"}
     agente = {"@context": "https://schema.org", **AGENTE_LD, "image": DOM + "/img/chat.jpg",
               "description": "Plataforma inmobiliaria que conecta cada edificio por WhatsApp: arriendo, venta y administración de inmuebles con Agentes PETRA.",
               "address": {"@type": "PostalAddress", "addressLocality": "Bogotá", "addressCountry": "CO"},
               "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": n}} for n in ("Arriendo de inmuebles", "Venta de inmuebles", "Administración de inmuebles")]}
-    head = "\n".join([meta_head(titulo, desc, "/", S["og_imagen_defecto"]), ga_head(), jsonld(web_ld), jsonld(agente),
-                      "<style>" + CSS_LANDING + "</style>"])
-    doc = reemplazar(doc, "HEAD", head)
 
-    ops = {"venta": "Venta", "arriendo": "Arriendo"}
     tipos = sorted({(i["tipo"], i["tipo_txt"]) for _, i in todos_inm})
     cdes = sorted({(c["ciudad_slug"], c["ciudad"]) for c in conjuntos})
-    sel = lambda nombre, etq, opciones: (f'<label>{etq}<select name="{nombre}"><option value="">Todos</option>'
-                                         + "".join(f'<option value="{v}">{e(t)}</option>' for v, t in opciones) + "</select></label>")
-    bloque = f"""<section id="buscar" class="buscar" aria-labelledby="buscar-t">
-<div class="wrap">
-<h1 id="buscar-t">Apartamentos y casas en venta y arriendo, <span class="g">edificio por edificio.</span></h1>
-<p class="lead">Inventario real de los conjuntos conectados a PETRA en {e(ciudades_txt)}. Busca, mira la ficha y escríbenos por WhatsApp.</p>
+    opts = lambda xs: "".join(f'<option value="{v}">{e(t)}</option>' for v, t in xs)
+    con_coord = [c for c in conjuntos if c.get("lat") and c.get("lng")]
+
+    # --- panel de conjuntos (selector) y mapa
+    btn_conj = "".join(
+        f'<li><button type="button" class="cj" data-conj="{c["slug"]}" aria-pressed="false">'
+        f'<span class="cj-ico">{icono("casa" if c.get("tipo_conjunto") == "casas" else "edificio")}</span>'
+        f'<span><b>{e(c["corto"])}</b><small>{e(", ".join(x for x in [c.get("barrio"), c["ciudad"]] if x))}</small></span>'
+        f'<em>{len(c["inmuebles"]) or "—"}</em></button></li>' for c in sorted(conjuntos, key=lambda c: -len(c["inmuebles"])))
+    puntos = [{"slug": c["slug"], "n": c["corto"], "lat": c["lat"], "lng": c["lng"], "k": len(c["inmuebles"]), "u": c["url"]} for c in con_coord]
+    mapa = (f'<div id="mapa" class="mapa-home" role="region" aria-label="Mapa de conjuntos conectados" data-puntos="{e(json.dumps(puntos, ensure_ascii=False))}"></div>'
+            if con_coord else "")
+
+    # --- demo del chat con datos reales del conjunto con más inventario
+    cd = max(conjuntos, key=lambda c: len(c["inmuebles"]))
+    a, v = conteo_ops(cd)
+    op_demo = "arriendo" if a else "venta"
+    chat = [
+        ("yo", f"Hola, escaneé el QR de {cd['corto']} 👋"),
+        ("petra", f"¡Hola! En {cd['corto']} tenemos {len(cd['inmuebles'])} inmuebles publicados: {a} en arriendo y {v} en venta. ¿Qué buscas?"),
+        ("yo", f"Busco en {op_demo}"),
+        ("petra", "Te envío las opciones con fotos y código 👇 ¿Quieres agendar una visita?"),
+        ("yo", "Sí, el sábado en la mañana"),
+        ("petra", "¡Listo! ✅ Una Agente PETRA del conjunto te recibe y te muestra el inmueble."),
+    ]
+    burbujas = "".join(f'<li class="msg {q}">{e(t)}</li>' for q, t in chat)
+
+    filtros_ed = ('<button type="button" data-f="ciudad" data-v="" aria-pressed="true">Todos ({})</button>'.format(n_conj)
+                  + "".join(f'<button type="button" data-f="ciudad" data-v="{s}" aria-pressed="false">{e(n)} ({sum(1 for c in conjuntos if c["ciudad_slug"] == s)})</button>' for s, n in cdes))
+    tipos_ed = sorted({c["tipo_plural"] for c in conjuntos})
+    filtros_tipo = "".join(f'<button type="button" data-f="tipo" data-v="{slug(t)}" aria-pressed="false">{e(t)}</button>' for t in tipos_ed)
+
+    paso = lambda n, ic, t, d: f'<li class="paso"><span class="num">{n}</span>{icono(ic, "grande")}<h3>{t}</h3><p>{d}</p></li>'
+    beneficio = lambda ic, t, d: f'<li>{icono(ic)}<span><b>{t}</b>{d}</span></li>'
+
+    main = f"""<main>
+<section id="buscar" class="hh" aria-labelledby="h1">
+<div class="wrap hh-grid">
+<div class="hh-busca">
+<p class="eyebrow">{icono('pin')} {e(ciudades_txt)}</p>
+<h1 id="h1">Apartamentos y casas en arriendo y venta <span>por zona o conjunto.</span></h1>
+<p class="hh-lead">Explora la oferta real y verificada de cada edificio conectado a PETRA y escríbenos por WhatsApp.</p>
 <form class="filtros" role="search" onsubmit="return false">
-<label class="q">Conjunto, barrio o ciudad<input name="q" type="search" placeholder="Ej.: Torres de Sevilla II, Suba, Tintal" autocomplete="off"></label>
-{sel('op', 'Operación', ops.items())}{sel('tipo', 'Tipo', tipos)}{sel('ciudad', 'Ciudad', cdes)}
-<label>Habitaciones<select name="hab"><option value="">Todas</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option></select></label>
+<label class="q"><span class="sr">Buscar</span>{icono('lupa')}<input name="q" type="search" placeholder="Busca zona, barrio, conjunto o código" autocomplete="off"></label>
+<div class="seg" role="group" aria-label="Operación"><button type="button" data-op="" aria-pressed="true">Todos</button><button type="button" data-op="arriendo" aria-pressed="false">{icono('casa')}Arriendo</button><button type="button" data-op="venta" aria-pressed="false">{icono('llave')}Venta</button></div>
+<div class="sels">
+<label>Tipo de inmueble<select name="tipo"><option value="">Todos</option>{opts(tipos)}</select></label>
+<label>Habitaciones<select name="hab"><option value="">Cualquiera</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option></select></label>
+<label>Ciudad<select name="ciudad"><option value="">Todas</option>{opts(cdes)}</select></label>
+</div>
+<a class="btn nar ancho" href="#resultados">{icono('lupa')}Ver inmuebles</a>
 </form>
-<p class="conteo" aria-live="polite"></p>
-<div class="resultados">{''.join(tarjeta_inm(c, i, True) for c, i in todos_inm)}</div>
-<p class="vermas" hidden><button type="button" class="btn">Ver todos los inmuebles</button></p>
-<p class="sin" hidden>No encontramos inmuebles con esos filtros. {boton_wa("Hola, vi {origen} y estoy buscando un inmueble. ¿Me ayudas?", 'Contáctanos', '', '', '', 'btn wa')}</p>
-<h2 class="sub" id="edificios">Edificios conectados</h2>
-<div class="edificios">{''.join(tarjeta_conj(c) for c in conjuntos)}</div>
-<p class="mas"><a href="/conjuntos/">Ver todos los edificios</a>{''.join(f' · <a href="/ciudades/{s}/">{e(n)}</a>' for s, n in cdes)}{''.join(f' · <a href="/barrios/{s}/">{e(cs[0]["barrio"])}</a>' for s, cs in barrios.items())}</p>
+<ul class="hh-cifras"><li><b>{n_conj}</b> conjuntos conectados</li><li><b>{n_inm}</b> inmuebles publicados hoy</li></ul>
+</div>
+<div class="hh-panel hh-conj">
+{mapa}
+<h2 class="hh-t">{icono('edificio')} Conjuntos conectados</h2>
+<p class="hh-sub">Toca un conjunto para ver su inventario.</p>
+<ul class="cjs">{btn_conj}</ul>
+</div>
+<div class="hh-panel hh-zona" id="resultados">
+<h2 class="hh-t">Inmuebles en la zona</h2>
+<p class="conteo" aria-live="polite">{n_inm} inmuebles en {n_conj} conjuntos</p>
+<div class="zona">{''.join(tarjeta_inm(c, i, True) for c, i in todos_inm)}</div>
+<p class="vermas" hidden><button type="button" class="btn borde ancho">Ver todos los inmuebles {icono('flecha')}</button></p>
+<p class="sin" hidden>No encontramos inmuebles con esos filtros. {boton_wa("Hola, vi {origen} y estoy buscando un inmueble. ¿Me ayudas?", 'Cuéntanos qué buscas', '', '', '')}</p>
+</div>
+</div>
+<div class="wrap"><ul class="franja">
+{beneficio('qr', 'Conéctate por edificio', 'Escanea el QR del conjunto y ve toda su oferta por WhatsApp.')}
+{beneficio('calendario', 'Agenda tu visita', 'En el chat, fácil y rápido.')}
+{beneficio('personas', 'Te acompaña una Agente PETRA', 'Mamás del conjunto o cerca que te muestran el inmueble.')}
+{beneficio('casa', 'También para propietarios', 'Arrienda, vende o administra tu inmueble con PETRA.')}
+</ul></div>
+</section>
+
+<section id="edificios" class="osc" aria-labelledby="ed-t">
+<div class="wrap ed-grid">
+<div class="ed-intro">
+{icono('edificio', 'grande menta')}
+<h2 id="ed-t">Edificios conectados <span>con PETRA</span></h2>
+<p>Conjuntos con oferta real y verificada. Explora por ciudad o tipo de inmueble.</p>
+<a class="btn menta" href="#buscar">{icono('pin')}Buscar en los conjuntos</a>
+<p class="mas"><a href="/conjuntos/">Ver todos los edificios</a>{''.join(f' · <a href="/ciudades/{s}/">{e(n)}</a>' for s, n in cdes)}</p>
+</div>
+<div>
+<div class="ed-filtros" role="group" aria-label="Filtrar edificios">{filtros_ed}<span class="sep"></span>{filtros_tipo}</div>
+<div class="ed-lista">{''.join(tarjeta_conj(c) for c in conjuntos)}</div>
+</div>
 </div>
 </section>
-<script>
-(function(){{
-var f=document.querySelector('.filtros'),cards=[].slice.call(document.querySelectorAll('.resultados .card')),out=document.querySelector('.conteo'),sin=document.querySelector('.buscar .sin');
-function n(s){{return (s||'').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim()}}
-var vm=document.querySelector('.buscar .vermas'),todo=false;
-vm.querySelector('button').addEventListener('click',function(){{todo=true;go()}});
-function go(){{var q=n(f.q.value),op=f.op.value,ti=f.tipo.value,ci=f.ciudad.value,h=+f.hab.value||0,k=0,filtro=q||op||ti||ci||h;
-cards.forEach(function(c){{var d=c.dataset,ok=(!op||d.op==op)&&(!ti||d.tipo==ti)&&(!ci||d.ciudad==ci)&&(!h||(+d.hab||0)>=h)&&(!q||q.split(' ').every(function(w){{return d.q.indexOf(w)>-1}}));if(ok)k++;c.hidden=!ok||(!filtro&&!todo&&k>6)}});
-out.textContent=k+(k==1?' inmueble':' inmuebles');sin.hidden=k>0;vm.hidden=filtro||todo||k<=6;vm.querySelector('button').textContent='Ver los '+k+' inmuebles';}}
-f.addEventListener('input',go);f.addEventListener('change',go);go();
-}})();
-</script>"""
-    doc = reemplazar(doc, "BUSCADOR", bloque)
-    doc = reemplazar(doc, "JS", JS)
-    # fotos de la landing en WebP
-    doc = re.sub(r'(<img[^>]*src=")img/([\w-]+)\.jpg"', r'\1img/\2.webp"', doc)
+
+<section id="problema" aria-labelledby="pr-t">
+<div class="wrap">
+<p class="eyebrow">El problema</p>
+<h2 id="pr-t">Buscar vivienda hoy es <span>una búsqueda del tesoro.</span></h2>
+<p class="sec-lead">La oferta de cada edificio está regada en muchos lugares, y casi nunca está actualizada.</p>
+<div class="fotos4">
+<figure><img loading="lazy" src="/img/portales.webp" alt="Mujer revisando portales inmobiliarios en un portátil" width="700" height="910"><figcaption>Portales desactualizados</figcaption></figure>
+<figure><img loading="lazy" src="/img/redes.webp" alt="Celular mostrando publicaciones en redes sociales" width="700" height="957"><figcaption>Redes y grupos dispersos</figcaption></figure>
+<figure><img loading="lazy" src="/img/barrio.webp" alt="Persona frente a un cartel de Se arrienda en una reja" width="700" height="919"><figcaption>Carteles en la calle</figcaption></figure>
+<figure><img loading="lazy" src="/img/porteria.webp" alt="Persona preguntando en la portería de un edificio" width="700" height="919"><figcaption>Preguntar en porterías</figcaption></figure>
+</div>
+<p class="solucion">{icono('chat')}<span><b>Con PETRA,</b> la oferta y la demanda se cruzan donde ya se encuentran: en el lobby. Un QR y todo el edificio en un solo chat.</span></p>
+</div>
+</section>
+
+<section id="como-funciona" class="claro" aria-labelledby="cf-t">
+<div class="wrap cf-grid">
+<div>
+<p class="eyebrow">Qué es PETRA</p>
+<h2 id="cf-t">¿Cómo funciona <span>PETRA?</span></h2>
+<p class="sec-lead">PETRA conecta la oferta de vivienda de cada conjunto residencial por WhatsApp. Sin descargar apps.</p>
+<ol class="pasos">
+{paso(1, 'qr', 'Escanea el QR de tu edificio', 'En la portería o la cartelera del conjunto.')}
+{paso(2, 'chat', 'Recibe la oferta por WhatsApp', 'Opciones reales y verificadas, con fotos y código.')}
+{paso(3, 'calendario', 'Agenda tu visita', 'Elige la fecha y la hora que mejor te convengan.')}
+{paso(4, 'personas', 'Conoce el inmueble con una Agente PETRA', 'Te acompaña de principio a fin.')}
+</ol>
+</div>
+<figure class="demo" aria-label="Ejemplo del chat de PETRA por WhatsApp">
+<div class="tel"><div class="tel-top"><img src="/favicon.png" alt="" width="28" height="28"><span><b>PETRA</b><small>en línea</small></span></div>
+<ol class="chat">{burbujas}</ol></div>
+<figcaption>Así se ve el chat (ejemplo con el inventario real de {e(cd['corto'])}).</figcaption>
+</figure>
+</div>
+</section>
+
+<section id="propietarios" aria-labelledby="pp-t">
+<div class="wrap pp-grid">
+<div class="pp-foto"><img loading="lazy" src="/img/casa.webp" alt="Casa moderna iluminada de noche" width="1300" height="875">
+<div class="pp-tx"><h2 id="pp-t">¿Tienes un inmueble <span>en el conjunto?</span></h2><p>Arriéndalo, véndelo o déjanos la administración. Conectamos tu inmueble con personas que realmente quieren vivir en tu edificio.</p></div></div>
+<div class="pp-card">
+<h3>¿Por qué con PETRA?</h3>
+<ul class="lst">
+{beneficio('objetivo', 'Más interesados reales', 'de tu mismo edificio y la zona.')}
+{beneficio('chat', 'Todo en un solo canal', 'WhatsApp. Sin apps.')}
+{beneficio('manos', 'Te acompañamos', 'de principio a fin.')}
+{beneficio('edificio', 'Conocemos el conjunto', 'y su comunidad.')}
+</ul>
+</div>
+<div class="pp-card tarifas">
+<h3>Nuestras tarifas</h3>
+<ul class="lst">
+{beneficio('llave', 'Arriendo', 'Comisión de un (1) canon.')}
+{beneficio('monedas', 'Administración', '8 % mensual.')}
+{beneficio('manos', 'Venta', '3 % del valor de venta.')}
+{beneficio('casa', 'Financiación', 'Con aliados.')}
+</ul>
+{boton_wa("Hola PETRA, quiero publicar mi inmueble", 'Publica tu inmueble por WhatsApp', clase='btn nar ancho', num=NUM_PETRA)}
+</div>
+</div>
+</section>
+
+<section id="agentes" class="claro" aria-labelledby="ag-t">
+<div class="wrap ag-grid">
+<div class="ag-foto"><img loading="lazy" src="/img/madre.webp" alt="Agente PETRA trabajando desde casa en su portátil junto a su hijo" width="859" height="1279"></div>
+<div>
+<p class="eyebrow">Trabaja con nosotros</p>
+<h2 id="ag-t">Conviértete en <span>Agente PETRA</span></h2>
+<p class="sec-lead">Genera ingresos mostrando inmuebles en tu conjunto o tu zona, con el respaldo y la capacitación de PETRA.</p>
+<ul class="lst">
+{beneficio('monedas', 'Ingresos por tus visitas', 'Ganas por los inmuebles que muestras.')}
+{beneficio('reloj', 'Horario flexible', 'Ideal para mamás.')}
+{beneficio('casa', 'Trabaja cerca de tu familia', 'En tu conjunto o tu barrio.')}
+{beneficio('birrete', 'Capacitación y acompañamiento', 'Te enseñamos paso a paso.')}
+{beneficio('corazon', 'Una red de mamás', 'como tú.')}
+</ul>
+<div class="btns">{boton_wa("Hola, soy mamá y quiero saber más sobre ser Agente PETRA", 'Quiero ser Agente PETRA', clase='btn nar', num=NUM_AGENTES)}<a class="btn" href="/capacitacion/">Ver la capacitación</a></div>
+<div class="fotos2">
+<figure><img loading="lazy" src="/img/agente_lobby.webp" alt="Agente PETRA instalando el QR en la recepción de un edificio" width="900" height="761"><figcaption>Activa edificios con el QR</figcaption></figure>
+<figure><img loading="lazy" src="/img/agente_visita.webp" alt="Agente PETRA mostrando un apartamento a una pareja" width="900" height="885"><figcaption>Muestra inmuebles y genera ingresos</figcaption></figure>
+</div>
+</div>
+</div>
+<div class="wrap"><ul class="cifras">
+<li>{icono('edificio', 'grande')}<b>{n_conj}</b><span>conjuntos conectados</span></li>
+<li>{icono('casa', 'grande')}<b>{n_inm}</b><span>inmuebles publicados hoy</span></li>
+<li>{icono('pin', 'grande')}<b>{e(ciudades_txt)}</b><span>y más ciudades en expansión</span></li>
+</ul></div>
+</section>
+
+<section id="mercado" aria-labelledby="mk-t">
+<div class="wrap">
+<h2 id="mk-t">Un gran mercado, <span>un solo canal.</span></h2>
+<ul class="mercado">
+<li><b>7,73 M</b><span>hogares arrendatarios en Colombia</span><small>DANE, ECV 2025</small></li>
+<li><b>~574.000</b><span>compraventas de vivienda al año</span><small>Camacol y Habi, estimación</small></li>
+<li><b>182.578</b><span>viviendas financiadas en 2025</span><small>DANE – FIVI</small></li>
+</ul>
+</div>
+</section>
+
+<section id="contacto" class="osc cta" aria-labelledby="ct-t">
+<div class="wrap">
+<h2 id="ct-t">Tu próximo hogar <span>está a un chat.</span></h2>
+<p>Buscar, publicar o ser Agente PETRA: todo empieza en WhatsApp.</p>
+<div class="btns">{boton_wa("Hola, vi {origen} y quiero buscar un inmueble", 'Buscar inmueble por WhatsApp')}{boton_wa("Hola PETRA, quiero publicar mi inmueble", 'Publicar mi inmueble', clase='btn menta', num=NUM_PETRA)}</div>
+</div>
+</section>
+</main>
+<style>{CSS_LANDING}</style>
+<script>{JS_LANDING}</script>
+{('<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" onload="petraMapa()"></script>') if con_coord else ''}"""
+    doc = documento("/", titulo, desc, main, [web_ld, agente], tipo_pagina="inicio",
+                    head_extra='<meta name="facebook-domain-verification" content="h9w46ps079fdd50sn5f9nvfk4jfwzq">')
     assert doc.count("<h1") == 1, "la landing debe tener un solo H1"
-    open(ruta, "w", encoding="utf-8").write(doc)
+    escribir("index.html", doc)
     PAGINAS.insert(0, ("/", titulo, desc))
 
 
 CSS_LANDING = """
-.buscar{padding:56px 0 70px;text-align:left}
-.buscar h1{font-size:clamp(2rem,5vw,3.6rem);margin:0;max-width:880px}
-.buscar .lead{margin:16px 0 0;max-width:640px}
-.filtros{margin:28px 0 8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;background:var(--card);padding:14px;border-radius:22px;box-shadow:var(--shadow)}
-.filtros label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:var(--muted)}
-.filtros .q{grid-column:1/-1}
-.filtros input,.filtros select{font:inherit;font-size:16px;color:var(--ink);padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;min-height:46px}
-.conteo{color:var(--muted);font-size:14px;margin:8px 4px}
-.resultados,.edificios{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
-.buscar .card{background:var(--card);border-radius:20px;padding:16px;box-shadow:var(--shadow)}
-.buscar .card[hidden]{display:none}
-.buscar .card h3{margin:0 0 4px;font-size:18px;line-height:1.3}
-.buscar .card h3 a{text-decoration:none}
-.buscar .card .meta{color:var(--muted);font-size:14px;margin:0 0 8px}
-.buscar .card .fila{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:15px;margin:0}
-.buscar .chips{display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:8px 0 0;list-style:none}
-.buscar .chips li{background:#EEF2FB;border-radius:999px;padding:2px 10px;font-size:13px}
-.buscar .card .btns{margin-top:12px;justify-content:flex-start;gap:8px}
-.buscar .card .btn{min-height:40px;padding:8px 14px;font-size:14px;background:var(--bg);border:1px solid var(--line)}
-.buscar .card .btn.wa{background:var(--wa);border-color:var(--wa);color:#052E16}
-.buscar .btn svg{width:18px;height:18px;fill:currentColor;stroke:none}
-.consultar{color:#B4541F}
-.buscar .sub{font-size:clamp(1.6rem,3vw,2.2rem);margin:56px 0 18px;text-align:left;max-width:none}
-.buscar .mas{margin-top:18px;font-size:15px}
-.buscar .sin .btn{margin-top:10px}
-.buscar .vermas{margin:16px 0 0}
-.buscar .vermas .btn{background:var(--card);border:1px solid var(--line);font:inherit;font-weight:700;cursor:pointer}
+.ico{width:1.2em;height:1.2em;flex:none}
+.ico.grande{width:38px;height:38px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--naranja2);margin:0 0 10px}
+h2 span,h1 span{color:var(--naranja)}
+.osc h2 span{color:var(--menta)}
+main>section{padding:72px 0}
+.sec-lead{font-size:19px;color:var(--muted);max-width:640px;margin:0 0 28px}
+.ancho{width:100%}
+/* inicio */
+.hh{background:linear-gradient(180deg,var(--bosque) 0,var(--bosque) 300px,var(--bg) 300px);padding:22px 0 40px}
+.hh-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+@media (min-width:1080px){.hh-grid{grid-template-columns:minmax(330px,1fr) minmax(300px,.9fr) minmax(340px,1.1fr);align-items:start}}
+.hh-busca{background:var(--card);border-radius:28px;padding:24px;box-shadow:var(--shadow)}
+.hh-busca .eyebrow{color:var(--naranja2)}
+.hh-busca h1{font-size:clamp(30px,4.4vw,42px);margin:0 0 12px}
+.hh-lead{color:var(--muted);margin:0 0 18px}
+.filtros{display:grid;gap:12px}
+.filtros .q{position:relative;display:block}
+.filtros .q .ico{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.filtros input,.filtros select{width:100%;font:inherit;font-size:16px;color:var(--ink);padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:#fff;min-height:50px}
+.filtros input{padding-left:46px;border-color:var(--bosque);border-radius:999px}
+.seg{display:grid;grid-template-columns:auto 1fr 1fr;background:var(--bg);border-radius:999px;padding:4px;gap:4px}
+.seg button{font:inherit;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;gap:6px;border:0;background:transparent;border-radius:999px;min-height:44px;padding:0 14px;cursor:pointer;color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--bosque);color:var(--menta)}
+.sels{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.sels label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:var(--muted)}
+.hh-cifras{display:flex;gap:10px;flex-wrap:wrap;list-style:none;padding:0;margin:16px 0 0;font-size:14px;color:var(--muted)}
+.hh-cifras li{background:var(--menta2);border-radius:999px;padding:4px 12px}
+.hh-cifras b{color:var(--bosque)}
+.hh-panel{background:var(--card);border-radius:28px;padding:20px;box-shadow:var(--shadow)}
+.hh-t{display:flex;align-items:center;gap:8px;font-size:22px;margin:0 0 4px}
+.hh-sub{color:var(--muted);font-size:14px;margin:0 0 12px}
+.mapa-home{height:320px;border-radius:18px;margin:0 0 16px;background:var(--menta2);z-index:1}
+.cjs{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.cj{width:100%;display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:12px;text-align:left;font:inherit;background:var(--bg);border:1.5px solid transparent;border-radius:16px;padding:10px 12px;cursor:pointer;color:var(--ink)}
+.cj:hover{border-color:var(--menta)}
+.cj[aria-pressed=true]{border-color:var(--bosque);background:var(--menta2)}
+.cj-ico{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--bosque);color:var(--menta)}
+.cj b{display:block;font-size:15px;line-height:1.2}
+.cj small{color:var(--muted);font-size:13px}
+.cj em{font-style:normal;font-weight:800;background:var(--naranja);color:#fff;border-radius:999px;min-width:34px;text-align:center;padding:2px 8px;font-size:14px}
+.conteo{color:var(--muted);font-size:14px;margin:0 0 12px}
+.zona{display:grid;gap:12px}
+@media (min-width:1080px){.zona{max-height:760px;overflow:auto;padding-right:4px;scrollbar-width:thin}}
+@media (min-width:640px) and (max-width:1079px){.zona{grid-template-columns:1fr 1fr}}
+.zona .card{display:grid;grid-template-columns:108px minmax(0,1fr);column-gap:14px;padding:12px;box-shadow:none;border-color:var(--line)}
+.zona .card>*{grid-column:2}
+.zona .card[hidden],.ed-lista .card[hidden]{display:none}
+.zona .card>.foto{grid-column:1;grid-row:1/span 6;margin:0;border-radius:14px;aspect-ratio:1;align-self:start}
+.zona .card .badge{top:6px;left:6px;font-size:11px;padding:2px 8px}
+.zona .card .precio{font-size:17px}
+.zona .card h3{font-size:16px}
+.zona .card .meta{font-size:13px;margin:0 0 4px}
+.zona .card .fila{font-size:14px;gap:4px 10px}
+.zona .card .chips{display:none}
+.zona .card .btns{margin:8px 0 0}
+.zona .card .btn{min-height:38px;padding:6px 12px;font-size:14px}
+.vermas{margin:12px 0 0}
+.sin .btn{margin-top:10px}
+.franja{list-style:none;margin:20px 0 0;padding:20px;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));background:var(--card);border-radius:24px;box-shadow:var(--shadow)}
+.franja li,.lst li{display:flex;gap:12px;align-items:flex-start}
+.franja .ico,.lst .ico{width:34px;height:34px;color:var(--bosque);flex:none}
+.franja b,.lst b{display:block;line-height:1.25}
+.franja span,.lst span{font-size:15px;color:var(--muted)}
+.lst b{color:var(--ink)}
+/* edificios */
+.osc{background:var(--bosque);color:#fff}
+.osc p{color:#CFE6DC}
+.ed-grid{display:grid;gap:28px}
+@media (min-width:1080px){.ed-grid{grid-template-columns:300px 1fr;align-items:start}}
+.ed-intro .ico.menta{color:var(--menta);width:54px;height:54px}
+.ed-intro h2{font-size:clamp(30px,4vw,42px);margin:10px 0}
+.ed-intro .mas a{color:var(--menta)}
+.ed-filtros{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;align-items:center}
+.ed-filtros button{font:inherit;font-size:15px;font-weight:700;min-height:42px;padding:6px 16px;border-radius:999px;border:1.5px solid rgba(255,255,255,.25);background:transparent;color:#fff;cursor:pointer}
+.ed-filtros button[aria-pressed=true]{background:var(--menta);border-color:var(--menta);color:var(--bosque)}
+.ed-filtros .sep{width:1px;height:26px;background:rgba(255,255,255,.25);margin:0 4px}
+.ed-lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}
+.ed-lista .card{color:var(--ink);border:0}
+.ed-lista .card .meta{display:flex;gap:4px;align-items:center}
+.ed-lista .card .fila{font-size:14px;color:var(--muted)}
+.ed-lista .card .tipo{background:var(--menta2);color:var(--bosque);font-weight:700;border-radius:999px;padding:2px 10px}
+.ed-lista .card .btn.wa{font-size:14px}
+/* problema */
+.fotos4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.fotos4 figure,.fotos2 figure{margin:0;background:var(--card);border-radius:22px;padding:8px;box-shadow:var(--shadow)}
+.fotos4 img{width:100%;height:240px;object-fit:cover;border-radius:16px}
+.fotos4 figcaption,.fotos2 figcaption{padding:10px 8px 4px;font-weight:700;font-size:15px}
+.solucion{display:flex;gap:14px;align-items:center;margin:28px 0 0;background:var(--bosque);color:#fff;border-radius:22px;padding:18px 22px;font-size:18px}
+.solucion .ico{width:40px;height:40px;color:var(--menta)}
+.solucion b{color:var(--menta)}
+/* cómo funciona */
+.claro{background:linear-gradient(180deg,#E9F7F0,var(--bg))}
+.cf-grid{display:grid;gap:32px}
+@media (min-width:1000px){.cf-grid{grid-template-columns:1.3fr .9fr;align-items:center}}
+.pasos{list-style:none;padding:0;margin:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+@media (min-width:1000px){.pasos{grid-template-columns:1fr 1fr}}
+.paso{background:var(--card);border-radius:22px;padding:20px;box-shadow:var(--shadow);position:relative}
+.paso .num{position:absolute;top:16px;right:16px;width:34px;height:34px;border-radius:50%;background:var(--naranja);color:#fff;font-weight:800;display:grid;place-items:center}
+.paso .ico{color:var(--bosque)}
+.paso h3{font-size:18px;margin:12px 0 4px;line-height:1.25}
+.paso p{margin:0;color:var(--muted);font-size:15px}
+.demo{margin:0;justify-self:center;width:min(360px,100%)}
+.tel{background:#E7DDD3;border:10px solid var(--bosque);border-radius:40px;overflow:hidden;box-shadow:0 30px 70px rgba(0,21,16,.25)}
+.tel-top{display:flex;align-items:center;gap:10px;background:#075E54;color:#fff;padding:12px 14px}
+.tel-top img{border-radius:50%;background:#fff}
+.tel-top small{display:block;font-size:12px;opacity:.8}
+.chat{list-style:none;margin:0;padding:14px;display:flex;flex-direction:column;gap:8px;min-height:420px}
+.msg{max-width:84%;padding:9px 12px;border-radius:14px;font-size:15px;line-height:1.4;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.msg.yo{align-self:flex-end;background:#D9FDD3;border-top-right-radius:4px}
+.msg.petra{align-self:flex-start;background:#fff;border-top-left-radius:4px}
+.anim .msg{opacity:0;transform:translateY(10px);transition:opacity .45s ease,transform .45s ease}
+.anim .msg.ver{opacity:1;transform:none}
+.demo figcaption{text-align:center;color:var(--muted);font-size:13px;margin-top:12px}
+/* propietarios */
+.pp-grid{display:grid;gap:16px}
+@media (min-width:1000px){.pp-grid{grid-template-columns:1.2fr 1fr 1fr}}
+.pp-foto{position:relative;border-radius:26px;overflow:hidden;min-height:380px;background:var(--bosque)}
+.pp-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.pp-tx{position:relative;padding:28px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.pp-tx h2{font-size:clamp(28px,3.4vw,38px)}
+.pp-tx h2 span{color:var(--menta)}
+.pp-tx p{color:#E7F3EE;margin:0}
+.pp-card{background:var(--card);border-radius:26px;padding:24px;box-shadow:var(--shadow)}
+.pp-card h3{font-size:22px;margin:0 0 16px;display:inline-block;background:var(--menta2);border-radius:999px;padding:4px 14px}
+.tarifas h3{background:var(--naranja);color:#fff}
+.lst{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:16px}
+/* agentes */
+.ag-grid{display:grid;gap:32px}
+@media (min-width:1000px){.ag-grid{grid-template-columns:.8fr 1.2fr;align-items:center}}
+.ag-foto img{border-radius:28px;width:100%;max-height:640px;object-fit:cover;box-shadow:var(--shadow)}
+.fotos2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.fotos2 img{width:100%;height:180px;object-fit:cover;border-radius:16px}
+.cifras{list-style:none;margin:40px 0 0;padding:22px;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));background:var(--bosque);color:#fff;border-radius:26px}
+.cifras li{display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:center}
+.cifras .ico{grid-row:1/span 2;color:var(--menta)}
+.cifras b{font-size:clamp(24px,3vw,34px);line-height:1.1}
+.cifras span{color:#CFE6DC;font-size:15px}
+.pin span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--bosque);color:var(--menta);font-weight:800;font-size:14px;border:3px solid var(--menta);box-shadow:0 4px 10px rgba(0,0,0,.3)}
+/* mercado y cta */
+.mercado{list-style:none;padding:0;margin:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.mercado li{background:var(--card);border-radius:22px;padding:24px;box-shadow:var(--shadow)}
+.mercado b{display:block;font-size:clamp(30px,4vw,42px);font-weight:800;color:var(--bosque);line-height:1.1}
+.mercado span{display:block;font-weight:600;margin:6px 0}
+.mercado small{color:var(--muted)}
+.cta{text-align:center}
+.cta h2{font-size:clamp(30px,4.6vw,48px)}
+.cta .btns{justify-content:center}
+@media (max-width:640px){main>section{padding:52px 0}.hh{background:linear-gradient(180deg,var(--bosque) 0,var(--bosque) 200px,var(--bg) 200px)}.hh-busca,.hh-panel{border-radius:22px;padding:18px}.fotos4 img{height:200px}}
+@media (prefers-reduced-motion:reduce){.anim .msg{opacity:1;transform:none;transition:none}}
 """
 
-
-def reemplazar(doc, marca, contenido):
-    a, b = f"<!-- PETRA:{marca}:INICIO -->", f"<!-- PETRA:{marca}:FIN -->"
-    if a not in doc:
-        sys.exit(f"Falta el marcador {a} en index.html")
-    return doc[:doc.index(a) + len(a)] + "\n" + contenido + "\n" + doc[doc.index(b):]
+JS_LANDING = """
+(function(){
+var f=document.querySelector('.filtros'),cards=[].slice.call(document.querySelectorAll('.zona .card')),out=document.querySelector('.conteo'),sin=document.querySelector('.hh-zona .sin'),vm=document.querySelector('.hh-zona .vermas'),todo=false,op='',cj='';
+var segs=[].slice.call(document.querySelectorAll('.seg button')),cjs=[].slice.call(document.querySelectorAll('.cj'));
+var nombres={};cjs.forEach(function(b){nombres[b.dataset.conj]=b.querySelector('b').textContent});
+function n(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim()}
+var movil=window.matchMedia('(max-width:1079px)');
+function go(){var q=n(f.q.value),ti=f.tipo.value,ci=f.ciudad.value,h=+f.hab.value||0,k=0,filtro=q||op||ti||ci||h||cj,conjs={};
+ cards.forEach(function(c){var d=c.dataset,ok=(!op||d.op==op)&&(!ti||d.tipo==ti)&&(!ci||d.ciudad==ci)&&(!cj||d.conj==cj)&&(!h||(+d.hab||0)>=h)&&(!q||q.split(' ').every(function(w){return d.q.indexOf(w)>-1}));if(ok){k++;conjs[d.conj]=1}c.hidden=!ok||(movil.matches&&!filtro&&!todo&&k>6)});
+ segs.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.op==op)});cjs.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.conj==cj)});
+ var nc=Object.keys(conjs).length;out.textContent=k+(k==1?' inmueble':' inmuebles')+(cj?' en '+nombres[cj]:' en '+nc+(nc==1?' conjunto':' conjuntos'));
+ sin.hidden=k>0;vm.hidden=!movil.matches||filtro||todo||k<=6;}
+segs.forEach(function(b){b.addEventListener('click',function(){op=b.dataset.op;go()})});
+cjs.forEach(function(b){b.addEventListener('click',function(){cj=cj==b.dataset.conj?'':b.dataset.conj;go();if(cj)document.getElementById('resultados').scrollIntoView({block:'start'})})});
+vm.querySelector('button').addEventListener('click',function(){todo=true;go()});
+f.addEventListener('input',go);f.addEventListener('change',go);movil.addEventListener&&movil.addEventListener('change',go);go();
+window.petraElegir=function(s){cj=s;go();document.getElementById('resultados').scrollIntoView({block:'start'})};
+// edificios
+var ef={ciudad:'',tipo:''},eb=[].slice.call(document.querySelectorAll('.ed-filtros button')),ec=[].slice.call(document.querySelectorAll('.ed-lista .card'));
+eb.forEach(function(b){b.addEventListener('click',function(){var t=b.dataset.f;ef[t]=(t=='tipo'&&ef.tipo==b.dataset.v)?'':b.dataset.v;
+ eb.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.f=='ciudad'?x.dataset.v==ef.ciudad:x.dataset.v==ef.tipo)});
+ ec.forEach(function(c){c.hidden=(ef.ciudad&&c.dataset.ciudad!=ef.ciudad)||(ef.tipo&&c.dataset.tipo!=ef.tipo)})})});
+// chat animado
+var tel=document.querySelector('.demo'),ms=[].slice.call(document.querySelectorAll('.chat .msg'));
+if(tel&&'IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){tel.classList.add('anim');
+ var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();ms.forEach(function(m,i){setTimeout(function(){m.classList.add('ver')},400+i*900)})}},{threshold:.4});io.observe(tel)}
+})();
+function petraMapa(){var el=document.getElementById('mapa');if(!el||!window.L)return;var p=JSON.parse(el.dataset.puntos);
+ var m=L.map(el,{scrollWheelZoom:false});L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; OpenStreetMap'}).addTo(m);
+ var b=[];p.forEach(function(x){var ic=L.divIcon({className:'pin',html:'<span>'+(x.k||'•')+'</span>',iconSize:[34,34]});
+  L.marker([x.lat,x.lng],{icon:ic,title:x.n}).addTo(m).bindPopup('<b>'+x.n+'</b><br>'+(x.k?x.k+' inmuebles':'Pregunta por la oferta')+'<br><a href="#resultados" onclick="petraElegir(\\''+x.slug+'\\');return false">Ver inventario</a> · <a href="'+x.u+'">Ver conjunto</a>');b.push([x.lat,x.lng])});
+ b.length>1?m.fitBounds(b,{padding:[30,30]}):m.setView(b[0],14);}
+"""
 
 
 landing()
