@@ -151,13 +151,14 @@ main.wrap{padding-bottom:48px}
 var F={"qr": "en el QR del conjunto", "tiktok": "en TikTok", "ig": "en Instagram", "fb": "en Facebook", "yt": "en YouTube", "grupo": "en un grupo de Facebook", "marketplace": "en Marketplace", "fincaraiz": "en Fincaraíz", "google": "en Google"},D="en soypetra.com";
 var f=(new URLSearchParams(location.search).get('fuente')||'').toLowerCase();
 var o=F[f]||D,N='573001215868';
-document.querySelectorAll('a[data-wa]').forEach(function(a){
+window.petraWA=function(r){(r||document).querySelectorAll('a[data-wa]').forEach(function(a){
+  if(a.dataset.listo)return;a.dataset.listo=1;
   var m=a.getAttribute('data-wa').replace('{origen}',o);
   a.href='https://wa.me/'+(a.dataset.num||N)+'?text='+encodeURIComponent(m);
   a.addEventListener('click',function(){
     gtag('event','whatsapp_click',{conjunto:a.dataset.conjunto||'',inmueble:a.dataset.inmueble||'',operacion:a.dataset.op||'',tipo_pagina:document.body.dataset.pagina||'',fuente:f||'web',transport_type:'beacon'});
   });
-});
+})};petraWA();
 document.querySelectorAll('a[href^="tel:"]').forEach(function(a){
   a.addEventListener('click',function(){gtag('event','telefono_click',{conjunto:a.dataset.conjunto||'',tipo_pagina:document.body.dataset.pagina||''});});
 });
