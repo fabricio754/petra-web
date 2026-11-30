@@ -1186,7 +1186,7 @@ main>section{padding:72px 0}
 .hh-panel{background:var(--card);border-radius:28px;padding:20px;box-shadow:var(--shadow)}
 .hh-t{display:flex;align-items:center;gap:8px;font-size:22px;margin:0 0 4px}
 .hh-sub{color:var(--muted);font-size:14px;margin:0 0 12px}
-.mapa-home{height:320px;border-radius:18px;margin:0 0 16px;background:var(--menta2);z-index:1}
+.mapa-home{height:340px;border-radius:18px;margin:0 0 16px;background:var(--menta2);z-index:1}
 .cjs{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 .cj{width:100%;display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:12px;text-align:left;font:inherit;background:var(--bg);border:1.5px solid transparent;border-radius:16px;padding:10px 12px;cursor:pointer;color:var(--ink)}
 .cj:hover{border-color:var(--menta)}
@@ -1337,7 +1337,7 @@ function petraMapa(){var el=document.getElementById('mapa');if(!el||!window.L)re
  var m=L.map(el,{scrollWheelZoom:false});L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; OpenStreetMap'}).addTo(m);
  var b=[];p.forEach(function(x){var ic=L.divIcon({className:'pin',html:'<span>'+(x.k||'•')+'</span>',iconSize:[34,34]});
   L.marker([x.lat,x.lng],{icon:ic,title:x.n}).addTo(m).bindPopup('<b>'+x.n+'</b><br>'+(x.k?x.k+' inmuebles':'Pregunta por la oferta')+'<br><a href="#resultados" onclick="petraElegir(\\''+x.slug+'\\');return false">Ver inventario</a> · <a href="'+x.u+'">Ver conjunto</a>');b.push([x.lat,x.lng])});
- b.length>1?m.fitBounds(b,{padding:[30,30]}):m.setView(b[0],14);}
+ b.length>1?m.fitBounds(b,{padding:[45,45]}):m.setView(b[0],14);}
 """
 
 
