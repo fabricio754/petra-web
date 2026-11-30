@@ -212,13 +212,20 @@ def procesar_fotos(c):
     carpeta = f"img/conjuntos/{c['slug']}"
     os.makedirs(os.path.join(RAIZ, carpeta), exist_ok=True)
     for n, foto in enumerate(c.get("fotos", []), 1):
-        try:
+        rutas = {w: f"{carpeta}/{n}-{w}.webp" for w in (600, 1200)}
+        clave = os.path.join(RAIZ, carpeta, f".{n}.origen")
+        hechas = all(os.path.exists(os.path.join(RAIZ, r)) for r in rutas.values()) and (n > 1 or os.path.exists(os.path.join(RAIZ, carpeta, "og.jpg")))
+        if hechas and os.path.exists(clave) and open(clave).read() == foto["origen"]:
+            src = None  # ya están: no se re-codifican (evita commits diarios sin cambios reales)
+        else:
+          try:
             src = descargar(foto["origen"])
-        except Exception as ex:  # sin red: se reutilizan las WebP ya generadas
+          except Exception as ex:  # sin red: se reutilizan las WebP ya generadas
             print("  no se pudo descargar", foto["origen"], ex)
             src = None
-        rutas = {w: f"{carpeta}/{n}-{w}.webp" for w in (600, 1200)}
         if src:
+            with open(clave, "w") as f:
+                f.write(foto["origen"])
             im = ImageOps.exif_transpose(Image.open(src)).convert("RGB")
             for w, rel in rutas.items():
                 copia = im.copy()
