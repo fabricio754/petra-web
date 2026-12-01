@@ -529,7 +529,7 @@ NUM_AGENTES = "573181419767"   # Quiero ser Agente PETRA
 def encabezado():
     return f"""<header class="top"><div class="wrap nav">
 <a class="brand" href="/"><img src="/img/logo.png" alt="PETRA Plataforma Inmobiliaria" width="126" height="22"><small>PLATAFORMA INMOBILIARIA</small></a>
-<nav class="links" aria-label="Principal"><a href="/#buscar" data-s="buscar">Inicio</a><a href="/inmobiliaria/" data-s="portafolio">Portafolio</a><a href="/#edificios" data-s="edificios">Edificios conectados</a><a href="/#como-funciona" data-s="como-funciona">Cómo funciona</a><a href="/#propietarios" data-s="propietarios">Propietarios</a><a href="/#agentes" data-s="agentes">Agentes PETRA</a></nav>
+<nav class="links" aria-label="Principal"><a href="/#buscar" data-s="buscar">Inicio</a><a href="/#edificios" data-s="edificios">Edificios conectados</a><a href="/#como-funciona" data-s="como-funciona">Cómo funciona</a><a href="/#propietarios" data-s="propietarios">Propietarios</a><a href="/#agentes" data-s="agentes">Agentes PETRA</a></nav>
 {boton_wa("Hola, vi PETRA {origen}. Quiero información.", "Contáctanos por WhatsApp", clase="btn wa-top")}
 </div></header>"""
 
@@ -1048,6 +1048,17 @@ def landing():
     else:
         tarjeta_testimonio = (f'<a class="k-cap" href="/capacitacion/"><img src="/img/agente_lobby.webp" alt="Agente PETRA instalando el QR en la recepción de un edificio" loading="lazy" width="900" height="761">'
                               f'<span><b>Capacitación paso a paso</b>Mira cómo trabaja una Agente PETRA {icono("flecha")}</span></a>')
+    def fila_ed(c):
+        k = len(c["inmuebles"]); a, v = conteo_ops(c)
+        f = (c.get("fotos_ok") or [None])[0]
+        foto = f'<img src="{f["src_s"]}" alt="" loading="lazy" width="300" height="300">' if f else icono("casa" if c.get("tipo_conjunto") == "casas" else "edificio")
+        lugar = ", ".join(x for x in [c.get("barrio"), c["ciudad"]] if x)
+        det = " | ".join(x for x in [f"{a} Arriendo" if a else "", f"{v} Venta" if v else ""] if x)
+        return (f'<article class="ed3" data-conj="{c["slug"]}" data-k="{k}" data-nom="{e(slug(" ".join([c["nombre"], c.get("barrio") or "", c.get("localidad") or "", c["ciudad"], c.get("direccion") or ""])).replace("-", " "))}">'
+                f'<a class="mi-f" href="{c["url"]}" tabindex="-1" aria-hidden="true">{foto}</a><div class="mi-b">'
+                f'<h3><a href="{c["url"]}">{e(c["nombre"])}</a></h3><p class="ed3-l">{icono("pin")}{e(lugar)}</p>'
+                f'<p class="ed3-n">{icono("casa")}<b>{(str(k) + " inmueble" + ("s" if k != 1 else "")) if k else "Pregunta por la oferta"}</b>{("<small>" + det + "</small>") if det else ""}</p>'
+                f'{boton_wa("Hola, vi " + c["corto"] + " {origen}. ¿Me envías el portafolio disponible?", "Ver portafolio por WhatsApp", c["nombre"], "", "")}</div></article>')
     plural = {v[0]: v[1] for v in TIPOS.values()}
     tel_filas = [("edificio", f"{plural.get(t_top[0], t_top[0])} ({t_top[1]})"), ("casa", f"Arriendos ({a_cd})"), ("llave", f"Ventas ({v_cd})")]
     tel_html = "".join(f'<li>{icono(ic)}<span>{e(t)}</span>{icono("derecha")}</li>' for ic, t in tel_filas)
@@ -1126,9 +1137,10 @@ def landing():
 {mapa}
 </div>
 <div class="hh-der" id="resultados">
-<h2>Inmuebles en la zona</h2>
-<p class="zc" id="zc" aria-live="polite">{n_inm} inmuebles en {n_conj} conjuntos</p>
-<div class="mis">{''.join(tarjeta_mini(c, i) for c, i in todos_inm)}
+<h2>Edificios de la zona</h2>
+<p class="zc" id="zc" aria-live="polite">{n_conj} edificios · {n_inm} inmuebles</p>
+<div class="mis"><div class="eds">{''.join(fila_ed(c) for c in sorted(conjuntos, key=lambda c: -len(c["inmuebles"])))}</div>
+<div class="inm-ocultos" hidden>{''.join(tarjeta_mini(c, i) for c, i in todos_inm)}</div>
 <p class="sin" hidden>No encontramos inmuebles con esos filtros. {boton_wa("Hola, vi {origen} y estoy buscando un inmueble. ¿Me ayudas?", 'Cuéntanos qué buscas', '', '', '')}</p></div>
 <a class="btn ver2" href="/inmobiliaria/" id="ver-todos"><span>Ver los {n_inm} inmuebles</span>{icono('flecha')}</a>
 </div>
@@ -1336,7 +1348,20 @@ main>section{padding:72px 0}
 .mis{flex:1 1 auto;min-height:0;overflow:auto;scrollbar-width:thin;padding-right:4px}
 @media (max-width:1079px){.mis{max-height:560px}}
 .mi{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
-.mi[hidden]{display:none}
+.mi[hidden],.ed3[hidden]{display:none}
+.ed3{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.ed3 .mi-f{height:112px;background:linear-gradient(135deg,var(--bosque2),#14523F)}
+.ed3 .mi-f .ico{color:var(--menta);opacity:.6}
+.ed3 .mi-b{padding-right:0}
+.ed3 h3{font-size:16px;margin:0 0 2px;line-height:1.2}
+.ed3 h3 a{text-decoration:none}
+.ed3-l{display:flex;align-items:center;gap:4px;margin:0 0 4px;font-size:13px;color:var(--muted)}
+.ed3-l .ico{width:14px;height:14px;color:#0F5C45}
+.ed3-n{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin:0 0 8px;font-size:13px}
+.ed3-n .ico{width:16px;height:16px;color:#0F5C45}
+.ed3-n small{width:100%;padding-left:21px;color:var(--muted);font-size:12.5px}
+.ed3 .btn.wa{min-height:32px;font-size:12px;padding:4px 10px;border-radius:10px;background:#DDF9EE;border-color:#DDF9EE;color:#0F5C45;white-space:nowrap;gap:5px}
+.ed3 .btn.wa svg{width:16px;height:16px;fill:#1E8F5F}
 .mi-f{border-radius:12px;overflow:hidden;height:112px;background:linear-gradient(135deg,var(--menta2),#BFF5DF);display:grid;place-items:center}
 .mi-f img{width:100%;height:100%;object-fit:cover}
 .mi-f .ico{width:40px;height:40px;color:var(--bosque);opacity:.4}
@@ -1614,7 +1639,7 @@ main>section#edificios{padding-top:14px}
 
 JS_LANDING = """
 (function(){
-var f=document.querySelector('.filtros'),mis=[].slice.call(document.querySelectorAll('.mi')),zc=document.getElementById('zc'),sin=document.querySelector('.mis .sin'),ver=document.getElementById('ver-todos'),op='',mp=document.getElementById('mapa'),cj='';
+var eds=[].slice.call(document.querySelectorAll('.ed3')),f=document.querySelector('.filtros'),mis=[].slice.call(document.querySelectorAll('.mi')),zc=document.getElementById('zc'),sin=document.querySelector('.mis .sin'),ver=document.getElementById('ver-todos'),op='',mp=document.getElementById('mapa'),cj='';
 var segs=[].slice.call(document.querySelectorAll('.seg2 button')),N={};if(mp)JSON.parse(mp.dataset.puntos).forEach(function(x){N[x.slug]=x.n});
 function n(s){return (s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,' ').trim()}
 function go(){var q=n(f.q.value),ti=f.tipo.value,h=+f.hab.value||0,k=0,activo=!!(q||op||ti||h),cm={},conjs={};
@@ -1622,7 +1647,10 @@ function go(){var q=n(f.q.value),ti=f.tipo.value,h=+f.hab.value||0,k=0,activo=!!
  window.petraEstado={cm:cm,q:q,ci:'',activo:activo,cj:cj};window.petraPintar&&petraPintar();
  segs.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.op==op)});
  var nc=Object.keys(conjs).length;zc.textContent=k+(k==1?' inmueble':' inmuebles')+' en '+(cj?N[cj]:nc+(nc==1?' conjunto':' conjuntos'));
- sin.hidden=k>0;ver.hidden=!k;ver.querySelector('span').textContent=k==1?'Ver el inmueble':'Ver los '+k+' inmuebles';}
+ var ne=0;eds.forEach(function(r){var d=r.dataset,kk=activo?(cm[d.conj]||0):+d.k,nom=q&&q.split(' ').every(function(w){return d.nom.indexOf(w)>-1}),v=(!cj||d.conj==cj)&&(!activo||kk>0||nom);r.hidden=!v;if(v)ne++;
+  r.querySelector('.ed3-n b').textContent=kk?kk+(kk==1?' inmueble':' inmuebles'):'Pregunta por la oferta'});
+ zc.textContent=ne+(ne==1?' edificio':' edificios')+' · '+k+(k==1?' inmueble':' inmuebles');
+ sin.hidden=ne>0;ver.hidden=!k;ver.querySelector('span').textContent=k==1?'Ver el inmueble':'Ver los '+k+' inmuebles';}
 segs.forEach(function(b){b.addEventListener('click',function(){op=op==b.dataset.op?'':b.dataset.op;go()})});
 f.addEventListener('submit',function(ev){ev.preventDefault();cj='';go();window.petraEncuadrar&&petraEncuadrar();if(window.innerWidth<1080){var w=document.querySelector('.mapa-wrap');w&&w.scrollIntoView({behavior:'smooth',block:'start'})}});
 f.addEventListener('input',function(){cj='';go()});f.addEventListener('change',function(){cj='';go()});
