@@ -671,7 +671,7 @@ def tarjeta_mini(c, i):
     if i.get("m2"):
         det.append(f"<span>{icono('area')}{i['m2']} m²</span>")
     q = e(slug(" ".join([c["nombre"], c.get("barrio") or "", c.get("localidad") or "", c["ciudad"], c.get("direccion") or "", i["tipo_txt"], i["operacion"], i["codigo"]])).replace("-", " "))
-    return (f'<article class="mi" data-op="{i["operacion"]}" data-tipo="{i["tipo"]}" data-conj="{c["slug"]}" data-hab="{i.get("habitaciones") or ""}" data-q="{q}">'
+    return (f'<article class="mi" data-zona="{c.get("barrio_slug") or c["ciudad_slug"]}" data-op="{i["operacion"]}" data-tipo="{i["tipo"]}" data-conj="{c["slug"]}" data-hab="{i.get("habitaciones") or ""}" data-q="{q}">'
             f'<a class="mi-f" href="{i["url"]}" tabindex="-1" aria-hidden="true">{foto}</a>'
             f'<div class="mi-b"><span class="badge {i["operacion"]}">{e(cap(i["operacion"]))}</span>'
             f'<button type="button" class="fav" data-cod="{e(i["codigo"])}" aria-pressed="false" aria-label="Guardar {e(i["codigo"])} en favoritos">{icono("corazon")}</button>'
@@ -1029,7 +1029,7 @@ def landing():
         f'<em>{len(c["inmuebles"]) or "—"}</em></button></li>' for c in sorted(conjuntos, key=lambda c: -len(c["inmuebles"])))
     ciudad_top = max(cdes, key=lambda x: sum(1 for c in con_coord if c["ciudad_slug"] == x[0]))[0] if con_coord else ""
     puntos = [{"slug": c["slug"], "n": c["corto"], "nm": c["nombre"], "lat": c["lat"], "lng": c["lng"], "k": len(c["inmuebles"]), "u": c["url"],
-               "b": ", ".join(x for x in [c.get("barrio"), c["ciudad"]] if x), "c": c["ciudad_slug"], "z": c.get("barrio") or c["corto"],
+               "b": ", ".join(x for x in [c.get("barrio"), c["ciudad"]] if x), "c": c["ciudad_slug"], "z": c.get("barrio") or c["corto"], "zs": c.get("barrio_slug") or c["ciudad_slug"],
                "f": (c.get("fotos_ok") or [{}])[0].get("src_s", ""), "w": msg_conj(c)} for c in con_coord]
     sel_def = max(con_coord, key=lambda c: len(c["inmuebles"]))["slug"] if con_coord else ""
     mapa = (f'<div id="mapa" class="mapa-home" role="region" aria-label="Mapa de conjuntos conectados" data-inicio="{ciudad_top}" data-sel="{sel_def}" '
@@ -1156,11 +1156,13 @@ def landing():
 {mapa}
 </div>
 <div class="hh-der" id="resultados">
-<h2>Edificios de la zona</h2>
+<button type="button" class="volver" id="volver" hidden>{icono('flecha')}Volver a edificios</button>
+<h2 id="der-t">Edificios de la zona</h2>
 <p class="zc" id="zc" aria-live="polite">{n_conj} edificios · {n_inm} inmuebles</p>
 <div class="mis"><div class="eds">{''.join(fila_ed(c) for c in sorted(conjuntos, key=lambda c: -len(c["inmuebles"])))}</div>
-<div class="inm-ocultos" hidden>{''.join(tarjeta_mini(c, i) for c, i in todos_inm)}</div>
-<p class="sin" hidden>No encontramos inmuebles con esos filtros. {boton_wa("Hola, vi {origen} y estoy buscando un inmueble. ¿Me ayudas?", 'Cuéntanos qué buscas', '', '', '')}</p></div>
+<div class="inm-ocultos" id="invz" hidden>{''.join(tarjeta_mini(c, i) for c, i in todos_inm)}</div>
+<p class="sin" hidden>No encontramos inmuebles con esos filtros. {boton_wa("Hola, vi {origen} y estoy buscando un inmueble. ¿Me ayudas?", 'Cuéntanos qué buscas', '', '', '')}</p>
+<p class="sin-z" hidden>Aún no hay inmuebles publicados en esta zona. Escríbenos y te avisamos apenas haya uno. <a class="btn wa" id="wa-z" target="_blank" rel="noopener" data-wa="Hola, vi {{origen}} la zona. ¿Qué tienen disponible?" data-conjunto="" data-inmueble="" data-op="" href="#">{WA_SVG}Preguntar por WhatsApp</a></p></div>
 <a class="btn ver2" href="/inmobiliaria/" id="ver-todos"><span>Ver los {n_inm} inmuebles</span>{icono('flecha')}</a>
 </div>
 </div>
@@ -1384,6 +1386,11 @@ main>section{padding:72px 0}
 @media (max-width:1079px){.mis{max-height:560px}}
 .mi{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
 .mi[hidden],.ed3[hidden]{display:none}
+.volver{font:inherit;font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:6px;border:0;background:none;color:#0F5C45;cursor:pointer;padding:0;margin:0 0 6px}
+.volver .ico{width:16px;height:16px;transform:rotate(180deg)}
+.volver[hidden],.sin-z[hidden],#invz[hidden],.eds[hidden]{display:none}
+.sin-z{font-size:15px;line-height:1.4}
+.sin-z .btn{margin-top:10px}
 .ed3{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
 .ed3 .mi-f{height:112px;background:linear-gradient(135deg,var(--bosque2),#14523F)}
 .ed3 .mi-f .ico{color:var(--menta);opacity:.6}
@@ -1734,21 +1741,27 @@ JS_LANDING = """
 var eds=[].slice.call(document.querySelectorAll('.ed3')),f=document.querySelector('.filtros'),mis=[].slice.call(document.querySelectorAll('.mi')),zc=document.getElementById('zc'),sin=document.querySelector('.mis .sin'),ver=document.getElementById('ver-todos'),op='',mp=document.getElementById('mapa'),cj='';
 var segs=[].slice.call(document.querySelectorAll('.seg2 button')),N={};if(mp)JSON.parse(mp.dataset.puntos).forEach(function(x){N[x.slug]=x.n});
 function n(s){return (s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,' ').trim()}
-function go(){var q=n(f.q.value),ti=f.tipo.value,h=+f.hab.value||0,k=0,activo=!!(q||op||ti||h),cm={},conjs={};
- mis.forEach(function(c){var d=c.dataset,base=(!op||d.op==op)&&(!ti||d.tipo==ti)&&(!h||(+d.hab||0)>=h)&&(!q||q.split(' ').every(function(w){return d.q.indexOf(w)>-1}));if(base)cm[d.conj]=(cm[d.conj]||0)+1;var ok=base&&(!cj||d.conj==cj);if(ok){k++;conjs[d.conj]=1}c.hidden=!ok});
+var zsel='',zname='',invz=document.getElementById('invz'),edsw=document.querySelector('.eds'),dt=document.getElementById('der-t'),vb=document.getElementById('volver'),sinz=document.querySelector('.sin-z');
+function go(){var q=n(f.q.value),ti=f.tipo.value,h=+f.hab.value||0,k=0,activo=!!(q||op||ti||h),cm={},conjs={},kz=0;
+ mis.forEach(function(c){var d=c.dataset,base=(!op||d.op==op)&&(!ti||d.tipo==ti)&&(!h||(+d.hab||0)>=h)&&(!q||q.split(' ').every(function(w){return d.q.indexOf(w)>-1}));if(base)cm[d.conj]=(cm[d.conj]||0)+1;var ok=base&&(!cj||d.conj==cj);if(ok){k++;conjs[d.conj]=1}var okz=base&&d.zona==zsel;if(okz)kz++;c.hidden=!okz});
  window.petraEstado={cm:cm,q:q,ci:'',activo:activo,cj:cj};window.petraPintar&&petraPintar();
  segs.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.op==op)});
  var nc=Object.keys(conjs).length;zc.textContent=k+(k==1?' inmueble':' inmuebles')+' en '+(cj?N[cj]:nc+(nc==1?' conjunto':' conjuntos'));
  var ne=0;eds.forEach(function(r){var d=r.dataset,kk=activo?(cm[d.conj]||0):+d.k,nom=q&&q.split(' ').every(function(w){return d.nom.indexOf(w)>-1}),v=(!cj||d.conj==cj)&&(!activo||kk>0||nom);r.hidden=!v;if(v)ne++;
   r.querySelector('.ed3-n b').textContent=kk?kk+(kk==1?' inmueble':' inmuebles'):'Pregunta por la oferta'});
  zc.textContent=ne+(ne==1?' edificio':' edificios')+' · '+k+(k==1?' inmueble':' inmuebles');
- sin.hidden=ne>0;ver.hidden=!k;ver.querySelector('span').textContent=k==1?'Ver el inmueble':'Ver los '+k+' inmuebles';}
+ sin.hidden=ne>0;ver.hidden=!k;ver.querySelector('span').textContent=k==1?'Ver el inmueble':'Ver los '+k+' inmuebles';
+ var inv=!!zsel;invz.hidden=!inv;edsw.hidden=inv;vb.hidden=!inv;sinz.hidden=!inv||kz>0;
+ if(inv){dt.textContent='Inventario en '+zname;zc.textContent=kz+(kz==1?' inmueble disponible':' inmuebles disponibles');sin.hidden=true;ver.hidden=true}else dt.textContent='Edificios de la zona';}
+window.petraInventario=function(zs,zn,sl){zsel=zs;zname=zn;cj=sl||'';var w=document.getElementById('wa-z');w.setAttribute('data-wa','Hola, vi {origen} la zona '+zn+'. ¿Qué tienen disponible?');w.removeAttribute('data-listo');window.petraWA&&petraWA(sinz);go();document.querySelector('.mis').scrollTop=0;
+ if(window.innerWidth<1080)document.getElementById('resultados').scrollIntoView({behavior:'smooth',block:'start'})};
+vb.addEventListener('click',function(){zsel='';go()});
 segs.forEach(function(b){b.addEventListener('click',function(){op=op==b.dataset.op?'':b.dataset.op;go()})});
 f.addEventListener('submit',function(ev){ev.preventDefault();cj='';go();window.petraEncuadrar&&petraEncuadrar();if(window.innerWidth<1080){var w=document.querySelector('.mapa-wrap');w&&w.scrollIntoView({behavior:'smooth',block:'start'})}});
 f.addEventListener('input',function(){cj='';go()});f.addEventListener('change',function(){cj='';go()});
 document.getElementById('mi-ubicacion').addEventListener('click',function(){var b=this;if(!navigator.geolocation){b.querySelector('span').textContent='Tu navegador no permite ubicarte';return}
  navigator.geolocation.getCurrentPosition(function(p){window.petraYo&&petraYo(p.coords.latitude,p.coords.longitude)},function(){b.querySelector('span').textContent='No pudimos ubicarte'})});
-window.petraElegir=function(s){cj=s;go();window.petraVisto&&petraVisto(s);pintarRec();if(window.innerWidth<1080)document.getElementById('resultados').scrollIntoView({behavior:'smooth',block:'start'})};
+window.petraElegir=function(s){cj=s;zsel='';go();window.petraVisto&&petraVisto(s);pintarRec();if(window.innerWidth<1080)document.getElementById('resultados').scrollIntoView({behavior:'smooth',block:'start'})};
 go();
 ver.addEventListener('click',function(){var q=[];if(cj)q.push('conjunto='+cj);if(op)q.push('op='+op);ver.href='/inmobiliaria/'+(q.length?'?'+q.join('&'):'')});
 // búsquedas recientes
@@ -1797,7 +1810,8 @@ function petraMapa(){var el=document.getElementById('mapa');if(!el||!window.L)re
  document.querySelectorAll('.capas2 button').forEach(function(b){b.addEventListener('click',function(){var s=b.dataset.capa=='sat';petraM.removeLayer(s?calles:sat);(s?sat:calles).addTo(petraM);
   document.querySelectorAll('.capas2 button').forEach(function(x){x.setAttribute('aria-pressed',x===b)})})});
  petraP.forEach(function(x){var m=L.marker([x.lat,x.lng],{icon:petraIcono(x,x.k),title:x.n,riseOnHover:true}).addTo(petraM);m.bindPopup(petraPop(x,x.k),{className:'pop',maxWidth:306,minWidth:306,autoPanPadding:[30,30]});m.on('click',function(){window.petraElegir&&petraElegir(x.slug)});petraMk[x.slug]=m});
- petraM.on('popupopen',function(e){var r=e.popup.getElement();window.petraWA&&petraWA(r);var v=r.querySelector('.ver');v&&v.addEventListener('click',function(){petraElegir(v.dataset.s);document.getElementById('resultados').scrollIntoView({behavior:'smooth',block:'nearest'})})});
+ el.addEventListener('click',function(ev){var v=ev.target.closest&&ev.target.closest('.ver');if(!v)return;var x=petraP.filter(function(p){return p.slug==v.dataset.s})[0];petraInventario(x.zs,x.z,x.slug);petraM.closePopup()});
+ petraM.on('popupopen',function(e){window.petraWA&&petraWA(e.popup.getElement())});
  var ini=petraP.filter(function(x){return x.c==el.dataset.inicio}),b=(ini.length?ini:petraP).map(function(x){return[x.lat,x.lng]});
  b.length>1?petraM.fitBounds(b,{padding:[90,90]}):petraM.setView(b[0],14);petraPintar();}
 """
