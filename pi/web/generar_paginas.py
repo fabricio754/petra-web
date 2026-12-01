@@ -1190,10 +1190,10 @@ def landing():
 
 <section id="propietarios" class="k-sec" aria-labelledby="pp-t">
 <div class="wrap"><div class="k-pp">
-<div class="k-pp-i">
-<img src="/img/casa.webp" alt="Casa moderna iluminada de noche" loading="lazy" width="1300" height="875">
+<div class="k-pp-i pp3">
+<img src="/img/propietarios_pareja.webp" alt="Pareja de propietarios sonriendo con las llaves de su inmueble" loading="lazy" width="320" height="440">
 <div class="k-pp-tx">
-<h2 id="pp-t">¿Tienes un inmueble en el <span>conjunto</span>?</h2>
+<h2 id="pp-t">¿Tienes un inmueble en el <span>conjunto</span>?<i class="rayos" aria-hidden="true"></i></h2>
 <p>Arriéndalo, véndelo o déjanos la administración con PETRA. Conectamos tu inmueble con personas que realmente quieren vivir en tu edificio.</p>
 <i class="rayita"></i>
 </div>
@@ -1214,7 +1214,7 @@ def landing():
 <li><span class="ic">{icono('monedas')}</span><span><b>Administración</b>8 % mensual.</span></li>
 <li><span class="ic">{icono('manos')}</span><span><b>Venta</b>3 % del valor de venta.</span></li>
 </ul>
-<div class="k-fin"><span class="fi">{icono('tarjeta')}<span><b>Financiación</b>Con aliados.</span></span>{boton_wa("Hola PETRA, quiero publicar mi inmueble", "Publica tu inmueble por WhatsApp", clase="btn nar", num=NUM_PETRA)}</div>
+<div class="k-fin"><span class="fi">{icono('tarjeta')}<span><b>Financiación</b>Con aliados.</span></span><a class="btn nar" href="{wa_href("Hola PETRA, quiero publicar mi inmueble", NUM_PETRA)}" target="_blank" rel="noopener" data-wa="Hola PETRA, quiero publicar mi inmueble" data-conjunto="" data-inmueble="" data-op="" data-num="{NUM_PETRA}">{WA_SVG}<span>Publica tu inmueble por WhatsApp</span>{icono('flecha')}</a></div>
 </div>
 </div></div>
 </section>
@@ -1498,6 +1498,17 @@ main>section#edificios{padding-top:14px}
 .ed2-strip li{font-size:clamp(17px,1.5vw,24px)}
 .ed2-strip .ico{width:56px;height:56px}
 .ed2-p{margin-top:4px}
+/* propietarios: foto pareja */
+.pp3{background:var(--bosque)}
+.pp3>img{left:auto!important;right:0;width:62%!important;object-position:center top;opacity:1!important}
+.pp3:after{background:linear-gradient(90deg,var(--bosque) 36%,rgba(0,21,16,.6) 52%,rgba(0,21,16,0) 70%)!important}
+.pp3 .k-pp-tx{max-width:300px}
+.pp3 h2{position:relative;padding-right:10px}
+.pp3 .rayos{right:-56px;top:-16px;width:52px;height:52px}
+@media (max-width:700px){.pp3>img{width:100%!important;opacity:.45!important}.pp3 .rayos{display:none}}
+.k-fin .btn{gap:10px;justify-content:space-between}
+.k-fin .btn span{flex:1;text-align:left;line-height:1.15}
+.k-fin .btn .ico{width:20px;height:20px;flex:none}
 /* agentes (nuevo) */
 #agentes .wrap{max-width:1600px}
 .ag2{position:relative;border-radius:30px;overflow:hidden;background:linear-gradient(180deg,#fff 0,#fff 82%,#C9F7E4 100%);box-shadow:0 14px 40px rgba(0,21,16,.12);display:grid;gap:18px;padding:0 0 22px}
