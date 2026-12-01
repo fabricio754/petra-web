@@ -404,6 +404,7 @@ ICONOS = {
     "flecha": '<path d="M5 12h14M13 6l6 6-6 6"/>',
     "chevron": '<path d="M6 9l6 6 6-6"/>',
     "derecha": '<path d="M9 6l6 6-6 6"/>',
+    "megafono": '<path d="M3 10v4h3l8 5V5L6 10zM18 9a4 4 0 0 1 0 6M20.5 6.5a8 8 0 0 1 0 11"/>',
     "escudo": '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
     "etiqueta": '<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/>',
     "mapa": '<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/>',
@@ -1192,32 +1193,35 @@ def landing():
 </section>
 
 <section id="propietarios" class="k-sec" aria-labelledby="pp-t">
-<div class="wrap"><div class="k-pp">
-<div class="k-pp-i">
-<img src="/img/casa.webp" alt="Casa moderna iluminada de noche" loading="lazy" width="1300" height="875">
-<div class="k-pp-tx">
-<h2 id="pp-t">¿Tienes un inmueble en el <span>conjunto</span>?</h2>
-<p>Arriéndalo, véndelo o déjanos la administración con PETRA. Conectamos tu inmueble con personas que realmente quieren vivir en tu edificio.</p>
+<div class="wrap"><div class="pp2">
+<div class="pp2-top">
+<div class="pp2-foto"><img src="/img/casa.webp" alt="Casa moderna iluminada de noche" loading="lazy" width="1300" height="875"><p class="pp2-logo"><img src="/img/logo.png" alt="PETRA" width="172" height="30" loading="lazy"><small>PLATAFORMA INMOBILIARIA</small></p></div>
+<div class="pp2-tx">
+<h2 id="pp-t">¿Tienes un inmueble en el <em>conjunto?</em><i class="rayos" aria-hidden="true"></i></h2>
+<p>Conectamos tu inmueble con <em>personas que realmente quieren vivir en tu edificio.</em></p>
 <i class="rayita"></i>
 </div>
-</div>
-<div class="k-card">
-<h3 class="pill menta">¿Por qué con PETRA?</h3>
-<ul class="k-lst">
-<li><span class="ic">{icono('objetivo')}</span><span><b>Más interesados</b> reales de tu mismo edificio.</span></li>
-<li><span class="ic">{WA_SVG}</span><span><b>Todo en un solo canal:</b> WhatsApp. Sin apps.</span></li>
-<li><span class="ic">{icono('personas')}</span><span><b>Te acompañamos</b> de principio a fin.</span></li>
-<li><span class="ic">{icono('edificio')}</span><span><b>Conocemos el conjunto</b> y su comunidad.</span></li>
+<div class="pp2-card">
+<h3 class="pill menta">¿Por qué dejar tu inmueble con PETRA?</h3>
+<ul>
+<li><span class="ic">{icono('personas')}</span><span><b>Personas interesadas</b>que ya conocen y valoran tu edificio.</span></li>
+<li><span class="ic">{icono('megafono')}</span><span><b>Mayor visibilidad y promoción</b>en tu zona y en nuestros canales.</span></li>
+<li><span class="ic">{icono('manos')}</span><span><b>Acompañamiento profesional</b>de principio a fin.</span></li>
+<li><span class="ic">{icono('escudo')}</span><span>Proceso seguro, claro y confiable.</span></li>
 </ul>
 </div>
-<div class="k-card k-tar">
+</div>
+<div class="pp2-bot">
+<div class="pp2-tar">
 <h3 class="pill nar">Nuestras tarifas</h3>
-<ul class="k-tarifas">
-<li><span class="ic">{icono('llave')}</span><span><b>Arriendo</b>Comisión de un (1) canon.</span></li>
-<li><span class="ic">{icono('monedas')}</span><span><b>Administración</b>8 % mensual.</span></li>
-<li><span class="ic">{icono('manos')}</span><span><b>Venta</b>3 % del valor de venta.</span></li>
+<ul>
+<li>{icono('llave')}<b>Arriendo</b><span>1 canon</span></li>
+<li>{icono('monedas')}<b>Administración</b><span>8 % mensual</span></li>
+<li>{icono('manos')}<b>Venta</b><span>3 % del valor de venta</span></li>
 </ul>
-<div class="k-fin"><span class="fi">{icono('tarjeta')}<span><b>Financiación</b>Con aliados.</span></span>{boton_wa("Hola PETRA, quiero publicar mi inmueble", "Publica tu inmueble por WhatsApp", clase="btn nar", num=NUM_PETRA)}</div>
+</div>
+<div class="pp2-fin">{icono('tarjeta')}<b>Financiación</b><span>con aliados.</span></div>
+{boton_wa("Hola PETRA, quiero publicar mi inmueble", "Publica tu inmueble por WhatsApp", clase="btn nar pp2-btn", num=NUM_PETRA)}
 </div>
 </div></div>
 </section>
@@ -1480,6 +1484,46 @@ main>section#edificios{padding-top:14px}
 .ed-n i .ico{width:18px;height:18px}
 .ed .btn.ed-wa{margin:12px 12px 0;min-height:48px;border:2px solid #0F5C45;background:#fff;color:#0F5C45;font-size:17px;border-radius:999px}
 .ed .btn.ed-wa svg{width:24px;height:24px;fill:#0F5C45}
+/* propietarios (nuevo) */
+#propietarios .wrap{max-width:1600px}
+.pp2{border-radius:30px;overflow:hidden;background:linear-gradient(180deg,var(--bosque) 0,#0B3527 62%,#E6FBF2 62%);box-shadow:0 14px 40px rgba(0,21,16,.12)}
+.pp2-top{display:grid;gap:22px;padding:0 22px 0 0;grid-template-columns:1fr}
+@media (min-width:1100px){.pp2-top{grid-template-columns:minmax(0,.85fr) minmax(0,1fr) minmax(0,1.05fr);align-items:start;padding:30px 30px 0 0}}
+.pp2-foto{position:relative;min-height:320px;margin-top:-30px;border-radius:0 0 140px 0;overflow:hidden}
+@media (min-width:1100px){.pp2-foto{min-height:560px;margin-bottom:-170px;z-index:0}}
+.pp2-foto>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pp2-foto:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,21,16,.55),transparent 35%)}
+.pp2-logo{position:absolute;z-index:1;top:52px;left:30px;margin:0;border-bottom:3px solid var(--menta);padding-bottom:8px}
+.pp2-logo img{height:34px;width:auto}
+.pp2-logo small{display:block;font-size:9px;letter-spacing:.3em;color:#E3F1EB;margin-top:4px;font-weight:600}
+.pp2-tx{color:#fff;padding:0 22px;position:relative}
+@media (min-width:1100px){.pp2-tx{padding:6px 0 0}}
+.pp2-tx h2{color:#fff;font-size:clamp(36px,4vw,64px);line-height:1.02;margin:0 0 18px;position:relative}
+.pp2-tx h2 em,.pp2-tx p em{font-style:normal;color:var(--menta)}
+.rayos{position:absolute;right:0;top:0;width:60px;height:60px;background:linear-gradient(var(--naranja),var(--naranja)) 30px 4px/9px 26px no-repeat,linear-gradient(var(--naranja),var(--naranja)) 4px 32px/26px 9px no-repeat;transform:rotate(25deg);border-radius:6px}
+.pp2-tx p{color:#fff;font-size:clamp(19px,1.8vw,26px);line-height:1.25;margin:0}
+.pp2-tx .rayita{width:180px;height:10px;margin:22px 0 0 40px}
+.pp2-card{background:#fff;border-radius:26px;padding:16px 20px;margin:0 22px;box-shadow:var(--shadow)}
+@media (min-width:1100px){.pp2-card{margin:0}}
+.pp2-card .pill{display:block;text-align:center;font-size:clamp(17px,1.5vw,22px);margin:0 0 10px}
+.pp2-card ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.pp2-card li{display:flex;align-items:center;gap:16px;font-size:16.5px;line-height:1.3}
+.pp2-card li b{display:block;font-size:18px}
+.pp2-card .ic{width:70px;height:62px;border-radius:16px}
+.pp2-card .ic .ico{width:34px;height:34px}
+.pp2-bot{position:relative;z-index:1;display:grid;gap:18px;padding:28px 22px 30px;grid-template-columns:1fr}
+@media (min-width:1100px){.pp2-bot{grid-template-columns:minmax(0,1.6fr) minmax(0,.6fr) minmax(0,1fr);align-items:center;padding:20px 30px 34px calc(22% + 20px)}}
+.pp2-tar{position:relative;background:#fff;border-radius:26px;padding:34px 12px 12px;box-shadow:var(--shadow)}
+.pp2-tar .pill{position:absolute;top:-24px;left:60px;font-size:clamp(18px,1.6vw,24px)}
+.pp2-tar ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pp2-tar li,.pp2-fin{background:#E6FBF2;border-radius:20px;padding:16px 8px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px}
+.pp2-tar li .ico,.pp2-fin .ico{width:46px;height:46px;color:#0F5C45;margin-bottom:6px}
+.pp2-tar b,.pp2-fin b{font-size:clamp(15px,1.3vw,19px)}
+.pp2-tar span,.pp2-fin span{font-size:clamp(14px,1.2vw,17px);line-height:1.2}
+.pp2-fin{box-shadow:var(--shadow);padding:22px 10px}
+.pp2-btn{min-height:110px;border-radius:30px;font-size:clamp(19px,1.7vw,25px);line-height:1.2;text-align:left;justify-content:center;gap:16px;padding:0 24px}
+.pp2-btn svg{width:56px!important;height:56px!important;fill:#fff;flex:none}
+@media (max-width:640px){.pp2-tar ul{grid-template-columns:1fr 1fr 1fr;gap:6px}.pp2-btn{min-height:80px}}
 /* cómo funciona (nuevo) */
 #como-funciona .wrap{max-width:1600px}
 .cf-h{display:flex;flex-wrap:wrap;align-items:center;gap:16px 34px;margin:0 0 24px}
