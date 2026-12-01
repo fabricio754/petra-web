@@ -8,7 +8,19 @@
     "horario": "lunes a viernes, de 8 a. m. a 5 p. m.",
     "ga4_id": "G-8K37R515DW",
     "google_site_verification": "",
-    "og_imagen_defecto": "img/chat.jpg"
+    "og_imagen_defecto": "img/chat.jpg",
+    "cifras_agentes": {
+      "conjuntos": "58",
+      "conjuntos_txt": "registrados",
+      "agentes": "+50",
+      "ciudades": "Bogotá y Chía"
+    },
+    "testimonio_agente": {
+      "texto": "",
+      "nombre": "",
+      "rol": "Agente PETRA en Bogotá",
+      "foto": ""
+    }
   },
   "conjuntos": [
     {

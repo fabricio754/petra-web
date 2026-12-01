@@ -1030,6 +1030,15 @@ def landing():
     for i in cd["inmuebles"]:
         tipo_cd[i["tipo_txt"]] = tipo_cd.get(i["tipo_txt"], 0) + 1
     t_top = max(tipo_cd.items(), key=lambda x: x[1]) if tipo_cd else ("Inmuebles", 0)
+    CIF = S.get("cifras_agentes", {})
+    T = S.get("testimonio_agente") or {}
+    if T.get("texto") and T.get("nombre"):
+        foto_t = f'<img src="{e(T["foto"])}" alt="{e(T["nombre"])}" loading="lazy" width="300" height="360">' if T.get("foto") else f'<span class="tt-ph">{icono("personas")}</span>'
+        tarjeta_testimonio = (f'<figure class="k-test"><blockquote><span class="q">“</span>{e(T["texto"])}</blockquote>{foto_t}'
+                              f'<figcaption><b>{e(T["nombre"])}</b><small>{icono("pin")}{e(T.get("rol") or "Agente PETRA")}</small></figcaption></figure>')
+    else:
+        tarjeta_testimonio = (f'<a class="k-cap" href="/capacitacion/"><img src="/img/agente_lobby.webp" alt="Agente PETRA instalando el QR en la recepción de un edificio" loading="lazy" width="900" height="761">'
+                              f'<span><b>Capacitación paso a paso</b>Mira cómo trabaja una Agente PETRA {icono("flecha")}</span></a>')
     plural = {v[0]: v[1] for v in TIPOS.values()}
     tel_filas = [("edificio", f"{plural.get(t_top[0], t_top[0])} ({t_top[1]})"), ("casa", f"Arriendos ({a_cd})"), ("llave", f"Ventas ({v_cd})")]
     tel_html = "".join(f'<li>{icono(ic)}<span>{e(t)}</span>{icono("derecha")}</li>' for ic, t in tel_filas)
@@ -1231,13 +1240,13 @@ def landing():
 </ul>
 </div>
 <div class="k-ag-d">
-<a class="k-cap" href="/capacitacion/"><img src="/img/agente_lobby.webp" alt="Agente PETRA instalando el QR en la recepción de un edificio" loading="lazy" width="900" height="761"><span><b>Capacitación paso a paso</b>Mira cómo trabaja una Agente PETRA {icono('flecha')}</span></a>
-{boton_wa("Hola, soy mamá y quiero saber más sobre ser Agente PETRA", "Quiero ser Agente PETRA", clase="btn nar k-quiero", num=NUM_AGENTES)}
+{tarjeta_testimonio}
+<a class="btn nar k-quiero" href="{wa_href("Hola, soy mamá y quiero saber más sobre ser Agente PETRA", NUM_AGENTES)}" target="_blank" rel="noopener" data-wa="Hola, soy mamá y quiero saber más sobre ser Agente PETRA" data-conjunto="" data-inmueble="" data-op="" data-num="{NUM_AGENTES}">{icono('personas')}<span>Quiero ser Agente PETRA</span>{icono('flecha')}</a>
 </div>
 <ul class="k-cifras">
-<li>{icono('edificio')}<b>{n_conj}</b><span>conjuntos<br>conectados</span></li>
-<li>{icono('casa')}<b>{n_inm}</b><span>inmuebles<br>publicados hoy</span></li>
-<li>{icono('pin')}<span><b class="t">{e(ciudades_txt)}</b>(y más ciudades en expansión)</span></li>
+<li>{icono('edificio')}<b>{e(CIF.get("conjuntos") or n_conj)}</b><span>conjuntos<br>{e(CIF.get("conjuntos_txt") or "conectados")}</span></li>
+<li>{icono('personas')}<b>{e(CIF.get("agentes") or n_inm)}</b><span>{"Agentes PETRA<br>(mamás como tú)" if CIF.get("agentes") else "inmuebles<br>publicados hoy"}</span></li>
+<li>{icono('casa')}<span><b class="t">{e(CIF.get("ciudades") or ciudades_txt)}</b>(y más ciudades en expansión)</span></li>
 </ul>
 </div></div>
 </section>
@@ -1693,7 +1702,18 @@ main>section#edificios{padding-top:14px}
 .k-cap span{display:block;padding:14px 16px;font-size:15px;color:var(--muted)}
 .k-cap b{display:block;color:var(--ink);font-size:18px}
 .k-cap .ico{width:16px;height:16px;vertical-align:-3px}
-.k-quiero{min-height:84px;font-size:22px;border-radius:22px;justify-content:flex-start;padding:0 24px}
+.k-quiero{min-height:96px;font-size:clamp(20px,1.8vw,28px);line-height:1.1;border-radius:24px;justify-content:space-between;gap:16px;padding:0 26px;text-align:left;border:6px solid var(--bosque);box-shadow:0 0 0 2px rgba(255,255,255,.06)}
+.k-quiero .ico{width:40px;height:40px;flex:none}
+.k-quiero .ico:first-child{width:56px;height:56px;padding-right:16px;border-right:1px solid rgba(255,255,255,.5);box-sizing:content-box}
+.k-quiero span{flex:1}
+.k-test{position:relative;margin:0;background:#fff;border-radius:22px;padding:18px 150px 18px 20px;min-height:220px;color:var(--ink);box-shadow:var(--shadow)}
+.k-test blockquote{margin:0;font-style:italic;font-size:17px;line-height:1.35}
+.k-test .q{display:block;font-size:56px;line-height:.6;color:var(--naranja);font-style:normal;font-weight:800;margin-bottom:6px}
+.k-test>img,.k-test .tt-ph{position:absolute;right:12px;top:12px;bottom:12px;width:130px;height:auto;object-fit:cover;border-radius:16px;background:var(--menta2);display:grid;place-items:center}
+.k-test figcaption{display:inline-block;margin-top:12px;background:#E6FBF2;border-radius:14px;padding:6px 12px}
+.k-test figcaption b{display:block}
+.k-test figcaption small{display:flex;align-items:center;gap:4px;font-size:13px}
+.k-test figcaption .ico{width:14px;height:14px}
 .k-quiero svg{width:34px!important;height:34px!important;fill:#fff}
 .k-cifras{grid-column:1/-1;list-style:none;margin:0;padding:14px 10px;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));color:#fff}
 .k-cifras li{display:flex;align-items:center;gap:12px;justify-content:center}
