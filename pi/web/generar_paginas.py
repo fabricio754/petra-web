@@ -342,6 +342,28 @@ main section{padding:30px 0;border-top:1px solid var(--line)}
 .badge{position:absolute;top:10px;left:10px;font-size:13px;font-weight:700;padding:3px 11px;border-radius:999px;text-transform:capitalize;background:var(--menta);color:var(--bosque)}
 .badge.venta{background:var(--naranja);color:#fff}
 .card .precio{font-size:20px;font-weight:800;margin:0 0 2px}
+.card.inm{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.card.inm .foto{margin:0;border-radius:0;aspect-ratio:auto;height:150px}
+.card.inm .badge{top:12px;left:12px;font-size:15px;padding:5px 16px;text-transform:none}
+.fav{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:0;background:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 12px rgba(0,21,16,.2);color:var(--ink)}
+.fav .ico{width:22px;height:22px}
+.fav[aria-pressed=true]{color:var(--naranja)}
+.fav[aria-pressed=true] .ico{fill:var(--naranja)}
+.card.inm .cb{padding:14px 18px 16px;display:flex;flex-direction:column;flex:1}
+.card.inm .precio{font-size:22px;letter-spacing:-.02em}
+.card.inm h3{font-size:16.5px;font-weight:600;margin:0 0 4px}
+.card.inm .meta{display:flex;align-items:center;gap:6px;color:var(--ink);font-size:14.5px;margin:0 0 8px}
+.card.inm .meta .ico{width:17px;height:17px;flex:none}
+.card.inm .fila{flex-wrap:nowrap;white-space:nowrap;gap:8px 12px;font-size:14.5px;color:var(--ink);margin:0 0 12px}
+.card.inm .fila .ico{width:18px;height:18px;stroke:var(--ink)}
+.card.inm .fila .sep{width:1px;height:16px;background:var(--line)}
+.card.inm .codigo{font-size:13px;background:var(--menta);color:var(--bosque);border-radius:999px;padding:2px 10px}
+.card.inm .btns{margin:auto 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.card.inm .btns .btn{flex:1 1 auto}
+.card.inm .btn{min-height:40px;padding:6px 10px;font-size:13.5px;width:auto;white-space:nowrap;gap:6px}
+.card.inm .btn svg{width:18px;height:18px}
+.card.inm .btn.det{background:#fff;border:1.5px solid var(--naranja);color:var(--naranja2)}
+.card.inm .btn.det .ico{width:16px;height:16px;fill:none}
 .card .codigo{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.04em;background:var(--bosque);color:var(--menta);border-radius:6px;padding:1px 7px}
 .lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px}
 .nota{color:var(--muted);font-size:14px}
@@ -440,6 +462,8 @@ window.petraWA=function(r){(r||document).querySelectorAll('a[data-wa]').forEach(
     gtag('event','whatsapp_click',{conjunto:a.dataset.conjunto||'',inmueble:a.dataset.inmueble||'',operacion:a.dataset.op||'',tipo_pagina:document.body.dataset.pagina||'',fuente:f||'web',transport_type:'beacon'});
   });
 })};petraWA();
+var FV=[];try{FV=JSON.parse(localStorage.getItem('petra_favs')||'[]')}catch(e){}
+document.querySelectorAll('.fav').forEach(function(b){var k=b.dataset.cod;b.setAttribute('aria-pressed',FV.indexOf(k)>-1);b.addEventListener('click',function(){var i=FV.indexOf(k);i>-1?FV.splice(i,1):FV.push(k);b.setAttribute('aria-pressed',i<0);try{localStorage.setItem('petra_favs',JSON.stringify(FV))}catch(e){}})});
 document.querySelectorAll('a[href^="tel:"]').forEach(function(a){
   a.addEventListener('click',function(){gtag('event','telefono_click',{conjunto:a.dataset.conjunto||'',tipo_pagina:document.body.dataset.pagina||''});});
 });
@@ -589,28 +613,26 @@ def tipo_icono(tipo):
 
 def tarjeta_inm(c, i, con_conjunto=False):
     pr = precio_txt(i)
-    fila = []
-    fila.append(f"<span>{icono('cama')}{i['habitaciones']} hab</span>" if i.get("habitaciones") else f'<span class="consultar">{icono("cama")}Hab: consultar</span>')
-    if i.get("banos"):
-        fila.append(f"<span>{icono('bano')}{i['banos']} baños</span>")
-    fila.append(f"<span>{icono('area')}{i['m2']} m²</span>" if i.get("m2") else f'<span class="consultar">{icono("area")}m²: consultar</span>')
-    lugar = f"{c['corto']} · {c['barrio']}" if con_conjunto and c.get("barrio") else (c["corto"] if con_conjunto else "")
-    meta = " · ".join(x for x in [lugar, cap(i["ubic"]) if i["ubic"] else ""] if x)
-    chips = "".join(f"<li>{e(x)}</li>" for x in i.get("caracteristicas", []))
+    hab = f"{i['habitaciones']} hab" if i.get("habitaciones") else "Hab: consultar"
+    m2 = f"{i['m2']} m²" if i.get("m2") else "m²: consultar"
+    lugar = " · ".join(x for x in [c["corto"] if con_conjunto else "", c.get("barrio") if con_conjunto else "", cap(i["ubic"]) if i["ubic"] else ""] if x)
     filtros = (f'data-op="{i["operacion"]}" data-tipo="{i["tipo"]}" data-ciudad="{c["ciudad_slug"]}" data-conj="{c["slug"]}" '
                f'data-hab="{i.get("habitaciones") or ""}" data-q="{e(slug(" ".join([c["nombre"], c.get("barrio") or "", c.get("localidad") or "", c["ciudad"], i["tipo_txt"], i["operacion"], i["codigo"]])).replace("-", " "))}"')
     f = foto_inm(c, i)
     dentro = (f'<img src="{f["src_s"]}" alt="" loading="lazy" decoding="async" width="600" height="450">' if f
               else f'<span class="ph">{icono(tipo_icono(i["tipo"]))}</span>')
-    foto = f'<a class="foto" href="{i["url"]}" tabindex="-1" aria-hidden="true">{dentro}<span class="badge {i["operacion"]}">{e(i["operacion"])}</span></a>'
     precio = e(pr) if pr else '<span class="consultar">Precio: consultar</span>'
+    titulo = f"{i['tipo_txt']} en {i['operacion']}" + (f" · {i['m2']} m²" if i.get("m2") else "")
     return f"""<article class="card inm" {filtros}>
-{foto}<p class="precio">{precio}</p>
-<h3><a href="{i['url']}">{e(i['tipo_txt'])} en {e(i['operacion'])}{(' · ' + str(i['habitaciones']) + ' hab') if i.get('habitaciones') else ''}{(' · ' + str(i['m2']) + ' m²') if i.get('m2') else ''}</a></h3>
-<p class="meta">{e(meta)}{' · ' if meta else ''}<span class="codigo">{e(i['codigo'])}</span></p>
-<div class="fila">{''.join(fila)}</div>
-{'<ul class="chips">' + chips + '</ul>' if chips else ''}
-<div class="btns">{boton_wa(msg_inm(c, i), 'Consultar por WhatsApp', c['nombre'], i['codigo'], i['operacion'])}</div>
+<a class="foto" href="{i['url']}" tabindex="-1" aria-hidden="true">{dentro}<span class="badge {i['operacion']}">{e(cap(i['operacion']))}</span></a>
+<button type="button" class="fav" data-cod="{e(i['codigo'])}" aria-pressed="false" aria-label="Guardar {e(i['codigo'])} en favoritos">{icono('corazon')}</button>
+<div class="cb">
+<p class="precio">{precio}</p>
+<h3><a href="{i['url']}">{e(titulo)}</a></h3>
+{f'<p class="meta">{icono("pin")}{e(lugar)}</p>' if lugar else ''}
+<div class="fila"><span class="codigo">{e(i['codigo'])}</span><span>{icono('cama')}{e(hab)}</span><span class="sep" aria-hidden="true"></span><span>{icono('area')}{e(m2)}</span></div>
+<div class="btns">{boton_wa(msg_inm(c, i), 'Consultar por WhatsApp', c['nombre'], i['codigo'], i['operacion'])}<a class="btn det" href="{i['url']}">Ver detalle {icono('flecha')}</a></div>
+</div>
 </article>"""
 
 
@@ -980,6 +1002,7 @@ def landing():
     tel_filas = [("edificio", f"{plural.get(t_top[0], t_top[0])} ({t_top[1]})"), ("casa", f"Arriendos ({a_cd})"), ("llave", f"Ventas ({v_cd})")]
     tel_html = "".join(f'<li>{icono(ic)}<span>{e(t)}</span>{icono("derecha")}</li>' for ic, t in tel_filas)
 
+    zonas_pf = sorted({((c.get('barrio_slug') or c['ciudad_slug']), (c.get('barrio') or c['ciudad'])) for c in conjuntos if c['inmuebles']}, key=lambda x: x[1])
     def fila_zona(c):
         k = len(c["inmuebles"])
         f = (c.get("fotos_ok") or [None])[0]
@@ -1046,13 +1069,20 @@ def landing():
 </section>
 
 <section id="portafolio" class="portafolio" aria-labelledby="pf-t">
-<div class="wrap">
-<h2 id="pf-t">Portafolio <span id="pf-z">disponible</span></h2>
+<div class="wrap"><div class="pf">
+<div class="pf-h">
+<h2 id="pf-t">{icono('edificio','pf-ic')}Portafolio <span id="pf-z">disponible</span></h2>
 <p class="conteo" aria-live="polite">{n_inm} inmuebles en {n_conj} conjuntos</p>
-<div class="zona">{''.join(tarjeta_inm(c, i, True) for c, i in todos_inm)}</div>
-<p class="vermas" hidden><button type="button" class="btn borde">Ver todos los inmuebles {icono('flecha')}</button></p>
-<p class="sin" hidden>No encontramos inmuebles con esos filtros. {boton_wa("Hola, vi {origen} y estoy buscando un inmueble. ¿Me ayudas?", 'Cuéntanos qué buscas', '', '', '')}</p>
+<div class="pf-f">
+<label class="pfs">{icono('pin')}<span class="sr">Zona o conjunto</span><select id="pf-zona"><option value="">Zona / Conjunto</option><optgroup label="Zonas">{''.join(f'<option value="z:{z}">{e(n_)}</option>' for z, n_ in zonas_pf)}</optgroup><optgroup label="Conjuntos">{''.join(f'<option value="c:{c["slug"]}">{e(c["corto"])}</option>' for c in conjuntos if c["inmuebles"])}</optgroup></select>{icono('chevron')}</label>
+<label class="pfs">{icono('edificio')}<span class="sr">Tipo de inmueble</span><select id="pf-tipo"><option value="">Tipo de inmueble</option>{opts(tipos)}</select>{icono('chevron')}</label>
+<label class="pfs">{icono('llave')}<span class="sr">Venta o arriendo</span><select id="pf-op"><option value="">Venta / Arriendo</option><option value="venta">Venta</option><option value="arriendo">Arriendo</option></select>{icono('chevron')}</label>
 </div>
+</div>
+<div class="zona">{''.join(tarjeta_inm(c, i, True) for c, i in todos_inm)}</div>
+<p class="vermas" hidden><button type="button" class="btn det-mas">Ver todos los inmuebles {icono('flecha')}</button></p>
+<p class="sin" hidden>No encontramos inmuebles con esos filtros. {boton_wa("Hola, vi {origen} y estoy buscando un inmueble. ¿Me ayudas?", 'Cuéntanos qué buscas', '', '', '')}</p>
+</div></div>
 </section>
 
 <section id="edificios" class="k-sec" aria-labelledby="ed-t">
@@ -1247,8 +1277,22 @@ main>section{padding:72px 0}
 .cj small{color:#A9C9BC;font-size:13px}
 .cj em{font-style:normal;font-weight:800;background:var(--naranja);color:#fff;border-radius:999px;min-width:30px;text-align:center;padding:2px 8px;font-size:13px}
 .conteo{color:var(--muted);font-size:14px;margin:0 0 12px}
-.zona{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
-.portafolio{background:var(--bg)}
+.zona{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
+@media (min-width:1150px){.zona{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.portafolio{background:linear-gradient(180deg,var(--bosque) 0,var(--bosque) 70px,var(--bg) 70px);padding:0 0 40px!important}
+.portafolio .wrap{max-width:1600px}
+.pf{background:#fff;border-radius:30px;padding:22px;box-shadow:0 24px 60px rgba(0,21,16,.18)}
+.pf-h{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:0 0 18px}
+.pf-h h2{display:flex;align-items:center;gap:12px;margin:0;font-size:clamp(28px,3vw,40px);padding-right:20px;border-right:1px solid var(--line)}
+.pf-ic{width:46px;height:46px;color:#0F5C45;background:var(--menta);border-radius:12px;padding:6px}
+.pf-h .conteo{margin:0;font-size:16px;color:var(--muted)}
+.pf-f{display:flex;flex-wrap:wrap;gap:10px;margin-left:auto}
+.pfs{position:relative;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:0 14px;min-height:46px;background:#fff;box-shadow:0 2px 8px rgba(0,21,16,.06)}
+.pfs .ico{width:18px;height:18px;color:var(--ink);flex:none}
+.pfs .ico:last-child{width:16px;height:16px;pointer-events:none}
+.pfs select{appearance:none;-webkit-appearance:none;border:0;background:transparent;font:inherit;font-weight:700;font-size:15px;color:var(--ink);cursor:pointer;padding:10px 0;max-width:190px}
+.det-mas{background:#fff;border:1.5px solid var(--naranja);color:var(--naranja2)}
+@media (max-width:700px){.pf{padding:14px;border-radius:22px}.pf-h h2{border-right:0;padding-right:0}.pf-f{margin-left:0}}
 .portafolio h2 span{color:var(--naranja)}
 .zp{padding:18px;align-self:stretch;display:flex;flex-direction:column}
 .zp-t{font-size:24px;margin:0 0 6px;line-height:1.15}
@@ -1417,21 +1461,23 @@ JS_LANDING = """
 var f=document.querySelector('.filtros'),cards=[].slice.call(document.querySelectorAll('.zona .card')),out=document.querySelector('.conteo'),sin=document.querySelector('.portafolio .sin'),vm=document.querySelector('.portafolio .vermas'),todo=false,op='',cj='';
 var segs=[].slice.call(document.querySelectorAll('.fop')),ciu=[].slice.call(document.querySelectorAll('.fciu')),zr=[].slice.call(document.querySelectorAll('.zr'));
 var Z={};zr.forEach(function(b){Z[b.dataset.conj]=b.dataset});
+var pz=document.getElementById('pf-zona'),pt=document.getElementById('pf-tipo'),po=document.getElementById('pf-op');
 var T0=document.getElementById('zp-t').textContent,C0=document.getElementById('zp-c').textContent;
 function n(s){return (s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,' ').trim()}
-function go(){var q=n(f.q.value),ti=f.tipo.value,ci=f.ciudad.value,k=0,activo=!!(q||op||ti||ci),zona=cj?Z[cj].zona:'',conjs={},cm={};
+function go(){var q=n(f.q.value),ti=f.tipo.value,ci=f.ciudad.value,k=0,activo=!!(q||op||ti||ci),pv=pz.value,zona=pv.indexOf('z:')==0?pv.slice(2):(cj?Z[cj].zona:''),solo=pv.indexOf('c:')==0?pv.slice(2):'',conjs={},cm={};pt.value=ti;po.value=op;
  cards.forEach(function(c){var d=c.dataset,base=(!op||d.op==op)&&(!ti||d.tipo==ti)&&(!ci||d.ciudad==ci)&&(!q||q.split(' ').every(function(w){return d.q.indexOf(w)>-1}));if(base)cm[d.conj]=(cm[d.conj]||0)+1;
-  var ok=base&&(!zona||(Z[d.conj]&&Z[d.conj].zona==zona));if(ok){k++;conjs[d.conj]=1}c.hidden=!ok||(!activo&&!zona&&!todo&&k>8)});
+  var ok=base&&(!zona||(Z[d.conj]&&Z[d.conj].zona==zona))&&(!solo||d.conj==solo);if(ok){k++;conjs[d.conj]=1}c.hidden=!ok||(!activo&&!zona&&!solo&&!todo&&k>8)});
  window.petraEstado={cm:cm,q:q,ci:ci,activo:activo,cj:cj};window.petraPintar&&petraPintar();
  var nv=0,ni=0;zr.forEach(function(b){var d=b.dataset,kk=activo?(cm[d.conj]||0):+d.k,nom=q&&q.split(' ').every(function(w){return d.nom.indexOf(w)>-1}),
   ver=(zona?d.zona==zona:true)&&(!activo||kk>0||nom)&&(!ci||n(d.ciu)==ci.replace(/-/g,' '));b.hidden=!ver;b.parentNode.hidden=!ver;if(ver){nv++;ni+=kk}
   b.querySelector('i').textContent=kk?kk+(kk==1?' disponible':' disponibles'):'Pregunta por la oferta';b.setAttribute('aria-pressed',d.conj==cj)});
  document.getElementById('zp-t').textContent=cj?Z[cj].zn:T0;document.getElementById('zp-c').textContent=cj?Z[cj].ciu:(ci?ciu.filter(function(b){return b.dataset.ciudad==ci})[0].textContent:C0);
  document.getElementById('zp-nc').textContent=nv+(nv==1?' conjunto conectado':' conjuntos conectados');document.getElementById('zp-ni').textContent=ni+(ni==1?' inmueble disponible':' inmuebles disponibles');
- document.getElementById('pf-z').textContent=cj?'en '+Z[cj].zn:'disponible';
+ document.getElementById('pf-z').textContent=solo&&Z[solo]?'en '+Z[solo].zn:zona?'en '+(pv?pz.options[pz.selectedIndex].text:Z[cj].zn):'disponible';
  segs.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.op==op)});ciu.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.ciudad==ci)});
  var nc=Object.keys(conjs).length;out.textContent=k+(k==1?' inmueble':' inmuebles')+' en '+nc+(nc==1?' conjunto':' conjuntos');
- sin.hidden=k>0;vm.hidden=activo||!!zona||todo||k<=8;}
+ sin.hidden=k>0;vm.hidden=activo||!!zona||!!solo||todo||k<=8;}
+pz.addEventListener('change',go);pt.addEventListener('change',function(){f.tipo.value=pt.value;go()});po.addEventListener('change',function(){op=po.value;go()});
 function elegir(s){cj=cj==s?'':s;go();if(cj&&window.petraAbrir)petraAbrir(cj)}
 segs.forEach(function(b){b.addEventListener('click',function(){op=op==b.dataset.op?'':b.dataset.op;go()})});
 ciu.forEach(function(b){b.addEventListener('click',function(){f.ciudad.value=f.ciudad.value==b.dataset.ciudad?'':b.dataset.ciudad;cj='';go();window.petraEncuadrar&&petraEncuadrar()})});
