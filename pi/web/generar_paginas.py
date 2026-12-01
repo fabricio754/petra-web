@@ -404,6 +404,7 @@ ICONOS = {
     "flecha": '<path d="M5 12h14M13 6l6 6-6 6"/>',
     "chevron": '<path d="M6 9l6 6 6-6"/>',
     "derecha": '<path d="M9 6l6 6-6 6"/>',
+    "escudo": '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
     "etiqueta": '<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/>',
     "mapa": '<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/>',
     "capas": '<path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/>',
@@ -1031,6 +1032,24 @@ def landing():
     tel_filas = [("edificio", f"{plural.get(t_top[0], t_top[0])} ({t_top[1]})"), ("casa", f"Arriendos ({a_cd})"), ("llave", f"Ventas ({v_cd})")]
     tel_html = "".join(f'<li>{icono(ic)}<span>{e(t)}</span>{icono("derecha")}</li>' for ic, t in tel_filas)
 
+    cf_top = sorted([c for c in conjuntos if c["inmuebles"]], key=lambda c: -len(c["inmuebles"]))[:3]
+    cf_zona = (cf_top[0].get("barrio") or cf_top[0]["corto"]) if cf_top else "Tu zona"
+    def cf_fila(c):
+        f = (c.get("fotos_ok") or [None])[0]
+        foto = f'<img src="{f["src_s"]}" alt="" loading="lazy" width="120" height="90">' if f else icono("edificio")
+        k = len(c["inmuebles"])
+        return f'<li><a href="{c["url"]}"><span class="cf-f">{foto}</span><span><b>{e(c["corto"])}</b><small>{k} inmueble{"s" if k != 1 else ""} disponible{"s" if k != 1 else ""}</small></span>{icono("derecha")}</a></li>'
+    cf_conj = "".join(cf_fila(c) for c in cf_top)
+    cand = [(c, i) for c, i in todos_inm if i.get("precio") and foto_inm(c, i)] or [(c, i) for c, i in todos_inm if i.get("precio")] or todos_inm[:1]
+    if cand:
+        c0, i0 = cand[0]; f0 = foto_inm(c0, i0)
+        cf_inm = (f'<a class="cf-inm" href="{i0["url"]}"><span class="cf-if">' + (f'<img src="{f0["src_s"]}" alt="" loading="lazy" width="600" height="450">' if f0 else icono("edificio"))
+                  + f'<span class="badge {i0["operacion"]}">{e(cap(i0["operacion"]))}</span><i class="cf-fav">{icono("corazon")}</i></span>'
+                  + f'<b class="cf-pr">{e(precio_txt(i0) or "Precio: consultar")}</b><span class="cf-t">{e(i0["tipo_txt"])}{(" · " + str(i0["m2"]) + " m²") if i0.get("m2") else ""}</span>'
+                  + f'<span class="cf-l">{icono("pin")}{e(", ".join(x for x in [c0.get("barrio"), c0["ciudad"]] if x))}</span>'
+                  + f'<span class="cf-d"><span>{icono("cama")}{(str(i0["habitaciones"]) + " hab") if i0.get("habitaciones") else "Hab: consultar"}</span><i></i><span>{icono("area")}{(str(i0["m2"]) + " m²") if i0.get("m2") else "m²: consultar"}</span></span></a>')
+    else:
+        cf_inm = ""
     zonas_pf = sorted({((c.get('barrio_slug') or c['ciudad_slug']), (c.get('barrio') or c['ciudad'])) for c in conjuntos if c['inmuebles']}, key=lambda x: x[1])
     def fila_zona(c):
         k = len(c["inmuebles"])
@@ -1143,23 +1162,33 @@ def landing():
 </section>
 
 <section id="como-funciona" class="k-sec" aria-labelledby="cf-t">
-<div class="wrap"><div class="k-cf">
-<div class="k-cf-i">
-<img src="/img/whatsapp.webp" alt="Celular con el chat de PETRA por WhatsApp y el QR del edificio" loading="lazy" width="1300" height="1341">
-<div class="k-cf-tx">
-<h2 id="cf-t">¿Cómo funciona <span>PETRA?</span></h2>
-<p>Encuentra, agenda y conoce tu próximo hogar dentro de tu edificio, en 4 pasos muy simples.</p>
-<i class="rayita"></i>
+<div class="wrap">
+<div class="cf-h">
+<p class="cf-logo"><img src="/img/logo-dark.png" alt="PETRA" width="200" height="35" loading="lazy"><small>PLATAFORMA INMOBILIARIA</small></p>
+<div class="cf-tt"><h2 id="cf-t"><span class="cf-ib">{icono('edificio')}</span><span class="cf-tx">¿Cómo funciona <em>PETRA?</em></span></h2>
+<p>Explora los conjuntos que ya tienen su oferta con <b>PETRA</b> y encuentra el hogar que buscas en tu zona favorita.</p></div>
 </div>
-<p class="burbuja"><span class="wa-i">{WA_SVG}</span><b>Todo tu edificio en un solo chat por WhatsApp</b></p>
-</div>
-<ol class="k-pasos">
-<li><h3><span class="num">1</span>Escanea el QR de tu edificio.</h3><div class="k-img"><img src="/img/qr.webp" alt="QR de PETRA en la recepción de un edificio" loading="lazy" width="1000" height="1087"></div><p>{icono('edificio')}En la portería o cartelera del conjunto.</p></li>
-<li><h3><span class="num">2</span>Recibe la oferta por WhatsApp.</h3><div class="k-img k-tel"><div class="k-tel-h"><span class="av">{WA_SVG}</span><span><b>PETRA</b><small>{e(cd['corto'])}</small></span></div><ul>{tel_html}</ul></div><p>{WA_SVG}Opciones reales y verificadas.</p></li>
-<li><h3><span class="num">3</span>Agenda tu visita.</h3><div class="k-img k-cal"><svg viewBox="0 0 120 110" aria-hidden="true"><rect x="10" y="18" width="84" height="76" rx="12" fill="none" stroke="#0F5C45" stroke-width="7"/><path d="M10 40h84M34 8v20M70 8v20" stroke="#0F5C45" stroke-width="7" stroke-linecap="round"/><g fill="#9CFBD7"><rect x="26" y="52" width="12" height="10" rx="2"/><rect x="46" y="52" width="12" height="10" rx="2"/><rect x="66" y="52" width="12" height="10" rx="2"/><rect x="26" y="70" width="12" height="10" rx="2"/><rect x="46" y="70" width="12" height="10" rx="2"/></g><circle cx="90" cy="80" r="22" fill="#E87C48"/><path d="M80 80l7 7 13-14" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><p>{icono('calendario')}Elige la fecha y hora que mejor te convenga.</p></li>
-<li><h3><span class="num">4</span>Conoce el inmueble con una Agente PETRA.</h3><div class="k-img"><img src="/img/agente_visita.webp" alt="Agente PETRA mostrando un apartamento a una pareja" loading="lazy" width="900" height="885"></div><p>{icono('personas')}Una mamá del conjunto o de tu zona, que te acompaña de principio a fin.</p></li>
+<ol class="cf-pasos">
+<li><h3><span class="num">1</span>Explora el mapa</h3>
+<div class="cf-v cf-mapa" aria-hidden="true"><span class="mp" style="left:34%;top:12%"></span><span class="mp" style="left:70%;top:20%"></span><span class="mp" style="left:10%;top:42%"></span><span class="mp" style="left:82%;top:62%"></span><span class="mp" style="left:38%;top:80%"></span><span class="mp sel" style="left:50%;top:30%">{icono('edificio')}</span><span class="mp-l">{e(cf_zona)}</span></div>
+<p><span class="ic">{icono('pin')}</span><span>Ubica en el mapa los conjuntos conectados con <b>PETRA</b> en tu zona favorita.</span></p></li>
+<li><h3><span class="num">2</span>Conoce los conjuntos</h3>
+<div class="cf-v"><ul class="cf-cj">{cf_conj}</ul></div>
+<p><span class="ic">{icono('edificio')}</span><span>Descubre los conjuntos con oferta disponible y cuántos inmuebles tienen.</span></p></li>
+<li><h3><span class="num">3</span>Explora su oferta</h3>
+<div class="cf-v">{cf_inm}</div>
+<p><span class="ic">{icono('casa')}</span><span>Revisa los inmuebles disponibles en el conjunto que te interesa.</span></p></li>
+<li><h3><span class="num">4</span>Conecta y agenda</h3>
+<div class="cf-v"><img src="/img/agente_visita.webp" alt="Agente PETRA mostrando un apartamento a una pareja" loading="lazy" width="900" height="885"></div>
+<p><span class="ic">{icono('calendario')}</span><span>Contáctanos por WhatsApp, agenda tu visita y conoce el inmueble con una Agente <b>PETRA</b>.</span></p></li>
 </ol>
-</div></div>
+<div class="cf-bar">
+<p class="cf-bt">{icono('edificio')}<span>¿Por qué explorar<em>Edificios conectados?</em></span></p>
+<p>{icono('objetivo')}<span>Oferta real y actualizada.</span></p>
+<p>{icono('escudo')}<span>Conjuntos verificados y confiables.</span></p>
+<p>{icono('personas')}<span>Acompañamiento de una Agente <b>PETRA</b>.</span></p>
+</div>
+</div>
 </section>
 
 <section id="propietarios" class="k-sec" aria-labelledby="pp-t">
@@ -1451,6 +1480,62 @@ main>section#edificios{padding-top:14px}
 .ed-n i .ico{width:18px;height:18px}
 .ed .btn.ed-wa{margin:12px 12px 0;min-height:48px;border:2px solid #0F5C45;background:#fff;color:#0F5C45;font-size:17px;border-radius:999px}
 .ed .btn.ed-wa svg{width:24px;height:24px;fill:#0F5C45}
+/* cómo funciona (nuevo) */
+#como-funciona .wrap{max-width:1600px}
+.cf-h{display:flex;flex-wrap:wrap;align-items:center;gap:16px 34px;margin:0 0 24px}
+.cf-logo{margin:0;padding:0 30px 8px 0;border-bottom:3px solid var(--menta);position:relative}
+@media (min-width:900px){.cf-logo{border-right:2px solid var(--line);padding-right:34px}}
+.cf-logo img{height:40px;width:auto}
+.cf-logo small{display:block;font-size:10px;letter-spacing:.3em;color:#0F5C45;margin-top:6px;font-weight:600}
+.cf-tt{flex:1;min-width:260px}
+.cf-tt h2{display:flex;align-items:center;gap:14px;font-size:clamp(30px,3.6vw,52px);margin:0 0 8px;line-height:1.05}
+.cf-tt h2 em{font-style:normal;color:var(--naranja)}
+.cf-tt h2 .cf-tx{color:var(--ink)}
+.cf-ib{width:64px;height:64px;border-radius:16px;background:var(--menta);display:grid;place-items:center;flex:none}
+.cf-ib .ico{width:38px;height:38px;color:#0F5C45}
+.cf-tt>p{margin:0;font-size:clamp(16px,1.4vw,20px)}
+.cf-pasos{list-style:none;margin:0;padding:0;display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+@media (min-width:1100px){.cf-pasos{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.cf-pasos>li{position:relative;background:#fff;border-radius:24px;padding:16px;box-shadow:0 10px 30px rgba(0,21,16,.08);display:flex;flex-direction:column;min-width:0}
+@media (min-width:1100px){.cf-pasos>li:not(:last-child):after{content:"";position:absolute;right:-26px;top:47%;width:42px;height:42px;border-radius:50%;background:var(--naranja) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/22px no-repeat;z-index:2;box-shadow:0 0 0 5px var(--bg)}}
+.cf-pasos h3{display:flex;align-items:center;gap:12px;white-space:nowrap;font-size:clamp(18px,1.45vw,23px);margin:4px 0 14px;letter-spacing:-.02em}
+.cf-pasos .num{width:44px;height:44px;font-size:22px}
+.cf-v{border-radius:18px;overflow:hidden;height:250px;background:#F2F7F4;position:relative}
+.cf-v>img{width:100%;height:100%;object-fit:cover}
+.cf-pasos>li>p{display:flex;gap:14px;align-items:center;margin:16px 0 4px;font-size:16px;line-height:1.35}
+.cf-pasos .ic{width:56px;height:56px}
+.cf-pasos .ic .ico{width:30px;height:30px}
+.cf-mapa{background:#EDF2EC;background-image:linear-gradient(115deg,transparent 47%,#fff 47%,#fff 49%,transparent 49%),linear-gradient(20deg,transparent 60%,#fff 60%,#fff 61.5%,transparent 61.5%),linear-gradient(160deg,transparent 30%,#F7E9B9 30%,#F7E9B9 32%,transparent 32%),radial-gradient(circle at 80% 30%,#D3EBD6 0 18%,transparent 18%),radial-gradient(circle at 15% 85%,#D3EBD6 0 14%,transparent 14%)}
+.mp{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#1E8F5F;border:3px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.25)}
+.mp.sel{width:56px;height:56px;margin:-28px 0 0 -28px;background:var(--naranja);display:grid;place-items:center}
+.mp.sel .ico{transform:rotate(45deg);width:28px;height:28px;color:#fff}
+.mp-l{position:absolute;left:50%;top:52%;transform:translateX(-50%);background:var(--naranja);color:#fff;font-weight:800;font-size:17px;line-height:1.15;text-align:center;border-radius:12px;padding:8px 14px;max-width:70%}
+.cf-cj{list-style:none;margin:0;padding:10px 6px;display:grid;gap:8px;height:100%;align-content:center;background:#fff}
+.cf-cj a{display:grid;grid-template-columns:72px minmax(0,1fr) 16px;gap:10px;align-items:center;background:#E6FBF2;border-radius:14px;padding:6px 10px 6px 6px;text-decoration:none}
+.cf-f{height:58px;border-radius:10px;overflow:hidden;display:grid;place-items:center;background:linear-gradient(135deg,var(--bosque2),#14523F);color:var(--menta)}
+.cf-f img{width:100%;height:100%;object-fit:cover}.cf-f .ico{width:28px;height:28px}
+.cf-cj b{display:block;font-size:15px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cf-cj small{white-space:nowrap;font-size:13px;color:var(--muted)}
+.cf-cj a>.ico{width:18px;height:18px}
+.cf-inm{display:flex;flex-direction:column;height:100%;background:#fff;padding:0 0 10px;text-decoration:none;color:var(--ink)}
+.cf-if{position:relative;height:120px;border-radius:14px;overflow:hidden;display:grid;place-items:center;background:linear-gradient(135deg,var(--menta2),#BFF5DF);margin:0 0 8px}
+.cf-if img{width:100%;height:100%;object-fit:cover}.cf-if>.ico{width:44px;height:44px;opacity:.4}
+.cf-if .badge{font-size:15px;padding:4px 14px}
+.cf-fav{position:absolute;top:8px;right:8px;width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.cf-fav .ico{width:20px;height:20px}
+.cf-pr{font-size:22px;padding:0 12px;letter-spacing:-.02em}
+.cf-t{padding:0 12px;font-size:16px}
+.cf-l{display:flex;align-items:center;gap:6px;padding:0 12px;font-size:14px;color:var(--muted)}
+.cf-l .ico{width:16px;height:16px;color:#0F5C45}
+.cf-d{display:flex;align-items:center;gap:12px;padding:6px 12px 0;font-size:14px}
+.cf-d span{display:inline-flex;align-items:center;gap:6px}.cf-d .ico{width:18px;height:18px}
+.cf-d i{width:1px;height:18px;background:var(--line)}
+.cf-bar{margin-top:26px;background:linear-gradient(90deg,var(--bosque),#0D3B2C);border-radius:26px;padding:18px 26px;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));align-items:center;color:#fff}
+.cf-bar p{margin:0;display:flex;align-items:center;gap:14px;font-size:19px;line-height:1.25}
+@media (min-width:1000px){.cf-bar{grid-template-columns:1.4fr 1fr 1fr 1fr}.cf-bar p+p{border-left:1px solid rgba(156,251,215,.3);padding-left:22px}}
+.cf-bar .ico{width:48px;height:48px;color:var(--menta);flex:none}
+.cf-bt{font-weight:800;font-size:clamp(22px,2.1vw,30px)!important;letter-spacing:-.02em}
+.cf-bt .ico{width:60px;height:60px}
+.cf-bt em{display:block;font-style:normal;color:var(--menta)}
 /* cómo funciona */
 .k-cf{background:linear-gradient(180deg,#DDF9EE,#EAFBF4);border-radius:30px;padding:16px;display:grid;gap:16px}
 @media (min-width:1100px){.k-cf{grid-template-columns:300px minmax(0,1fr);align-items:stretch}}
