@@ -1050,13 +1050,14 @@ def landing():
         foto = (f'<img src="{f["src_s"]}" alt="{e(f["alt"])}" loading="lazy" width="600" height="450">' if f
                 else f'<span class="ph">{icono("casa" if c.get("tipo_conjunto") == "casas" else "edificio")}</span>')
         lugar = ", ".join(x for x in [c.get("barrio"), c["ciudad"]] if x)
-        det = " | ".join(x for x in [f"{a} Arriendo" if a else "", f"{v} Venta" if v else ""] if x) if (a and v) else "Disponible"
+        det = " | ".join(x for x in [f"{a} Arriendo" if a else "", f"{v} Venta" if v else ""] if x) if (a and v) else "Disponibles"
         num = f"{n} inmueble{'s' if n != 1 else ''}" if n else "Conectado"
         mas = f'<span class="mas-of">{icono("estrella")}Más oferta</span>' if c is top_conj and n else ""
         return (f'<article class="ed" data-ciudad="{c["ciudad_slug"]}" data-tipo="{slug(c["tipo_plural"])}" data-ar="{1 if a else 0}" data-ve="{1 if v else 0}">'
                 f'<a class="ed-f" href="{c["url"]}" tabindex="-1" aria-hidden="true">{foto}{mas}</a>'
                 f'<h3><a href="{c["url"]}">{e(c["nombre"])}</a></h3><p class="ed-l">{icono("pin")}{e(lugar)}</p>'
-                f'<a class="ed-n" href="{c["url"]}">{icono("casa")}<span><b>{num}</b><small>{e(det if n else "Pregunta por la oferta")}</small></span><i>{icono("derecha")}</i></a></article>')
+                f'<a class="ed-n" href="{c["url"]}">{icono("casa")}<span><b>{num}</b><small>{e(det if n else "Pregunta por la oferta")}</small></span><i>{icono("flecha")}</i></a>'
+                f'{boton_wa("Hola, vi " + c["corto"] + " {origen}. ¿Me envías el portafolio disponible?", "Ver portafolio", c["nombre"], "", "", clase="btn ed-wa")}</article>')
     edif_html = "".join(tarjeta_edif(c) for c in sorted(conjuntos, key=lambda c: -len(c["inmuebles"])))
     chips_ciu = "".join(f'<button type="button" class="ec" data-f="ciudad" data-v="{s_}" aria-pressed="false">{icono("pin")}{e(n_)}</button>' for s_, n_ in cdes)
     tipos_ed = sorted({c["tipo_plural"] for c in conjuntos})
@@ -1126,10 +1127,11 @@ def landing():
 <section id="edificios" class="k-sec" aria-labelledby="ed-t">
 <div class="wrap"><div class="k-ed">
 <div class="k-ed-i">
-{icono('edificio', 'k-big')}
-<h2 id="ed-t">Edificios conectados</h2>
-<p>Conoce los conjuntos que ya tienen su oferta con PETRA y encuentra el hogar que buscas.</p>
-<a class="btn nar" href="#buscar">{icono('pin')}Ver en el mapa</a>
+<p class="k-logo"><img src="/img/logo.png" alt="PETRA" width="172" height="30" loading="lazy"><small>PLATAFORMA INMOBILIARIA</small></p>
+<h2 id="ed-t">{icono('edificio', 'k-big')}<span>Edificios <em>conectados</em></span></h2>
+<p>Conoce los conjuntos que ya tienen su oferta con <b>PETRA</b> y encuentra el hogar que buscas.</p>
+<i class="rayita"></i>
+<a class="btn nar" href="#buscar">{icono('pin')}Ver en el mapa {icono('flecha')}</a>
 </div>
 <div class="k-ed-p">
 <div class="ed-chips" role="group" aria-label="Filtrar edificios">
@@ -1402,42 +1404,53 @@ main>section#edificios{padding-top:14px}
 .ic svg{fill:currentColor}
 .ic .ico{fill:none}
 /* edificios */
-.k-ed{background:var(--bosque);border-radius:30px;padding:22px;display:grid;gap:22px;color:#fff}
-@media (min-width:1000px){.k-ed{grid-template-columns:280px minmax(0,1fr);align-items:center}}
-.k-ed-i{padding:8px}
-.k-ed-i h2{font-size:clamp(30px,3vw,40px);color:#fff;margin:8px 0 12px}
-.k-ed-i p{color:#E3F1EB;font-size:18px;margin:0 0 20px}
-.k-ed-p{background:#fff;border-radius:24px;padding:16px;color:var(--ink);min-width:0}
-.ed-chips{display:flex;gap:8px;align-items:center;overflow-x:auto;scrollbar-width:none;padding:2px 2px 14px}
+.k-ed{display:grid;gap:18px}
+@media (min-width:1000px){.k-ed{grid-template-columns:330px minmax(0,1fr);align-items:stretch}}
+.k-ed-i{background:var(--bosque);border-radius:26px;padding:24px 26px;color:#fff;display:flex;flex-direction:column}
+.k-logo{margin:0 auto 18px;text-align:center;border-bottom:3px solid var(--menta);padding-bottom:8px}
+.k-logo img{height:30px;width:auto;margin:0 auto}
+.k-logo small{display:block;font-size:8.5px;letter-spacing:.3em;color:#CFE6DC;margin-top:4px}
+.k-ed-i h2{display:flex;align-items:center;gap:12px;color:#fff;font-size:clamp(28px,2.4vw,36px);line-height:1;margin:0 0 16px}
+.k-ed-i h2 span{color:#fff}
+.k-ed-i h2 em{font-style:normal;color:var(--menta);display:block}
+.k-big{width:70px;height:70px;color:var(--menta);flex:none}
+.k-ed-i>p{color:#F0F7F4;font-size:19px;line-height:1.35;margin:0}
+.k-ed-i>p b{color:#fff}
+.k-ed-i .rayita{margin:18px 0 22px}
+.k-ed-i .btn.nar{margin-top:auto;min-height:62px;font-size:20px;border-radius:999px;justify-content:center}
+.k-ed-i .btn.nar .ico{width:24px;height:24px}
+.k-ed-p{min-width:0}
+.ed-chips{display:flex;gap:10px;align-items:center;overflow-x:auto;scrollbar-width:none;padding:2px 2px 16px}
 .ed-chips::-webkit-scrollbar{display:none}
-.ec{flex:none;font:inherit;font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;box-shadow:0 2px 6px rgba(0,21,16,.07)}
-.ec .ico{width:16px;height:16px}
+.ec{flex:none;font:inherit;font-weight:600;font-size:16px;display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 22px;border-radius:999px;border:1.5px solid #D6DCD9;background:#fff;color:var(--ink);cursor:pointer}
+.ec .ico{width:20px;height:20px}
 .ec[aria-pressed=true]{background:var(--menta);border-color:var(--menta);color:var(--bosque)}
-.ec.todos{padding:0 22px}
-.es{position:relative;padding:0 10px 0 14px}
-.es select{appearance:none;-webkit-appearance:none;border:0;background:transparent;font:inherit;font-weight:700;font-size:14px;color:var(--ink);padding:0 22px 0 0;min-height:38px;cursor:pointer}
-.es .ico{position:absolute;right:12px;pointer-events:none}
-.ed-chips .sep{flex:none;width:1px;height:28px;background:var(--line)}
-.ed-fila{display:grid;align-items:start;grid-auto-flow:column;grid-auto-columns:minmax(230px,calc((100% - 42px)/4));gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:thin}
-.ed{scroll-snap-align:start;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.ec.todos{padding:0 34px}
+.es{position:relative;padding:0 14px 0 22px}
+.es select{appearance:none;-webkit-appearance:none;border:0;background:transparent;font:inherit;font-weight:600;font-size:16px;color:var(--ink);padding:0 26px 0 0;min-height:46px;cursor:pointer}
+.es .ico{position:absolute;right:16px;pointer-events:none}
+.ed-chips .sep{flex:none;width:1px;height:34px;background:var(--line)}
+.ed-fila{display:grid;align-items:start;grid-auto-flow:column;grid-auto-columns:minmax(250px,calc((100% - 48px)/4));gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 10px;scrollbar-width:thin}
+.ed{scroll-snap-align:start;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 8px 24px rgba(0,21,16,.10);display:flex;flex-direction:column;padding-bottom:14px}
 .ed[hidden]{display:none}
-.ed-f{display:block;position:relative;height:150px;overflow:hidden;background:linear-gradient(135deg,var(--bosque2),#14523F)}
+.ed-f{display:block;position:relative;height:160px;overflow:hidden;background:linear-gradient(135deg,var(--bosque2),#14523F)}
 .ed-f img{width:100%;height:100%;object-fit:cover}
 .ed-f .ph{position:absolute;inset:0;display:grid;place-items:center;color:var(--menta)}
 .ed-f .ph .ico{width:56px;height:56px;opacity:.6}
-.mas-of{position:absolute;top:0;left:0;display:inline-flex;align-items:center;gap:5px;background:var(--naranja);color:#fff;font-weight:700;font-size:14px;padding:5px 12px;border-radius:0 0 14px 0}
-.mas-of .ico{width:15px;height:15px;fill:#fff}
-.ed h3{font-size:18px;margin:12px 14px 2px;line-height:1.2}
+.mas-of{position:absolute;top:0;left:0;display:inline-flex;align-items:center;gap:6px;background:var(--naranja);color:#fff;font-weight:700;font-size:16px;padding:7px 16px;border-radius:0 0 18px 0}
+.mas-of .ico{width:18px;height:18px;fill:#fff}
+.ed h3{font-size:20px;margin:14px 14px 4px;line-height:1.2;letter-spacing:-.02em}
 .ed h3 a{text-decoration:none}
-.ed-l{display:flex;align-items:center;gap:4px;margin:0 14px;font-size:13.5px;color:var(--muted)}
-.ed-l .ico{width:15px;height:15px;color:#0F5C45}
-.ed-n{margin:12px;display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;background:var(--menta2);border-radius:14px;padding:9px 10px;text-decoration:none;margin-top:auto}
-.ed h3+.ed-l+.ed-n{margin-top:12px}
-.ed-n>.ico{width:26px;height:26px;color:var(--bosque)}
-.ed-n b{display:block;font-size:16px;line-height:1.15}
-.ed-n small{color:var(--muted);font-size:12.5px;white-space:nowrap}
-.ed-n i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#2BD38A;color:#fff}
-.ed-n i .ico{width:16px;height:16px}
+.ed-l{display:flex;align-items:center;gap:6px;margin:0 14px;font-size:14.5px;color:var(--ink)}
+.ed-l .ico{width:18px;height:18px;color:#0F5C45}
+.ed-n{margin:14px 12px 0;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;background:#E6FBF2;border-radius:16px;padding:10px 12px;text-decoration:none}
+.ed-n>.ico{width:28px;height:28px;color:#0F5C45}
+.ed-n b{display:block;font-size:18px;line-height:1.15}
+.ed-n small{color:var(--ink);font-size:13px;white-space:nowrap}
+.ed-n i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--menta);color:var(--bosque)}
+.ed-n i .ico{width:18px;height:18px}
+.ed .btn.ed-wa{margin:12px 12px 0;min-height:48px;border:2px solid #0F5C45;background:#fff;color:#0F5C45;font-size:17px;border-radius:999px}
+.ed .btn.ed-wa svg{width:24px;height:24px;fill:#0F5C45}
 /* cómo funciona */
 .k-cf{background:linear-gradient(180deg,#DDF9EE,#EAFBF4);border-radius:30px;padding:16px;display:grid;gap:16px}
 @media (min-width:1100px){.k-cf{grid-template-columns:300px minmax(0,1fr);align-items:stretch}}
