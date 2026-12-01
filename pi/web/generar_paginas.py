@@ -406,6 +406,8 @@ ICONOS = {
     "monedas": '<ellipse cx="9" cy="7" rx="6" ry="3"/><path d="M3 7v4c0 1.7 2.7 3 6 3s6-1.3 6-3V7M3 11v4c0 1.7 2.7 3 6 3 1 0 2-.1 2.8-.4"/><ellipse cx="17" cy="15" rx="4" ry="2"/><path d="M13 15v3c0 1.1 1.8 2 4 2s4-.9 4-2v-3"/>',
     "manos": '<path d="M2 12l4-4 4 2 4-4 4 2 4 4M6 8v6l4 4 2-2M18 10l-4 4-2-2"/>',
     "objetivo": '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+    "historial": '<path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5M12 7v5l3 2"/>',
+    "lupareloj": '<circle cx="10.5" cy="10.5" r="7"/><path d="M21 21l-5.5-5.5M10.5 7v3.5l2.5 1.5"/>',
     "reloj": '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
     "birrete": '<path d="M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5M22 9v6"/>',
     "corazon": '<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/>',
@@ -480,6 +482,8 @@ window.petraWA=function(r){(r||document).querySelectorAll('a[data-wa]').forEach(
     gtag('event','whatsapp_click',{conjunto:a.dataset.conjunto||'',inmueble:a.dataset.inmueble||'',operacion:a.dataset.op||'',tipo_pagina:document.body.dataset.pagina||'',fuente:f||'web',transport_type:'beacon'});
   });
 })};petraWA();
+window.petraVisto=function(sl){if(!sl)return;try{var V=JSON.parse(localStorage.getItem('petra_vistos')||'[]').filter(function(x){return x!=sl});V.unshift(sl);localStorage.setItem('petra_vistos',JSON.stringify(V.slice(0,12)))}catch(e){}};
+(function(){var v=document.getElementById('visto');v&&petraVisto(v.dataset.conj)})();
 (function(){var L=[].slice.call(document.querySelectorAll('.links a')),pg=document.body.dataset.pagina,mapa={bio:'portafolio',inmueble:'portafolio',edificio:'edificios',conjuntos:'edificios',barrio:'edificios',ciudad:'edificios'};function act(k){L.forEach(function(a){a.classList.toggle('act',a.dataset.s==k)})}
 if(pg!='inicio'){act(mapa[pg]||'');return}var S=L.map(function(a){return document.getElementById(a.dataset.s)}).filter(Boolean);function spy(){var y=scrollY+120,k='buscar';S.forEach(function(s){if(s.offsetTop<=y)k=s.id});act(k)}addEventListener('scroll',spy,{passive:true});spy()})();
 var FV=[];try{FV=JSON.parse(localStorage.getItem('petra_favs')||'[]')}catch(e){}
@@ -788,7 +792,7 @@ for c in conjuntos:
         "numberOfAvailableAccommodationUnits": n or None,
         "containsPlace": [{"@type": i["schema_tipo"], "name": i["titulo"], "url": url_abs(i["url"])} for i in c["inmuebles"]],
     })
-    pagina(ruta, titulo, desc, cuerpo, [complejo, mig_ld], og_img=c["og"], tipo_pagina="edificio")
+    pagina(ruta, titulo, desc, cuerpo + f'<i id="visto" hidden data-conj="{c["slug"]}"></i>', [complejo, mig_ld], og_img=c["og"], tipo_pagina="edificio")
 
     # --- inmuebles
     for i in c["inmuebles"]:
@@ -848,7 +852,7 @@ for c in conjuntos:
                            "floorSize": {"@type": "QuantitativeValue", "value": i["m2"], "unitCode": "MTK"} if i.get("m2") else None,
                            "address": direccion_ld(c), "containedInPlace": {"@id": url_abs(ruta) + "#conjunto"}},
         })
-        pagina(r, i["titulo"] + " | PETRA", d, cuerpo, [listing, {"@context": "https://schema.org", **AGENTE_LD}, mig_ld],
+        pagina(r, i["titulo"] + " | PETRA", d, cuerpo + f'<i id="visto" hidden data-conj="{c["slug"]}"></i>', [listing, {"@context": "https://schema.org", **AGENTE_LD}, mig_ld],
                og_img=c["og"], tipo_pagina="inmueble")
 
 
@@ -1059,6 +1063,8 @@ def landing():
                 f'<h3><a href="{c["url"]}">{e(c["nombre"])}</a></h3><p class="ed3-l">{icono("pin")}{e(lugar)}</p>'
                 f'<p class="ed3-n">{icono("casa")}<b>{(str(k) + " inmueble" + ("s" if k != 1 else "")) if k else "Pregunta por la oferta"}</b>{("<small>" + det + "</small>") if det else ""}</p>'
                 f'{boton_wa("Hola, vi " + c["corto"] + " {origen}. ¿Me envías el portafolio disponible?", "Ver portafolio por WhatsApp", c["nombre"], "", "")}</div></article>')
+    rec_data = {c["slug"]: {"n": c["nombre"], "l": ", ".join(x for x in [c.get("barrio") or c.get("localidad"), c["ciudad"]] if x), "u": c["url"],
+                            "f": (c.get("fotos_ok") or [{}])[0].get("src", "")} for c in conjuntos}
     plural = {v[0]: v[1] for v in TIPOS.values()}
     tel_filas = [("edificio", f"{plural.get(t_top[0], t_top[0])} ({t_top[1]})"), ("casa", f"Arriendos ({a_cd})"), ("llave", f"Ventas ({v_cd})")]
     tel_html = "".join(f'<li>{icono(ic)}<span>{e(t)}</span>{icono("derecha")}</li>' for ic, t in tel_filas)
@@ -1155,6 +1161,13 @@ def landing():
 </div>
 </section>
 
+<section id="recientes" class="rec" aria-labelledby="rec-t" hidden data-cj="{e(json.dumps(rec_data, ensure_ascii=False))}">
+<div class="wrap">
+<div class="rec-h"><span class="rec-ib">{icono('lupareloj')}</span><div><h2 id="rec-t">Búsquedas <em>recientes</em><i class="rayos" aria-hidden="true"></i></h2><p>Retoma fácilmente los conjuntos e inmuebles que estuviste explorando.</p></div></div>
+<div class="rec-l"></div>
+<p class="rec-m"><button type="button" class="btn rec-b" hidden>{icono('historial')}<span>Ver todas mis búsquedas</span>{icono('flecha')}</button></p>
+</div>
+</section>
 
 <section id="edificios" class="k-sec" aria-labelledby="ed-t">
 <div class="wrap"><div class="k-ed">
@@ -1604,6 +1617,43 @@ main>section#edificios{padding-top:14px}
 .k-fin .fi b{display:block;font-size:16px}
 .k-fin .btn{flex:1 1 200px;font-size:15px}
 .k-fin .btn svg{fill:#fff}
+/* búsquedas recientes */
+.rec{background:var(--bg);padding:30px 0 10px!important}
+.rec[hidden]{display:none}
+.rec .wrap{max-width:1600px}
+.rec-h{display:flex;align-items:center;gap:26px;margin:0 0 24px}
+.rec-ib{width:clamp(80px,8vw,130px);height:clamp(80px,8vw,130px);border-radius:26px;background:#E3FBF1;display:grid;place-items:center;flex:none}
+.rec-ib .ico{width:62%;height:62%;color:#0F5C45;stroke-width:2.2}
+.rec-h>div{border-left:4px solid #1E8F5F;padding-left:26px}
+.rec-h h2{font-size:clamp(34px,4.2vw,64px);margin:0 0 6px;line-height:1;position:relative;display:inline-block;padding-right:60px}
+.rec-h h2 em{font-style:normal;color:#1E8F5F}
+.rec-h .rayos{right:0;top:-24px}
+.rec-h p{margin:0;font-size:clamp(17px,1.6vw,24px)}
+.rec-l{display:grid;gap:22px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+@media (min-width:1000px){.rec-l{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.rc{position:relative;background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 10px 30px rgba(0,21,16,.10)}
+.rc-f{display:block;position:relative;height:clamp(180px,15vw,240px);background:linear-gradient(135deg,var(--bosque2),#14523F)}
+.rc-f img{width:100%;height:100%;object-fit:cover}
+.rc-ph{position:absolute;inset:0;display:grid;place-items:center;color:var(--menta)}
+.rc-ph svg{width:70px;height:70px;opacity:.6}
+.rc-v{position:absolute;top:14px;left:14px;display:inline-flex;align-items:center;gap:8px;background:#D9FBEC;color:var(--bosque);font-weight:700;font-size:15px;border-radius:999px;padding:6px 14px}
+.rc-v svg{width:20px;height:20px}
+.rc-fav{position:absolute;top:12px;right:12px;width:44px;height:44px}
+.rc-fav svg{width:24px;height:24px}
+.rc-fav[aria-pressed=true] svg{fill:var(--naranja);stroke:var(--naranja)}
+.rc-b{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;padding:16px 18px;text-decoration:none;color:var(--ink)}
+.rc-i{padding-right:16px;border-right:2px solid #1E8F5F;color:#0F5C45}
+.rc-i svg{width:44px;height:44px}
+.rc-t b{display:block;font-size:clamp(18px,1.5vw,22px);line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rc-t small{display:flex;align-items:center;gap:6px;font-size:16px;margin-top:4px}
+.rc-t small svg{width:18px;height:18px;color:var(--naranja);flex:none}
+.rc-a{width:50px;height:50px;border-radius:50%;background:var(--naranja);color:#fff;display:grid;place-items:center}
+.rc-a svg{width:24px;height:24px}
+.rec-m{text-align:center;margin:26px 0 0}
+.rec-b{min-height:66px;padding:0 34px;border:2.5px solid var(--bosque);color:var(--bosque);background:#fff;font-size:clamp(18px,1.6vw,24px);gap:14px}
+.rec-b .ico{width:30px;height:30px;fill:none!important}
+.rec .rayos{position:absolute;width:60px;height:60px;background:linear-gradient(var(--naranja),var(--naranja)) 30px 4px/9px 26px no-repeat,linear-gradient(var(--naranja),var(--naranja)) 4px 32px/26px 9px no-repeat;transform:rotate(25deg);border-radius:6px}.rec-b .ico:last-child{color:var(--naranja)}
+.rec-b[hidden]{display:none}
 /* agentes */
 .k-ag{background:var(--bosque);border-radius:30px;padding:16px;display:grid;gap:16px}
 @media (min-width:1100px){.k-ag{grid-template-columns:1.2fr 1fr 1fr;align-items:stretch}}
@@ -1658,9 +1708,25 @@ f.addEventListener('submit',function(ev){ev.preventDefault();cj='';go();window.p
 f.addEventListener('input',function(){cj='';go()});f.addEventListener('change',function(){cj='';go()});
 document.getElementById('mi-ubicacion').addEventListener('click',function(){var b=this;if(!navigator.geolocation){b.querySelector('span').textContent='Tu navegador no permite ubicarte';return}
  navigator.geolocation.getCurrentPosition(function(p){window.petraYo&&petraYo(p.coords.latitude,p.coords.longitude)},function(){b.querySelector('span').textContent='No pudimos ubicarte'})});
-window.petraElegir=function(s){cj=s;go();if(window.innerWidth<1080)document.getElementById('resultados').scrollIntoView({behavior:'smooth',block:'start'})};
+window.petraElegir=function(s){cj=s;go();window.petraVisto&&petraVisto(s);pintarRec();if(window.innerWidth<1080)document.getElementById('resultados').scrollIntoView({behavior:'smooth',block:'start'})};
 go();
 ver.addEventListener('click',function(){var q=[];if(cj)q.push('conjunto='+cj);if(op)q.push('op='+op);ver.href='/inmobiliaria/'+(q.length?'?'+q.join('&'):'')});
+// búsquedas recientes
+var RS=document.getElementById('recientes'),RD=RS?JSON.parse(RS.dataset.cj):{},RT=false;
+function petraE(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function pintarRec(){if(!RS)return;var V=[];try{V=JSON.parse(localStorage.getItem('petra_vistos')||'[]')}catch(e){}V=V.filter(function(x){return RD[x]});
+ if(!V.length){RS.hidden=true;return}RS.hidden=false;var FV=[];try{FV=JSON.parse(localStorage.getItem('petra_favs_conj')||'[]')}catch(e){}
+ var ed='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v16M14 9h5a1 1 0 0 1 1 1v11M3 21h18M8 8h2M8 12h2M8 16h2M17 13h0M17 17h0"/></svg>',
+     hist='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5M12 7v5l3 2"/></svg>',
+     cor='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg>',
+     pin='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
+ RS.querySelector('.rec-l').innerHTML=V.slice(0,RT?12:3).map(function(sl){var x=RD[sl];
+  return '<article class="rc"><a class="rc-f" href="'+x.u+'">'+(x.f?'<img src="'+x.f+'" alt="" loading="lazy">':'<span class="rc-ph">'+ed+'</span>')+'<span class="rc-v">'+hist+'Visto recientemente</span></a>'+
+  '<button type="button" class="fav rc-fav" data-s="'+sl+'" aria-pressed="'+(FV.indexOf(sl)>-1)+'" aria-label="Guardar '+petraE(x.n)+'">'+cor+'</button>'+
+  '<a class="rc-b" href="'+x.u+'"><span class="rc-i">'+ed+'</span><span class="rc-t"><b>'+petraE(x.n)+'</b><small>'+pin+petraE(x.l)+'</small></span><span class="rc-a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></article>'}).join('');
+ RS.querySelectorAll('.rc-fav').forEach(function(b){b.addEventListener('click',function(){var i=FV.indexOf(b.dataset.s);i>-1?FV.splice(i,1):FV.push(b.dataset.s);b.setAttribute('aria-pressed',i<0);try{localStorage.setItem('petra_favs_conj',JSON.stringify(FV))}catch(e){}})});
+ var mb=RS.querySelector('.rec-b');mb.hidden=V.length<=3;mb.querySelector('span').textContent=RT?'Ver menos':'Ver todas mis búsquedas'}
+if(RS){RS.querySelector('.rec-b').addEventListener('click',function(){RT=!RT;pintarRec()});pintarRec()}
 // edificios
 var ef={ciudad:'',tipo:'',ar:0,ve:0},eb=[].slice.call(document.querySelectorAll('.ed-chips button')),es=document.querySelector('.ed-chips select'),ec=[].slice.call(document.querySelectorAll('.ed-fila .ed'));
 function edir(){var todo=!ef.ciudad&&!ef.tipo&&!ef.ar&&!ef.ve;
