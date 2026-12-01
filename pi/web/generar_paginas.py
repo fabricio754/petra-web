@@ -1113,7 +1113,7 @@ def landing():
 <p class="zc" id="zc" aria-live="polite">{n_inm} inmuebles en {n_conj} conjuntos</p>
 <div class="mis">{''.join(tarjeta_mini(c, i) for c, i in todos_inm)}
 <p class="sin" hidden>No encontramos inmuebles con esos filtros. {boton_wa("Hola, vi {origen} y estoy buscando un inmueble. ¿Me ayudas?", 'Cuéntanos qué buscas', '', '', '')}</p></div>
-<a class="btn ver2" href="#portafolio" id="ver-todos"><span>Ver los {n_inm} inmuebles</span>{icono('flecha')}</a>
+<a class="btn ver2" href="/inmobiliaria/" id="ver-todos"><span>Ver los {n_inm} inmuebles</span>{icono('flecha')}</a>
 </div>
 </div>
 <ul class="franja2">
@@ -1126,22 +1126,6 @@ def landing():
 </div>
 </section>
 
-<section id="portafolio" class="portafolio" aria-labelledby="pf-t">
-<div class="wrap"><div class="pf">
-<div class="pf-h">
-<h2 id="pf-t">{icono('edificio','pf-ic')}Portafolio <span id="pf-z">disponible</span></h2>
-<p class="conteo" aria-live="polite">{n_inm} inmuebles en {n_conj} conjuntos</p>
-<div class="pf-f">
-<label class="pfs">{icono('pin')}<span class="sr">Zona o conjunto</span><select id="pf-zona" data-zm="{e(json.dumps({c["slug"]: (c.get("barrio_slug") or c["ciudad_slug"]) for c in conjuntos}))}"><option value="">Zona / Conjunto</option><optgroup label="Zonas">{''.join(f'<option value="z:{z}">{e(n_)}</option>' for z, n_ in zonas_pf)}</optgroup><optgroup label="Conjuntos">{''.join(f'<option value="c:{c["slug"]}">{e(c["corto"])}</option>' for c in conjuntos if c["inmuebles"])}</optgroup></select>{icono('chevron')}</label>
-<label class="pfs">{icono('edificio')}<span class="sr">Tipo de inmueble</span><select id="pf-tipo"><option value="">Tipo de inmueble</option>{opts(tipos)}</select>{icono('chevron')}</label>
-<label class="pfs">{icono('llave')}<span class="sr">Venta o arriendo</span><select id="pf-op"><option value="">Venta / Arriendo</option><option value="venta">Venta</option><option value="arriendo">Arriendo</option></select>{icono('chevron')}</label>
-</div>
-</div>
-<div class="zona">{''.join(tarjeta_inm(c, i, True) for c, i in todos_inm)}</div>
-<p class="vermas" hidden><button type="button" class="btn det-mas">Ver todos los inmuebles {icono('flecha')}</button></p>
-<p class="sin" hidden>No encontramos inmuebles con esos filtros. {boton_wa("Hola, vi {origen} y estoy buscando un inmueble. ¿Me ayudas?", 'Cuéntanos qué buscas', '', '', '')}</p>
-</div></div>
-</section>
 
 <section id="edificios" class="k-sec" aria-labelledby="ed-t">
 <div class="wrap">
@@ -1745,15 +1729,7 @@ document.getElementById('mi-ubicacion').addEventListener('click',function(){var 
  navigator.geolocation.getCurrentPosition(function(p){window.petraYo&&petraYo(p.coords.latitude,p.coords.longitude)},function(){b.querySelector('span').textContent='No pudimos ubicarte'})});
 window.petraElegir=function(s){cj=s;go();if(window.innerWidth<1080)document.getElementById('resultados').scrollIntoView({behavior:'smooth',block:'start'})};
 go();
-// portafolio
-var pz=document.getElementById('pf-zona'),pt=document.getElementById('pf-tipo'),po=document.getElementById('pf-op'),ZM=JSON.parse(pz.dataset.zm),pc=[].slice.call(document.querySelectorAll('.zona .card')),pout=document.querySelector('.pf .conteo'),psin=document.querySelector('.portafolio .sin'),pvm=document.querySelector('.portafolio .vermas'),ptodo=false;
-function pfgo(){var pv=pz.value,zona=pv.indexOf('z:')==0?pv.slice(2):'',solo=pv.indexOf('c:')==0?pv.slice(2):'',ti=pt.value,o=po.value,k=0,cs={},act=!!(pv||ti||o);
- pc.forEach(function(c){var d=c.dataset,ok=(!zona||ZM[d.conj]==zona)&&(!solo||d.conj==solo)&&(!ti||d.tipo==ti)&&(!o||d.op==o);if(ok){k++;cs[d.conj]=1}c.hidden=!ok||(!act&&!ptodo&&k>8)});
- var nc=Object.keys(cs).length;pout.textContent=k+(k==1?' inmueble':' inmuebles')+' en '+nc+(nc==1?' conjunto':' conjuntos');
- document.getElementById('pf-z').textContent=pv?'en '+pz.options[pz.selectedIndex].text:'disponible';psin.hidden=k>0;pvm.hidden=act||ptodo||k<=8}
-[pz,pt,po].forEach(function(x){x.addEventListener('change',pfgo)});pvm.querySelector('button').addEventListener('click',function(){ptodo=true;pfgo()});
-ver.addEventListener('click',function(){pz.value=cj?'c:'+cj:'';pt.value=f.tipo.value;po.value=op;pfgo()});
-pfgo();
+ver.addEventListener('click',function(){var q=[];if(cj)q.push('conjunto='+cj);if(op)q.push('op='+op);ver.href='/inmobiliaria/'+(q.length?'?'+q.join('&'):'')});
 // edificios
 var ef={ciudad:'',tipo:'',ar:0,ve:0},eb=[].slice.call(document.querySelectorAll('.ed-chips button')),es=document.querySelector('.ed-chips select'),ec=[].slice.call(document.querySelectorAll('.ed-fila .ed'));
 function edir(){var todo=!ef.ciudad&&!ef.tipo&&!ef.ar&&!ef.ve;
