@@ -1244,9 +1244,9 @@ main>section{padding:72px 0}
 .sec-lead{font-size:19px;color:var(--muted);max-width:640px;margin:0 0 28px}
 .ancho{width:100%}
 /* inicio */
-.hh{background:linear-gradient(180deg,var(--bosque) 0,var(--bosque) 70%,var(--bg) 70%);padding:14px 0 10px;color:var(--ink)}
+.hh{background:var(--bg);padding:16px 0 10px;color:var(--ink)}
 .hh .wrap{max-width:1600px}
-.hh-box{display:grid;grid-template-columns:minmax(0,1fr);background:#fff;border-radius:26px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.28)}
+.hh-box{display:grid;grid-template-columns:minmax(0,1fr);background:#fff;border-radius:26px;overflow:hidden;box-shadow:0 14px 40px rgba(0,21,16,.12)}
 @media (min-width:1080px){.hh-box{grid-template-columns:minmax(300px,360px) minmax(0,1fr) minmax(300px,360px);height:min(700px,calc(100vh - 100px));min-height:620px}}
 .hh-izq{padding:24px;display:flex;flex-direction:column;gap:14px;min-height:0}
 .hh-izq h1{font-size:clamp(30px,2.5vw,40px);line-height:1.08;margin:0}
