@@ -21,6 +21,22 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <style>
+.ico{width:1.2em;height:1.2em;flex:none}
+/* verificación PETRA */
+.vp-mini{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;color:#0F5C45;background:#E6FBF2;border-radius:999px;padding:3px 10px;margin:0 0 6px;width:max-content}
+.vp-mini.todo{background:var(--bosque);color:var(--menta)}
+.vp-mini .ico{width:15px;height:15px}
+.vp-panel{margin:16px 0;background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px 18px;border-top:none}
+.vp-panel h2{display:flex;align-items:center;gap:8px;font-size:20px;margin:0 0 10px}
+.vp-panel h2 .ico{width:24px;height:24px;color:#0F5C45}
+.vp-panel ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.vp-panel li{display:grid;grid-template-columns:28px 1fr 24px;gap:10px;align-items:center;font-size:14.5px}
+.vp-panel li .ico{width:24px;height:24px}
+.vp-panel li b{display:block;font-size:15.5px}
+.vp-panel li i{font-style:normal;font-weight:800;text-align:center;border-radius:50%;width:24px;height:24px;line-height:24px}
+.vp-panel li.ok .ico{color:#1E8F5F}.vp-panel li.ok i{background:#1E8F5F;color:#fff}
+.vp-panel li.pend{color:var(--muted)}.vp-panel li.pend i{background:#EEF2F0}
+
 :root{--bosque:#001510;--bosque2:#0A2A20;--menta:#9CFBD7;--menta2:#E3FDF3;--naranja:#E87C48;--naranja2:#D9692F;--blanco:#fff;--bg:#F3F8F5;--ink:#001510;--muted:#4A5E57;--card:#fff;--line:#DCE8E2;--wa:#25D366;--verde:var(--bosque);--coral:var(--naranja);--shadow:0 14px 34px rgba(0,21,16,.08),0 2px 6px rgba(0,21,16,.05);--r:22px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
@@ -166,6 +182,7 @@ main.wrap{padding-bottom:48px}
 <h1>Casa en venta en Ciudad Tintal, Nueva Castilla, Bogotá · Código CT1-151</h1>
 <p class="lead">Ciudad Tintal SM3 SL1 · Calle 8A Bis # 94-23, Nueva Castilla, Bogotá · Código CT1-151</p>
 <div class="datos"><div class="dato"><small>Precio</small><b class="consultar">Consultar</b></div><div class="dato"><small>Habitaciones</small><b class="consultar">Consultar</b></div><div class="dato"><small>Baños</small><b class="consultar">Consultar</b></div><div class="dato"><small>Área</small><b class="consultar">Consultar</b></div><div class="dato"><small>Operación</small><b>Venta</b></div><div class="dato"><small>Ubicación en el conjunto</small><b class="consultar">Consultar</b></div></div>
+<section class="vp-panel" aria-labelledby="vp-t"><h2 id="vp-t"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Verificación PETRA · 1 de 4</h2><ul><li class="pend"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span><b>Inmueble verificado</b>En proceso de verificación.</span><i>…</i></li><li class="pend"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5M9 15l2 2 4-4"/></svg><span><b>Disponibilidad confirmada</b>En proceso de verificación.</span><i>…</i></li><li class="pend"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span><b>Fotografías reales</b>En proceso de verificación.</span><i>…</i></li><li class="ok"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.2a5 5 0 0 1 5.5 5.8"/></svg><span><b>Agente responsable</b>Una Agente PETRA del conjunto te acompaña en la visita.</span><i>✓</i></li></ul><p class="nota"><a href="/#verificacion">¿Qué es la Verificación PETRA?</a></p></section>
 
 <div class="btns"><a class="btn wa" href="https://wa.me/573001215868?text=Hola%2C%20vi%20en%20soypetra.com%20el%20casa%20en%20venta%20de%20Ciudad%20Tintal%20%28c%C3%B3digo%20CT1-151%29.%20%C2%BFMe%20das%20m%C3%A1s%20informaci%C3%B3n%3F" target="_blank" rel="noopener" data-wa="Hola, vi {origen} el casa en venta de Ciudad Tintal (código CT1-151). ¿Me das más información?" data-conjunto="Ciudad Tintal SM3 SL1" data-inmueble="CT1-151" data-op="venta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2.1 1.3 2.4 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>Contáctanos</a></div>
 <p class="nota">Te mandamos fotos del inmueble y agendamos la visita con una Agente PETRA del conjunto.</p>
@@ -179,7 +196,7 @@ main.wrap{padding-bottom:48px}
 <a class="foto" href="/conjuntos/ciudad-tintal-sm3-sl1-bogota/casa-en-venta-ct1-174/" tabindex="-1" aria-hidden="true"><img src="/img/conjuntos/ciudad-tintal-sm3-sl1-bogota/1-600.webp" alt="" loading="lazy" decoding="async" width="600" height="450"><span class="badge venta">Venta</span></a>
 <button type="button" class="fav" data-cod="CT1-174" aria-pressed="false" aria-label="Guardar CT1-174 en favoritos"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg></button>
 <div class="cb">
-<p class="precio">$200.000.000</p>
+<span class="vp-mini"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>1/4 verificación PETRA</span><p class="precio">$200.000.000</p>
 <h3><a href="/conjuntos/ciudad-tintal-sm3-sl1-bogota/casa-en-venta-ct1-174/">Casa en venta · 53 m²</a></h3>
 
 <div class="fila"><span class="codigo">CT1-174</span><span><svg class="ico " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18V7M3 13h18v5M21 13a3 3 0 0 0-3-3h-7v3M7 11.5a1.5 1.5 0 1 0 0-.01"/></svg>Hab: consultar</span><span class="sep" aria-hidden="true"></span><span><svg class="ico " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4zM4 9h5M15 4v5M9 20v-6h11"/></svg>53 m²</span></div>
@@ -189,7 +206,7 @@ main.wrap{padding-bottom:48px}
 <a class="foto" href="/conjuntos/ciudad-tintal-sm3-sl1-bogota/habitacion-en-arriendo-ct1-141/" tabindex="-1" aria-hidden="true"><img src="/img/conjuntos/ciudad-tintal-sm3-sl1-bogota/1-600.webp" alt="" loading="lazy" decoding="async" width="600" height="450"><span class="badge arriendo">Arriendo</span></a>
 <button type="button" class="fav" data-cod="CT1-141" aria-pressed="false" aria-label="Guardar CT1-141 en favoritos"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg></button>
 <div class="cb">
-<p class="precio">$550.000 / mes</p>
+<span class="vp-mini"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>1/4 verificación PETRA</span><p class="precio">$550.000 / mes</p>
 <h3><a href="/conjuntos/ciudad-tintal-sm3-sl1-bogota/habitacion-en-arriendo-ct1-141/">Habitación en arriendo</a></h3>
 
 <div class="fila"><span class="codigo">CT1-141</span><span><svg class="ico " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18V7M3 13h18v5M21 13a3 3 0 0 0-3-3h-7v3M7 11.5a1.5 1.5 0 1 0 0-.01"/></svg>Hab: consultar</span><span class="sep" aria-hidden="true"></span><span><svg class="ico " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4zM4 9h5M15 4v5M9 20v-6h11"/></svg>m²: consultar</span></div>
@@ -199,7 +216,7 @@ main.wrap{padding-bottom:48px}
 <a class="foto" href="/conjuntos/ciudad-tintal-sm3-sl1-bogota/casa-en-venta-ct1-142/" tabindex="-1" aria-hidden="true"><img src="/img/conjuntos/ciudad-tintal-sm3-sl1-bogota/1-600.webp" alt="" loading="lazy" decoding="async" width="600" height="450"><span class="badge venta">Venta</span></a>
 <button type="button" class="fav" data-cod="CT1-142" aria-pressed="false" aria-label="Guardar CT1-142 en favoritos"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg></button>
 <div class="cb">
-<p class="precio"><span class="consultar">Precio: consultar</span></p>
+<span class="vp-mini"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>1/4 verificación PETRA</span><p class="precio"><span class="consultar">Precio: consultar</span></p>
 <h3><a href="/conjuntos/ciudad-tintal-sm3-sl1-bogota/casa-en-venta-ct1-142/">Casa en venta</a></h3>
 
 <div class="fila"><span class="codigo">CT1-142</span><span><svg class="ico " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18V7M3 13h18v5M21 13a3 3 0 0 0-3-3h-7v3M7 11.5a1.5 1.5 0 1 0 0-.01"/></svg>Hab: consultar</span><span class="sep" aria-hidden="true"></span><span><svg class="ico " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4zM4 9h5M15 4v5M9 20v-6h11"/></svg>m²: consultar</span></div>
@@ -209,7 +226,7 @@ main.wrap{padding-bottom:48px}
 <a class="foto" href="/conjuntos/ciudad-tintal-sm3-sl1-bogota/casa-en-venta-ct1-143/" tabindex="-1" aria-hidden="true"><img src="/img/conjuntos/ciudad-tintal-sm3-sl1-bogota/1-600.webp" alt="" loading="lazy" decoding="async" width="600" height="450"><span class="badge venta">Venta</span></a>
 <button type="button" class="fav" data-cod="CT1-143" aria-pressed="false" aria-label="Guardar CT1-143 en favoritos"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg></button>
 <div class="cb">
-<p class="precio"><span class="consultar">Precio: consultar</span></p>
+<span class="vp-mini"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>1/4 verificación PETRA</span><p class="precio"><span class="consultar">Precio: consultar</span></p>
 <h3><a href="/conjuntos/ciudad-tintal-sm3-sl1-bogota/casa-en-venta-ct1-143/">Casa en venta</a></h3>
 
 <div class="fila"><span class="codigo">CT1-143</span><span><svg class="ico " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18V7M3 13h18v5M21 13a3 3 0 0 0-3-3h-7v3M7 11.5a1.5 1.5 0 1 0 0-.01"/></svg>Hab: consultar</span><span class="sep" aria-hidden="true"></span><span><svg class="ico " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4zM4 9h5M15 4v5M9 20v-6h11"/></svg>m²: consultar</span></div>
@@ -219,7 +236,7 @@ main.wrap{padding-bottom:48px}
 <a class="foto" href="/conjuntos/ciudad-tintal-sm3-sl1-bogota/casa-en-venta-ct1-144/" tabindex="-1" aria-hidden="true"><img src="/img/conjuntos/ciudad-tintal-sm3-sl1-bogota/1-600.webp" alt="" loading="lazy" decoding="async" width="600" height="450"><span class="badge venta">Venta</span></a>
 <button type="button" class="fav" data-cod="CT1-144" aria-pressed="false" aria-label="Guardar CT1-144 en favoritos"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg></button>
 <div class="cb">
-<p class="precio"><span class="consultar">Precio: consultar</span></p>
+<span class="vp-mini"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>1/4 verificación PETRA</span><p class="precio"><span class="consultar">Precio: consultar</span></p>
 <h3><a href="/conjuntos/ciudad-tintal-sm3-sl1-bogota/casa-en-venta-ct1-144/">Casa en venta</a></h3>
 
 <div class="fila"><span class="codigo">CT1-144</span><span><svg class="ico " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18V7M3 13h18v5M21 13a3 3 0 0 0-3-3h-7v3M7 11.5a1.5 1.5 0 1 0 0-.01"/></svg>Hab: consultar</span><span class="sep" aria-hidden="true"></span><span><svg class="ico " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4zM4 9h5M15 4v5M9 20v-6h11"/></svg>m²: consultar</span></div>
@@ -229,7 +246,7 @@ main.wrap{padding-bottom:48px}
 <a class="foto" href="/conjuntos/ciudad-tintal-sm3-sl1-bogota/casa-en-venta-ct1-145/" tabindex="-1" aria-hidden="true"><img src="/img/conjuntos/ciudad-tintal-sm3-sl1-bogota/1-600.webp" alt="" loading="lazy" decoding="async" width="600" height="450"><span class="badge venta">Venta</span></a>
 <button type="button" class="fav" data-cod="CT1-145" aria-pressed="false" aria-label="Guardar CT1-145 en favoritos"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg></button>
 <div class="cb">
-<p class="precio"><span class="consultar">Precio: consultar</span></p>
+<span class="vp-mini"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>1/4 verificación PETRA</span><p class="precio"><span class="consultar">Precio: consultar</span></p>
 <h3><a href="/conjuntos/ciudad-tintal-sm3-sl1-bogota/casa-en-venta-ct1-145/">Casa en venta</a></h3>
 
 <div class="fila"><span class="codigo">CT1-145</span><span><svg class="ico " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18V7M3 13h18v5M21 13a3 3 0 0 0-3-3h-7v3M7 11.5a1.5 1.5 0 1 0 0-.01"/></svg>Hab: consultar</span><span class="sep" aria-hidden="true"></span><span><svg class="ico " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4zM4 9h5M15 4v5M9 20v-6h11"/></svg>m²: consultar</span></div>
