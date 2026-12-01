@@ -1160,90 +1160,85 @@ def landing():
 </section>
 
 <section id="como-funciona" class="k-sec" aria-labelledby="cf-t">
-<div class="wrap">
-<div class="cf-h">
-<p class="cf-logo"><img src="/img/logo-dark.png" alt="PETRA" width="200" height="35" loading="lazy"><small>PLATAFORMA INMOBILIARIA</small></p>
-<div class="cf-tt"><h2 id="cf-t"><span class="cf-ib">{icono('edificio')}</span><span class="cf-tx">¿Cómo funciona <em>PETRA?</em></span></h2>
-<p>Explora los conjuntos que ya tienen su oferta con <b>PETRA</b> y encuentra el hogar que buscas en tu zona favorita.</p></div>
+<div class="wrap"><div class="k-cf">
+<div class="k-cf-i">
+<img src="/img/whatsapp.webp" alt="Celular con el chat de PETRA por WhatsApp y el QR del edificio" loading="lazy" width="1300" height="1341">
+<div class="k-cf-tx">
+<h2 id="cf-t">¿Cómo funciona <span>PETRA?</span></h2>
+<p>Encuentra, agenda y conoce tu próximo hogar dentro de tu edificio, en 4 pasos muy simples.</p>
+<i class="rayita"></i>
 </div>
-<ol class="cf-pasos">
-<li><h3><span class="num">1</span>Explora el mapa</h3>
-<div class="cf-v cf-mapa" aria-hidden="true"><span class="mp" style="left:34%;top:12%"></span><span class="mp" style="left:70%;top:20%"></span><span class="mp" style="left:10%;top:42%"></span><span class="mp" style="left:82%;top:62%"></span><span class="mp" style="left:38%;top:80%"></span><span class="mp sel" style="left:50%;top:30%">{icono('edificio')}</span><span class="mp-l">{e(cf_zona)}</span></div>
-<p><span class="ic">{icono('pin')}</span><span>Ubica en el mapa los conjuntos conectados con <b>PETRA</b> en tu zona favorita.</span></p></li>
-<li><h3><span class="num">2</span>Conoce los conjuntos</h3>
-<div class="cf-v"><ul class="cf-cj">{cf_conj}</ul></div>
-<p><span class="ic">{icono('edificio')}</span><span>Descubre los conjuntos con oferta disponible y cuántos inmuebles tienen.</span></p></li>
-<li><h3><span class="num">3</span>Explora su oferta</h3>
-<div class="cf-v">{cf_inm}</div>
-<p><span class="ic">{icono('casa')}</span><span>Revisa los inmuebles disponibles en el conjunto que te interesa.</span></p></li>
-<li><h3><span class="num">4</span>Conecta y agenda</h3>
-<div class="cf-v"><img src="/img/agente_visita.webp" alt="Agente PETRA mostrando un apartamento a una pareja" loading="lazy" width="900" height="885"></div>
-<p><span class="ic">{icono('calendario')}</span><span>Contáctanos por WhatsApp, agenda tu visita y conoce el inmueble con una Agente <b>PETRA</b>.</span></p></li>
+<p class="burbuja"><span class="wa-i">{WA_SVG}</span><b>Todo tu edificio en un solo chat por WhatsApp</b></p>
+</div>
+<ol class="k-pasos">
+<li><h3><span class="num">1</span>Escanea el QR de tu edificio.</h3><div class="k-img"><img src="/img/qr.webp" alt="QR de PETRA en la recepción de un edificio" loading="lazy" width="1000" height="1087"></div><p>{icono('edificio')}En la portería o cartelera del conjunto.</p></li>
+<li><h3><span class="num">2</span>Recibe la oferta por WhatsApp.</h3><div class="k-img k-tel"><div class="k-tel-h"><span class="av">{WA_SVG}</span><span><b>PETRA</b><small>{e(cd['corto'])}</small></span></div><ul>{tel_html}</ul></div><p>{WA_SVG}Opciones reales y verificadas.</p></li>
+<li><h3><span class="num">3</span>Agenda tu visita.</h3><div class="k-img k-cal"><svg viewBox="0 0 120 110" aria-hidden="true"><rect x="10" y="18" width="84" height="76" rx="12" fill="none" stroke="#0F5C45" stroke-width="7"/><path d="M10 40h84M34 8v20M70 8v20" stroke="#0F5C45" stroke-width="7" stroke-linecap="round"/><g fill="#9CFBD7"><rect x="26" y="52" width="12" height="10" rx="2"/><rect x="46" y="52" width="12" height="10" rx="2"/><rect x="66" y="52" width="12" height="10" rx="2"/><rect x="26" y="70" width="12" height="10" rx="2"/><rect x="46" y="70" width="12" height="10" rx="2"/></g><circle cx="90" cy="80" r="22" fill="#E87C48"/><path d="M80 80l7 7 13-14" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><p>{icono('calendario')}Elige la fecha y hora que mejor te convenga.</p></li>
+<li><h3><span class="num">4</span>Conoce el inmueble con una Agente PETRA.</h3><div class="k-img"><img src="/img/agente_visita.webp" alt="Agente PETRA mostrando un apartamento a una pareja" loading="lazy" width="900" height="885"></div><p>{icono('personas')}Una mamá del conjunto o de tu zona, que te acompaña de principio a fin.</p></li>
 </ol>
-<div class="cf-bar">
-<p class="cf-bt">{icono('edificio')}<span>¿Por qué explorar<em>Edificios conectados?</em></span></p>
-<p>{icono('objetivo')}<span>Oferta real y actualizada.</span></p>
-<p>{icono('escudo')}<span>Conjuntos verificados y confiables.</span></p>
-<p>{icono('personas')}<span>Acompañamiento de una Agente <b>PETRA</b>.</span></p>
-</div>
-</div>
+</div></div>
 </section>
 
 <section id="propietarios" class="k-sec" aria-labelledby="pp-t">
-<div class="wrap"><div class="pp2">
-<div class="pp2-top">
-<div class="pp2-foto"><img src="/img/casa.webp" alt="Casa moderna iluminada de noche" loading="lazy" width="1300" height="875"><p class="pp2-logo"><img src="/img/logo.png" alt="PETRA" width="172" height="30" loading="lazy"><small>PLATAFORMA INMOBILIARIA</small></p></div>
-<div class="pp2-tx">
-<h2 id="pp-t">¿Tienes un inmueble en el <em>conjunto?</em><i class="rayos" aria-hidden="true"></i></h2>
-<p>Conectamos tu inmueble con <em>personas que realmente quieren vivir en tu edificio.</em></p>
+<div class="wrap"><div class="k-pp">
+<div class="k-pp-i">
+<img src="/img/casa.webp" alt="Casa moderna iluminada de noche" loading="lazy" width="1300" height="875">
+<div class="k-pp-tx">
+<h2 id="pp-t">¿Tienes un inmueble en el <span>conjunto</span>?</h2>
+<p>Arriéndalo, véndelo o déjanos la administración con PETRA. Conectamos tu inmueble con personas que realmente quieren vivir en tu edificio.</p>
 <i class="rayita"></i>
 </div>
-<div class="pp2-card">
-<h3 class="pill menta">¿Por qué dejar tu inmueble con PETRA?</h3>
-<ul>
-<li><span class="ic">{icono('personas')}</span><span><b>Personas interesadas</b>que ya conocen y valoran tu edificio.</span></li>
-<li><span class="ic">{icono('megafono')}</span><span><b>Mayor visibilidad y promoción</b>en tu zona y en nuestros canales.</span></li>
-<li><span class="ic">{icono('manos')}</span><span><b>Acompañamiento profesional</b>de principio a fin.</span></li>
-<li><span class="ic">{icono('escudo')}</span><span>Proceso seguro, claro y confiable.</span></li>
+</div>
+<div class="k-card">
+<h3 class="pill menta">¿Por qué con PETRA?</h3>
+<ul class="k-lst">
+<li><span class="ic">{icono('objetivo')}</span><span><b>Más interesados</b> reales de tu mismo edificio.</span></li>
+<li><span class="ic">{WA_SVG}</span><span><b>Todo en un solo canal:</b> WhatsApp. Sin apps.</span></li>
+<li><span class="ic">{icono('personas')}</span><span><b>Te acompañamos</b> de principio a fin.</span></li>
+<li><span class="ic">{icono('edificio')}</span><span><b>Conocemos el conjunto</b> y su comunidad.</span></li>
 </ul>
 </div>
-</div>
-<div class="pp2-bot">
-<div class="pp2-tar">
+<div class="k-card k-tar">
 <h3 class="pill nar">Nuestras tarifas</h3>
-<ul>
-<li>{icono('llave')}<b>Arriendo</b><span>1 canon</span></li>
-<li>{icono('monedas')}<b>Administración</b><span>8 % mensual</span></li>
-<li>{icono('manos')}<b>Venta</b><span>3 % del valor de venta</span></li>
+<ul class="k-tarifas">
+<li><span class="ic">{icono('llave')}</span><span><b>Arriendo</b>Comisión de un (1) canon.</span></li>
+<li><span class="ic">{icono('monedas')}</span><span><b>Administración</b>8 % mensual.</span></li>
+<li><span class="ic">{icono('manos')}</span><span><b>Venta</b>3 % del valor de venta.</span></li>
 </ul>
-</div>
-<div class="pp2-fin">{icono('tarjeta')}<b>Financiación</b><span>con aliados.</span></div>
-{boton_wa("Hola PETRA, quiero publicar mi inmueble", "Publica tu inmueble por WhatsApp", clase="btn nar pp2-btn", num=NUM_PETRA)}
+<div class="k-fin"><span class="fi">{icono('tarjeta')}<span><b>Financiación</b>Con aliados.</span></span>{boton_wa("Hola PETRA, quiero publicar mi inmueble", "Publica tu inmueble por WhatsApp", clase="btn nar", num=NUM_PETRA)}</div>
 </div>
 </div></div>
 </section>
 
 <section id="agentes" class="k-sec" aria-labelledby="ag-t">
-<div class="wrap"><div class="ag2">
-<div class="ag2-foto"><img src="/img/madre.webp" alt="Agente PETRA trabajando desde casa en su portátil junto a su hijo" loading="lazy" width="859" height="1279">
-<p class="ag2-logo"><img src="/img/logo-dark.png" alt="PETRA" width="200" height="35" loading="lazy"><small>PLATAFORMA INMOBILIARIA</small></p></div>
-<div class="ag2-blob">
-<h2 id="ag-t">Conviértete en <em>Agente</em> PETRA<i class="rayos" aria-hidden="true"></i></h2>
+<div class="wrap"><div class="k-ag">
+<div class="k-ag-i">
+<img src="/img/madre.webp" alt="Agente PETRA trabajando desde casa en su portátil junto a su hijo" loading="lazy" width="859" height="1279">
+<div class="k-ag-tx">
+<h2 id="ag-t">Conviértete en <span>Agente PETRA</span></h2>
+<p>Genera ingresos mostrando inmuebles en tu conjunto o zona, con el respaldo y la capacitación de PETRA.</p>
 <i class="rayita"></i>
-<p><b>Genera ingresos</b> mostrando inmuebles, organiza tu tiempo y crece profesionalmente <em>sin alejarte de tu familia.</em></p>
 </div>
-<div class="ag2-card"><ul>
-<li><span class="ic">{icono('monedas')}</span><span><b>Genera ingresos</b>por mostrar inmuebles.</span></li>
-<li><span class="ic">{icono('calendario')}</span><span><b>Horarios flexibles</b>que se adaptan a tu vida.</span></li>
-<li><span class="ic">{icono('casa')}</span><span><b>Trabaja desde casa</b>y cerca de tu familia.</span></li>
-<li><span class="ic">{icono('birrete')}</span><span><b>Capacitación y</b>acompañamiento continuo.</span></li>
-</ul></div>
-<ul class="ag2-strip">
-<li>{icono('manos')}<span>Apoyo de un equipo experto.</span></li>
-<li>{icono('grafica')}<span>Oportunidad de crecimiento real.</span></li>
-<li>{icono('personas')}<span>Haz parte de una red de Agentes <b>PETRA</b>.</span></li>
+</div>
+<div class="k-card">
+<h3 class="pill menta">¿Qué ganas como Agente PETRA?</h3>
+<ul class="k-lst">
+<li><span class="ic">{icono('monedas')}</span><span><b>Ingresos reales</b> y por tus visitas.</span></li>
+<li><span class="ic">{icono('calendario')}</span><span><b>Horario flexible,</b> ideal para mamás.</span></li>
+<li><span class="ic">{icono('portatil')}</span><span><b>Trabaja desde casa</b> y cerca de tu familia.</span></li>
+<li><span class="ic">{icono('birrete')}</span><span><b>Capacitación y</b> acompañamiento constante.</span></li>
+<li><span class="ic">{icono('personas')}</span><span><b>Haz parte de una red</b> de mamás como tú.</span></li>
 </ul>
-<div class="ag2-cta"><i class="rayos" aria-hidden="true"></i>{boton_wa("Hola, soy mamá y quiero saber más sobre ser Agente PETRA", "Quiero ser Agente PETRA", clase="btn nar ag2-btn", num=NUM_AGENTES)}</div>
+</div>
+<div class="k-ag-d">
+<a class="k-cap" href="/capacitacion/"><img src="/img/agente_lobby.webp" alt="Agente PETRA instalando el QR en la recepción de un edificio" loading="lazy" width="900" height="761"><span><b>Capacitación paso a paso</b>Mira cómo trabaja una Agente PETRA {icono('flecha')}</span></a>
+{boton_wa("Hola, soy mamá y quiero saber más sobre ser Agente PETRA", "Quiero ser Agente PETRA", clase="btn nar k-quiero", num=NUM_AGENTES)}
+</div>
+<ul class="k-cifras">
+<li>{icono('edificio')}<b>{n_conj}</b><span>conjuntos<br>conectados</span></li>
+<li>{icono('casa')}<b>{n_inm}</b><span>inmuebles<br>publicados hoy</span></li>
+<li>{icono('pin')}<span><b class="t">{e(ciudades_txt)}</b>(y más ciudades en expansión)</span></li>
+</ul>
 </div></div>
 </section>
 </main>
