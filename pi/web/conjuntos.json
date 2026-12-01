@@ -20,6 +20,9 @@
       "nombre": "",
       "rol": "Agente PETRA en Bogotá",
       "foto": ""
+    },
+    "fotos_ciudades": {
+      "bogota": "/img/hero.webp"
     }
   },
   "conjuntos": [

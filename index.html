@@ -208,6 +208,13 @@ main.wrap{padding-bottom:48px}
 </div>
 </section>
 
+<section id="destinos" class="dst" aria-labelledby="dst-t">
+<div class="wrap">
+<div class="rec-h"><span class="rec-ib"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div><h2 id="dst-t">Destinos de <em>moda</em><i class="rayos" aria-hidden="true"></i></h2><p>Las ciudades donde ya hay conjuntos conectados con PETRA.</p></div></div>
+<div class="dst-l n2"><a class="dst-c" href="/ciudades/bogota/"><img src="/img/hero.webp" alt="Bogotá" loading="lazy"><span class="dst-tx"><b>Bogotá <i class="flag" aria-label="Colombia"></i></b><small><svg class="ico " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Cundinamarca, Colombia</small><em>7 conjuntos · 33 inmuebles</em></span><span class="dst-a"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="dst-c" href="/ciudades/zipaquira/"><span class="dst-ph"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v16M14 9h5a1 1 0 0 1 1 1v11M3 21h18M8 8h2M8 12h2M8 16h2M17 13h0M17 17h0"/></svg></span><span class="dst-tx"><b>Zipaquirá <i class="flag" aria-label="Colombia"></i></b><small><svg class="ico " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Cundinamarca, Colombia</small><em>1 conjunto · 14 inmuebles</em></span><span class="dst-a"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
+</div>
+</section>
+
 <section id="edificios" class="k-sec" aria-labelledby="ed-t">
 <div class="wrap"><div class="k-ed">
 <div class="k-ed-i">
@@ -646,6 +653,26 @@ main>section#edificios{padding-top:14px}
 .k-fin .fi b{display:block;font-size:16px}
 .k-fin .btn{flex:1 1 200px;font-size:15px}
 .k-fin .btn svg{fill:#fff}
+/* destinos */
+.dst{background:var(--bg);padding:30px 0 20px!important}
+.dst .wrap{max-width:1600px}
+.dst .rec-ib .ico{width:56%;height:56%}
+.dst-l{display:grid;gap:22px;grid-template-columns:1fr}
+@media (min-width:800px){.dst-l{grid-template-columns:repeat(6,1fr)}.dst-c{grid-column:span 2}.dst-l.n2 .dst-c,.dst-l .dst-c:nth-child(-n+2){grid-column:span 3}.dst-l.n1 .dst-c{grid-column:span 6}}
+.dst-c{position:relative;display:block;height:clamp(220px,17vw,250px);border-radius:24px;overflow:hidden;text-decoration:none;color:#fff;background:linear-gradient(135deg,#0F5C45,#2C8C66);box-shadow:0 10px 30px rgba(0,21,16,.12);transition:transform .2s,box-shadow .2s}
+.dst-c:hover{transform:translateY(-3px);box-shadow:0 0 0 3px var(--naranja),0 16px 36px rgba(0,21,16,.2)}
+.dst-c>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dst-c:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,21,16,.55),rgba(0,21,16,0) 55%)}
+.dst-ph{position:absolute;right:-20px;bottom:-30px;color:rgba(156,251,215,.18)}
+.dst-ph .ico{width:220px;height:220px}
+.dst-tx{position:absolute;z-index:1;left:30px;top:22px}
+.dst-tx b{display:flex;align-items:center;gap:14px;font-size:clamp(30px,3vw,44px);line-height:1.05;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.flag{display:inline-block;width:46px;height:30px;border-radius:3px;background:linear-gradient(#FCD116 0 50%,#003893 50% 75%,#CE1126 75%);box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.dst-tx small{display:flex;align-items:center;gap:6px;font-size:18px;margin-top:6px}
+.dst-tx small .ico{width:20px;height:20px;color:var(--naranja);fill:var(--naranja);stroke:#fff}
+.dst-tx em{display:inline-block;margin-top:10px;font-style:normal;font-weight:700;font-size:14px;background:rgba(255,255,255,.18);border-radius:999px;padding:4px 12px}
+.dst-a{position:absolute;z-index:1;right:22px;bottom:22px;width:60px;height:60px;border-radius:50%;background:var(--naranja);display:grid;place-items:center}
+.dst-a .ico{width:28px;height:28px;color:#fff}
 /* búsquedas recientes */
 .rec{background:var(--bg);padding:30px 0 10px!important}
 .rec[hidden]{display:none}
