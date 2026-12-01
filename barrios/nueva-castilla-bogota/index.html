@@ -37,7 +37,11 @@ main.wrap{max-width:1080px}
 .brand img{height:26px;width:auto}
 .brand small{font-size:8.5px;letter-spacing:.32em;color:#CFE6DC;font-weight:600}
 .links a.act{color:#fff;border-color:var(--menta)}
-.top .btn.wa-top{background:var(--naranja);border-color:var(--naranja);color:#fff}
+.top .wrap{max-width:1600px}
+.top .nav{flex-wrap:nowrap}
+@media (max-width:980px){.top .nav{flex-wrap:wrap}}
+.top .btn.wa-top{flex:none;background:var(--menta);border-color:var(--menta);color:var(--bosque);line-height:1.1;max-width:210px;text-align:left}
+.top .btn.wa-top svg{width:28px;height:28px}
 @media (max-width:640px){.top .btn.wa-top{font-size:0;gap:0;width:44px;height:44px;min-height:44px;padding:0;margin-left:auto}.top .btn.wa-top svg{width:22px;height:22px}}
 .zp .btn{font-size:15px;padding:12px 16px;margin-top:auto}
 .lema{font-size:14px;color:#CFE6DC;padding-left:14px;border-left:1px solid rgba(255,255,255,.25);white-space:nowrap}
@@ -145,8 +149,9 @@ main.wrap{padding-bottom:48px}
 <body data-pagina="barrio">
 <header class="top"><div class="wrap nav">
 <a class="brand" href="/"><img src="/img/logo.png" alt="PETRA Plataforma Inmobiliaria" width="126" height="22"><small>PLATAFORMA INMOBILIARIA</small></a>
-<nav class="links" aria-label="Principal"><a href="/#buscar" class="act">Buscar inmueble</a><a href="/#edificios">Edificios conectados</a><a href="/#como-funciona">Cómo funciona</a><a href="/#propietarios">Propietarios</a><a href="/#agentes">Agente PETRA</a></nav>
-<a class="btn nar wa-top" href="https://wa.me/573001215868?text=Hola%2C%20vi%20PETRA%20en%20soypetra.com.%20Quiero%20informaci%C3%B3n." target="_blank" rel="noopener" data-wa="Hola, vi PETRA {origen}. Quiero información." data-conjunto="" data-inmueble="" data-op=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2.1 1.3 2.4 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>Escríbenos por WhatsApp</a>
+<span class="lema">Cada edificio, conectado.</span>
+<nav class="links" aria-label="Principal"><a href="/#buscar" class="act">Buscar inmueble</a><a href="/#edificios">Edificios</a><a href="/#como-funciona">Cómo funciona</a><a href="/#propietarios">Propietarios</a><a href="/#agentes">Agente PETRA</a></nav>
+<a class="btn wa-top" href="https://wa.me/573001215868?text=Hola%2C%20vi%20PETRA%20en%20soypetra.com.%20Quiero%20informaci%C3%B3n." target="_blank" rel="noopener" data-wa="Hola, vi PETRA {origen}. Quiero información." data-conjunto="" data-inmueble="" data-op=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2.1 1.3 2.4 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>Contáctanos por WhatsApp</a>
 </div></header>
 <main class="wrap">
 <ol class="miga"><li><a href="/">Inicio</a></li><li><a href="/ciudades/bogota/">Bogotá</a></li><li aria-current="page">Nueva Castilla</li></ol>
