@@ -1146,21 +1146,35 @@ def landing():
 </section>
 
 <section id="edificios" class="k-sec" aria-labelledby="ed-t">
-<div class="wrap"><div class="k-ed">
-<div class="k-ed-i">
-<p class="k-logo"><img src="/img/logo.png" alt="PETRA" width="172" height="30" loading="lazy"><small>PLATAFORMA INMOBILIARIA</small></p>
-<h2 id="ed-t">{icono('edificio', 'k-big')}<span>Edificios <em>conectados</em></span></h2>
-<p>Conoce los conjuntos que ya tienen su oferta con <b>PETRA</b> y encuentra el hogar que buscas.</p>
+<div class="wrap">
+<div class="ag2 ed2">
+<div class="ag2-foto"><img src="/img/hero.webp" alt="Edificios de la ciudad conectados con PETRA" loading="lazy" width="1500" height="1371">
+<p class="ag2-logo"><img src="/img/logo-dark.png" alt="PETRA" width="200" height="35" loading="lazy"><small>PLATAFORMA INMOBILIARIA</small></p></div>
+<div class="ag2-blob ed2-blob">
+<h2 id="ed-t">{icono('edificio','ed2-ic')}<span class="ed2-t">PETRA<b>Edificios</b><em>conectados</em></span><i class="rayos" aria-hidden="true"></i></h2>
+<p><em>Los conjuntos</em> que ya tienen su oferta con <b>PETRA</b>, en un solo lugar.</p>
 <i class="rayita"></i>
-<a class="btn nar" href="#buscar">{icono('pin')}Ver en el mapa {icono('flecha')}</a>
 </div>
-<div class="k-ed-p">
+<div class="ag2-card"><ul>
+<li><span class="ic">{icono('pin')}</span><span><b>Explora los conjuntos</b>con oferta disponible.</span></li>
+<li><span class="ic">{icono('casa')}</span><span><b>Encuentra inmuebles</b>en arriendo y venta.</span></li>
+<li><span class="ic">{icono('lupa')}</span><span><b>Compara opciones</b>y elige la que se adapta a ti.</span></li>
+<li><span class="ic">{WA_SVG}</span><span><b>Conéctate con una Agente PETRA.</b>y agenda tu visita.</span></li>
+</ul></div>
+<div class="ed2-cta"><a class="btn nar ed2-btn" href="#buscar">{icono('pin')}<span>Explorar edificios conectados</span>{icono('flecha')}</a></div>
+<ul class="ag2-strip ed2-strip">
+<li>{icono('escudo')}<span>Conjuntos verificados.</span></li>
+<li>{icono('casa')}<span>Oferta real y actualizada.</span></li>
+<li>{icono('personas')}<span>Acompañamiento de una Agente <b>PETRA</b>.</span></li>
+</ul>
+</div>
+<div class="k-ed-p ed2-p"><div class="k-ed-p">
 <div class="ed-chips" role="group" aria-label="Filtrar edificios">
 <button type="button" class="ec todos" data-f="todos" aria-pressed="true">Todos</button>{chips_ciu}<span class="sep"></span>{sel_tipo}<button type="button" class="ec" data-f="ar" aria-pressed="false">Arriendo{icono('chevron')}</button><button type="button" class="ec" data-f="ve" aria-pressed="false">Venta{icono('chevron')}</button>
 </div>
 <div class="ed-fila">{edif_html}</div>
 </div>
-</div></div>
+</div>
 </section>
 
 <section id="como-funciona" class="k-sec" aria-labelledby="cf-t">
@@ -1477,6 +1491,27 @@ main>section#edificios{padding-top:14px}
 .ed-n i .ico{width:18px;height:18px}
 .ed .btn.ed-wa{margin:12px 12px 0;min-height:48px;border:2px solid #0F5C45;background:#fff;color:#0F5C45;font-size:17px;border-radius:999px}
 .ed .btn.ed-wa svg{width:24px;height:24px;fill:#0F5C45}
+/* edificios (banner) */
+#edificios .wrap{max-width:1600px}
+.ed2{margin-bottom:24px}
+@media (min-width:1100px){.ed2{grid-template-columns:minmax(0,.95fr) minmax(0,1.15fr) minmax(0,1fr)}.ed2 .ag2-foto{margin-right:-120px;min-height:600px}}
+.ed2-blob h2{display:flex;align-items:center;gap:20px;font-size:clamp(34px,3.6vw,62px);line-height:.98}
+.ed2-ic{width:clamp(80px,9vw,150px);height:auto;color:var(--menta);flex:none;padding-right:18px;border-right:3px solid rgba(156,251,215,.6)}
+.ed2-t{color:#fff}
+.ed2-t b,.ed2-t em{display:block;font-style:normal}
+.ed2-t em{color:var(--menta)}
+.ed2-blob h2 .rayos{right:-10px;top:-14px}
+.ed2 .ed2-blob p{margin:30px 0 0;text-align:center;font-size:clamp(18px,1.6vw,26px)}
+.ed2-blob p em{font-weight:400}
+.ed2-blob .rayita{margin:22px auto 0}
+.ed2-card li .ic svg{width:40px;height:40px;fill:#0F5C45}
+@media (min-width:1100px){.ed2 .ed2-cta{grid-column:2;grid-row:2;margin:-60px 40px 0 0;position:relative;z-index:2}.ed2 .ed2-strip{grid-column:1/-1;grid-row:3;margin:0 0 0 24px}}
+.ed2-cta{margin:0 16px}
+.ed2-btn{width:100%;min-height:110px;border-radius:999px;font-size:clamp(22px,2vw,32px);line-height:1.1;justify-content:space-between;padding:0 34px;border:6px solid #fff;text-align:left}
+.ed2-btn .ico{width:44px;height:44px;flex:none}
+.ed2-strip li{font-size:clamp(17px,1.5vw,24px)}
+.ed2-strip .ico{width:56px;height:56px}
+.ed2-p{margin-top:4px}
 /* agentes (nuevo) */
 #agentes .wrap{max-width:1600px}
 .ag2{position:relative;border-radius:30px;overflow:hidden;background:linear-gradient(180deg,#fff 0,#fff 82%,#C9F7E4 100%);box-shadow:0 14px 40px rgba(0,21,16,.12);display:grid;gap:18px;padding:0 0 22px}
