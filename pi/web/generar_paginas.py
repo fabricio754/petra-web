@@ -1415,7 +1415,7 @@ main>section#edificios{padding-top:14px}
 .ic .ico{fill:none}
 /* edificios */
 .k-ed{background:var(--bosque);border-radius:30px;padding:22px;display:grid;gap:22px;color:#fff}
-@media (min-width:1000px){.k-ed{grid-template-columns:280px minmax(0,1fr);align-items:center}}
+@media (min-width:1000px){.k-ed{grid-template-columns:300px minmax(0,1fr);align-items:stretch}.k-ed-i{display:flex;flex-direction:column;justify-content:center}}
 .k-ed-i{padding:8px}
 .k-ed-i h2{font-size:clamp(30px,3vw,40px);color:#fff;margin:8px 0 12px}
 .k-ed-i p{color:#E3F1EB;font-size:18px;margin:0 0 20px}
@@ -1451,7 +1451,7 @@ main>section#edificios{padding-top:14px}
 .ed-n i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#2BD38A;color:#fff}
 .ed-n i .ico{width:16px;height:16px}
 /* cómo funciona (nuevo) */
-#como-funciona .wrap{max-width:1600px}
+#como-funciona .wrap,#edificios .wrap,#propietarios .wrap,#agentes .wrap{max-width:1600px}
 .cf-h{display:flex;flex-wrap:wrap;align-items:center;gap:16px 34px;margin:0 0 24px}
 .cf-logo{margin:0;padding:0 30px 8px 0;border-bottom:3px solid var(--menta);position:relative}
 @media (min-width:900px){.cf-logo{border-right:2px solid var(--line);padding-right:34px}}
