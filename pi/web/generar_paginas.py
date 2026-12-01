@@ -1107,8 +1107,6 @@ def landing():
 </div>
 <div class="mapa-wrap">
 {mapa}
-<div class="capas2" role="group" aria-label="Tipo de mapa"><button type="button" data-capa="calles" aria-pressed="true">{icono('mapa')}Mapa</button><button type="button" data-capa="sat" aria-pressed="false">{icono('capas')}Satélite</button></div>
-<ul class="leyenda2"><li><i>{icono('casa')}</i><span>Conjuntos<br>con PETRA ({len(con_coord)})</span></li><li><i class="n">{icono('casa')}</i><span>Más conjuntos<br>próximamente</span></li></ul>
 </div>
 <div class="hh-der" id="resultados">
 <h2>Inmuebles en la zona</h2>
@@ -1731,7 +1729,7 @@ main>section#edificios{padding-top:14px}
 
 JS_LANDING = """
 (function(){
-var f=document.querySelector('.filtros'),mis=[].slice.call(document.querySelectorAll('.mi')),zc=document.getElementById('zc'),sin=document.querySelector('.mis .sin'),ver=document.getElementById('ver-todos'),op='',mp=document.getElementById('mapa'),cj=mp&&window.innerWidth>=1080?mp.dataset.sel:'';
+var f=document.querySelector('.filtros'),mis=[].slice.call(document.querySelectorAll('.mi')),zc=document.getElementById('zc'),sin=document.querySelector('.mis .sin'),ver=document.getElementById('ver-todos'),op='',mp=document.getElementById('mapa'),cj='';
 var segs=[].slice.call(document.querySelectorAll('.seg2 button')),N={};if(mp)JSON.parse(mp.dataset.puntos).forEach(function(x){N[x.slug]=x.n});
 function n(s){return (s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,' ').trim()}
 function go(){var q=n(f.q.value),ti=f.tipo.value,h=+f.hab.value||0,k=0,activo=!!(q||op||ti||h),cm={},conjs={};
@@ -1788,8 +1786,7 @@ function petraMapa(){var el=document.getElementById('mapa');if(!el||!window.L)re
  petraP.forEach(function(x){var m=L.marker([x.lat,x.lng],{icon:petraIcono(x,x.k),title:x.n,riseOnHover:true}).addTo(petraM);m.bindPopup(petraPop(x,x.k),{className:'pop',maxWidth:306,minWidth:306,autoPanPadding:[30,30]});m.on('click',function(){window.petraElegir&&petraElegir(x.slug)});petraMk[x.slug]=m});
  petraM.on('popupopen',function(e){var r=e.popup.getElement();window.petraWA&&petraWA(r);var v=r.querySelector('.ver');v&&v.addEventListener('click',function(){petraElegir(v.dataset.s);document.getElementById('resultados').scrollIntoView({behavior:'smooth',block:'nearest'})})});
  var ini=petraP.filter(function(x){return x.c==el.dataset.inicio}),b=(ini.length?ini:petraP).map(function(x){return[x.lat,x.lng]});
- b.length>1?petraM.fitBounds(b,{padding:[90,90]}):petraM.setView(b[0],14);petraPintar();
- if(window.innerWidth>=1080&&el.dataset.sel&&petraMk[el.dataset.sel])setTimeout(function(){petraMk[el.dataset.sel].openPopup()},300)}
+ b.length>1?petraM.fitBounds(b,{padding:[90,90]}):petraM.setView(b[0],14);petraPintar();}
 """
 
 
