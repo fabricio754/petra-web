@@ -404,6 +404,7 @@ ICONOS = {
     "flecha": '<path d="M5 12h14M13 6l6 6-6 6"/>',
     "chevron": '<path d="M6 9l6 6 6-6"/>',
     "derecha": '<path d="M9 6l6 6-6 6"/>',
+    "grafica": '<path d="M4 20v-5h3v5zM10.5 20v-8h3v8zM17 20V9h3v11M4 11l6-5 4 3 6-6M16 3h4v4"/>',
     "megafono": '<path d="M3 10v4h3l8 5V5L6 10zM18 9a4 4 0 0 1 0 6M20.5 6.5a8 8 0 0 1 0 11"/>',
     "escudo": '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
     "etiqueta": '<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/>',
@@ -1227,34 +1228,26 @@ def landing():
 </section>
 
 <section id="agentes" class="k-sec" aria-labelledby="ag-t">
-<div class="wrap"><div class="k-ag">
-<div class="k-ag-i">
-<img src="/img/madre.webp" alt="Agente PETRA trabajando desde casa en su portátil junto a su hijo" loading="lazy" width="859" height="1279">
-<div class="k-ag-tx">
-<h2 id="ag-t">Conviértete en <span>Agente PETRA</span></h2>
-<p>Genera ingresos mostrando inmuebles en tu conjunto o zona, con el respaldo y la capacitación de PETRA.</p>
+<div class="wrap"><div class="ag2">
+<div class="ag2-foto"><img src="/img/madre.webp" alt="Agente PETRA trabajando desde casa en su portátil junto a su hijo" loading="lazy" width="859" height="1279">
+<p class="ag2-logo"><img src="/img/logo-dark.png" alt="PETRA" width="200" height="35" loading="lazy"><small>PLATAFORMA INMOBILIARIA</small></p></div>
+<div class="ag2-blob">
+<h2 id="ag-t">Conviértete en <em>Agente</em> PETRA<i class="rayos" aria-hidden="true"></i></h2>
 <i class="rayita"></i>
+<p><b>Genera ingresos</b> mostrando inmuebles, organiza tu tiempo y crece profesionalmente <em>sin alejarte de tu familia.</em></p>
 </div>
-</div>
-<div class="k-card">
-<h3 class="pill menta">¿Qué ganas como Agente PETRA?</h3>
-<ul class="k-lst">
-<li><span class="ic">{icono('monedas')}</span><span><b>Ingresos reales</b> y por tus visitas.</span></li>
-<li><span class="ic">{icono('calendario')}</span><span><b>Horario flexible,</b> ideal para mamás.</span></li>
-<li><span class="ic">{icono('portatil')}</span><span><b>Trabaja desde casa</b> y cerca de tu familia.</span></li>
-<li><span class="ic">{icono('birrete')}</span><span><b>Capacitación y</b> acompañamiento constante.</span></li>
-<li><span class="ic">{icono('personas')}</span><span><b>Haz parte de una red</b> de mamás como tú.</span></li>
+<div class="ag2-card"><ul>
+<li><span class="ic">{icono('monedas')}</span><span><b>Genera ingresos</b>por mostrar inmuebles.</span></li>
+<li><span class="ic">{icono('calendario')}</span><span><b>Horarios flexibles</b>que se adaptan a tu vida.</span></li>
+<li><span class="ic">{icono('casa')}</span><span><b>Trabaja desde casa</b>y cerca de tu familia.</span></li>
+<li><span class="ic">{icono('birrete')}</span><span><b>Capacitación y</b>acompañamiento continuo.</span></li>
+</ul></div>
+<ul class="ag2-strip">
+<li>{icono('manos')}<span>Apoyo de un equipo experto.</span></li>
+<li>{icono('grafica')}<span>Oportunidad de crecimiento real.</span></li>
+<li>{icono('personas')}<span>Haz parte de una red de Agentes <b>PETRA</b>.</span></li>
 </ul>
-</div>
-<div class="k-ag-d">
-<a class="k-cap" href="/capacitacion/"><img src="/img/agente_lobby.webp" alt="Agente PETRA instalando el QR en la recepción de un edificio" loading="lazy" width="900" height="761"><span><b>Capacitación paso a paso</b>Mira cómo trabaja una Agente PETRA {icono('flecha')}</span></a>
-{boton_wa("Hola, soy mamá y quiero saber más sobre ser Agente PETRA", "Quiero ser Agente PETRA", clase="btn nar k-quiero", num=NUM_AGENTES)}
-</div>
-<ul class="k-cifras">
-<li>{icono('edificio')}<b>{n_conj}</b><span>conjuntos<br>conectados</span></li>
-<li>{icono('casa')}<b>{n_inm}</b><span>inmuebles<br>publicados hoy</span></li>
-<li>{icono('pin')}<span><b class="t">{e(ciudades_txt)}</b>(y más ciudades en expansión)</span></li>
-</ul>
+<div class="ag2-cta"><i class="rayos" aria-hidden="true"></i>{boton_wa("Hola, soy mamá y quiero saber más sobre ser Agente PETRA", "Quiero ser Agente PETRA", clase="btn nar ag2-btn", num=NUM_AGENTES)}</div>
 </div></div>
 </section>
 </main>
@@ -1484,6 +1477,41 @@ main>section#edificios{padding-top:14px}
 .ed-n i .ico{width:18px;height:18px}
 .ed .btn.ed-wa{margin:12px 12px 0;min-height:48px;border:2px solid #0F5C45;background:#fff;color:#0F5C45;font-size:17px;border-radius:999px}
 .ed .btn.ed-wa svg{width:24px;height:24px;fill:#0F5C45}
+/* agentes (nuevo) */
+#agentes .wrap{max-width:1600px}
+.ag2{position:relative;border-radius:30px;overflow:hidden;background:linear-gradient(180deg,#fff 0,#fff 82%,#C9F7E4 100%);box-shadow:0 14px 40px rgba(0,21,16,.12);display:grid;gap:18px;padding:0 0 22px}
+@media (min-width:1100px){.ag2{grid-template-columns:minmax(0,.85fr) minmax(0,1.3fr) minmax(0,1fr);grid-template-rows:auto auto;padding:0 24px 30px 0;column-gap:24px;row-gap:22px}}
+.ag2-foto{position:relative;min-height:360px}
+@media (min-width:1100px){.ag2-foto{grid-row:1/3;grid-column:1;min-height:640px;margin-right:-150px}}
+.ag2-foto>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:35% 15%}
+.ag2-logo{position:absolute;top:0;left:0;margin:0;background:#fff;border-radius:0 0 36px 0;padding:22px 30px 18px;z-index:2}
+.ag2-logo img{height:48px;width:auto}
+.ag2-logo small{display:block;font-size:10px;letter-spacing:.3em;color:#0F5C45;font-weight:600;margin-top:6px;padding-bottom:8px;border-bottom:3px solid var(--menta)}
+.ag2-blob{position:relative;z-index:1;background:var(--bosque);color:#fff;padding:34px 26px;margin:0 16px;border-radius:26px}
+@media (min-width:1100px){.ag2-blob{grid-column:2;grid-row:1;margin:0 0 0 -40px;border-radius:0 0 0 220px;padding:50px 40px 56px 90px;min-height:460px}}
+.ag2-blob h2{color:#fff;font-size:clamp(34px,3.2vw,56px);line-height:1.02;margin:0;position:relative}
+.ag2-blob h2 em{font-style:normal;color:var(--menta)}
+.ag2-blob .rayos{right:-6px;top:-20px}
+.ag2-blob .rayita{width:220px;height:12px;margin:24px 0 30px 110px}
+.ag2-blob p{color:#fff;font-size:clamp(18px,1.55vw,25px);line-height:1.25;margin:0 0 0 40px}
+.ag2-blob p em{font-style:normal;font-weight:800;color:var(--menta)}
+@media (max-width:1099px){.ag2-blob .rayita{margin-left:0}.ag2-blob p{margin-left:0}}
+.ag2-card{position:relative;z-index:1;background:#fff;border-radius:26px;padding:16px 18px;margin:0 16px;box-shadow:var(--shadow)}
+@media (min-width:1100px){.ag2-card{grid-column:3;grid-row:1;margin:40px 0 0}}
+.ag2-card ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.ag2-card li{display:flex;align-items:center;gap:18px;font-size:clamp(16px,1.35vw,20px);line-height:1.25}
+.ag2-card li b{display:block;font-size:clamp(18px,1.5vw,23px)}
+.ag2-card .ic{width:84px;height:78px;border-radius:22px}
+.ag2-card .ic .ico{width:42px;height:42px}
+.ag2-strip{position:relative;z-index:1;list-style:none;margin:0 16px;padding:16px 20px;background:#E3FBF1;border-radius:30px;display:grid;gap:14px;grid-template-columns:1fr;box-shadow:var(--shadow)}
+@media (min-width:1100px){.ag2-strip{grid-column:2;grid-row:2;margin:0 0 0 -40px;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center}.ag2-strip li+li{border-left:1px solid #B9EBD6;padding-left:16px}}
+.ag2-strip li{display:flex;align-items:center;gap:10px;font-size:clamp(14px,1.05vw,17px);line-height:1.25}
+.ag2-strip .ico{width:40px;height:40px;color:#0F5C45;flex:none}
+.ag2-cta{position:relative;margin:0 16px;align-self:center}
+@media (min-width:1100px){.ag2-cta{grid-column:3;grid-row:2;margin:0}}
+.ag2-cta .rayos{right:-4px;top:-46px;transform:rotate(35deg)}
+.ag2-btn{width:100%;min-height:120px;border-radius:999px;font-size:clamp(22px,2vw,32px);line-height:1.1;gap:18px;justify-content:center;text-align:left}
+.ag2-btn svg{width:62px!important;height:62px!important;fill:#fff;flex:none}
 /* propietarios (nuevo) */
 #propietarios .wrap{max-width:1600px}
 .pp2{border-radius:30px;overflow:hidden;background:linear-gradient(180deg,var(--bosque) 0,#0B3527 62%,#E6FBF2 62%);box-shadow:0 14px 40px rgba(0,21,16,.12)}
