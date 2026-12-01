@@ -1320,10 +1320,11 @@ main>section{padding:72px 0}
 .pin .pn{position:absolute;left:0;top:0;width:44px;height:44px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#1E8F5F;border:3px solid #fff;box-shadow:0 6px 14px rgba(0,21,16,.35);display:grid;place-items:center}
 .pin .pn svg{transform:rotate(45deg);width:22px;height:22px;color:#fff}
 .pin.sel .pn{background:var(--naranja)}
-.pin .pl{position:absolute;left:38px;top:-12px;background:#fff;border-radius:12px;padding:6px 12px 7px 14px;box-shadow:0 6px 16px rgba(0,21,16,.2);white-space:nowrap;pointer-events:none}
+.pin .pl{display:none;position:absolute;left:38px;top:-12px;background:#fff;border-radius:12px;padding:6px 12px 7px 14px;box-shadow:0 6px 16px rgba(0,21,16,.2);white-space:nowrap;pointer-events:none}
 .pin .pl b{display:block;font-size:14.5px;color:var(--ink);line-height:1.15}
 .pin .pl small{display:inline-block;margin-top:3px;font-weight:700;font-size:12.5px;border-radius:999px;padding:1px 9px;background:#FDE3D5;color:#D9692F}
 .pin .pl small.ok{background:var(--menta);color:var(--bosque)}
+.pin:hover .pl{display:block}
 .pin.vacio{opacity:.35;filter:grayscale(1)}
 .pin:hover,.pin.sel{z-index:1000!important}
 .yo{width:18px;height:18px;border-radius:50%;background:#2E7CF6;border:3px solid #fff;box-shadow:0 0 0 6px rgba(46,124,246,.25)}
@@ -1341,7 +1342,8 @@ main>section{padding:72px 0}
 .pop .btn.wa{color:#fff!important;background:#1E8F5F;border-color:#1E8F5F}
 .pop .btn.wa svg{fill:#fff}
 .pop .ver{background:var(--menta2);border-color:var(--menta2);color:var(--bosque)}
-.leaflet-container a.leaflet-popup-close-button{top:16px;right:16px;width:30px;height:30px;background:#fff;border-radius:50%;font-size:22px;line-height:28px;color:var(--ink)}
+.leaflet-container a.leaflet-popup-close-button{top:18px!important;right:18px!important;width:36px!important;height:36px!important;background:var(--bosque)!important;border:2px solid #fff;border-radius:50%;font:700 24px/31px Inter,sans-serif!important;color:#fff!important;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,.35);z-index:5}
+.leaflet-container a.leaflet-popup-close-button:hover{background:var(--naranja)!important;color:#fff!important}
 .hh-der{padding:22px 18px 18px;display:flex;flex-direction:column;min-height:0}
 .hh-der h2{font-size:clamp(24px,2vw,30px);margin:0}
 .zc{color:var(--ink);margin:2px 0 8px;font-size:15px}
