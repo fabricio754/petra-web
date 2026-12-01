@@ -21,6 +21,22 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <style>
+.ico{width:1.2em;height:1.2em;flex:none}
+/* verificación PETRA */
+.vp-mini{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;color:#0F5C45;background:#E6FBF2;border-radius:999px;padding:3px 10px;margin:0 0 6px;width:max-content}
+.vp-mini.todo{background:var(--bosque);color:var(--menta)}
+.vp-mini .ico{width:15px;height:15px}
+.vp-panel{margin:16px 0;background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px 18px;border-top:none}
+.vp-panel h2{display:flex;align-items:center;gap:8px;font-size:20px;margin:0 0 10px}
+.vp-panel h2 .ico{width:24px;height:24px;color:#0F5C45}
+.vp-panel ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.vp-panel li{display:grid;grid-template-columns:28px 1fr 24px;gap:10px;align-items:center;font-size:14.5px}
+.vp-panel li .ico{width:24px;height:24px}
+.vp-panel li b{display:block;font-size:15.5px}
+.vp-panel li i{font-style:normal;font-weight:800;text-align:center;border-radius:50%;width:24px;height:24px;line-height:24px}
+.vp-panel li.ok .ico{color:#1E8F5F}.vp-panel li.ok i{background:#1E8F5F;color:#fff}
+.vp-panel li.pend{color:var(--muted)}.vp-panel li.pend i{background:#EEF2F0}
+
 :root{--bosque:#001510;--bosque2:#0A2A20;--menta:#9CFBD7;--menta2:#E3FDF3;--naranja:#E87C48;--naranja2:#D9692F;--blanco:#fff;--bg:#F3F8F5;--ink:#001510;--muted:#4A5E57;--card:#fff;--line:#DCE8E2;--wa:#25D366;--verde:var(--bosque);--coral:var(--naranja);--shadow:0 14px 34px rgba(0,21,16,.08),0 2px 6px rgba(0,21,16,.05);--r:22px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:76px}

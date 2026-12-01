@@ -139,7 +139,8 @@
         }
       ],
       "lat": 4.7414686,
-      "lng": -74.0693507
+      "lng": -74.0693507,
+      "agente_asignada": true
     },
     {
       "codigo": "1023",
@@ -309,7 +310,8 @@
         }
       ],
       "lat": 4.6572533,
-      "lng": -74.1603815
+      "lng": -74.1603815,
+      "agente_asignada": true
     },
     {
       "codigo": "1024",
@@ -333,7 +335,8 @@
       "texto": [],
       "inmuebles": [],
       "lat": 4.605867,
-      "lng": -74.2035039
+      "lng": -74.2035039,
+      "agente_asignada": true
     },
     {
       "codigo": "1027",
@@ -354,7 +357,8 @@
       "inmuebles": [],
       "verificar": "La base dice: verificar dirección (¿52B-34 como el Anillo 2?).",
       "lat": 4.676475,
-      "lng": -74.1129989
+      "lng": -74.1129989,
+      "agente_asignada": true
     },
     {
       "codigo": "1029",
@@ -567,7 +571,8 @@
       "mapa": "https://maps.app.goo.gl/6iZSEwYtv7DrD31t7",
       "lat": 4.6688386,
       "lng": -74.1608581,
-      "verificar_mapa": "Pin provisional: Parques de Sabana Grande 1A (Cra. 106 # 13D-49, Fontibón). Confirmar ubicación del 1D."
+      "verificar_mapa": "Pin provisional: Parques de Sabana Grande 1A (Cra. 106 # 13D-49, Fontibón). Confirmar ubicación del 1D.",
+      "agente_asignada": true
     },
     {
       "codigo": "1025",
@@ -1049,7 +1054,8 @@
       "direccion": "Calle 8A # 92-71",
       "barrio": "Ciudad Tintal",
       "localidad": "Kennedy",
-      "verificar_mapa": "Ubicado desde captura de Google Maps (precisión ~50 m)."
+      "verificar_mapa": "Ubicado desde captura de Google Maps (precisión ~50 m).",
+      "agente_asignada": true
     },
     {
       "codigo": "2530",

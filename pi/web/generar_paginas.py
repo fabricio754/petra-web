@@ -259,6 +259,22 @@ def webp_landing():
 # ------------------------------------------------------------------ plantilla
 
 CSS = """
+.ico{width:1.2em;height:1.2em;flex:none}
+/* verificación PETRA */
+.vp-mini{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;color:#0F5C45;background:#E6FBF2;border-radius:999px;padding:3px 10px;margin:0 0 6px;width:max-content}
+.vp-mini.todo{background:var(--bosque);color:var(--menta)}
+.vp-mini .ico{width:15px;height:15px}
+.vp-panel{margin:16px 0;background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px 18px;border-top:none}
+.vp-panel h2{display:flex;align-items:center;gap:8px;font-size:20px;margin:0 0 10px}
+.vp-panel h2 .ico{width:24px;height:24px;color:#0F5C45}
+.vp-panel ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.vp-panel li{display:grid;grid-template-columns:28px 1fr 24px;gap:10px;align-items:center;font-size:14.5px}
+.vp-panel li .ico{width:24px;height:24px}
+.vp-panel li b{display:block;font-size:15.5px}
+.vp-panel li i{font-style:normal;font-weight:800;text-align:center;border-radius:50%;width:24px;height:24px;line-height:24px}
+.vp-panel li.ok .ico{color:#1E8F5F}.vp-panel li.ok i{background:#1E8F5F;color:#fff}
+.vp-panel li.pend{color:var(--muted)}.vp-panel li.pend i{background:#EEF2F0}
+
 :root{--bosque:#001510;--bosque2:#0A2A20;--menta:#9CFBD7;--menta2:#E3FDF3;--naranja:#E87C48;--naranja2:#D9692F;--blanco:#fff;--bg:#F3F8F5;--ink:#001510;--muted:#4A5E57;--card:#fff;--line:#DCE8E2;--wa:#25D366;--verde:var(--bosque);--coral:var(--naranja);--shadow:0 14px 34px rgba(0,21,16,.08),0 2px 6px rgba(0,21,16,.05);--r:22px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
@@ -407,6 +423,7 @@ ICONOS = {
     "manos": '<path d="M2 12l4-4 4 2 4-4 4 2 4 4M6 8v6l4 4 2-2M18 10l-4 4-2-2"/>',
     "objetivo": '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
     "campana": '<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0"/>',
+    "camara": '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
     "historial": '<path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5M12 7v5l3 2"/>',
     "lupareloj": '<circle cx="10.5" cy="10.5" r="7"/><path d="M21 21l-5.5-5.5M10.5 7v3.5l2.5 1.5"/>',
     "reloj": '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
@@ -636,6 +653,44 @@ def tipo_icono(tipo):
     return "casa" if tipo in ("casa", "lote") else "edificio"
 
 
+SELLOS = [("verificado", "escudo", "Inmueble verificado", "Una Agente PETRA revisó el inmueble y sus datos."),
+          ("disponible", "calendario", "Disponibilidad confirmada", "Confirmamos con el propietario que sigue disponible."),
+          ("fotos", "camara", "Fotografías reales", "Fotos tomadas en el inmueble, sin montajes."),
+          ("agente", "personas", "Agente responsable", "Una Agente PETRA del conjunto te acompaña en la visita.")]
+
+
+def verificacion(c, i):
+    """Qué sellos cumple el inmueble. Solo con datos reales: nunca se marca un sello sin respaldo."""
+    v = {}
+    if i.get("verificado"):
+        v["verificado"] = i["verificado"]
+    if i.get("disponible_confirmado"):
+        v["disponible"] = i["disponible_confirmado"]
+    if i.get("fotos_ok"):
+        v["fotos"] = True
+    if i.get("agente") or c.get("agente_asignada"):
+        v["agente"] = True
+    return v
+
+
+def sello_mini(c, i):
+    v = verificacion(c, i)
+    if len(v) == 4:
+        return f'<span class="vp-mini todo">{icono("escudo")}Verificado PETRA</span>'
+    if v:
+        return f'<span class="vp-mini">{icono("escudo")}{len(v)}/4 verificación PETRA</span>'
+    return ""
+
+
+def panel_verificacion(c, i):
+    v = verificacion(c, i)
+    filas = "".join(
+        f'<li class="{"ok" if k in v else "pend"}">{icono(ic)}<span><b>{t}</b>{d if k in v else "En proceso de verificación."}</span><i>{"✓" if k in v else "…"}</i></li>'
+        for k, ic, t, d in SELLOS)
+    tit = "Verificado PETRA" if len(v) == 4 else f"Verificación PETRA · {len(v)} de 4"
+    return f'<section class="vp-panel" aria-labelledby="vp-t"><h2 id="vp-t">{icono("escudo")}{tit}</h2><ul>{filas}</ul><p class="nota"><a href="/#verificacion">¿Qué es la Verificación PETRA?</a></p></section>'
+
+
 def tarjeta_inm(c, i, con_conjunto=False):
     pr = precio_txt(i)
     hab = f"{i['habitaciones']} hab" if i.get("habitaciones") else "Hab: consultar"
@@ -652,7 +707,7 @@ def tarjeta_inm(c, i, con_conjunto=False):
 <a class="foto" href="{i['url']}" tabindex="-1" aria-hidden="true">{dentro}<span class="badge {i['operacion']}">{e(cap(i['operacion']))}</span></a>
 <button type="button" class="fav" data-cod="{e(i['codigo'])}" aria-pressed="false" aria-label="Guardar {e(i['codigo'])} en favoritos">{icono('corazon')}</button>
 <div class="cb">
-<p class="precio">{precio}</p>
+{sello_mini(c, i)}<p class="precio">{precio}</p>
 <h3><a href="{i['url']}">{e(titulo)}</a></h3>
 {f'<p class="meta">{icono("pin")}{e(lugar)}</p>' if lugar else ''}
 <div class="fila"><span class="codigo">{e(i['codigo'])}</span><span>{icono('cama')}{e(hab)}</span><span class="sep" aria-hidden="true"></span><span>{icono('area')}{e(m2)}</span></div>
@@ -829,6 +884,7 @@ for c in conjuntos:
 <h1>{e(i['titulo'])}</h1>
 <p class="lead">{e(c['nombre'])} · {e(c.get('direccion') or '')}{', ' if c.get('direccion') else ''}{e(lugar)} · Código {e(i['codigo'])}</p>
 <div class="datos">{datos}</div>
+{panel_verificacion(c, i)}
 {'<ul class="chips">' + chips + '</ul>' if chips else ''}
 <div class="btns">{boton_wa(msg_inm(c, i), 'Contáctanos', c['nombre'], i['codigo'], i['operacion'])}</div>
 <p class="nota">Te mandamos fotos del inmueble y agendamos la visita con una Agente PETRA del conjunto.</p>
@@ -1082,7 +1138,7 @@ def landing():
                 f'<span class="ofc-b {i["operacion"]}">{ico_op}{e(cap(i["operacion"]))}</span>'
                 f'<button type="button" class="fav ofc-fav" data-cod="{e(i["codigo"])}" aria-pressed="false" aria-label="Guardar {e(i["codigo"])}">{icono("corazon")}</button>'
                 f'<div class="ofc-c"><h3><a href="{i["url"]}">{e(i["tipo_txt"])} en {e(lugar)}</a></h3>'
-                f'<p class="ofc-l">{icono("pin")}{e(c["ciudad"])}{", " + dep if dep else ""}</p>'
+                f'{sello_mini(c, i)}<p class="ofc-l">{icono("pin")}{e(c["ciudad"])}{", " + dep if dep else ""}</p>'
                 f'<p class="ofc-d">{"".join(f"<span>{ic}{e(t)}</span>" for ic, t in det)}</p>'
                 f'<p class="ofc-p">{ant}<b>{e(precio)}</b></p>'
                 f'<a class="btn nar ofc-btn" href="{i["url"]}">Ver detalle {icono("flecha")}</a></div></article>')
@@ -1218,6 +1274,17 @@ def landing():
 <div class="rec-l"></div>
 <p class="rec-m"><button type="button" class="btn rec-b" hidden>{icono('historial')}<span>Ver todas mis búsquedas</span>{icono('flecha')}</button></p>
 </div>
+</section>
+
+<section id="verificacion" class="vp" aria-labelledby="vp-h">
+<div class="wrap"><div class="vp-box">
+<div class="vp-i">
+<span class="vp-sello">{icono('escudo')}<b>Verificado<br>PETRA</b></span>
+<h2 id="vp-h">Verificación <em>PETRA</em></h2>
+<p>Cada inmueble pasa por nuestra revisión antes de mostrártelo. Busca este sello: es nuestra garantía de que lo que ves es real.</p>
+</div>
+<ul class="vp-l">{''.join(f'<li>{icono(ic)}<b>{t}</b><span>{d}</span></li>' for k, ic, t, d in SELLOS)}</ul>
+</div></div>
 </section>
 
 <section id="ofertas" class="of" aria-labelledby="of-t">
@@ -1712,6 +1779,21 @@ main>section#edificios{padding-top:14px}
 .k-fin .fi b{display:block;font-size:16px}
 .k-fin .btn{flex:1 1 200px;font-size:15px}
 .k-fin .btn svg{fill:#fff}
+.vp{background:var(--bg);padding:30px 0 20px!important}
+.vp .wrap{max-width:1600px}
+.vp-box{display:grid;gap:22px;background:#fff;border-radius:30px;padding:26px;box-shadow:0 10px 30px rgba(0,21,16,.08)}
+@media (min-width:1000px){.vp-box{grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);align-items:center;padding:34px}}
+.vp-sello{display:inline-flex;align-items:center;gap:12px;background:var(--bosque);color:var(--menta);border-radius:20px;padding:14px 20px;border:3px solid var(--menta)}
+.vp-sello .ico{width:44px;height:44px}
+.vp-sello b{font-size:18px;line-height:1.05;color:#fff}
+.vp-i h2{font-size:clamp(32px,3.6vw,54px);margin:18px 0 10px;line-height:1.05}
+.vp-i h2 em{font-style:normal;color:#1E8F5F}
+.vp-i p{margin:0;font-size:clamp(16px,1.4vw,20px)}
+.vp-l{list-style:none;margin:0;padding:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.vp-l li{background:#E6FBF2;border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.vp-l .ico{width:42px;height:42px;color:#0F5C45;background:#fff;border-radius:12px;padding:8px;box-sizing:content-box;margin-bottom:6px}
+.vp-l b{font-size:18px}
+.vp-l span{font-size:15px;color:var(--muted)}
 /* alertas */
 .al{background:var(--bg);padding:30px 0 20px!important}
 .al .wrap{max-width:1600px}

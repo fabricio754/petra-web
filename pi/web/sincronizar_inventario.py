@@ -109,6 +109,9 @@ def inmueble(fila, abrev):
         "habitaciones": None if sin_alcobas else limpio(fila.get("habitaciones"), 1, 12),
         "banos": None if tipo == "parqueadero" else limpio(fila.get("banos"), 1, 10),
         "publicado": fila.get("creado"),
+        # Verificación PETRA: solo si la base lo trae (fecha de la revisión)
+        "verificado": fila.get("verificado_en"),
+        "disponible_confirmado": fila.get("disponibilidad_confirmada_en"),
     }
     return {k: v for k, v in i.items() if v is not None}
 
