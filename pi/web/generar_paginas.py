@@ -1065,6 +1065,19 @@ def landing():
                 f'{boton_wa("Hola, vi " + c["corto"] + " {origen}. ¿Me envías el portafolio disponible?", "Ver portafolio por WhatsApp", c["nombre"], "", "")}</div></article>')
     rec_data = {c["slug"]: {"n": c["nombre"], "l": ", ".join(x for x in [c.get("barrio") or c.get("localidad"), c["ciudad"]] if x), "u": c["url"],
                             "f": (c.get("fotos_ok") or [{}])[0].get("src", "")} for c in conjuntos}
+    DEP = {"bogota": "Cundinamarca", "zipaquira": "Cundinamarca", "chia": "Cundinamarca"}
+    FOTO_C = S.get("fotos_ciudades", {})
+    def destino(cs, nombre):
+        k = sum(len(c["inmuebles"]) for c in cs)
+        f = FOTO_C.get(slug(nombre))
+        fondo = f'<img src="{e(f)}" alt="{e(nombre)}" loading="lazy">' if f else f'<span class="dst-ph">{icono("edificio")}</span>'
+        return (f'<a class="dst-c" href="/ciudades/{slug(nombre)}/">{fondo}<span class="dst-tx"><b>{e(nombre)} <i class="flag" aria-label="Colombia"></i></b>'
+                f'<small>{icono("pin")}{e(DEP.get(slug(nombre), ""))}{", " if DEP.get(slug(nombre)) else ""}Colombia</small>'
+                f'<em>{len(cs)} conjunto{"s" if len(cs) != 1 else ""} · {k} inmueble{"s" if k != 1 else ""}</em></span><span class="dst-a">{icono("flecha")}</span></a>')
+    por_ciudad = {}
+    for c in conjuntos:
+        por_ciudad.setdefault(c["ciudad"], []).append(c)
+    destinos = [destino(cs, n) for n, cs in sorted(por_ciudad.items(), key=lambda x: -sum(len(c["inmuebles"]) for c in x[1]))]
     plural = {v[0]: v[1] for v in TIPOS.values()}
     tel_filas = [("edificio", f"{plural.get(t_top[0], t_top[0])} ({t_top[1]})"), ("casa", f"Arriendos ({a_cd})"), ("llave", f"Ventas ({v_cd})")]
     tel_html = "".join(f'<li>{icono(ic)}<span>{e(t)}</span>{icono("derecha")}</li>' for ic, t in tel_filas)
@@ -1166,6 +1179,13 @@ def landing():
 <div class="rec-h"><span class="rec-ib">{icono('lupareloj')}</span><div><h2 id="rec-t">Búsquedas <em>recientes</em><i class="rayos" aria-hidden="true"></i></h2><p>Retoma fácilmente los conjuntos e inmuebles que estuviste explorando.</p></div></div>
 <div class="rec-l"></div>
 <p class="rec-m"><button type="button" class="btn rec-b" hidden>{icono('historial')}<span>Ver todas mis búsquedas</span>{icono('flecha')}</button></p>
+</div>
+</section>
+
+<section id="destinos" class="dst" aria-labelledby="dst-t">
+<div class="wrap">
+<div class="rec-h"><span class="rec-ib">{icono('pin')}</span><div><h2 id="dst-t">Destinos de <em>moda</em><i class="rayos" aria-hidden="true"></i></h2><p>Las ciudades donde ya hay conjuntos conectados con PETRA.</p></div></div>
+<div class="dst-l n{len(destinos)}">{''.join(destinos)}</div>
 </div>
 </section>
 
@@ -1617,6 +1637,26 @@ main>section#edificios{padding-top:14px}
 .k-fin .fi b{display:block;font-size:16px}
 .k-fin .btn{flex:1 1 200px;font-size:15px}
 .k-fin .btn svg{fill:#fff}
+/* destinos */
+.dst{background:var(--bg);padding:30px 0 20px!important}
+.dst .wrap{max-width:1600px}
+.dst .rec-ib .ico{width:56%;height:56%}
+.dst-l{display:grid;gap:22px;grid-template-columns:1fr}
+@media (min-width:800px){.dst-l{grid-template-columns:repeat(6,1fr)}.dst-c{grid-column:span 2}.dst-l.n2 .dst-c,.dst-l .dst-c:nth-child(-n+2){grid-column:span 3}.dst-l.n1 .dst-c{grid-column:span 6}}
+.dst-c{position:relative;display:block;height:clamp(220px,17vw,250px);border-radius:24px;overflow:hidden;text-decoration:none;color:#fff;background:linear-gradient(135deg,#0F5C45,#2C8C66);box-shadow:0 10px 30px rgba(0,21,16,.12);transition:transform .2s,box-shadow .2s}
+.dst-c:hover{transform:translateY(-3px);box-shadow:0 0 0 3px var(--naranja),0 16px 36px rgba(0,21,16,.2)}
+.dst-c>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dst-c:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,21,16,.55),rgba(0,21,16,0) 55%)}
+.dst-ph{position:absolute;right:-20px;bottom:-30px;color:rgba(156,251,215,.18)}
+.dst-ph .ico{width:220px;height:220px}
+.dst-tx{position:absolute;z-index:1;left:30px;top:22px}
+.dst-tx b{display:flex;align-items:center;gap:14px;font-size:clamp(30px,3vw,44px);line-height:1.05;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.flag{display:inline-block;width:46px;height:30px;border-radius:3px;background:linear-gradient(#FCD116 0 50%,#003893 50% 75%,#CE1126 75%);box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.dst-tx small{display:flex;align-items:center;gap:6px;font-size:18px;margin-top:6px}
+.dst-tx small .ico{width:20px;height:20px;color:var(--naranja);fill:var(--naranja);stroke:#fff}
+.dst-tx em{display:inline-block;margin-top:10px;font-style:normal;font-weight:700;font-size:14px;background:rgba(255,255,255,.18);border-radius:999px;padding:4px 12px}
+.dst-a{position:absolute;z-index:1;right:22px;bottom:22px;width:60px;height:60px;border-radius:50%;background:var(--naranja);display:grid;place-items:center}
+.dst-a .ico{width:28px;height:28px;color:#fff}
 /* búsquedas recientes */
 .rec{background:var(--bg);padding:30px 0 10px!important}
 .rec[hidden]{display:none}
