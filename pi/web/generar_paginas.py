@@ -1065,6 +1065,39 @@ def landing():
                 f'{boton_wa("Hola, vi " + c["corto"] + " {origen}. ¿Me envías el portafolio disponible?", "Ver portafolio por WhatsApp", c["nombre"], "", "")}</div></article>')
     rec_data = {c["slug"]: {"n": c["nombre"], "l": ", ".join(x for x in [c.get("barrio") or c.get("localidad"), c["ciudad"]] if x), "u": c["url"],
                             "f": (c.get("fotos_ok") or [{}])[0].get("src", "")} for c in conjuntos}
+    def oferta(c, i):
+        f = foto_inm(c, i)
+        foto = f'<img src="{f["src_s"]}" alt="{e(i["tipo_txt"])} en {e(i["operacion"])} en {e(c["corto"])}" loading="lazy">' if f else f'<span class="of-ph">{icono(tipo_icono(i["tipo"]))}</span>'
+        dep = {"bogota": "Cundinamarca", "zipaquira": "Cundinamarca", "chia": "Cundinamarca"}.get(c["ciudad_slug"], "")
+        lugar = c.get("barrio") or c["corto"]
+        det = [(icono("area"), f'{i["m2"]} m²' if i.get("m2") else "m²: consultar"), (icono("cama"), f'{i["habitaciones"]} hab.' if i.get("habitaciones") else "Hab: consultar")]
+        if i.get("banos"):
+            det.append((icono("bano"), f'{i["banos"]} baños'))
+        pr = precio_txt(i)
+        ant = f'<s>COP {pesos(i["precio_anterior"])[1:]}</s>' if i.get("precio_anterior") else ""
+        precio = ("COP " + pr[1:]) if pr else "Precio: consultar"
+        ico_op = icono("etiqueta") if i["operacion"] == "venta" else icono("llave")
+        return (f'<article class="ofc" data-op="{i["operacion"]}"><a class="ofc-f" href="{i["url"]}" tabindex="-1" aria-hidden="true">{foto}</a>'
+                f'<span class="ofc-b {i["operacion"]}">{ico_op}{e(cap(i["operacion"]))}</span>'
+                f'<button type="button" class="fav ofc-fav" data-cod="{e(i["codigo"])}" aria-pressed="false" aria-label="Guardar {e(i["codigo"])}">{icono("corazon")}</button>'
+                f'<div class="ofc-c"><h3><a href="{i["url"]}">{e(i["tipo_txt"])} en {e(lugar)}</a></h3>'
+                f'<p class="ofc-l">{icono("pin")}{e(c["ciudad"])}{", " + dep if dep else ""}</p>'
+                f'<p class="ofc-d">{"".join(f"<span>{ic}{e(t)}</span>" for ic, t in det)}</p>'
+                f'<p class="ofc-p">{ant}<b>{e(precio)}</b></p>'
+                f'<a class="btn nar ofc-btn" href="{i["url"]}">Ver detalle {icono("flecha")}</a></div></article>')
+    con_p = [(c, i) for c, i in todos_inm if i.get("precio")]
+    con_p.sort(key=lambda x: (0 if foto_inm(*x) else 1, 0 if x[1].get("precio_anterior") else 1, completitud(x[1])))
+    ven = [x for x in con_p if x[1]["operacion"] == "venta"]; arr = [x for x in con_p if x[1]["operacion"] == "arriendo"]
+    sel_of, vistos_c = [], {}
+    for par in [p for pair in zip(ven, arr) for p in pair] + ven + arr:
+        if par in sel_of:
+            continue
+        if vistos_c.get(par[0]["slug"], 0) >= 2:
+            continue
+        sel_of.append(par); vistos_c[par[0]["slug"]] = vistos_c.get(par[0]["slug"], 0) + 1
+        if len(sel_of) == 4:
+            break
+    ofertas_html = "".join(oferta(c, i) for c, i in sel_of)
     DEP = {"bogota": "Cundinamarca", "zipaquira": "Cundinamarca", "chia": "Cundinamarca"}
     FOTO_C = S.get("fotos_ciudades", {})
     def destino(cs, nombre):
@@ -1181,6 +1214,14 @@ def landing():
 <div class="rec-h"><span class="rec-ib">{icono('lupareloj')}</span><div><h2 id="rec-t">Búsquedas <em>recientes</em><i class="rayos" aria-hidden="true"></i></h2><p>Retoma fácilmente los conjuntos e inmuebles que estuviste explorando.</p></div></div>
 <div class="rec-l"></div>
 <p class="rec-m"><button type="button" class="btn rec-b" hidden>{icono('historial')}<span>Ver todas mis búsquedas</span>{icono('flecha')}</button></p>
+</div>
+</section>
+
+<section id="ofertas" class="of" aria-labelledby="of-t">
+<div class="wrap">
+<div class="rec-h"><span class="rec-ib">{icono('casa')}</span><div><h2 id="of-t">Ofertas para este <em>fin de semana</em><i class="rayos" aria-hidden="true"></i></h2>
+<p class="of-sub">Aprovecha propiedades destacadas en <button type="button" class="of-f" data-op="venta" aria-pressed="false">{icono('casa')}Venta</button> o <button type="button" class="of-f" data-op="arriendo" aria-pressed="false">{icono('llave')}Arriendo</button></p></div></div>
+<div class="of-l">{ofertas_html}</div>
 </div>
 </section>
 
@@ -1644,6 +1685,39 @@ main>section#edificios{padding-top:14px}
 .k-fin .fi b{display:block;font-size:16px}
 .k-fin .btn{flex:1 1 200px;font-size:15px}
 .k-fin .btn svg{fill:#fff}
+/* ofertas */
+.of{background:var(--bg);padding:30px 0 20px!important}
+.of .wrap{max-width:1600px}
+.of-sub{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.of-f{font:inherit;font-weight:800;font-size:clamp(16px,1.5vw,22px);display:inline-flex;align-items:center;gap:6px;border:0;border-radius:999px;padding:6px 18px;background:#D9FBEC;color:var(--bosque);cursor:pointer}
+.of-f .ico{width:24px;height:24px}
+.of-f[aria-pressed=true]{background:var(--bosque);color:var(--menta)}
+.of-l{display:grid;gap:22px;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
+@media (min-width:1150px){.of-l{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.ofc{position:relative;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 10px 30px rgba(0,21,16,.10);display:flex;flex-direction:column}
+.ofc[hidden]{display:none}
+.ofc-f{display:block;height:230px;background:linear-gradient(135deg,var(--menta2),#BFF5DF);position:relative}
+.ofc-f img{width:100%;height:100%;object-fit:cover}
+.of-ph{position:absolute;inset:0;display:grid;place-items:center;color:var(--bosque)}
+.of-ph .ico{width:70px;height:70px;opacity:.35}
+.ofc-b{position:absolute;top:14px;left:14px;display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:17px;border-radius:999px;padding:6px 16px;color:#fff;background:var(--naranja)}
+.ofc-b.arriendo{background:#1E6B4E}
+.ofc-b .ico{width:22px;height:22px}
+.ofc-fav{position:absolute;top:12px;right:12px;width:46px;height:46px}
+.ofc-fav .ico{width:24px;height:24px}
+.ofc-c{padding:16px 20px 20px;display:flex;flex-direction:column;flex:1}
+.ofc h3{font-size:clamp(18px,1.4vw,21px);margin:0 0 6px;line-height:1.2}
+.ofc h3 a{text-decoration:none}
+.ofc-l{display:flex;align-items:center;gap:6px;margin:0 0 10px;font-size:15.5px}
+.ofc-l .ico{width:20px;height:20px;color:var(--naranja)}
+.ofc-d{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0 0 14px;font-size:15px}
+.ofc-d span{display:inline-flex;align-items:center;gap:6px}
+.ofc-d .ico{width:20px;height:20px}
+.ofc-p{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 12px;margin:0 0 14px}
+.ofc-p s{color:#D62828;font-size:15px}
+.ofc-p b{background:#D9FBEC;border-radius:999px;padding:8px 20px;font-size:clamp(17px,1.4vw,20px);font-weight:800}
+.ofc-btn{margin-top:auto;min-height:50px;border-radius:999px;font-size:18px;gap:10px}
+.ofc-btn .ico{width:22px;height:22px}
 /* destinos */
 .dst{background:var(--bg);padding:30px 0 20px!important}
 .dst .wrap{max-width:1600px}
@@ -1699,7 +1773,7 @@ main>section#edificios{padding-top:14px}
 .rec-m{text-align:center;margin:26px 0 0}
 .rec-b{min-height:66px;padding:0 34px;border:2.5px solid var(--bosque);color:var(--bosque);background:#fff;font-size:clamp(18px,1.6vw,24px);gap:14px}
 .rec-b .ico{width:30px;height:30px;fill:none!important}
-.rec .rayos{position:absolute;width:60px;height:60px;background:linear-gradient(var(--naranja),var(--naranja)) 30px 4px/9px 26px no-repeat,linear-gradient(var(--naranja),var(--naranja)) 4px 32px/26px 9px no-repeat;transform:rotate(25deg);border-radius:6px}.rec-b .ico:last-child{color:var(--naranja)}
+.rec .rayos,.of .rayos,.dst .rayos{position:absolute;width:60px;height:60px;background:linear-gradient(var(--naranja),var(--naranja)) 30px 4px/9px 26px no-repeat,linear-gradient(var(--naranja),var(--naranja)) 4px 32px/26px 9px no-repeat;transform:rotate(25deg);border-radius:6px}.rec-b .ico:last-child{color:var(--naranja)}
 .rec-b[hidden]{display:none}
 /* agentes */
 .k-ag{background:var(--bosque);border-radius:30px;padding:16px;display:grid;gap:16px}
@@ -1780,6 +1854,9 @@ function pintarRec(){if(!RS)return;var V=[];try{V=JSON.parse(localStorage.getIte
  RS.querySelectorAll('.rc-fav').forEach(function(b){b.addEventListener('click',function(){var i=FV.indexOf(b.dataset.s);i>-1?FV.splice(i,1):FV.push(b.dataset.s);b.setAttribute('aria-pressed',i<0);try{localStorage.setItem('petra_favs_conj',JSON.stringify(FV))}catch(e){}})});
  var mb=RS.querySelector('.rec-b');mb.hidden=V.length<=3;mb.querySelector('span').textContent=RT?'Ver menos':'Ver todas mis búsquedas'}
 if(RS){RS.querySelector('.rec-b').addEventListener('click',function(){RT=!RT;pintarRec()});pintarRec()}
+// ofertas
+var ofb=[].slice.call(document.querySelectorAll('.of-f')),ofc=[].slice.call(document.querySelectorAll('.ofc')),oop='';
+ofb.forEach(function(b){b.addEventListener('click',function(){oop=oop==b.dataset.op?'':b.dataset.op;ofb.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.op==oop)});ofc.forEach(function(c){c.hidden=oop&&c.dataset.op!=oop})})});
 // edificios
 var ef={ciudad:'',tipo:'',ar:0,ve:0},eb=[].slice.call(document.querySelectorAll('.ed-chips button')),es=document.querySelector('.ed-chips select'),ec=[].slice.call(document.querySelectorAll('.ed-fila .ed'));
 function edir(){var todo=!ef.ciudad&&!ef.tipo&&!ef.ar&&!ef.ve;
