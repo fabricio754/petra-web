@@ -236,7 +236,7 @@ main.wrap{padding-bottom:48px}
 <div class="btns"><a class="btn wa" href="https://wa.me/573001215868?text=Hola%2C%20vi%20en%20soypetra.com%20el%20apartamento%20en%20arriendo%20de%20Torres%20de%20Sevilla%20II%20%28c%C3%B3digo%20TS2-66%29.%20%C2%BFMe%20das%20m%C3%A1s%20informaci%C3%B3n%3F" target="_blank" rel="noopener" data-wa="Hola, vi {origen} el apartamento en arriendo de Torres de Sevilla II (código TS2-66). ¿Me das más información?" data-conjunto="Torres de Sevilla II" data-inmueble="TS2-66" data-op="arriendo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2.1 1.3 2.4 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>Consultar por WhatsApp</a><a class="btn det" href="/conjuntos/torres-de-sevilla-ii-bogota/apartamento-en-arriendo-ts2-66/">Ver detalle <svg class="ico " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
 </div>
 </article></div></section>
-<section><p><a href="/barrios/colina-campestre-bogota/">Inmuebles en Colina Campestre</a> · <a href="/ciudades/bogota/">Inmuebles en Bogotá</a> · <a href="/">Inicio</a></p></section>
+<section><p><a href="/barrios/colina-campestre-bogota/">Inmuebles en Colina Campestre</a> · <a href="/ciudades/bogota/">Inmuebles en Bogotá</a> · <a href="/">Inicio</a></p></section><i id="visto" hidden data-conj="torres-de-sevilla-ii-bogota"></i>
 </main>
 <footer class="pie"><div class="wrap">
 <div><img src="/img/logo.png" alt="PETRA" width="115" height="20" loading="lazy"><p>Cada edificio, conectado. Toda la oferta inmobiliaria de tu conjunto en un solo canal: WhatsApp.</p></div>
@@ -258,6 +258,8 @@ window.petraWA=function(r){(r||document).querySelectorAll('a[data-wa]').forEach(
     gtag('event','whatsapp_click',{conjunto:a.dataset.conjunto||'',inmueble:a.dataset.inmueble||'',operacion:a.dataset.op||'',tipo_pagina:document.body.dataset.pagina||'',fuente:f||'web',transport_type:'beacon'});
   });
 })};petraWA();
+window.petraVisto=function(sl){if(!sl)return;try{var V=JSON.parse(localStorage.getItem('petra_vistos')||'[]').filter(function(x){return x!=sl});V.unshift(sl);localStorage.setItem('petra_vistos',JSON.stringify(V.slice(0,12)))}catch(e){}};
+(function(){var v=document.getElementById('visto');v&&petraVisto(v.dataset.conj)})();
 (function(){var L=[].slice.call(document.querySelectorAll('.links a')),pg=document.body.dataset.pagina,mapa={bio:'portafolio',inmueble:'portafolio',edificio:'edificios',conjuntos:'edificios',barrio:'edificios',ciudad:'edificios'};function act(k){L.forEach(function(a){a.classList.toggle('act',a.dataset.s==k)})}
 if(pg!='inicio'){act(mapa[pg]||'');return}var S=L.map(function(a){return document.getElementById(a.dataset.s)}).filter(Boolean);function spy(){var y=scrollY+120,k='buscar';S.forEach(function(s){if(s.offsetTop<=y)k=s.id});act(k)}addEventListener('scroll',spy,{passive:true});spy()})();
 var FV=[];try{FV=JSON.parse(localStorage.getItem('petra_favs')||'[]')}catch(e){}

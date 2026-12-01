@@ -176,7 +176,7 @@ main.wrap{padding-bottom:48px}
 <p><a href="/conjuntos/ciudad-tintal-sm5-sl3-bogota/">Ver Ciudad Tintal SM5 SL3: inventario, fotos, mapa y zonas comunes</a></p>
 </section>
 
-<section><p><a href="/barrios/ciudad-tintal-bogota/">Inmuebles en Ciudad Tintal</a> · <a href="/ciudades/bogota/">Inmuebles en Bogotá</a> · <a href="/">Inicio</a></p></section>
+<section><p><a href="/barrios/ciudad-tintal-bogota/">Inmuebles en Ciudad Tintal</a> · <a href="/ciudades/bogota/">Inmuebles en Bogotá</a> · <a href="/">Inicio</a></p></section><i id="visto" hidden data-conj="ciudad-tintal-sm5-sl3-bogota"></i>
 </main>
 <footer class="pie"><div class="wrap">
 <div><img src="/img/logo.png" alt="PETRA" width="115" height="20" loading="lazy"><p>Cada edificio, conectado. Toda la oferta inmobiliaria de tu conjunto en un solo canal: WhatsApp.</p></div>
@@ -198,6 +198,8 @@ window.petraWA=function(r){(r||document).querySelectorAll('a[data-wa]').forEach(
     gtag('event','whatsapp_click',{conjunto:a.dataset.conjunto||'',inmueble:a.dataset.inmueble||'',operacion:a.dataset.op||'',tipo_pagina:document.body.dataset.pagina||'',fuente:f||'web',transport_type:'beacon'});
   });
 })};petraWA();
+window.petraVisto=function(sl){if(!sl)return;try{var V=JSON.parse(localStorage.getItem('petra_vistos')||'[]').filter(function(x){return x!=sl});V.unshift(sl);localStorage.setItem('petra_vistos',JSON.stringify(V.slice(0,12)))}catch(e){}};
+(function(){var v=document.getElementById('visto');v&&petraVisto(v.dataset.conj)})();
 (function(){var L=[].slice.call(document.querySelectorAll('.links a')),pg=document.body.dataset.pagina,mapa={bio:'portafolio',inmueble:'portafolio',edificio:'edificios',conjuntos:'edificios',barrio:'edificios',ciudad:'edificios'};function act(k){L.forEach(function(a){a.classList.toggle('act',a.dataset.s==k)})}
 if(pg!='inicio'){act(mapa[pg]||'');return}var S=L.map(function(a){return document.getElementById(a.dataset.s)}).filter(Boolean);function spy(){var y=scrollY+120,k='buscar';S.forEach(function(s){if(s.offsetTop<=y)k=s.id});act(k)}addEventListener('scroll',spy,{passive:true});spy()})();
 var FV=[];try{FV=JSON.parse(localStorage.getItem('petra_favs')||'[]')}catch(e){}
