@@ -551,7 +551,7 @@ NUM_AGENTES = "573181419767"   # Quiero ser Agente PETRA
 def encabezado():
     return f"""<header class="top"><div class="wrap nav">
 <a class="brand" href="/"><img src="/img/logo.png" alt="PETRA Plataforma Inmobiliaria" width="126" height="22"><small>PLATAFORMA INMOBILIARIA</small></a>
-<nav class="links" aria-label="Principal"><a href="/#buscar" data-s="buscar">Inicio</a><a href="/#edificios" data-s="edificios">Edificios conectados</a><a href="/#como-funciona" data-s="como-funciona">Cómo funciona</a><a href="/#propietarios" data-s="propietarios">Propietarios</a><a href="/#agentes" data-s="agentes">Agentes PETRA</a></nav>
+<nav class="links" aria-label="Principal"><a href="/#buscar" data-s="buscar">Inicio</a><a href="/conjuntos/" data-s="edificios">Edificios conectados</a><a href="/#como-funciona" data-s="como-funciona">Cómo funciona</a><a href="/#propietarios" data-s="propietarios">Propietarios</a><a href="/#agentes" data-s="agentes">Agentes PETRA</a></nav>
 {boton_wa("Hola, vi PETRA {origen}. Quiero información.", "Contáctanos por WhatsApp", clase="btn wa-top")}
 </div></header>"""
 
@@ -1326,22 +1326,6 @@ def landing():
 </div>
 </section>
 
-<section id="edificios" class="k-sec" aria-labelledby="ed-t">
-<div class="wrap"><div class="k-ed">
-<div class="k-ed-i">
-{icono('edificio', 'k-big')}
-<h2 id="ed-t">Edificios conectados</h2>
-<p>Conoce los conjuntos que ya tienen su oferta con PETRA y encuentra el hogar que buscas.</p>
-<a class="btn nar" href="#buscar">{icono('pin')}Ver en el mapa</a>
-</div>
-<div class="k-ed-p">
-<div class="ed-chips" role="group" aria-label="Filtrar edificios">
-<button type="button" class="ec todos" data-f="todos" aria-pressed="true">Todos</button>{chips_ciu}<span class="sep"></span>{sel_tipo}<button type="button" class="ec" data-f="ar" aria-pressed="false">Arriendo{icono('chevron')}</button><button type="button" class="ec" data-f="ve" aria-pressed="false">Venta{icono('chevron')}</button>
-</div>
-<div class="ed-fila">{edif_html}</div>
-</div>
-</div></div>
-</section>
 
 <section id="como-funciona" class="k-sec" aria-labelledby="cf-t">
 <div class="wrap"><div class="k-cf">
