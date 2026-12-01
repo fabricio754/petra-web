@@ -1298,7 +1298,8 @@ main>section{padding:72px 0}
 .zp-t{font-size:24px;margin:0 0 6px;line-height:1.15}
 .zp-l{display:flex;align-items:center;gap:8px;margin:2px 0;font-size:15px;color:var(--ink)}
 .zp-l .ico{width:18px;height:18px;color:var(--bosque)}
-.zrs{list-style:none;padding:0;margin:12px 0;display:grid;align-content:start;gap:8px;overflow:auto;max-height:330px;flex:1;scrollbar-width:thin}
+.zrs{list-style:none;padding:0;margin:12px 0;display:grid;align-content:start;gap:8px;overflow:auto;max-height:330px;scrollbar-width:thin}
+@media (min-width:1080px){.zrs{max-height:none;flex:1 1 0;min-height:0}}
 .zr{width:100%;display:grid;grid-template-columns:72px 1fr 30px;gap:10px;align-items:center;text-align:left;font:inherit;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:6px;cursor:pointer;color:var(--ink)}
 .zr[hidden]{display:none}
 .zr:hover{border-color:var(--menta)}
@@ -1509,7 +1510,7 @@ function petraAbrir(s){var m=petraMk[s];if(!m)return;petraM.flyTo(m.getLatLng(),
 function petraYo(lat,lng){if(!petraM)return;L.marker([lat,lng],{icon:L.divIcon({className:'',html:'<div class="yo"></div>',iconSize:[18,18]}),title:'Tu ubicación'}).addTo(petraM);petraM.flyTo([lat,lng],13)}
 function petraMapa(){var el=document.getElementById('mapa');if(!el||!window.L)return;petraP=JSON.parse(el.dataset.puntos);
  petraM=L.map(el,{scrollWheelZoom:false,zoomControl:false});L.control.zoom({position:'bottomright'}).addTo(petraM);
- var calles=L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{maxZoom:19,subdomains:'abcd',attribution:'&copy; OpenStreetMap &copy; CARTO'}),
+ var calles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap'}),
      sat=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Imágenes &copy; Esri'});
  calles.addTo(petraM);
  petraP.forEach(function(x){var m=L.marker([x.lat,x.lng],{icon:petraIcono(x,x.k),title:x.n,riseOnHover:true}).addTo(petraM);m.on('click',function(){window.petraElegir&&petraElegir(x.slug)});petraMk[x.slug]=m});
