@@ -278,8 +278,16 @@ main.wrap{max-width:1080px}
 .top .wrap{max-width:1600px}
 .top .nav{flex-wrap:nowrap}
 @media (max-width:980px){.top .nav{flex-wrap:wrap}}
-.top .btn.wa-top{flex:none;background:var(--menta);border-color:var(--menta);color:var(--bosque);line-height:1.1;max-width:210px;text-align:left}
-.top .btn.wa-top svg{width:28px;height:28px}
+.top .btn.wa-top{flex:none;background:var(--naranja);border-color:var(--naranja);color:#fff;line-height:1.1;max-width:210px;text-align:left}
+.top .btn.wa-top svg{width:30px;height:30px;fill:#fff}
+.brand{padding-right:24px;border-right:1px solid rgba(255,255,255,.25)}
+.links{gap:6px!important;align-items:center}
+.links a{border:0!important;padding:9px 18px!important;border-radius:999px;color:#fff!important;font-weight:700;font-size:16px;transition:background .15s,color .15s}
+.links a:hover:not(.act){background:var(--menta);color:var(--bosque)!important}
+.links a.act{background:var(--naranja);color:#fff!important}
+.top .nav{gap:14px 20px}
+.top .btn.wa-top{margin-left:6px;padding-left:22px;position:relative}
+@media (min-width:981px){.top .btn.wa-top:before{content:"";position:absolute;left:-14px;top:8px;bottom:8px;width:1px;background:rgba(255,255,255,.25)}}
 @media (max-width:640px){.top .btn.wa-top{font-size:0;gap:0;width:44px;height:44px;min-height:44px;padding:0;margin-left:auto}.top .btn.wa-top svg{width:22px;height:22px}}
 .zp .btn{font-size:15px;padding:12px 16px;margin-top:auto}
 .lema{font-size:14px;color:#CFE6DC;padding-left:14px;border-left:1px solid rgba(255,255,255,.25);white-space:nowrap}
@@ -472,6 +480,8 @@ window.petraWA=function(r){(r||document).querySelectorAll('a[data-wa]').forEach(
     gtag('event','whatsapp_click',{conjunto:a.dataset.conjunto||'',inmueble:a.dataset.inmueble||'',operacion:a.dataset.op||'',tipo_pagina:document.body.dataset.pagina||'',fuente:f||'web',transport_type:'beacon'});
   });
 })};petraWA();
+(function(){var L=[].slice.call(document.querySelectorAll('.links a')),pg=document.body.dataset.pagina,mapa={bio:'portafolio',inmueble:'portafolio',edificio:'edificios',conjuntos:'edificios',barrio:'edificios',ciudad:'edificios'};function act(k){L.forEach(function(a){a.classList.toggle('act',a.dataset.s==k)})}
+if(pg!='inicio'){act(mapa[pg]||'');return}var S=L.map(function(a){return document.getElementById(a.dataset.s)}).filter(Boolean);function spy(){var y=scrollY+120,k='buscar';S.forEach(function(s){if(s.offsetTop<=y)k=s.id});act(k)}addEventListener('scroll',spy,{passive:true});spy()})();
 var FV=[];try{FV=JSON.parse(localStorage.getItem('petra_favs')||'[]')}catch(e){}
 document.querySelectorAll('.fav').forEach(function(b){var k=b.dataset.cod;b.setAttribute('aria-pressed',FV.indexOf(k)>-1);b.addEventListener('click',function(){var i=FV.indexOf(k);i>-1?FV.splice(i,1):FV.push(k);b.setAttribute('aria-pressed',i<0);try{localStorage.setItem('petra_favs',JSON.stringify(FV))}catch(e){}})});
 document.querySelectorAll('a[href^="tel:"]').forEach(function(a){
@@ -519,8 +529,7 @@ NUM_AGENTES = "573181419767"   # Quiero ser Agente PETRA
 def encabezado():
     return f"""<header class="top"><div class="wrap nav">
 <a class="brand" href="/"><img src="/img/logo.png" alt="PETRA Plataforma Inmobiliaria" width="126" height="22"><small>PLATAFORMA INMOBILIARIA</small></a>
-<span class="lema">Cada edificio, conectado.</span>
-<nav class="links" aria-label="Principal"><a href="/#buscar" class="act">Buscar inmueble</a><a href="/#edificios">Edificios</a><a href="/#como-funciona">Cómo funciona</a><a href="/#propietarios">Propietarios</a><a href="/#agentes">Agente PETRA</a></nav>
+<nav class="links" aria-label="Principal"><a href="/#buscar" data-s="buscar">Inicio</a><a href="/inmobiliaria/" data-s="portafolio">Portafolio</a><a href="/#edificios" data-s="edificios">Edificios conectados</a><a href="/#como-funciona" data-s="como-funciona">Cómo funciona</a><a href="/#propietarios" data-s="propietarios">Propietarios</a><a href="/#agentes" data-s="agentes">Agentes PETRA</a></nav>
 {boton_wa("Hola, vi PETRA {origen}. Quiero información.", "Contáctanos por WhatsApp", clase="btn wa-top")}
 </div></header>"""
 
