@@ -648,6 +648,59 @@ main.wrap{padding-bottom:48px}
 .pie .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding-top:16px;font-size:13px;color:#8FB3A5}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 
+/* === ficha de inmueble (diseño Kit) === */
+.inm2{padding-top:8px;width:min(1400px,calc(100vw - 64px));margin-left:calc(50% - min(700px,50vw - 32px))}
+@media (max-width:860px){.inm2{width:auto;margin-left:0}}
+.inm-k{display:flex;align-items:center;gap:18px;font-size:clamp(28px,3.4vw,46px);font-weight:800;color:var(--ink);margin:6px 0 24px;letter-spacing:-.01em}
+.inm-ki{width:clamp(56px,5.4vw,80px);height:clamp(56px,5.4vw,80px);border-radius:18px;background:#E3FBF1;display:grid;place-items:center;flex:none;transition:transform .3s,background .3s}
+.inm-ki .ico{width:58%;height:58%;color:#0F5C45;stroke-width:2.2}
+.inm-k:hover .inm-ki{transform:rotate(-6deg) scale(1.06);background:var(--menta)}
+.inm-top{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.25fr);gap:clamp(22px,3vw,46px);align-items:center}
+.inm-f{border-radius:22px;overflow:hidden;aspect-ratio:4/3;background:linear-gradient(135deg,var(--bosque2),#14523F);box-shadow:0 12px 30px rgba(0,21,16,.12)}
+.inm-f img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.inm-f:hover img{transform:scale(1.05)}
+.inm-f .ph{display:grid;place-items:center;height:100%;color:var(--menta)}
+.inm-f .ph .ico{width:90px;height:90px;opacity:.6}
+.inm-d h1{font-size:clamp(30px,3.6vw,54px);line-height:1.08;margin:0 0 16px;letter-spacing:-.015em}
+.inm-intro{font-size:clamp(17px,1.6vw,23px);margin:0 0 22px;color:#2a3a34}
+.inm-c{display:flex;flex-wrap:wrap;gap:14px}
+.ic{flex:1 1 auto;min-width:100px;background:#fff;border:1.5px solid #E2E8E5;border-radius:16px;padding:14px 18px;box-shadow:0 3px 10px rgba(0,21,16,.05);transition:transform .25s,border-color .25s,box-shadow .25s}
+.ic:hover{transform:translateY(-4px);border-color:#1E8F5F;box-shadow:0 12px 24px rgba(0,21,16,.10)}
+.ic small{display:block;font-size:15px;color:#4a5752;margin-bottom:6px}
+.ic b,.ic span{font-size:clamp(17px,1.4vw,21px);color:var(--ink);font-weight:500;line-height:1.25}
+.ic b{font-weight:600}
+.ic .ic-p{display:block;font-size:clamp(24px,2.2vw,32px);font-weight:800}
+.ic-pr span{display:block}
+.ic .ic-op{color:#C4561F;font-weight:700}
+.ic .consultar{color:var(--naranja)}
+.inm-bx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.4vw,32px);margin:34px 0 26px}
+.inm-vp,.inm-in{border-radius:20px;padding:24px 30px;margin:0;transition:transform .25s,box-shadow .25s}
+.inm-vp{background:#E9F7F0}
+.inm-in{background:#F2F4F5}
+.inm-vp:hover,.inm-in:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(0,21,16,.08)}
+.inm-bx h2{display:flex;align-items:center;gap:16px;font-size:clamp(22px,2.2vw,32px);margin:0 0 14px}
+.inm-ok{width:46px;height:46px;border-radius:50%;background:#1E8F5F;display:grid;place-items:center;flex:none;transition:transform .3s}
+.inm-ok .ico{width:26px;height:26px;color:#fff;stroke-width:3}
+.inm-vp:hover .inm-ok{transform:rotate(-12deg) scale(1.08)}
+.inm-in h2 .ico{width:46px;height:46px;stroke-width:2.2;color:var(--ink);transition:transform .3s}
+.inm-in:hover h2 .ico{transform:rotate(12deg) scale(1.08);color:#1E8F5F}
+.inm-vp ul{list-style:none;margin:0;padding:0 0 0 22px;display:grid;gap:12px}
+.inm-vp li{display:flex;align-items:center;gap:16px;font-size:clamp(16px,1.5vw,21px);transition:transform .2s}
+.inm-vp li:hover{transform:translateX(5px)}
+.inm-vp li .ico{width:28px;height:28px;color:#1E8F5F;flex:none;stroke-width:2}
+.inm-vp li.ok span{font-weight:600}
+.inm-in p{font-size:clamp(16px,1.5vw,21px);line-height:1.6;margin:0 0 0 62px}
+.inm-in .chips{margin:12px 0 0 62px}
+.inm-ct{display:flex;align-items:center;gap:20px;background:#DDF3E7;border-radius:18px;padding:16px 28px;text-decoration:none;color:var(--ink);font-size:clamp(16px,1.6vw,22px);transition:background .25s,transform .25s,box-shadow .25s}
+.inm-ct b{font-weight:800;margin-right:4px}
+.inm-ct>span:nth-child(2){flex:1}
+.inm-ct-i{width:50px;height:50px;border-radius:50%;background:#25D366;display:grid;place-items:center;flex:none;transition:transform .3s}
+.inm-ct-i svg{width:30px;height:30px;fill:#fff}
+.inm-ct>.ico{width:26px;height:26px;color:var(--naranja);opacity:0;transform:translateX(-8px);transition:opacity .25s,transform .25s}
+.inm-ct:hover{background:var(--menta);transform:translateY(-3px);box-shadow:0 12px 26px rgba(0,21,16,.12)}
+.inm-ct:hover .inm-ct-i{transform:scale(1.1) rotate(-8deg)}
+.inm-ct:hover>.ico{opacity:1;transform:none}
+@media (max-width:860px){.inm-top,.inm-bx{grid-template-columns:1fr}.inm-in p,.inm-in .chips{margin-left:0}.inm-vp ul{padding-left:0}.inm-ct{padding:14px 16px;gap:14px}}
 /* === interacciones generales (solo elementos que no tenían) === */
 @keyframes pv-salto{0%,100%{transform:translateY(0)}40%{transform:translateY(-6px) scale(1.12)}70%{transform:translateY(1px)}}
 @keyframes pv-giro{0%{transform:rotate(0)}30%{transform:rotate(-14deg) scale(1.1)}60%{transform:rotate(10deg)}100%{transform:rotate(0)}}
@@ -766,6 +819,11 @@ ICONOS = {
     "arbol": '<path d="M12 21v-6M7 15h10l-5-12z"/>',
     "historial": '<path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5M12 7v5l3 2"/>',
     "lupareloj": '<circle cx="10.5" cy="10.5" r="7"/><path d="M21 21l-5.5-5.5M10.5 7v3.5l2.5 1.5"/>',
+    "arena": '<path d="M6 3h12M6 21h12M7 3c0 5 10 5 10 9s-10 4-10 9M17 3c0 5-10 5-10 9s10 4 10 9"/>',
+    "imagen": '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="M21 16l-5-5-6 6-3-3-4 4"/>',
+    "persona": '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+    "info": '<circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.5v.5"/>',
+    "check": '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
     "reloj": '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
     "birrete": '<path d="M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5M22 9v6"/>',
     "corazon": '<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/>',
@@ -1330,16 +1388,55 @@ document.querySelectorAll('.ivv button').forEach(function(b){{b.addEventListener
             dato("Ubicación en el conjunto", e(cap(i["ubic"])) if i["ubic"] else ""),
         ])
         chips = "".join(f"<li>{e(x)}</li>" for x in i.get("caracteristicas", []))
+        arr = i["operacion"] == "arriendo"
+        sector = c.get("barrio") or c["corto"]
+        region = "Bogotá D.C" if c["ciudad"] == "Bogotá" else f"{c['ciudad']}, Cundinamarca"
+        fem = i["tipo_txt"].lower().endswith(("a", "ón"))
+        intro = (f"{i['tipo_txt']}{' de ' + str(i['m2']) + ' m²' if i.get('m2') else ''} ubicad{'a' if fem else 'o'} en el sector {sector}, {region}."
+                 + (f" {cap(i['ubic'])}." if i["ubic"] else ""))
+        def ic(etq, val, cls=""):
+            return f'<div class="ic{cls}"><small>{etq}</small>{val if val else "<b class=consultar>Consultar</b>"}</div>'
+        cards = "".join([
+            ic("Canon de arrendamiento" if arr else "Precio de venta", (f'<b class="ic-p">{e(pesos(i["precio"]))}</b>' + ('<span>mensuales</span>' if arr else '')) if i.get("precio") else "", " ic-pr"),
+            ic("Área", f"<b>{i['m2']} m²</b>" if i.get("m2") else ""),
+            ic("Habitaciones", f"<b>{i['habitaciones']}</b>") if i.get("habitaciones") else "",
+            ic("Baños", f"<b>{i['banos']}</b>") if i.get("banos") else "",
+            ic("Dirección", f"<span>{e(c['direccion'])}, {e(c['ciudad'])}</span>" if c.get("direccion") else ""),
+            ic("Código", f"<span>{e(i['codigo'])}</span>"),
+            ic("Operación", f"<b class=ic-op>{e(cap(i['operacion']))}</b>"),
+        ])
+        v = verificacion(c, i)
+        filas = [("ok" if "verificado" in v else "pend", "check" if "verificado" in v else "arena", "Inmueble verificado por PETRA" if "verificado" in v else "Inmueble en proceso de verificación")]
+        if "disponible" in v:
+            filas.append(("ok", "calendario", "Disponibilidad confirmada"))
+        filas += [("ok" if "fotos" in v else "pend", "imagen", "Fotografías reales confirmadas" if "fotos" in v else "Fotografías reales pendientes de confirmación"),
+                  ("ok" if "agente" in v else "pend", "persona", "Agente responsable asignado" if "agente" in v else "Agente responsable por asignar")]
+        vp = "".join(f'<li class="{k}">{icono(n)}<span>{t}</span></li>' for k, n, t in filas)
+        f1 = foto_inm(c, i)
+        foto1 = (f'<img src="{f1["src"]}" alt="{e(i["tipo_txt"])} en {e(i["operacion"])} en {e(c["corto"])}" fetchpriority="high" width="960" height="720">' if f1
+                 else f'<span class="ph">{icono(tipo_icono(i["tipo"]))}</span>')
+        msg = msg_inm(c, i)
+        contacto = (f'<a class="inm-ct" href="{wa_href(msg)}" target="_blank" rel="noopener" data-wa="{e(msg)}" data-conjunto="{e(c["nombre"])}" '
+                    f'data-inmueble="{e(i["codigo"])}" data-op="{e(i["operacion"])}"><span class="inm-ct-i">{WA_SVG}</span>'
+                    f'<span><b>Contacto:</b> Comunícate con nuestro equipo para conocer más detalles y agendar una visita.</span>{icono("flecha")}</a>')
         hermanos = [x for x in c["inmuebles"] if x is not i]
         cuerpo = f"""{mig}
-<div class="hero">
-<h1>{e(i['titulo'])}</h1>
-<p class="lead">{e(c['nombre'])} · {e(c.get('direccion') or '')}{', ' if c.get('direccion') else ''}{e(lugar)} · Código {e(i['codigo'])}</p>
-<div class="datos">{datos}</div>
-{panel_verificacion(c, i)}
-{'<ul class="chips">' + chips + '</ul>' if chips else ''}
-<div class="btns">{boton_wa(msg_inm(c, i), 'Contáctanos', c['nombre'], i['codigo'], i['operacion'])}</div>
-<p class="nota">Te mandamos fotos del inmueble y agendamos la visita con una Agente PETRA del conjunto.</p>
+<div class="hero inm2">
+<p class="inm-k"><span class="inm-ki">{icono('casa')}</span>Inmueble en {e(i['operacion'])}</p>
+<div class="inm-top">
+<div class="inm-f">{foto1}</div>
+<div class="inm-d">
+<h1>{e(i['tipo_txt'])} en {e(i['operacion'])} en {e(sector)}, {e(c['ciudad'])}</h1>
+<p class="inm-intro">{e(intro)}</p>
+<div class="inm-c">{cards}</div>
+</div></div>
+<div class="inm-bx">
+<section class="inm-vp" aria-labelledby="vp-t"><h2 id="vp-t"><span class="inm-ok">{icono('check')}</span>Verificación PETRA</h2><ul>{vp}</ul></section>
+<section class="inm-in" aria-labelledby="in-t"><h2 id="in-t">{icono('info')}Información del inmueble</h2>
+<p>Inmueble disponible para {'arrendamiento' if arr else 'la venta'}. Consulta la información sobre habitaciones, baños, ubicación y condiciones {'del contrato' if arr else 'de la negociación'} directamente con el agente inmobiliario.</p>
+{'<ul class="chips">' + chips + '</ul>' if chips else ''}</section>
+</div>
+{contacto}
 </div>
 <section aria-labelledby="conj-t"><h2 id="conj-t">El conjunto: {e(c['nombre'])}</h2>
 {('<div class="galeria">' + ''.join(foto_html(f) for f in c['fotos_ok'][:2]) + '</div>') if c['fotos_ok'] else ''}

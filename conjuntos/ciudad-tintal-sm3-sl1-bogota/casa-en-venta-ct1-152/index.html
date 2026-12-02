@@ -406,6 +406,59 @@ main.wrap{padding-bottom:48px}
 .pie .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding-top:16px;font-size:13px;color:#8FB3A5}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 
+/* === ficha de inmueble (diseño Kit) === */
+.inm2{padding-top:8px;width:min(1400px,calc(100vw - 64px));margin-left:calc(50% - min(700px,50vw - 32px))}
+@media (max-width:860px){.inm2{width:auto;margin-left:0}}
+.inm-k{display:flex;align-items:center;gap:18px;font-size:clamp(28px,3.4vw,46px);font-weight:800;color:var(--ink);margin:6px 0 24px;letter-spacing:-.01em}
+.inm-ki{width:clamp(56px,5.4vw,80px);height:clamp(56px,5.4vw,80px);border-radius:18px;background:#E3FBF1;display:grid;place-items:center;flex:none;transition:transform .3s,background .3s}
+.inm-ki .ico{width:58%;height:58%;color:#0F5C45;stroke-width:2.2}
+.inm-k:hover .inm-ki{transform:rotate(-6deg) scale(1.06);background:var(--menta)}
+.inm-top{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.25fr);gap:clamp(22px,3vw,46px);align-items:center}
+.inm-f{border-radius:22px;overflow:hidden;aspect-ratio:4/3;background:linear-gradient(135deg,var(--bosque2),#14523F);box-shadow:0 12px 30px rgba(0,21,16,.12)}
+.inm-f img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.inm-f:hover img{transform:scale(1.05)}
+.inm-f .ph{display:grid;place-items:center;height:100%;color:var(--menta)}
+.inm-f .ph .ico{width:90px;height:90px;opacity:.6}
+.inm-d h1{font-size:clamp(30px,3.6vw,54px);line-height:1.08;margin:0 0 16px;letter-spacing:-.015em}
+.inm-intro{font-size:clamp(17px,1.6vw,23px);margin:0 0 22px;color:#2a3a34}
+.inm-c{display:flex;flex-wrap:wrap;gap:14px}
+.ic{flex:1 1 auto;min-width:100px;background:#fff;border:1.5px solid #E2E8E5;border-radius:16px;padding:14px 18px;box-shadow:0 3px 10px rgba(0,21,16,.05);transition:transform .25s,border-color .25s,box-shadow .25s}
+.ic:hover{transform:translateY(-4px);border-color:#1E8F5F;box-shadow:0 12px 24px rgba(0,21,16,.10)}
+.ic small{display:block;font-size:15px;color:#4a5752;margin-bottom:6px}
+.ic b,.ic span{font-size:clamp(17px,1.4vw,21px);color:var(--ink);font-weight:500;line-height:1.25}
+.ic b{font-weight:600}
+.ic .ic-p{display:block;font-size:clamp(24px,2.2vw,32px);font-weight:800}
+.ic-pr span{display:block}
+.ic .ic-op{color:#C4561F;font-weight:700}
+.ic .consultar{color:var(--naranja)}
+.inm-bx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.4vw,32px);margin:34px 0 26px}
+.inm-vp,.inm-in{border-radius:20px;padding:24px 30px;margin:0;transition:transform .25s,box-shadow .25s}
+.inm-vp{background:#E9F7F0}
+.inm-in{background:#F2F4F5}
+.inm-vp:hover,.inm-in:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(0,21,16,.08)}
+.inm-bx h2{display:flex;align-items:center;gap:16px;font-size:clamp(22px,2.2vw,32px);margin:0 0 14px}
+.inm-ok{width:46px;height:46px;border-radius:50%;background:#1E8F5F;display:grid;place-items:center;flex:none;transition:transform .3s}
+.inm-ok .ico{width:26px;height:26px;color:#fff;stroke-width:3}
+.inm-vp:hover .inm-ok{transform:rotate(-12deg) scale(1.08)}
+.inm-in h2 .ico{width:46px;height:46px;stroke-width:2.2;color:var(--ink);transition:transform .3s}
+.inm-in:hover h2 .ico{transform:rotate(12deg) scale(1.08);color:#1E8F5F}
+.inm-vp ul{list-style:none;margin:0;padding:0 0 0 22px;display:grid;gap:12px}
+.inm-vp li{display:flex;align-items:center;gap:16px;font-size:clamp(16px,1.5vw,21px);transition:transform .2s}
+.inm-vp li:hover{transform:translateX(5px)}
+.inm-vp li .ico{width:28px;height:28px;color:#1E8F5F;flex:none;stroke-width:2}
+.inm-vp li.ok span{font-weight:600}
+.inm-in p{font-size:clamp(16px,1.5vw,21px);line-height:1.6;margin:0 0 0 62px}
+.inm-in .chips{margin:12px 0 0 62px}
+.inm-ct{display:flex;align-items:center;gap:20px;background:#DDF3E7;border-radius:18px;padding:16px 28px;text-decoration:none;color:var(--ink);font-size:clamp(16px,1.6vw,22px);transition:background .25s,transform .25s,box-shadow .25s}
+.inm-ct b{font-weight:800;margin-right:4px}
+.inm-ct>span:nth-child(2){flex:1}
+.inm-ct-i{width:50px;height:50px;border-radius:50%;background:#25D366;display:grid;place-items:center;flex:none;transition:transform .3s}
+.inm-ct-i svg{width:30px;height:30px;fill:#fff}
+.inm-ct>.ico{width:26px;height:26px;color:var(--naranja);opacity:0;transform:translateX(-8px);transition:opacity .25s,transform .25s}
+.inm-ct:hover{background:var(--menta);transform:translateY(-3px);box-shadow:0 12px 26px rgba(0,21,16,.12)}
+.inm-ct:hover .inm-ct-i{transform:scale(1.1) rotate(-8deg)}
+.inm-ct:hover>.ico{opacity:1;transform:none}
+@media (max-width:860px){.inm-top,.inm-bx{grid-template-columns:1fr}.inm-in p,.inm-in .chips{margin-left:0}.inm-vp ul{padding-left:0}.inm-ct{padding:14px 16px;gap:14px}}
 /* === interacciones generales (solo elementos que no tenían) === */
 @keyframes pv-salto{0%,100%{transform:translateY(0)}40%{transform:translateY(-6px) scale(1.12)}70%{transform:translateY(1px)}}
 @keyframes pv-giro{0%{transform:rotate(0)}30%{transform:rotate(-14deg) scale(1.1)}60%{transform:rotate(10deg)}100%{transform:rotate(0)}}
@@ -500,14 +553,22 @@ main.wrap{padding-bottom:48px}
 </div></header>
 <main class="wrap">
 <ol class="miga"><li><a href="/">Inicio</a></li><li><a href="/ciudades/bogota/">Bogotá</a></li><li><a href="/barrios/nueva-castilla-bogota/">Nueva Castilla</a></li><li><a href="/conjuntos/ciudad-tintal-sm3-sl1-bogota/">Ciudad Tintal SM3 SL1</a></li><li aria-current="page">Casa</li></ol>
-<div class="hero">
-<h1>Casa en venta en Ciudad Tintal, Nueva Castilla, Bogotá · Código CT1-152</h1>
-<p class="lead">Ciudad Tintal SM3 SL1 · Calle 8A Bis # 94-23, Nueva Castilla, Bogotá · Código CT1-152</p>
-<div class="datos"><div class="dato"><small>Precio</small><b class="consultar">Consultar</b></div><div class="dato"><small>Habitaciones</small><b class="consultar">Consultar</b></div><div class="dato"><small>Baños</small><b class="consultar">Consultar</b></div><div class="dato"><small>Área</small><b class="consultar">Consultar</b></div><div class="dato"><small>Operación</small><b>Venta</b></div><div class="dato"><small>Ubicación en el conjunto</small><b class="consultar">Consultar</b></div></div>
-<section class="vp-panel" aria-labelledby="vp-t"><h2 id="vp-t"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Verificación PETRA · 1 de 4</h2><ul><li class="pend"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span><b>Inmueble verificado</b>En proceso de verificación.</span><i>…</i></li><li class="pend"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5M9 15l2 2 4-4"/></svg><span><b>Disponibilidad confirmada</b>En proceso de verificación.</span><i>…</i></li><li class="pend"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span><b>Fotografías reales</b>En proceso de verificación.</span><i>…</i></li><li class="ok"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.2a5 5 0 0 1 5.5 5.8"/></svg><span><b>Agente responsable</b>Una Agente PETRA del conjunto te acompaña en la visita.</span><i>✓</i></li></ul><p class="nota"><a href="/#verificacion">¿Qué es la Verificación PETRA?</a></p></section>
-
-<div class="btns"><a class="btn wa" href="https://wa.me/573001215868?text=Hola%2C%20vi%20en%20soypetra.com%20el%20casa%20en%20venta%20de%20Ciudad%20Tintal%20%28c%C3%B3digo%20CT1-152%29.%20%C2%BFMe%20das%20m%C3%A1s%20informaci%C3%B3n%3F" target="_blank" rel="noopener" data-wa="Hola, vi {origen} el casa en venta de Ciudad Tintal (código CT1-152). ¿Me das más información?" data-conjunto="Ciudad Tintal SM3 SL1" data-inmueble="CT1-152" data-op="venta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2.1 1.3 2.4 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>Contáctanos</a></div>
-<p class="nota">Te mandamos fotos del inmueble y agendamos la visita con una Agente PETRA del conjunto.</p>
+<div class="hero inm2">
+<p class="inm-k"><span class="inm-ki"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-5h4v5"/></svg></span>Inmueble en venta</p>
+<div class="inm-top">
+<div class="inm-f"><img src="/img/conjuntos/ciudad-tintal-sm3-sl1-bogota/1-1200.webp" alt="Casa en venta en Ciudad Tintal" fetchpriority="high" width="960" height="720"></div>
+<div class="inm-d">
+<h1>Casa en venta en Nueva Castilla, Bogotá</h1>
+<p class="inm-intro">Casa ubicada en el sector Nueva Castilla, Bogotá D.C.</p>
+<div class="inm-c"><div class="ic ic-pr"><small>Precio de venta</small><b class=consultar>Consultar</b></div><div class="ic"><small>Área</small><b class=consultar>Consultar</b></div><div class="ic"><small>Dirección</small><span>Calle 8A Bis # 94-23, Bogotá</span></div><div class="ic"><small>Código</small><span>CT1-152</span></div><div class="ic"><small>Operación</small><b class=ic-op>Venta</b></div></div>
+</div></div>
+<div class="inm-bx">
+<section class="inm-vp" aria-labelledby="vp-t"><h2 id="vp-t"><span class="inm-ok"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Verificación PETRA</h2><ul><li class="pend"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12M6 21h12M7 3c0 5 10 5 10 9s-10 4-10 9M17 3c0 5-10 5-10 9s10 4 10 9"/></svg><span>Inmueble en proceso de verificación</span></li><li class="pend"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="M21 16l-5-5-6 6-3-3-4 4"/></svg><span>Fotografías reales pendientes de confirmación</span></li><li class="ok"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Agente responsable asignado</span></li></ul></section>
+<section class="inm-in" aria-labelledby="in-t"><h2 id="in-t"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.5v.5"/></svg>Información del inmueble</h2>
+<p>Inmueble disponible para la venta. Consulta la información sobre habitaciones, baños, ubicación y condiciones de la negociación directamente con el agente inmobiliario.</p>
+</section>
+</div>
+<a class="inm-ct" href="https://wa.me/573001215868?text=Hola%2C%20vi%20en%20soypetra.com%20el%20casa%20en%20venta%20de%20Ciudad%20Tintal%20%28c%C3%B3digo%20CT1-152%29.%20%C2%BFMe%20das%20m%C3%A1s%20informaci%C3%B3n%3F" target="_blank" rel="noopener" data-wa="Hola, vi {origen} el casa en venta de Ciudad Tintal (código CT1-152). ¿Me das más información?" data-conjunto="Ciudad Tintal SM3 SL1" data-inmueble="CT1-152" data-op="venta"><span class="inm-ct-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2.1 1.3 2.4 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg></span><span><b>Contacto:</b> Comunícate con nuestro equipo para conocer más detalles y agendar una visita.</span><svg class="ico " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 </div>
 <section aria-labelledby="conj-t"><h2 id="conj-t">El conjunto: Ciudad Tintal SM3 SL1</h2>
 <div class="galeria"><figure><img src="/img/conjuntos/ciudad-tintal-sm3-sl1-bogota/1-1200.webp" srcset="/img/conjuntos/ciudad-tintal-sm3-sl1-bogota/1-600.webp 600w, /img/conjuntos/ciudad-tintal-sm3-sl1-bogota/1-1200.webp 1200w" sizes="(max-width:600px) 100vw, 500px" alt="Portería de Ciudad Tintal Supermanzana 3 Superlote 1 con el afiche QR de PETRA en la ventana" width="1200" height="1600" loading="lazy" decoding="async"><figcaption>Portería de Ciudad Tintal Supermanzana 3 Superlote 1 con el afiche QR de PETRA en la ventana</figcaption></figure></div>
