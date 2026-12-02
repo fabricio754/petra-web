@@ -929,6 +929,27 @@ a.burbuja:hover b{color:#1E8F5F}
 .revela{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
 .revela.ver{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.al-box *,.rec *,.of *{animation:none!important;transition:none!important}.revela{opacity:1;transform:none}.rc,.ofc{transform:none!important}}
+/* encabezados vivos (lupa + letras) */
+.rec-h{cursor:default}
+.rec-ib{transition:transform .35s cubic-bezier(.34,1.56,.64,1),background .25s,box-shadow .25s}
+.rec-h:hover .rec-ib{transform:rotate(-6deg) scale(1.06);background:var(--menta);box-shadow:0 14px 30px rgba(30,143,95,.25)}
+.rec-h:hover .rec-ib .ico{animation:petra-lupa 1.6s ease-in-out infinite}
+@keyframes petra-lupa{0%,100%{transform:translate(0,0) rotate(0)}25%{transform:translate(-6%,-6%) rotate(-12deg)}50%{transform:translate(6%,-3%) rotate(8deg)}75%{transform:translate(3%,6%) rotate(-4deg)}}
+.rec-h h2 .lt{display:inline-block;color:inherit;transition:transform .3s,color .3s}
+.rec-h:hover .lt{animation:petra-ola .7s cubic-bezier(.34,1.56,.64,1) both;animation-delay:calc(var(--i)*28ms)}
+@keyframes petra-ola{0%{transform:translateY(0)}40%{transform:translateY(-10px) rotate(-3deg)}70%{transform:translateY(2px)}100%{transform:translateY(0)}}
+.rec-h h2 em{background:linear-gradient(90deg,#1E8F5F,#2BD38A,var(--naranja),#1E8F5F);background-size:300% 100%;-webkit-background-clip:text;background-clip:text}
+.rec-h:hover h2 em .lt{color:transparent;background:inherit;-webkit-background-clip:text;background-clip:text}
+.rec-h:hover h2 em{color:transparent;animation:petra-brillo 2.2s linear infinite}
+@keyframes petra-brillo{to{background-position:-300% 0}}
+.rec-h .rayos{transition:transform .4s}
+.rec-h:hover .rayos{animation:petra-chispa .8s ease-in-out infinite alternate}
+@keyframes petra-chispa{from{transform:rotate(25deg) scale(1)}to{transform:rotate(40deg) scale(1.25)}}
+.rec-h p{transition:transform .3s,color .3s}
+.rec-h:hover p{transform:translateX(6px);color:#0F5C45}
+.rec-h>div{transition:border-color .3s}
+.rec-h:hover>div{border-color:var(--naranja)}
+@media (prefers-reduced-motion:reduce){.rec-h *{animation:none!important;transition:none!important}}
 /* búsquedas recientes */
 .rec{background:var(--bg);padding:30px 0 10px!important}
 .rec[hidden]{display:none}
@@ -1047,6 +1068,9 @@ document.querySelectorAll('.mi,.ed3').forEach(function(e){e.addEventListener('mo
  var res=document.querySelector('.al-res');if(res){var ult=res.textContent;new MutationObserver(function(){if(res.textContent!=ult){ult=res.textContent;res.classList.remove('pulso');void res.offsetWidth;res.classList.add('pulso')}}).observe(res,{childList:true,subtree:true})}
  document.querySelectorAll('.of-f').forEach(function(b){b.addEventListener('click',function(){setTimeout(function(){document.querySelectorAll('.ofc:not([hidden])').forEach(function(c,i){c.classList.remove('entra');void c.offsetWidth;c.style.animationDelay=i*70+'ms';c.classList.add('entra')})},0)})});
 })();
+// separar letras de los títulos para la ola
+document.querySelectorAll('.rec-h h2').forEach(function(h){var i=0;h.setAttribute('aria-label',h.textContent.trim());
+ (function rec(n){[].slice.call(n.childNodes).forEach(function(c){if(c.nodeType==3){var fr=document.createDocumentFragment();c.textContent.split('').forEach(function(ch){if(ch==' '){fr.appendChild(document.createTextNode(' '));return}var sp=document.createElement('span');sp.className='lt';sp.setAttribute('aria-hidden','true');sp.style.setProperty('--i',i++);sp.textContent=ch;fr.appendChild(sp)});c.replaceWith(fr)}else if(c.nodeType==1&&!c.classList.contains('rayos'))rec(c)})})(h)});
 // búsquedas recientes
 var RS=document.getElementById('recientes'),RD=RS?JSON.parse(RS.dataset.cj):{},RT=false;
 function petraE(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
