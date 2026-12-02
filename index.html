@@ -835,12 +835,12 @@ main>section#edificios{padding-top:14px}
 @keyframes petra-onda{to{transform:scale(2.6);opacity:0}}
 @media (prefers-reduced-motion:reduce){.hh-izq *{animation:none!important;transition:none!important}}
 /* interacción mapa + lista */
-.pin .pn{transition:transform .3s cubic-bezier(.34,1.56,.64,1),background .2s,box-shadow .2s}
-.pin:hover .pn,.pin.hl .pn{transform:rotate(-45deg) scale(1.22);background:#26A870;box-shadow:0 10px 22px rgba(0,21,16,.4)}
-.pin.sel:hover .pn,.pin.sel.hl .pn{background:var(--naranja)}
-.pin:hover .pn svg,.pin.hl .pn svg{animation:petra-salto .6s ease}
-.pin.hl:before,.pin:hover:before{content:"";position:absolute;left:2px;top:42px;width:40px;height:14px;border-radius:50%;background:rgba(30,143,95,.35);animation:petra-sombra 1.2s ease-out infinite}
-@keyframes petra-sombra{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.8);opacity:0}}
+.pin .pn{transition:background .25s,box-shadow .25s,border-color .25s}
+.pin:hover .pn,.pin.hl .pn{background:#0F5C45;border-color:var(--menta);animation:petra-halo 1.4s ease-out infinite}
+.pin.sel:hover .pn,.pin.sel.hl .pn{background:var(--naranja);border-color:#fff}
+.pin .pn svg{transition:color .25s}
+.pin:hover .pn svg,.pin.hl .pn svg{color:var(--menta)}
+@keyframes petra-halo{0%{box-shadow:0 0 0 0 rgba(156,251,215,.85),0 6px 14px rgba(0,21,16,.35)}100%{box-shadow:0 0 0 16px rgba(156,251,215,0),0 6px 14px rgba(0,21,16,.35)}}
 .mi,.ed3{position:relative;border-radius:14px;transition:background .2s,transform .2s,box-shadow .2s;padding-left:6px;padding-right:6px;margin:0 -6px}
 .mi:hover,.mi.hl,.ed3:hover,.ed3.hl{background:#F2FDF8;transform:translateX(3px);box-shadow:inset 4px 0 0 #1E8F5F}
 .pin:focus,.pin:focus-visible{outline:none}
@@ -857,7 +857,7 @@ main>section#edificios{padding-top:14px}
 .mi .fav{transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
 .mi .fav:hover{transform:scale(1.2)}
 .mi .fav:hover .ico{color:var(--naranja)}
-@media (prefers-reduced-motion:reduce){.pin .pn,.mi,.ed3{transition:none}.pin:before{display:none}}
+@media (prefers-reduced-motion:reduce){.pin .pn,.mi,.ed3{transition:none;animation:none!important}}
 /* interacciones: alertas, recientes, ofertas */
 .al-ib{transition:transform .3s}
 .al-box:hover .al-ib .ico{animation:petra-campana 1s ease}
