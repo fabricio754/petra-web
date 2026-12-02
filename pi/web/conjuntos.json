@@ -606,6 +606,7 @@
           "id_db": 199,
           "tipo": "apartamento",
           "operacion": "arriendo",
+          "precio": 1500000,
           "publicado": "2026-11-26"
         },
         {

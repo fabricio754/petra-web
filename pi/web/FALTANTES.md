@@ -184,7 +184,6 @@ Generado el 2026-12-02 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - SAU-198: falta m²
 - SAU-198: falta habitaciones
 - SAU-198: falta baños
-- SAU-199: falta precio
 - SAU-199: falta m²
 - SAU-199: falta habitaciones
 - SAU-199: falta baños
