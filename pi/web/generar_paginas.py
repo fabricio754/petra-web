@@ -1917,6 +1917,73 @@ main>section#edificios{padding-top:14px}
 .mi .fav:hover{transform:scale(1.2)}
 .mi .fav:hover .ico{color:var(--naranja)}
 @media (prefers-reduced-motion:reduce){.pin .pn,.mi,.ed3{transition:none}.pin:before{display:none}}
+/* interacciones: alertas, recientes, ofertas */
+.al-ib{transition:transform .3s}
+.al-box:hover .al-ib .ico{animation:petra-campana 1s ease}
+@keyframes petra-campana{0%,100%{transform:rotate(0)}15%{transform:rotate(18deg)}30%{transform:rotate(-15deg)}45%{transform:rotate(10deg)}60%{transform:rotate(-6deg)}75%{transform:rotate(3deg)}}
+.al-ib .ico{transform-origin:50% 10%}
+.al-pasos li{transition:transform .25s,color .2s}
+.al-pasos li:hover{transform:translateX(8px);color:var(--menta)}
+.al-pasos li b{transition:transform .35s cubic-bezier(.34,1.56,.64,1),background .2s}
+.al-pasos li:hover b{transform:scale(1.2) rotate(-10deg);background:var(--menta);color:var(--bosque)}
+.al-f .seg2 button{transition:background .2s,color .2s,transform .15s,box-shadow .2s}
+.al-f .seg2 button:hover:not([aria-pressed=true]){background:#fff;box-shadow:0 6px 16px rgba(0,21,16,.10);transform:translateY(-2px);color:#0F5C45}
+.al-f .seg2 button[data-op=arriendo]:hover .ico{animation:petra-meneo .6s ease}
+.al-f .seg2 button[data-op=venta]:hover .ico{animation:petra-meneo .6s ease}
+.al-f .sels2 select{appearance:none;-webkit-appearance:none;cursor:pointer;padding-right:40px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230F5C45' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right 14px center/18px no-repeat;transition:border-color .2s,box-shadow .2s,transform .15s,background-color .2s}
+.al-f .sels2 select:hover{border-color:#1E8F5F;background-color:#F2FDF8;transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,21,16,.08)}
+.al-f .sels2 select:focus{outline:0;border-color:#1E8F5F;box-shadow:0 0 0 4px rgba(156,251,215,.6)}
+.al-f .sels2 label:hover{color:#1E8F5F}
+.al-pr-in{transition:box-shadow .25s,transform .2s}
+.al-pr-in:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(30,143,95,.15)}
+.al-pr-in:focus-within{box-shadow:0 0 0 5px rgba(156,251,215,.55)}
+.al-res{transition:background .3s}
+.al-res.pulso{animation:petra-pulso .6s ease}
+@keyframes petra-pulso{0%{transform:scale(1)}40%{transform:scale(1.02);background:#C9F7E4}100%{transform:scale(1)}}
+.al-btn,.ofc-btn,.rec-b{position:relative;overflow:hidden;transition:transform .2s,box-shadow .25s,filter .2s}
+.al-btn:after,.ofc-btn:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);transition:left .6s ease}
+.al-btn:hover,.ofc-btn:hover{transform:translateY(-3px)}
+.al-btn:hover{box-shadow:0 14px 30px rgba(37,211,102,.45)}
+.ofc-btn:hover{box-shadow:0 12px 26px rgba(232,124,72,.45);filter:brightness(1.06)}
+.al-btn:hover:after,.ofc-btn:hover:after{left:120%}
+.al-btn:hover svg{animation:petra-meneo .6s ease}
+.ofc-btn .ico,.rc-a svg,.rec-b .ico:last-child{transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.ofc-btn:hover .ico{transform:translateX(6px)}
+.rc,.ofc{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;will-change:transform}
+.rc:hover,.ofc:hover{box-shadow:0 22px 50px rgba(0,21,16,.20)}
+.rc-f img,.ofc-f img,.rc-ph svg,.of-ph .ico{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.rc:hover .rc-f img,.ofc:hover .ofc-f img{transform:scale(1.08)}
+.rc:hover .rc-ph svg,.ofc:hover .of-ph .ico{transform:scale(1.15) rotate(-6deg)}
+.rc-v,.ofc-b{transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.rc:hover .rc-v{transform:translateY(-2px) scale(1.05)}
+.ofc:hover .ofc-b{transform:rotate(-4deg) scale(1.08)}
+.rc-fav,.ofc-fav{transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.rc-fav:hover,.ofc-fav:hover{transform:scale(1.18)}
+.rc-fav:hover svg,.ofc-fav:hover .ico{color:var(--naranja)}
+.fav.pop{animation:petra-latido .5s ease}
+@keyframes petra-latido{0%{transform:scale(1)}30%{transform:scale(1.4)}60%{transform:scale(.9)}100%{transform:scale(1)}}
+.rc-a{transition:transform .3s,background .2s,box-shadow .2s}
+.rc:hover .rc-a{transform:scale(1.12);box-shadow:0 8px 18px rgba(232,124,72,.45)}
+.rc:hover .rc-a svg{transform:translateX(4px)}
+.rc-i{transition:color .2s}.rc:hover .rc-i{color:#1E8F5F}
+.rc:hover .rc-t b,.ofc:hover h3 a{color:#1E8F5F}
+.rc-t b,.ofc h3 a{transition:color .2s}
+.rec-b:hover{transform:translateY(-3px);background:var(--bosque)!important;color:#fff!important;box-shadow:0 12px 26px rgba(0,21,16,.25)}
+.rec-b:hover .ico:first-child{animation:petra-rebobinar .8s ease}
+.rec-b:hover .ico:last-child{transform:translateX(6px)}
+@keyframes petra-rebobinar{to{transform:rotate(-360deg)}}
+.ofc-p b{transition:transform .3s cubic-bezier(.34,1.56,.64,1),background .2s}
+.ofc:hover .ofc-p b{transform:scale(1.06);background:var(--menta)}
+.of-f{transition:transform .25s cubic-bezier(.34,1.56,.64,1),background .2s,color .2s,box-shadow .2s}
+.of-f:hover{transform:translateY(-3px) scale(1.05);box-shadow:0 8px 18px rgba(0,21,16,.15)}
+.of-f[data-op=venta]:hover .ico{animation:petra-salto .6s ease}
+.of-f[data-op=arriendo]:hover .ico{animation:petra-meneo .6s ease}
+.ofc[hidden]{display:none}
+.ofc.entra{animation:petra-entra .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes petra-entra{from{opacity:0;transform:translateY(16px) scale(.97)}}
+.revela{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.revela.ver{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.al-box *,.rec *,.of *{animation:none!important;transition:none!important}.revela{opacity:1;transform:none}.rc,.ofc{transform:none!important}}
 /* búsquedas recientes */
 .rec{background:var(--bg);padding:30px 0 10px!important}
 .rec[hidden]{display:none}
@@ -2023,6 +2090,19 @@ document.querySelectorAll('.hh-izq .seg2 button,.hh-izq .btn.nar').forEach(funct
 function petraHL(sl,on,solopin){var m=window.petraMk&&petraMk[sl];if(m&&m.getElement())m.getElement().classList.toggle('hl',on);if(solopin)return;document.querySelectorAll('.mi[data-conj="'+sl+'"],.ed3[data-conj="'+sl+'"]').forEach(function(e){e.classList.toggle('hl',on)})}
 window.petraHL=petraHL;
 document.querySelectorAll('.mi,.ed3').forEach(function(e){e.addEventListener('mouseenter',function(){petraHL(e.dataset.conj,true,1)});e.addEventListener('mouseleave',function(){petraHL(e.dataset.conj,false,1)})});
+// interacciones: inclinación 3D, revelado al bajar, latido de favoritos
+(function(){var red=matchMedia('(prefers-reduced-motion: reduce)').matches,fino=matchMedia('(hover:hover) and (pointer:fine)').matches;
+ function tilt(el){if(red||!fino)return;el.addEventListener('mousemove',function(ev){var r=el.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width-.5,y=(ev.clientY-r.top)/r.height-.5;el.style.transform='perspective(900px) rotateX('+(-y*6)+'deg) rotateY('+(x*8)+'deg) translateY(-6px)'});
+  el.addEventListener('mouseleave',function(){el.style.transform=''})}
+ document.querySelectorAll('.ofc').forEach(tilt);
+ new MutationObserver(function(){document.querySelectorAll('.rc:not([data-t])').forEach(function(e){e.dataset.t=1;tilt(e)})}).observe(document.querySelector('.rec-l')||document.body,{childList:true});
+ document.querySelectorAll('.rc').forEach(function(e){e.dataset.t=1;tilt(e)});
+ document.addEventListener('click',function(ev){var f=ev.target.closest&&ev.target.closest('.fav');if(!f)return;f.classList.remove('pop');void f.offsetWidth;f.classList.add('pop')});
+ if(!red&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('ver');io.unobserve(en.target)}})},{threshold:.12});
+  document.querySelectorAll('#alertas .al-box,#recientes .rec-h,#recientes .rec-l,#ofertas .rec-h,.of-l .ofc').forEach(function(e,i){e.classList.add('revela');if(e.classList.contains('ofc'))e.style.transitionDelay=(i%4)*90+'ms';io.observe(e)})}
+ var res=document.querySelector('.al-res');if(res){var ult=res.textContent;new MutationObserver(function(){if(res.textContent!=ult){ult=res.textContent;res.classList.remove('pulso');void res.offsetWidth;res.classList.add('pulso')}}).observe(res,{childList:true,subtree:true})}
+ document.querySelectorAll('.of-f').forEach(function(b){b.addEventListener('click',function(){setTimeout(function(){document.querySelectorAll('.ofc:not([hidden])').forEach(function(c,i){c.classList.remove('entra');void c.offsetWidth;c.style.animationDelay=i*70+'ms';c.classList.add('entra')})},0)})});
+})();
 // búsquedas recientes
 var RS=document.getElementById('recientes'),RD=RS?JSON.parse(RS.dataset.cj):{},RT=false;
 function petraE(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
