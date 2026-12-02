@@ -259,6 +259,75 @@ def webp_landing():
 # ------------------------------------------------------------------ plantilla
 
 CSS = """
+/* fotos y videos del conjunto */
+.fv,.sb{border-top:0!important}
+.fv .rec-h{display:flex;align-items:center;gap:22px;margin:0 0 22px}
+.fv .rec-ib{width:clamp(70px,7vw,110px);height:clamp(70px,7vw,110px);border-radius:24px;background:#E3FBF1;display:grid;place-items:center;flex:none}
+.fv .rec-ib .ico{width:62%;height:62%;color:#0F5C45}
+.fv .rec-h>div{border-left:4px solid #1E8F5F;padding-left:22px}
+.fv .rec-h h2{font-size:clamp(30px,3.4vw,52px);margin:0 0 6px;line-height:1;display:inline-block;position:relative;padding-right:52px}
+.fv .rec-h h2 em{font-style:normal;color:#1E8F5F}
+.fv .rec-h .rayos{position:absolute;right:0;top:-16px;width:48px;height:48px;background:linear-gradient(var(--naranja),var(--naranja)) 24px 2px/8px 22px no-repeat,linear-gradient(var(--naranja),var(--naranja)) 2px 26px/22px 8px no-repeat;transform:rotate(25deg);border-radius:6px}
+.fv .rec-h p{margin:0;font-size:clamp(16px,1.4vw,20px)}
+.fv-top{display:grid;gap:16px}
+@media (min-width:800px){.fv-top{grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);height:clamp(300px,32vw,470px)}.fv-top.solo{grid-template-columns:1fr}.fv-top .fv-main,.fv-lado{height:100%}}
+.fv-main,.fv-side,.fv-th{position:relative;display:block;padding:0;border:6px solid #fff;border-radius:24px;overflow:hidden;cursor:zoom-in;background:#E3EEE8;box-shadow:0 10px 30px rgba(0,21,16,.12);font:inherit}
+.fv-main{height:clamp(260px,32vw,460px);width:100%}
+.fv-main img,.fv-side img,.fv-th img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.fv-main:hover img,.fv-side:hover img,.fv-th:hover img{transform:scale(1.06)}
+.fv-main.video{cursor:pointer}
+.fv-tag{position:absolute;top:16px;left:16px;display:inline-flex;align-items:center;gap:8px;background:var(--naranja);color:#fff;font-weight:800;font-size:clamp(15px,1.3vw,19px);border-radius:999px;padding:8px 18px}
+.fv-tag .ico{width:22px;height:22px}
+.fv-play{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;border:4px solid #fff;background:rgba(0,0,0,.25)}
+.fv-play:after{content:"";position:absolute;left:32px;top:22px;border-left:28px solid #fff;border-top:18px solid transparent;border-bottom:18px solid transparent}
+.fv-main:hover .fv-play{transform:scale(1.1);background:var(--naranja);transition:.25s}
+.fv-lado{display:grid;gap:16px;grid-auto-rows:1fr}
+@media (max-width:799px){.fv-lado{grid-template-columns:1fr 1fr;grid-template-rows:auto}}
+.fv-side{height:100%;min-height:150px;width:100%}
+.fv-lado{min-height:0}
+.fv-exp{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.92);display:grid;place-items:center;color:var(--ink);transition:transform .25s}
+.fv-exp .ico{width:22px;height:22px}
+.fv-main:hover .fv-exp,.fv-side:hover .fv-exp{transform:scale(1.12);background:#fff}
+.fv-vacio{cursor:default;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;background:linear-gradient(135deg,#E6FBF2,#C9F7E4);padding:20px}
+.fv-vacio>span .ico{width:80px;height:80px;color:#0F5C45;opacity:.6}
+.fv-gh{display:flex;align-items:center;gap:14px;margin:30px 0 14px}
+.fv-gi{width:60px;height:60px;border-radius:50%;background:#E3FBF1;display:grid;place-items:center}
+.fv-gi .ico{width:32px;height:32px;color:#0F5C45}
+.fv-gh h3{margin:0;font-size:clamp(22px,2.2vw,32px)}
+.fv-todas{margin-left:auto;font:inherit;font-weight:800;font-size:18px;color:#0F5C45;background:none;border:0;text-decoration:underline;text-underline-offset:4px;display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+.fv-todas .ico{width:22px;height:22px;transition:transform .25s}.fv-todas:hover .ico{transform:translateX(5px)}
+.fv-car{position:relative}
+.fv-tira{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,calc((100% - 64px)/5));gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px}
+.fv-tira::-webkit-scrollbar{display:none}
+.fv-th{height:150px;border-width:0;border-radius:16px;scroll-snap-align:start}
+.fv-ar{position:absolute;top:50%;z-index:2;width:52px;height:52px;margin-top:-26px;border-radius:50%;border:0;background:#fff;box-shadow:0 6px 18px rgba(0,21,16,.2);display:grid;place-items:center;cursor:pointer;transition:transform .2s,background .2s}
+.fv-ar .ico{width:26px;height:26px}
+.fv-ar.izq{left:-14px}.fv-ar.izq .ico{transform:rotate(180deg)}
+.fv-ar.der{right:-14px}
+.fv-ar[hidden]{display:none}
+.fv-ar:hover{transform:scale(1.1);background:var(--menta)}
+.fv-box{position:fixed;inset:0;z-index:100;background:rgba(0,21,16,.92);display:flex;align-items:center;justify-content:center;padding:20px}
+.fv-box[hidden]{display:none}
+.fv-box figure{margin:0;max-width:min(1100px,92vw);text-align:center}
+.fv-box img{max-width:100%;max-height:80vh;border-radius:18px}
+.fv-box figcaption{color:#E3F1EB;margin-top:10px}
+.fv-x{position:absolute;top:18px;right:22px;width:48px;height:48px;border-radius:50%;border:2px solid #fff;background:var(--bosque);color:#fff;font-size:30px;line-height:40px;cursor:pointer}
+.fv-x:hover{background:var(--naranja)}
+.fv-nav{position:absolute;top:50%;width:56px;height:56px;margin-top:-28px;border-radius:50%;border:0;background:#fff;display:grid;place-items:center;cursor:pointer}
+.fv-nav .ico{width:28px;height:28px}
+.fv-nav.izq{left:20px}.fv-nav.izq .ico{transform:rotate(180deg)}.fv-nav.der{right:20px}
+.sb{margin:24px 0}
+.sb{display:grid;gap:20px;background:#EEFBF5;border:1.5px solid #CDEFDF;border-radius:26px;padding:24px 28px;align-items:center}
+@media (min-width:900px){.sb{grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);align-items:start}.sb-h{position:sticky;top:90px}}
+.sb-h{display:flex;align-items:center;gap:18px}
+.sb-ic{width:84px;height:84px;border-radius:50%;background:#D9FBEC;display:grid;place-items:center;flex:none}
+.sb-ic .ico{width:44px;height:44px;color:#0F5C45}
+.sb-h h2{font-size:clamp(22px,2.2vw,32px);margin:0;line-height:1.2}
+.sb-h h2 span{display:block}
+.sb-bar{display:block;width:140px;height:5px;border-radius:9px;background:#2BD38A;margin-top:14px}
+.sb-t p{margin:0 0 10px;font-size:16px;line-height:1.55}
+.sb-t p:last-child{margin:0}
+
 /* página de conjunto: encabezado e inventario */
 .edh{display:grid;gap:20px;align-items:center;margin:10px 0 0}
 @media (min-width:900px){.edh{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}}
@@ -512,6 +581,8 @@ ICONOS = {
     "objetivo": '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
     "campana": '<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0"/>',
     "camara": '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+    "imgvideo": '<rect x="3" y="4" width="13" height="11" rx="2"/><circle cx="7.5" cy="8" r="1.5"/><path d="M3 13l4-3 4 3"/><circle cx="16.5" cy="16" r="5"/><path d="M15.2 13.8l3.5 2.2-3.5 2.2z"/>',
+    "expandir": '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
     "historial": '<path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5M12 7v5l3 2"/>',
     "lupareloj": '<circle cx="10.5" cy="10.5" r="7"/><path d="M21 21l-5.5-5.5M10.5 7v3.5l2.5 1.5"/>',
     "reloj": '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
@@ -918,6 +989,47 @@ for c in conjuntos:
     videos = "".join(f'<button class="video" data-id="{e(v["youtube"])}" aria-label="Reproducir video: {e(v["titulo"])}">'
                      f'<img src="https://i.ytimg.com/vi_webp/{e(v["youtube"])}/hqdefault.webp" alt="{e(v["titulo"])}" loading="lazy" width="480" height="360">'
                      f'<span>▶ {e(v["titulo"])}</span></button>' for v in c.get("videos", []))
+    # --- Fotos y videos (galería con visor)
+    media = list(fotos)
+    vistos_src = {f["src"] for f in media}
+    for i_ in c["inmuebles"]:
+        for f_ in (i_.get("fotos_ok") or []):
+            if f_["src"] not in vistos_src:
+                media.append(f_); vistos_src.add(f_["src"])
+    vids = c.get("videos", [])
+    exp = f'<span class="fv-exp">{icono("expandir")}</span>'
+    if vids:
+        v0 = vids[0]
+        principal = (f'<button type="button" class="fv-main video" data-id="{e(v0["youtube"])}" aria-label="Reproducir video: {e(v0["titulo"])}">'
+                     f'<img src="https://i.ytimg.com/vi_webp/{e(v0["youtube"])}/maxresdefault.webp" alt="{e(v0["titulo"])}" loading="lazy">'
+                     f'<span class="fv-tag">{icono("camara")}Video del conjunto</span><span class="fv-play"></span></button>')
+        lado = media[:2]
+    elif media:
+        principal = (f'<button type="button" class="fv-main" data-i="0" aria-label="Ver foto en grande"><img src="{media[0]["src"]}" alt="{e(media[0]["alt"])}" loading="lazy">'
+                     f'<span class="fv-tag">{icono("camara")}Fotos del conjunto</span>{exp}</button>')
+        lado = media[1:3]
+    else:
+        principal = (f'<div class="fv-main fv-vacio"><span>{icono("imgvideo")}</span><p>Aún no tenemos fotos ni videos publicados de este conjunto.</p>'
+                     f'{boton_wa("Hola, vi " + c["corto"] + " {origen}. ¿Me envían fotos y videos?", "Pídelas por WhatsApp", c["nombre"], "", "")}</div>')
+        lado = []
+    off = 0 if vids else 1
+    lado_html = "".join(f'<button type="button" class="fv-side" data-i="{k + off}" aria-label="Ver foto en grande"><img src="{f["src_s"]}" alt="{e(f["alt"])}" loading="lazy">{exp}</button>' for k, f in enumerate(lado))
+    gal = "".join(f'<button type="button" class="fv-th" data-i="{k}" aria-label="Ver foto {k + 1}"><img src="{f["src_s"]}" alt="{e(f["alt"])}" loading="lazy"></button>' for k, f in enumerate(media))
+    fotos_json = e(json.dumps([{"s": f["src"], "a": f["alt"]} for f in media], ensure_ascii=False))
+    seccion_fotos = f"""<section class="fv" aria-labelledby="fotos-t" data-fotos="{fotos_json}">
+<div class="rec-h"><span class="rec-ib">{icono('imgvideo')}</span><div><h2 id="fotos-t">Fotos y <em>videos</em><i class="rayos" aria-hidden="true"></i></h2><p>Conoce en detalle el conjunto, sus espacios y lo que te espera.</p></div></div>
+<div class="fv-top{' solo' if not lado else ''}">{principal}{('<div class="fv-lado">' + lado_html + '</div>') if lado else ''}</div>
+{('<div class="fv-gh"><span class="fv-gi">' + icono('camara') + '</span><h3>Galería de fotos</h3><button type="button" class="fv-todas" data-i="0">Ver todas (' + str(len(media)) + ') ' + icono('flecha') + '</button></div><div class="fv-car"><button type="button" class="fv-ar izq" aria-label="Anterior">' + icono('flecha') + '</button><div class="fv-tira">' + gal + '</div><button type="button" class="fv-ar der" aria-label="Siguiente">' + icono('flecha') + '</button></div>') if media else ''}
+<div class="fv-box" hidden role="dialog" aria-modal="true" aria-label="Fotos del conjunto"><button type="button" class="fv-x" aria-label="Cerrar">×</button><button type="button" class="fv-nav izq" aria-label="Anterior">{icono('flecha')}</button><figure><img alt=""><figcaption></figcaption></figure><button type="button" class="fv-nav der" aria-label="Siguiente">{icono('flecha')}</button></div>
+</section>
+<section class="sb" aria-labelledby="sobre-t"><div class="sb-h"><span class="sb-ic">{icono('pin')}</span><div><h2 id="sobre-t">Sobre {e(c['nombre'])}: <span>transporte y lo que hay cerca</span></h2><i class="sb-bar"></i></div></div><div class="sb-t texto">{{TEXTO}}</div></section>
+<script>(function(){{var S=document.querySelector('.fv');if(!S)return;var F=JSON.parse(S.dataset.fotos||'[]'),B=S.querySelector('.fv-box'),im=B.querySelector('img'),cap=B.querySelector('figcaption'),i=0;
+function ver(n){{if(!F.length)return;i=(n+F.length)%F.length;im.src=F[i].s;im.alt=F[i].a;cap.textContent=(i+1)+' / '+F.length+' · '+F[i].a;B.hidden=false;document.body.style.overflow='hidden'}}
+function cerrar(){{B.hidden=true;document.body.style.overflow=''}}
+S.querySelectorAll('[data-i]').forEach(function(b){{b.addEventListener('click',function(){{ver(+b.dataset.i)}})}});
+B.querySelector('.fv-x').onclick=cerrar;B.querySelector('.fv-nav.izq').onclick=function(){{ver(i-1)}};B.querySelector('.fv-nav.der').onclick=function(){{ver(i+1)}};
+B.addEventListener('click',function(ev){{if(ev.target===B)cerrar()}});document.addEventListener('keydown',function(ev){{if(B.hidden)return;if(ev.key=='Escape')cerrar();if(ev.key=='ArrowRight')ver(i+1);if(ev.key=='ArrowLeft')ver(i-1)}});
+var T=S.querySelector('.fv-tira');if(T){{if(T.scrollWidth<=T.clientWidth+4)S.querySelectorAll('.fv-ar').forEach(function(a){{a.hidden=true}});S.querySelector('.fv-ar.izq').onclick=function(){{T.scrollBy({{left:-T.clientWidth*.8,behavior:'smooth'}})}};S.querySelector('.fv-ar.der').onclick=function(){{T.scrollBy({{left:T.clientWidth*.8,behavior:'smooth'}})}}}}}})();</script>"""
     q = urllib.parse.quote(", ".join(x for x in [c.get("direccion"), c.get("barrio"), c["ciudad"], "Colombia"] if x))
     mapa = (f'<iframe class="mapa" title="Mapa de {e(c["nombre"])}" src="https://www.google.com/maps?q={q}&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>'
             if c.get("direccion") else "")
@@ -948,8 +1060,7 @@ for c in conjuntos:
 o.addEventListener('change',function(){{var c=[].slice.call(l.children),v=o.value;c.sort(function(a,b){{var A=a.dataset,B=b.dataset;if(v=='pa')return ((+A.precio||9e15)-(+B.precio||9e15));if(v=='pd')return (+B.precio)-(+A.precio);if(v=='m2')return (+B.m2)-(+A.m2);return (B.pub||'').localeCompare(A.pub||'')}});c.forEach(function(x){{l.appendChild(x)}})}});
 document.querySelectorAll('.ivf button').forEach(function(b){{b.addEventListener('click',function(){{document.querySelectorAll('.ivf button').forEach(function(x){{x.setAttribute('aria-pressed',x===b)}});[].slice.call(l.children).forEach(function(c){{c.hidden=b.dataset.o&&c.dataset.op!=b.dataset.o}})}})}});
 document.querySelectorAll('.ivv button').forEach(function(b){{b.addEventListener('click',function(){{document.querySelectorAll('.ivv button').forEach(function(x){{x.setAttribute('aria-pressed',x===b)}});l.classList.toggle('lista',b.dataset.v=='l')}})}})}})();</script>
-<section aria-labelledby="fotos-t"><h2 id="fotos-t">Fotos y videos</h2>{galeria}{videos}</section>
-<section aria-labelledby="sobre-t" class="texto"><h2 id="sobre-t">Sobre {e(c['nombre'])}: transporte y lo que hay cerca</h2>{texto}</section>
+{seccion_fotos.replace("{TEXTO}", texto)}
 <section aria-labelledby="zonas-t"><h2 id="zonas-t">Zonas comunes</h2>{zonas}</section>
 <section aria-labelledby="ubic-t"><h2 id="ubic-t">Ubicación</h2><p>{e(c.get('direccion') or 'Dirección por confirmar')}, {e(lugar)}.</p>{mapa}{mapa_link}</section>
 <section aria-labelledby="mas-t"><h2 id="mas-t">Otros conjuntos en {e(c['ciudad'])}</h2>
