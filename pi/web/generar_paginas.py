@@ -259,6 +259,78 @@ def webp_landing():
 # ------------------------------------------------------------------ plantilla
 
 CSS = """
+/* página de conjunto: encabezado e inventario */
+.edh{display:grid;gap:20px;align-items:center;margin:10px 0 0}
+@media (min-width:900px){.edh{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
+.edh-t{display:flex;gap:22px;align-items:center}
+.edh-ib{width:clamp(70px,8vw,120px);height:clamp(70px,8vw,120px);border-radius:24px;background:#E3FBF1;display:grid;place-items:center;flex:none}
+.edh-ib .ico{width:60%;height:60%;color:#0F5C45}
+.edh-t>div{border-left:4px solid #1E8F5F;padding-left:22px}
+body[data-pagina=edificio] main.wrap{max-width:1400px}
+.edh h1{margin:0 0 8px;line-height:1.05}
+.edh-pre{display:block;font-size:clamp(18px,1.9vw,28px);font-weight:700;color:var(--ink)}
+.edh-n{display:block;font-size:clamp(32px,4vw,56px);color:#1E8F5F}
+.edh .rayos{position:relative;display:inline-block;vertical-align:top;margin:-6px 0 0 10px;width:48px;height:48px;background:linear-gradient(var(--naranja),var(--naranja)) 24px 2px/8px 22px no-repeat,linear-gradient(var(--naranja),var(--naranja)) 2px 26px/22px 8px no-repeat;transform:rotate(25deg);border-radius:6px}
+.edh-l{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:clamp(15px,1.3vw,19px)}
+.edh-l .ico{width:22px;height:22px;color:var(--naranja);flex:none}
+.edh .btns{margin:6px 0 0}
+.edh-f{position:relative;height:clamp(200px,22vw,300px);border-radius:180px 24px 24px 24px;overflow:hidden;background:linear-gradient(135deg,var(--bosque2),#14523F);box-shadow:-14px 0 0 var(--naranja),-26px 0 0 #0F5C45}
+.edh-f img{width:100%;height:100%;object-fit:cover}
+.edh-ph{position:absolute;inset:0;display:grid;place-items:center;color:var(--menta)}
+.edh-ph .ico{width:90px;height:90px;opacity:.5}
+@media (max-width:899px){.edh-f{border-radius:24px;box-shadow:none}}
+.ivs{border-top:0!important}
+.ivh{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin:0 0 20px}
+.ivh h2{margin:0;font-size:clamp(26px,2.6vw,38px)}
+.ivn{display:inline-flex;align-items:center;gap:8px;background:#D9FBEC;border-radius:999px;padding:8px 18px;font-weight:700;font-size:16px}
+.ivn .ico{width:24px;height:24px;color:#0F5C45}
+.ivo{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:15px}
+.iv-ord{font:inherit;font-size:15px;font-weight:600;border:1.5px solid var(--line);border-radius:999px;padding:10px 42px 10px 18px;appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23001510' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right 14px center/16px no-repeat;cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.iv-ord:hover{border-color:#1E8F5F;box-shadow:0 4px 12px rgba(0,21,16,.08)}
+.ivv{display:flex;gap:6px}
+.ivv button{width:46px;height:46px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:background .2s,color .2s,transform .15s}
+.ivv button svg{width:24px;height:24px}
+.ivv button[aria-pressed=true]{background:#0F5C45;border-color:#0F5C45;color:#fff}
+.ivv button:hover{transform:translateY(-2px)}
+.ivl{display:grid;gap:22px;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}
+.ivc{position:relative;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 10px 30px rgba(0,21,16,.10);display:flex;flex-direction:column;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.ivc:hover{transform:translateY(-6px);box-shadow:0 22px 46px rgba(0,21,16,.18)}
+.ivc-f{display:block;position:relative;height:220px;background:linear-gradient(135deg,var(--menta2),#BFF5DF);overflow:hidden}
+.ivc-f img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.ivc:hover .ivc-f img{transform:scale(1.08)}
+.ivc-f .ph{position:absolute;inset:0;display:grid;place-items:center;color:var(--bosque)}
+.ivc-f .ph .ico{width:70px;height:70px;opacity:.35;transition:transform .5s}
+.ivc:hover .ivc-f .ph .ico{transform:scale(1.15) rotate(-6deg)}
+.ivc-c{padding:16px 20px 20px;display:flex;flex-direction:column;flex:1}
+.ivc h3{font-size:clamp(18px,1.5vw,22px);margin:0 0 6px;line-height:1.2}
+.ivc h3 a{text-decoration:none;transition:color .2s}.ivc:hover h3 a{color:#1E8F5F}
+.ivc h3 small{white-space:nowrap;font-size:13px;font-weight:700;background:var(--menta);color:var(--bosque);border-radius:999px;padding:2px 9px;vertical-align:middle}
+.ivc-p{text-align:center;margin:4px 0 14px}
+.ivc-p b{display:inline-block;background:#D9FBEC;border-radius:999px;padding:9px 24px;font-size:clamp(18px,1.6vw,22px);font-weight:800;transition:transform .3s cubic-bezier(.34,1.56,.64,1),background .2s}
+.ivc:hover .ivc-p b{transform:scale(1.05);background:var(--menta)}
+.ivc-b{margin-top:auto;display:grid;grid-template-columns:1fr 1.15fr;gap:10px}
+.ivc-b .btn{min-height:52px;border-radius:999px;font-size:15px;line-height:1.1;padding:6px 12px;gap:8px}
+.ivc-det{background:#fff;border:2px solid var(--bosque);color:var(--bosque)}
+.ivc-det .ico{width:20px;height:20px;transition:transform .3s}
+.ivc-det:hover{background:var(--bosque);color:#fff}.ivc-det:hover .ico{transform:translateX(4px)}
+.ivc-wa svg{width:26px;height:26px;fill:#fff;flex:none}
+.ivc-wa:hover{box-shadow:0 10px 22px rgba(232,124,72,.45);transform:translateY(-2px)}
+.ivl.lista{grid-template-columns:1fr}
+.ivl.lista .ivc{flex-direction:row}
+.ivl.lista .ivc-p{text-align:left}
+.ivl.lista .ivc-b{max-width:560px}
+.ivl.lista .ivc-f{width:min(34%,320px);height:auto;min-height:200px;flex:none}
+@media (max-width:640px){.ivl.lista .ivc{flex-direction:column}.ivl.lista .ivc-f{width:auto;height:200px}.ivo{margin-left:0}}
+.ivc .ofc-b{position:absolute;top:14px;left:14px;display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:17px;border-radius:999px;padding:6px 16px;color:#fff;background:var(--naranja)}
+.ofc-b.arriendo{background:#1E6B4E}
+.ofc-b .ico{width:22px;height:22px}
+.ivc .ofc-fav{position:absolute;top:12px;right:12px;width:46px;height:46px}
+.ofc-fav .ico{width:24px;height:24px}
+.ofc-d{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0 0 14px;font-size:15px}
+.ofc-d span{display:inline-flex;align-items:center;gap:6px}
+.ofc-d .ico{width:20px;height:20px}
+.ivc .ofc-b,.ivc .ofc-fav{z-index:2}
+
 .ico{width:1.2em;height:1.2em;flex:none}
 /* verificación PETRA */
 .vp-mini{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;color:#0F5C45;background:#E6FBF2;border-radius:999px;padding:3px 10px;margin:0 0 6px;width:max-content}
@@ -716,6 +788,27 @@ def tarjeta_inm(c, i, con_conjunto=False):
 </article>"""
 
 
+def tarjeta_inv(c, i):
+    f = foto_inm(c, i)
+    foto = (f'<img src="{f["src_s"]}" alt="{e(i["tipo_txt"])} en {e(i["operacion"])} en {e(c["corto"])}" loading="lazy" decoding="async" width="600" height="450">' if f
+            else f'<span class="ph">{icono(tipo_icono(i["tipo"]))}</span>')
+    det = [(icono("area"), f'{i["m2"]} m²' if i.get("m2") else "m²: consultar"), (icono("cama"), f'{i["habitaciones"]} hab.' if i.get("habitaciones") else "Hab: consultar")]
+    if i.get("banos"):
+        det.append((icono("bano"), f'{i["banos"]} baños'))
+    pr = precio_txt(i)
+    precio = ("COP " + pr[1:]) if pr else "Precio: consultar"
+    ico_op = icono("etiqueta") if i["operacion"] == "venta" else icono("llave")
+    return (f'<article class="ivc" data-pub="{e(i.get("publicado") or "")}" data-precio="{i.get("precio") or 0}" data-m2="{i.get("m2") or 0}" data-op="{i["operacion"]}">'
+            f'<a class="ivc-f" href="{i["url"]}" tabindex="-1" aria-hidden="true">{foto}</a>'
+            f'<span class="ofc-b {i["operacion"]}">{ico_op}{e(cap(i["operacion"]))}</span>'
+            f'<button type="button" class="fav ofc-fav" data-cod="{e(i["codigo"])}" aria-pressed="false" aria-label="Guardar {e(i["codigo"])}">{icono("corazon")}</button>'
+            f'<div class="ivc-c"><h3><a href="{i["url"]}">{e(i["tipo_txt"])} en {e(i["operacion"])}</a> <small>{e(i["codigo"])}</small></h3>'
+            f'{sello_mini(c, i)}<p class="ofc-d">{"".join(f"<span>{ic}{e(t)}</span>" for ic, t in det)}</p>'
+            f'<p class="ivc-p"><b>{e(precio)}</b></p>'
+            f'<div class="ivc-b"><a class="btn ivc-det" href="{i["url"]}">Ver detalle {icono("flecha")}</a>'
+            f'{boton_wa(msg_inm(c, i), "Consultar por WhatsApp", c["nombre"], i["codigo"], i["operacion"], clase="btn nar ivc-wa")}</div></div></article>')
+
+
 def tarjeta_mini(c, i):
     f = foto_inm(c, i)
     foto = (f'<img src="{f["src_s"]}" alt="" loading="lazy" decoding="async" width="300" height="300">' if f else icono(tipo_icono(i["tipo"])))
@@ -819,17 +912,24 @@ for c in conjuntos:
         f"<p>{e(c['nombre'])} es un conjunto de {e(c['tipo_conjunto'])} en {e(lugar)}"
         + (f", en la dirección {e(c['direccion'])}" if c.get("direccion") else "")
         + ". La administración trabaja con PETRA: escríbenos por WhatsApp y te contamos qué hay disponible en arriendo y en venta, con fotos y horario de visita.</p>")
-    inv = ('<div class="inv">' + "".join(tarjeta_inm(c, i) for i in c["inmuebles"]) + "</div>") if c["inmuebles"] else \
+    inv = ('<div class="ivl">' + "".join(tarjeta_inv(c, i) for i in c["inmuebles"]) + "</div>") if c["inmuebles"] else \
         f'<p>Todavía no hay inmuebles publicados en {e(c["nombre"])}. Escríbenos y te avisamos apenas haya uno en {e(c["ops"])}.</p>'
     otros = [x for x in conjuntos if x is not c and (x.get("barrio_slug") == c.get("barrio_slug") or x["ciudad_slug"] == c["ciudad_slug"])]
     cuerpo = f"""{mig}
-<div class="hero">
-<h1>{e(c['tipo_plural'])} en {e(c['ops'])} en {e(c['nombre'])}</h1>
-<p class="lead">{e(c.get('direccion') or '')}{' · ' if c.get('direccion') else ''}{e(', '.join(x for x in [c.get('barrio'), c.get('localidad'), c['ciudad']] if x))}</p>
-<div class="btns">{botones}</div>
-<p class="nota">Te respondemos por WhatsApp, {e(S['horario'].rstrip('.'))}.</p>
+<div class="hero edh">
+<div class="edh-t"><span class="edh-ib">{icono('casa' if c.get('tipo_conjunto') == 'casas' else 'edificio')}</span>
+<div><h1><span class="edh-pre">{e(c['tipo_plural'])} en {e(c['ops'])} en</span> <span class="edh-n">{e(c["nombre"])}<i class="rayos" aria-hidden="true"></i></span></h1>
+<p class="edh-l">{icono('pin')}{e(c.get('direccion') or '')}{' · ' if c.get('direccion') else ''}{e(', '.join(x for x in [c.get('barrio'), c.get('localidad'), c['ciudad']] if x))}</p>
+<div class="btns">{botones}</div></div></div>
+<div class="edh-f">{('<img src="' + fotos[0]['src'] + '" alt="' + e(fotos[0]['alt']) + '" fetchpriority="high">') if fotos else '<span class="edh-ph">' + icono('edificio') + '</span>'}</div>
 </div>
-<section aria-labelledby="inv-t"><h2 id="inv-t">Inventario disponible</h2>{inv}</section>
+<section class="ivs" aria-labelledby="inv-t">
+<div class="ivh"><h2 id="inv-t">Inventario disponible</h2><span class="ivn">{icono('casa')}{n} inmueble{'s' if n != 1 else ''} disponible{'s' if n != 1 else ''}</span>
+{('<label class="ivo">Ordenar por:<select class="iv-ord"><option value="pub">Más recientes</option><option value="pa">Menor precio</option><option value="pd">Mayor precio</option><option value="m2">Mayor área</option></select></label><div class="ivv" role="group" aria-label="Vista"><button type="button" data-v="g" aria-pressed="true" aria-label="Cuadrícula"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></button><button type="button" data-v="l" aria-pressed="false" aria-label="Lista"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></button></div>') if n > 1 else ''}</div>
+{inv}</section>
+<script>(function(){{var l=document.querySelector('.ivl'),o=document.querySelector('.iv-ord');if(!l||!o)return;
+o.addEventListener('change',function(){{var c=[].slice.call(l.children),v=o.value;c.sort(function(a,b){{var A=a.dataset,B=b.dataset;if(v=='pa')return ((+A.precio||9e15)-(+B.precio||9e15));if(v=='pd')return (+B.precio)-(+A.precio);if(v=='m2')return (+B.m2)-(+A.m2);return (B.pub||'').localeCompare(A.pub||'')}});c.forEach(function(x){{l.appendChild(x)}})}});
+document.querySelectorAll('.ivv button').forEach(function(b){{b.addEventListener('click',function(){{document.querySelectorAll('.ivv button').forEach(function(x){{x.setAttribute('aria-pressed',x===b)}});l.classList.toggle('lista',b.dataset.v=='l')}})}})}})();</script>
 <section aria-labelledby="fotos-t"><h2 id="fotos-t">Fotos y videos</h2>{galeria}{videos}</section>
 <section aria-labelledby="sobre-t" class="texto"><h2 id="sobre-t">Sobre {e(c['nombre'])}: transporte y lo que hay cerca</h2>{texto}</section>
 <section aria-labelledby="zonas-t"><h2 id="zonas-t">Zonas comunes</h2>{zonas}</section>
