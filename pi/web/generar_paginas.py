@@ -1893,6 +1893,30 @@ main>section#edificios{padding-top:14px}
 @keyframes petra-ping{0%{box-shadow:0 0 0 0 rgba(30,143,95,.55)}100%{box-shadow:0 0 0 12px rgba(30,143,95,0)}}
 @keyframes petra-onda{to{transform:scale(2.6);opacity:0}}
 @media (prefers-reduced-motion:reduce){.hh-izq *{animation:none!important;transition:none!important}}
+/* interacción mapa + lista */
+.pin .pn{transition:transform .3s cubic-bezier(.34,1.56,.64,1),background .2s,box-shadow .2s}
+.pin:hover .pn,.pin.hl .pn{transform:rotate(-45deg) scale(1.22);background:#26A870;box-shadow:0 10px 22px rgba(0,21,16,.4)}
+.pin.sel:hover .pn,.pin.sel.hl .pn{background:var(--naranja)}
+.pin:hover .pn svg,.pin.hl .pn svg{animation:petra-salto .6s ease}
+.pin.hl:before,.pin:hover:before{content:"";position:absolute;left:2px;top:42px;width:40px;height:14px;border-radius:50%;background:rgba(30,143,95,.35);animation:petra-sombra 1.2s ease-out infinite}
+@keyframes petra-sombra{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.8);opacity:0}}
+.mi,.ed3{position:relative;border-radius:14px;transition:background .2s,transform .2s,box-shadow .2s;padding-left:6px;padding-right:6px;margin:0 -6px}
+.mi:hover,.mi.hl,.ed3:hover,.ed3.hl{background:#F2FDF8;transform:translateX(3px);box-shadow:inset 4px 0 0 #1E8F5F}
+.pin:focus,.pin:focus-visible{outline:none}
+.mi .mi-f,.ed3 .mi-f{overflow:hidden}
+.mi .mi-f img,.ed3 .mi-f img,.mi .mi-f .ico,.ed3 .mi-f .ico{transition:transform .4s ease}
+.mi:hover .mi-f img,.ed3:hover .mi-f img{transform:scale(1.12)}
+.mi:hover .mi-f .ico,.ed3:hover .mi-f .ico{transform:scale(1.2) rotate(-6deg)}
+.mi h3 a,.ed3 h3 a{transition:color .2s}
+.mi:hover h3 a,.ed3:hover h3 a{color:#1E8F5F}
+.mi .btn.wa,.ed3 .btn.wa{transition:background .2s,color .2s,transform .2s}
+.mi:hover .btn.wa,.ed3:hover .btn.wa{background:#25D366;border-color:#25D366;color:#04210F}
+.mi:hover .btn.wa svg,.ed3:hover .btn.wa svg{fill:#04210F}
+.mi .btn.wa:hover,.ed3 .btn.wa:hover{transform:scale(1.04)}
+.mi .fav{transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
+.mi .fav:hover{transform:scale(1.2)}
+.mi .fav:hover .ico{color:var(--naranja)}
+@media (prefers-reduced-motion:reduce){.pin .pn,.mi,.ed3{transition:none}.pin:before{display:none}}
 /* búsquedas recientes */
 .rec{background:var(--bg);padding:30px 0 10px!important}
 .rec[hidden]{display:none}
@@ -1972,7 +1996,7 @@ var segs=[].slice.call(document.querySelectorAll('.hh .seg2 button')),N={};if(mp
 function n(s){return (s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,' ').trim()}
 var zsel='',zname='',invz=document.getElementById('invz'),edsw=document.querySelector('.eds'),dt=document.getElementById('der-t'),vb=document.getElementById('volver'),sinz=document.querySelector('.sin-z');
 function go(){var q=n(f.q.value),ti=f.tipo.value,h=+f.hab.value||0,k=0,activo=!!(q||op||ti||h),cm={},conjs={},kz=0;
- mis.forEach(function(c){var d=c.dataset,base=(!op||d.op==op)&&(!ti||d.tipo==ti)&&(!h||(+d.hab||0)>=h)&&(!q||q.split(' ').every(function(w){return d.q.indexOf(w)>-1}));if(base)cm[d.conj]=(cm[d.conj]||0)+1;var ok=base&&(!cj||d.conj==cj);if(ok){k++;conjs[d.conj]=1}var okz=base&&d.zona==zsel;if(okz)kz++;c.hidden=!okz});
+ mis.forEach(function(c){var d=c.dataset,base=(!op||d.op==op)&&(!ti||d.tipo==ti)&&(!h||(+d.hab||0)>=h)&&(!q||q.split(' ').every(function(w){return d.q.indexOf(w)>-1}));if(base)cm[d.conj]=(cm[d.conj]||0)+1;var ok=base&&(!cj||d.conj==cj);if(ok){k++;conjs[d.conj]=1}var okz=base&&(zsel?d.zona==zsel:(!!cj&&d.conj==cj));if(okz)kz++;c.hidden=!okz});
  window.petraEstado={cm:cm,q:q,ci:'',activo:activo,cj:cj};window.petraPintar&&petraPintar();
  segs.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.op==op)});
  var nc=Object.keys(conjs).length;zc.textContent=k+(k==1?' inmueble':' inmuebles')+' en '+(cj?N[cj]:nc+(nc==1?' conjunto':' conjuntos'));
@@ -1980,21 +2004,25 @@ function go(){var q=n(f.q.value),ti=f.tipo.value,h=+f.hab.value||0,k=0,activo=!!
   r.querySelector('.ed3-n b').textContent=kk?kk+(kk==1?' inmueble':' inmuebles'):'Pregunta por la oferta'});
  zc.textContent=ne+(ne==1?' edificio':' edificios')+' · '+k+(k==1?' inmueble':' inmuebles');
  sin.hidden=ne>0;ver.hidden=!k;ver.querySelector('span').textContent=k==1?'Ver el inmueble':'Ver los '+k+' inmuebles';
- var inv=!!zsel;invz.hidden=!inv;edsw.hidden=inv;vb.hidden=!inv;sinz.hidden=!inv||kz>0;
- if(inv){dt.textContent='Inventario en '+zname;zc.textContent=kz+(kz==1?' inmueble disponible':' inmuebles disponibles');sin.hidden=true;ver.hidden=true}else dt.textContent='Edificios de la zona';}
+ var inv=!!(zsel||cj);invz.hidden=!inv;edsw.hidden=inv;vb.hidden=!inv;sinz.hidden=!inv||kz>0;
+ if(inv){dt.textContent=zsel?'Inventario en '+zname:N[cj];zc.textContent=kz+(kz==1?' inmueble disponible':' inmuebles disponibles');sin.hidden=true;ver.hidden=true}else dt.textContent='Edificios de la zona';}
 window.petraInventario=function(zs,zn,sl){zsel=zs;zname=zn;cj=sl||'';var w=document.getElementById('wa-z');w.setAttribute('data-wa','Hola, vi {origen} la zona '+zn+'. ¿Qué tienen disponible?');w.removeAttribute('data-listo');window.petraWA&&petraWA(sinz);go();document.querySelector('.mis').scrollTop=0;
  if(window.innerWidth<1080)document.getElementById('resultados').scrollIntoView({behavior:'smooth',block:'start'})};
-vb.addEventListener('click',function(){zsel='';go()});
+vb.addEventListener('click',function(){zsel='';cj='';go();window.petraM&&petraM.closePopup()});
 segs.forEach(function(b){b.addEventListener('click',function(){op=op==b.dataset.op?'':b.dataset.op;go()})});
 f.addEventListener('submit',function(ev){ev.preventDefault();cj='';go();window.petraEncuadrar&&petraEncuadrar();if(window.innerWidth<1080){var w=document.querySelector('.mapa-wrap');w&&w.scrollIntoView({behavior:'smooth',block:'start'})}});
 f.addEventListener('input',function(){cj='';go()});f.addEventListener('change',function(){cj='';go()});
 document.getElementById('mi-ubicacion').addEventListener('click',function(){var b=this;if(!navigator.geolocation){b.querySelector('span').textContent='Tu navegador no permite ubicarte';return}
  navigator.geolocation.getCurrentPosition(function(p){window.petraYo&&petraYo(p.coords.latitude,p.coords.longitude)},function(){b.querySelector('span').textContent='No pudimos ubicarte'})});
-window.petraElegir=function(s){cj=s;zsel='';go();window.petraVisto&&petraVisto(s);pintarRec();if(window.innerWidth<1080)document.getElementById('resultados').scrollIntoView({behavior:'smooth',block:'start'})};
+window.petraElegir=function(s){cj=s;zsel='';var w=document.getElementById('wa-z');w.setAttribute('data-wa','Hola, vi {origen} el conjunto '+N[s]+'. ¿Qué tienen disponible?');w.removeAttribute('data-listo');window.petraWA&&petraWA(sinz);go();document.querySelector('.mis').scrollTop=0;window.petraVisto&&petraVisto(s);pintarRec();if(window.innerWidth<1080)document.getElementById('resultados').scrollIntoView({behavior:'smooth',block:'start'})};
 go();
 ver.addEventListener('click',function(){var q=[];if(cj)q.push('conjunto='+cj);if(op)q.push('op='+op);ver.href='/inmobiliaria/'+(q.length?'?'+q.join('&'):'')});
 // onda al hacer clic en los controles del buscador
 document.querySelectorAll('.hh-izq .seg2 button,.hh-izq .btn.nar').forEach(function(el){el.addEventListener('click',function(ev){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var r=el.getBoundingClientRect(),d=Math.max(r.width,r.height),o=document.createElement('span');o.className='petra-onda';o.style.width=o.style.height=d+'px';o.style.left=(ev.clientX-r.left-d/2)+'px';o.style.top=(ev.clientY-r.top-d/2)+'px';el.appendChild(o);setTimeout(function(){o.remove()},650)})});
+// resaltar pin al pasar por un inmueble o edificio, y viceversa
+function petraHL(sl,on,solopin){var m=window.petraMk&&petraMk[sl];if(m&&m.getElement())m.getElement().classList.toggle('hl',on);if(solopin)return;document.querySelectorAll('.mi[data-conj="'+sl+'"],.ed3[data-conj="'+sl+'"]').forEach(function(e){e.classList.toggle('hl',on)})}
+window.petraHL=petraHL;
+document.querySelectorAll('.mi,.ed3').forEach(function(e){e.addEventListener('mouseenter',function(){petraHL(e.dataset.conj,true,1)});e.addEventListener('mouseleave',function(){petraHL(e.dataset.conj,false,1)})});
 // búsquedas recientes
 var RS=document.getElementById('recientes'),RD=RS?JSON.parse(RS.dataset.cj):{},RT=false;
 function petraE(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -2058,7 +2086,7 @@ function petraMapa(){var el=document.getElementById('mapa');if(!el||!window.L)re
  calles.addTo(petraM);
  document.querySelectorAll('.capas2 button').forEach(function(b){b.addEventListener('click',function(){var s=b.dataset.capa=='sat';petraM.removeLayer(s?calles:sat);(s?sat:calles).addTo(petraM);
   document.querySelectorAll('.capas2 button').forEach(function(x){x.setAttribute('aria-pressed',x===b)})})});
- petraP.forEach(function(x){var m=L.marker([x.lat,x.lng],{icon:petraIcono(x,x.k),title:x.n,riseOnHover:true}).addTo(petraM);m.bindPopup(petraPop(x,x.k),{className:'pop',maxWidth:306,minWidth:306,autoPanPadding:[30,30]});m.on('click',function(){window.petraElegir&&petraElegir(x.slug)});petraMk[x.slug]=m});
+ petraP.forEach(function(x){var m=L.marker([x.lat,x.lng],{icon:petraIcono(x,x.k),title:x.n,riseOnHover:true}).addTo(petraM);m.bindPopup(petraPop(x,x.k),{className:'pop',maxWidth:306,minWidth:306,autoPanPadding:[30,30]});m.on('click',function(){window.petraElegir&&petraElegir(x.slug)});m.on('mouseover',function(){window.petraHL&&petraHL(x.slug,true)});m.on('mouseout',function(){window.petraHL&&petraHL(x.slug,false)});petraMk[x.slug]=m});
  el.addEventListener('click',function(ev){var v=ev.target.closest&&ev.target.closest('.ver');if(!v)return;var x=petraP.filter(function(p){return p.slug==v.dataset.s})[0];petraInventario(x.zs,x.z,x.slug);petraM.closePopup()});
  petraM.on('popupopen',function(e){window.petraWA&&petraWA(e.popup.getElement())});
  var ini=petraP.filter(function(x){return x.c==el.dataset.inicio}),b=(ini.length?ini:petraP).map(function(x){return[x.lat,x.lng]});
