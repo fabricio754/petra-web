@@ -21,6 +21,60 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <style>
+/* zonas comunes y ubicación */
+.zc,.ub{border-top:0!important}
+.zc .rec-h,.ub .rec-h{display:flex;align-items:center;gap:22px;margin:0 0 22px}
+.zc .rec-ib,.ub .rec-ib{width:clamp(70px,7vw,110px);height:clamp(70px,7vw,110px);border-radius:24px;background:#E3FBF1;display:grid;place-items:center;flex:none}
+.zc .rec-ib .ico,.ub .rec-ib .ico{width:62%;height:62%;color:#0F5C45}
+.zc .rec-h>div,.ub .rec-h>div{border-left:4px solid #1E8F5F;padding-left:22px}
+.zc .rec-h h2,.ub .rec-h h2{font-size:clamp(30px,3.4vw,52px);margin:0 0 6px;line-height:1;display:inline-block;position:relative;padding-right:52px;color:var(--bosque)}
+.zc .rec-h h2 em{font-style:normal;color:#1E8F5F}
+.zc .rayos,.ub .rayos{position:absolute;right:0;top:-16px;width:48px;height:48px;background:linear-gradient(var(--naranja),var(--naranja)) 24px 2px/8px 22px no-repeat,linear-gradient(var(--naranja),var(--naranja)) 2px 26px/22px 8px no-repeat;transform:rotate(25deg);border-radius:6px}
+.zc .rec-h p,.ub .rec-h p{margin:0;font-size:clamp(16px,1.4vw,20px)}
+.zc-l{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}
+.zc-l li{display:flex;flex-direction:column;align-items:center;gap:8px;font-weight:700;font-size:15px;text-align:center}
+.zc-l span{width:66px;height:62px;border-radius:16px;background:#E3FBF1;display:grid;place-items:center;transition:transform .3s cubic-bezier(.34,1.56,.64,1),background .2s}
+.zc-l span .ico{width:34px;height:34px;color:#0F5C45}
+.zc-l li:hover span{transform:translateY(-4px) scale(1.08);background:var(--menta)}
+.zc-vacio{background:#EEFBF5;border:1.5px solid #CDEFDF;border-radius:22px;padding:18px 22px;display:flex;flex-wrap:wrap;align-items:center;gap:14px;justify-content:space-between}
+.zc-vacio p{margin:0;font-size:16px}
+.zc-car{position:relative}
+.zc-tira{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(240px,calc((100% - 48px)/4));gap:16px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory}
+.zc-tira::-webkit-scrollbar{display:none}
+.zc-f{position:relative;margin:0;height:230px;border-radius:20px;overflow:hidden;scroll-snap-align:start}
+.zc-f img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.zc-f:hover img{transform:scale(1.06)}
+.zc-f figcaption{position:absolute;left:12px;bottom:12px;display:inline-flex;align-items:center;gap:8px;background:rgba(0,21,16,.85);color:#fff;font-weight:700;border-radius:999px;padding:7px 16px}
+.zc-f figcaption .ico{width:20px;height:20px;color:var(--menta)}
+.ub-g{display:grid;gap:22px}
+@media (min-width:900px){.ub-g{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}}
+.ub-m{position:relative;height:clamp(320px,34vw,450px);border-radius:24px;overflow:hidden;border:6px solid #fff;box-shadow:0 10px 30px rgba(0,21,16,.12)}
+#ubmapa{position:absolute;inset:0;background:#EEF3F0}
+.ub-exp{position:absolute;z-index:500;top:14px;right:14px;width:46px;height:46px;border-radius:12px;background:#fff;display:grid;place-items:center;box-shadow:var(--shadow);color:var(--ink)}
+.ub-exp .ico{width:24px;height:24px}
+.ub-pin{background:none;border:0}
+.ub-pt{position:absolute;left:4px;top:0;width:32px;height:32px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--naranja);border:4px solid #fff;box-shadow:0 6px 14px rgba(0,0,0,.3)}
+.ub-lb{position:absolute;bottom:52px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#0F5C45;color:#fff;font-weight:800;font-size:15px;border-radius:12px;padding:7px 14px;box-shadow:0 6px 14px rgba(0,0,0,.25)}
+.ub-lb:after{content:"";position:absolute;left:50%;bottom:-7px;margin-left:-7px;border:7px solid transparent;border-bottom:0;border-top-color:#0F5C45}
+.ub-c{display:flex;gap:18px;align-items:center;background:#E6FBF2;border-radius:22px;padding:12px}
+.ub-c img,.ub-ph{width:130px;height:100px;border-radius:14px;object-fit:cover;flex:none;background:linear-gradient(135deg,var(--bosque2),#14523F);display:grid;place-items:center}
+.ub-ph .ico{width:44px;height:44px;color:var(--menta)}
+.ub-c b{display:block;font-size:clamp(20px,2vw,28px);color:var(--bosque);margin-bottom:6px}
+.ub-c p{display:flex;gap:10px;margin:0;font-size:15.5px}
+.ub-c p .ico{width:24px;height:24px;color:#0F5C45;flex:none}
+.ub-d h3{color:#0F5C45;font-size:clamp(20px,1.8vw,26px);margin:18px 0 8px}
+.ub-s{list-style:none;margin:0 0 18px;padding:0}
+.ub-s li{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:16px}
+.ub-s span{width:40px;height:38px;border-radius:10px;background:#E3FBF1;display:grid;place-items:center}
+.ub-s span .ico{width:22px;height:22px;color:#0F5C45}
+.ub-s b{font-weight:500}.ub-s i{font-style:normal;color:var(--muted)}
+.ub-b{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ub-b .btn{min-height:56px;border-radius:999px;font-size:16px;gap:8px}
+.ub-b .btn .ico{width:22px;height:22px}
+.ub-gm{background:#fff!important;border:2px solid #0F5C45!important;color:#0F5C45!important}
+.ub-gm:hover{background:#0F5C45!important;color:#fff!important}
+.ub-b .btn svg.ico{fill:none}
+
 /* fotos y videos del conjunto */
 .fv,.sb{border-top:0!important}
 .fv .rec-h{display:flex;align-items:center;gap:22px;margin:0 0 22px}
@@ -365,8 +419,24 @@ S.querySelectorAll('[data-i]').forEach(function(b){b.addEventListener('click',fu
 B.querySelector('.fv-x').onclick=cerrar;B.querySelector('.fv-nav.izq').onclick=function(){ver(i-1)};B.querySelector('.fv-nav.der').onclick=function(){ver(i+1)};
 B.addEventListener('click',function(ev){if(ev.target===B)cerrar()});document.addEventListener('keydown',function(ev){if(B.hidden)return;if(ev.key=='Escape')cerrar();if(ev.key=='ArrowRight')ver(i+1);if(ev.key=='ArrowLeft')ver(i-1)});
 var T=S.querySelector('.fv-tira');if(T){if(T.scrollWidth<=T.clientWidth+4)S.querySelectorAll('.fv-ar').forEach(function(a){a.hidden=true});S.querySelector('.fv-ar.izq').onclick=function(){T.scrollBy({left:-T.clientWidth*.8,behavior:'smooth'})};S.querySelector('.fv-ar.der').onclick=function(){T.scrollBy({left:T.clientWidth*.8,behavior:'smooth'})}}})();</script>
-<section aria-labelledby="zonas-t"><h2 id="zonas-t">Zonas comunes</h2><p class="nota">Estamos confirmando las zonas comunes con la administración. Pregúntanos por WhatsApp.</p></section>
-<section aria-labelledby="ubic-t"><h2 id="ubic-t">Ubicación</h2><p>Calle 74 Sur # 83A-45, Alameda del Parque, Bogotá.</p><iframe class="mapa" title="Mapa de Alameda del Parque" src="https://www.google.com/maps?q=Calle%2074%20Sur%20%23%2083A-45%2C%20Alameda%20del%20Parque%2C%20Bogot%C3%A1%2C%20Colombia&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><p><a href="https://maps.app.goo.gl/JxmUkAnkyUjaV1Wb9" target="_blank" rel="noopener">Abrir en Google Maps</a></p></section>
+<section class="zc" aria-labelledby="zonas-t">
+<div class="rec-h"><span class="rec-ib"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18c2 0 2-1.5 4-1.5S8 18 10 18s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M2 14c2 0 2-1.5 4-1.5S8 14 10 14s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M8 12V5a2 2 0 0 1 4 0M16 12V5a2 2 0 0 0-4 0M8 8h8"/></svg></span><div><h2 id="zonas-t">Zonas <em>comunes</em><i class="rayos" aria-hidden="true"></i></h2><p>Disfruta de espacios diseñados para tu bienestar y el de tu familia.</p></div></div>
+<div class="zc-vacio"><p>Estamos confirmando las zonas comunes con la administración de Alameda del Parque.</p><a class="btn wa" href="https://wa.me/573001215868?text=Hola%2C%20vi%20Alameda%20del%20Parque%20en%20soypetra.com.%20%C2%BFQu%C3%A9%20zonas%20comunes%20tiene%20el%20conjunto%3F" target="_blank" rel="noopener" data-wa="Hola, vi Alameda del Parque {origen}. ¿Qué zonas comunes tiene el conjunto?" data-conjunto="Alameda del Parque" data-inmueble="" data-op=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2.1 1.3 2.4 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>Pregúntanos por WhatsApp</a></div>
+</section>
+<section class="ub" aria-labelledby="ubic-t">
+<div class="rec-h"><span class="rec-ib"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div><h2 id="ubic-t">Ubicación<i class="rayos" aria-hidden="true"></i></h2><p>Conoce la ubicación del conjunto y todo lo que tienes cerca.</p></div></div>
+<div class="ub-g"><div class="ub-m"><div id="ubmapa" data-lat="4.605867" data-lng="-74.2035039" data-n="Alameda del Parque"></div><a class="ub-exp" href="https://maps.app.goo.gl/JxmUkAnkyUjaV1Wb9" target="_blank" rel="noopener" aria-label="Abrir mapa grande"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></a></div>
+<div class="ub-d">
+<div class="ub-c"><img src="/img/conjuntos/alameda-del-parque-bogota/1-600.webp" alt="" loading="lazy"><div><b>Alameda del Parque</b><p><svg class="ico " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Calle 74 Sur # 83A-45<br>Alameda del Parque, Bogotá</span></p></div></div>
+<h3>Sitios de interés cercanos</h3><p class="nota">Estamos recopilando los sitios de interés cercanos. Mientras tanto, revisa el mapa o escríbenos por WhatsApp.</p>
+<div class="ub-b"><a class="btn nar" href="https://www.google.com/maps/dir/?api=1&amp;destination=4.605867,-74.2035039" target="_blank" rel="noopener"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-8-8 18-2-8z"/></svg>Cómo llegar <svg class="ico " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn ub-gm" href="https://maps.app.goo.gl/JxmUkAnkyUjaV1Wb9" target="_blank" rel="noopener"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></svg>Ver en Google Maps <svg class="ico " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></div>
+</div></div>
+</section>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" onload="petraUb()"></script>
+<script>function petraUb(){var el=document.getElementById('ubmapa');if(!el||!window.L)return;var ll=[+el.dataset.lat,+el.dataset.lng],m=L.map(el,{scrollWheelZoom:false,zoomControl:false}).setView(ll,16);L.control.zoom({position:'bottomright'}).addTo(m);
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'&copy; Esri, OpenStreetMap'}).addTo(m);
+L.marker(ll,{icon:L.divIcon({className:'ub-pin',html:'<span class="ub-lb">'+el.dataset.n+'</span><span class="ub-pt"></span>',iconSize:[40,40],iconAnchor:[20,40]})}).addTo(m)}
+(function(){var T=document.querySelector('.zc-tira');if(!T)return;var A=document.querySelectorAll('.zc-ar');if(T.scrollWidth<=T.clientWidth+4)A.forEach(function(a){a.hidden=true});A[0].onclick=function(){T.scrollBy({left:-T.clientWidth*.8,behavior:'smooth'})};A[1].onclick=function(){T.scrollBy({left:T.clientWidth*.8,behavior:'smooth'})}})();</script>
 <section aria-labelledby="mas-t"><h2 id="mas-t">Otros conjuntos en Bogotá</h2>
 <p><a href="/barrios/alameda-del-parque-bogota/">Inmuebles en Alameda del Parque</a> · <a href="/ciudades/bogota/">Inmuebles en Bogotá</a> · <a href="/#buscar">Buscar en todos los edificios</a></p>
 <div class="lista"><article class="card conj" data-ciudad="bogota" data-tipo="apartamentos">

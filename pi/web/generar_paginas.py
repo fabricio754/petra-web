@@ -43,6 +43,10 @@ except ImportError:  # sin Pillow no se pueden crear las WebP
 
 # ----------------------------------------------------------------- utilidades
 
+def sin_tildes_web(t):
+    return unicodedata.normalize("NFKD", str(t)).encode("ascii", "ignore").decode().lower()
+
+
 def slug(txt):
     txt = unicodedata.normalize("NFKD", str(txt)).encode("ascii", "ignore").decode()
     txt = re.sub(r"[^a-zA-Z0-9]+", "-", txt).strip("-").lower()
@@ -259,6 +263,60 @@ def webp_landing():
 # ------------------------------------------------------------------ plantilla
 
 CSS = """
+/* zonas comunes y ubicación */
+.zc,.ub{border-top:0!important}
+.zc .rec-h,.ub .rec-h{display:flex;align-items:center;gap:22px;margin:0 0 22px}
+.zc .rec-ib,.ub .rec-ib{width:clamp(70px,7vw,110px);height:clamp(70px,7vw,110px);border-radius:24px;background:#E3FBF1;display:grid;place-items:center;flex:none}
+.zc .rec-ib .ico,.ub .rec-ib .ico{width:62%;height:62%;color:#0F5C45}
+.zc .rec-h>div,.ub .rec-h>div{border-left:4px solid #1E8F5F;padding-left:22px}
+.zc .rec-h h2,.ub .rec-h h2{font-size:clamp(30px,3.4vw,52px);margin:0 0 6px;line-height:1;display:inline-block;position:relative;padding-right:52px;color:var(--bosque)}
+.zc .rec-h h2 em{font-style:normal;color:#1E8F5F}
+.zc .rayos,.ub .rayos{position:absolute;right:0;top:-16px;width:48px;height:48px;background:linear-gradient(var(--naranja),var(--naranja)) 24px 2px/8px 22px no-repeat,linear-gradient(var(--naranja),var(--naranja)) 2px 26px/22px 8px no-repeat;transform:rotate(25deg);border-radius:6px}
+.zc .rec-h p,.ub .rec-h p{margin:0;font-size:clamp(16px,1.4vw,20px)}
+.zc-l{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}
+.zc-l li{display:flex;flex-direction:column;align-items:center;gap:8px;font-weight:700;font-size:15px;text-align:center}
+.zc-l span{width:66px;height:62px;border-radius:16px;background:#E3FBF1;display:grid;place-items:center;transition:transform .3s cubic-bezier(.34,1.56,.64,1),background .2s}
+.zc-l span .ico{width:34px;height:34px;color:#0F5C45}
+.zc-l li:hover span{transform:translateY(-4px) scale(1.08);background:var(--menta)}
+.zc-vacio{background:#EEFBF5;border:1.5px solid #CDEFDF;border-radius:22px;padding:18px 22px;display:flex;flex-wrap:wrap;align-items:center;gap:14px;justify-content:space-between}
+.zc-vacio p{margin:0;font-size:16px}
+.zc-car{position:relative}
+.zc-tira{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(240px,calc((100% - 48px)/4));gap:16px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory}
+.zc-tira::-webkit-scrollbar{display:none}
+.zc-f{position:relative;margin:0;height:230px;border-radius:20px;overflow:hidden;scroll-snap-align:start}
+.zc-f img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.zc-f:hover img{transform:scale(1.06)}
+.zc-f figcaption{position:absolute;left:12px;bottom:12px;display:inline-flex;align-items:center;gap:8px;background:rgba(0,21,16,.85);color:#fff;font-weight:700;border-radius:999px;padding:7px 16px}
+.zc-f figcaption .ico{width:20px;height:20px;color:var(--menta)}
+.ub-g{display:grid;gap:22px}
+@media (min-width:900px){.ub-g{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}}
+.ub-m{position:relative;height:clamp(320px,34vw,450px);border-radius:24px;overflow:hidden;border:6px solid #fff;box-shadow:0 10px 30px rgba(0,21,16,.12)}
+#ubmapa{position:absolute;inset:0;background:#EEF3F0}
+.ub-exp{position:absolute;z-index:500;top:14px;right:14px;width:46px;height:46px;border-radius:12px;background:#fff;display:grid;place-items:center;box-shadow:var(--shadow);color:var(--ink)}
+.ub-exp .ico{width:24px;height:24px}
+.ub-pin{background:none;border:0}
+.ub-pt{position:absolute;left:4px;top:0;width:32px;height:32px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--naranja);border:4px solid #fff;box-shadow:0 6px 14px rgba(0,0,0,.3)}
+.ub-lb{position:absolute;bottom:52px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#0F5C45;color:#fff;font-weight:800;font-size:15px;border-radius:12px;padding:7px 14px;box-shadow:0 6px 14px rgba(0,0,0,.25)}
+.ub-lb:after{content:"";position:absolute;left:50%;bottom:-7px;margin-left:-7px;border:7px solid transparent;border-bottom:0;border-top-color:#0F5C45}
+.ub-c{display:flex;gap:18px;align-items:center;background:#E6FBF2;border-radius:22px;padding:12px}
+.ub-c img,.ub-ph{width:130px;height:100px;border-radius:14px;object-fit:cover;flex:none;background:linear-gradient(135deg,var(--bosque2),#14523F);display:grid;place-items:center}
+.ub-ph .ico{width:44px;height:44px;color:var(--menta)}
+.ub-c b{display:block;font-size:clamp(20px,2vw,28px);color:var(--bosque);margin-bottom:6px}
+.ub-c p{display:flex;gap:10px;margin:0;font-size:15.5px}
+.ub-c p .ico{width:24px;height:24px;color:#0F5C45;flex:none}
+.ub-d h3{color:#0F5C45;font-size:clamp(20px,1.8vw,26px);margin:18px 0 8px}
+.ub-s{list-style:none;margin:0 0 18px;padding:0}
+.ub-s li{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:16px}
+.ub-s span{width:40px;height:38px;border-radius:10px;background:#E3FBF1;display:grid;place-items:center}
+.ub-s span .ico{width:22px;height:22px;color:#0F5C45}
+.ub-s b{font-weight:500}.ub-s i{font-style:normal;color:var(--muted)}
+.ub-b{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ub-b .btn{min-height:56px;border-radius:999px;font-size:16px;gap:8px}
+.ub-b .btn .ico{width:22px;height:22px}
+.ub-gm{background:#fff!important;border:2px solid #0F5C45!important;color:#0F5C45!important}
+.ub-gm:hover{background:#0F5C45!important;color:#fff!important}
+.ub-b .btn svg.ico{fill:none}
+
 /* fotos y videos del conjunto */
 .fv,.sb{border-top:0!important}
 .fv .rec-h{display:flex;align-items:center;gap:22px;margin:0 0 22px}
@@ -583,6 +641,18 @@ ICONOS = {
     "camara": '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
     "imgvideo": '<rect x="3" y="4" width="13" height="11" rx="2"/><circle cx="7.5" cy="8" r="1.5"/><path d="M3 13l4-3 4 3"/><circle cx="16.5" cy="16" r="5"/><path d="M15.2 13.8l3.5 2.2-3.5 2.2z"/>',
     "expandir": '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
+    "piscina": '<path d="M2 18c2 0 2-1.5 4-1.5S8 18 10 18s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M2 14c2 0 2-1.5 4-1.5S8 14 10 14s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M8 12V5a2 2 0 0 1 4 0M16 12V5a2 2 0 0 0-4 0M8 8h8"/>',
+    "pesa": '<path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/>',
+    "juegos": '<path d="M4 20V8l4-4 4 4v12M12 12l8 8M15 9h5v4"/>',
+    "parrilla": '<path d="M5 9h14a7 7 0 0 1-14 0zM9 16l-2 5M15 16l2 5M9 5c0-1 1-1 1-2M12 5c0-1 1-1 1-2M15 5c0-1 1-1 1-2"/>',
+    "carro": '<path d="M5 16V11l2-5h10l2 5v5zM5 16v2M19 16v2M3 11h18"/><circle cx="8" cy="13.5" r="1"/><circle cx="16" cy="13.5" r="1"/>',
+    "hoja": '<path d="M5 19c0-8 6-14 15-14 0 9-6 15-14 15M5 19l7-7"/>',
+    "flecha2": '<path d="M3 11l18-8-8 18-2-8z"/>',
+    "externo": '<path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/>',
+    "carrito": '<path d="M3 4h2l2.5 11h11L21 7H6.5"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/>',
+    "cruz": '<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/>',
+    "bus": '<path d="M5 17V6a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v11zM5 11h14M7 20v-3M17 20v-3"/><circle cx="8" cy="14" r="1"/><circle cx="16" cy="14" r="1"/>',
+    "arbol": '<path d="M12 21v-6M7 15h10l-5-12z"/>',
     "historial": '<path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5M12 7v5l3 2"/>',
     "lupareloj": '<circle cx="10.5" cy="10.5" r="7"/><path d="M21 21l-5.5-5.5M10.5 7v3.5l2.5 1.5"/>',
     "reloj": '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
@@ -1034,6 +1104,49 @@ var T=S.querySelector('.fv-tira');if(T){{if(T.scrollWidth<=T.clientWidth+4)S.que
     mapa = (f'<iframe class="mapa" title="Mapa de {e(c["nombre"])}" src="https://www.google.com/maps?q={q}&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>'
             if c.get("direccion") else "")
     mapa_link = f'<p><a href="{e(c["mapa"])}" target="_blank" rel="noopener">Abrir en Google Maps</a></p>' if c.get("mapa") else ""
+    # --- Zonas comunes (solo las confirmadas en conjuntos.json) y ubicación
+    ZI = [("piscina", "piscina"), ("gimnas", "pesa"), ("salón|salon", "personas"), ("infantil|juegos", "juegos"), ("bbq|asador|parrilla", "parrilla"),
+          ("porter", "escudo"), ("parqueadero|parking", "carro"), ("verde|jard|parque", "hoja")]
+    def ico_zona(z):
+        zl = sin_tildes_web(z)
+        for pat, ic in ZI:
+            if any(x in zl for x in pat.split("|")):
+                return ic
+        return "estrella"
+    zl = c.get("zonas_comunes") or []
+    zonas_html = ("<ul class=\"zc-l\">" + "".join(f'<li><span>{icono(ico_zona(z))}</span>{e(z)}</li>' for z in zl) + "</ul>") if zl else \
+        f'<div class="zc-vacio"><p>Estamos confirmando las zonas comunes con la administración de {e(c["corto"])}.</p>{boton_wa("Hola, vi " + c["corto"] + " {origen}. ¿Qué zonas comunes tiene el conjunto?", "Pregúntanos por WhatsApp", c["nombre"], "", "")}</div>'
+    fz = c.get("fotos_zonas") or []
+    zonas_car = ('<div class="zc-car"><button type="button" class="fv-ar izq zc-ar" aria-label="Anterior">' + icono("flecha") + '</button><div class="zc-tira">'
+                 + "".join(f'<figure class="zc-f"><img src="{e(z["src"])}" alt="{e(z["zona"])} en {e(c["corto"])}" loading="lazy"><figcaption>{icono(ico_zona(z["zona"]))}{e(z["zona"])}</figcaption></figure>' for z in fz)
+                 + '</div><button type="button" class="fv-ar der zc-ar" aria-label="Siguiente">' + icono("flecha") + '</button></div>') if fz else ""
+    SI = {"comercio": "carrito", "colegio": "birrete", "salud": "cruz", "transporte": "bus", "parque": "arbol"}
+    sitios = c.get("sitios_cercanos") or []
+    sitios_html = ("<ul class=\"ub-s\">" + "".join(f'<li><span>{icono(SI.get(x.get("tipo"), "pin"))}</span><b>{e(x["nombre"])}</b><i>{e(x.get("distancia", ""))}</i></li>' for x in sitios) + "</ul>") if sitios else \
+        '<p class="nota">Estamos recopilando los sitios de interés cercanos. Mientras tanto, revisa el mapa o escríbenos por WhatsApp.</p>'
+    f0 = (fotos or [None])[0]
+    llegar = (f"https://www.google.com/maps/dir/?api=1&destination={c['lat']},{c['lng']}" if c.get("lat") else
+              f"https://www.google.com/maps/dir/?api=1&destination={q}")
+    ubic_mapa = (f'<div class="ub-m"><div id="ubmapa" data-lat="{c["lat"]}" data-lng="{c["lng"]}" data-n="{e(c["corto"])}"></div><a class="ub-exp" href="{e(c.get("mapa") or llegar)}" target="_blank" rel="noopener" aria-label="Abrir mapa grande">{icono("expandir")}</a></div>'
+                 if c.get("lat") else (mapa or '<p class="nota">Ubicación por confirmar.</p>'))
+    seccion_zu = f"""<section class="zc" aria-labelledby="zonas-t">
+<div class="rec-h"><span class="rec-ib">{icono('piscina')}</span><div><h2 id="zonas-t">Zonas <em>comunes</em><i class="rayos" aria-hidden="true"></i></h2><p>Disfruta de espacios diseñados para tu bienestar y el de tu familia.</p></div></div>
+{zonas_html}{zonas_car}
+</section>
+<section class="ub" aria-labelledby="ubic-t">
+<div class="rec-h"><span class="rec-ib">{icono('pin')}</span><div><h2 id="ubic-t">Ubicación<i class="rayos" aria-hidden="true"></i></h2><p>Conoce la ubicación del conjunto y todo lo que tienes cerca.</p></div></div>
+<div class="ub-g">{ubic_mapa}
+<div class="ub-d">
+<div class="ub-c">{('<img src="' + f0['src_s'] + '" alt="" loading="lazy">') if f0 else '<span class="ub-ph">' + icono('edificio') + '</span>'}<div><b>{e(c['nombre'])}</b><p>{icono('pin')}<span>{e(c.get('direccion') or 'Dirección por confirmar')}<br>{e(', '.join(x for x in [c.get('barrio'), c.get('localidad'), c['ciudad']] if x))}</span></p></div></div>
+<h3>Sitios de interés cercanos</h3>{sitios_html}
+<div class="ub-b"><a class="btn nar" href="{e(llegar)}" target="_blank" rel="noopener">{icono('flecha2')}Cómo llegar {icono('flecha')}</a>{('<a class="btn ub-gm" href="' + e(c['mapa']) + '" target="_blank" rel="noopener">' + icono('mapa') + 'Ver en Google Maps ' + icono('externo') + '</a>') if c.get('mapa') else ''}</div>
+</div></div>
+</section>
+{('<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" onload="petraUb()"></script>') if c.get('lat') else ''}
+<script>function petraUb(){{var el=document.getElementById('ubmapa');if(!el||!window.L)return;var ll=[+el.dataset.lat,+el.dataset.lng],m=L.map(el,{{scrollWheelZoom:false,zoomControl:false}}).setView(ll,16);L.control.zoom({{position:'bottomright'}}).addTo(m);
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{{z}}/{{y}}/{{x}}',{{maxZoom:19,attribution:'&copy; Esri, OpenStreetMap'}}).addTo(m);
+L.marker(ll,{{icon:L.divIcon({{className:'ub-pin',html:'<span class="ub-lb">'+el.dataset.n+'</span><span class="ub-pt"></span>',iconSize:[40,40],iconAnchor:[20,40]}})}}).addTo(m)}}
+(function(){{var T=document.querySelector('.zc-tira');if(!T)return;var A=document.querySelectorAll('.zc-ar');if(T.scrollWidth<=T.clientWidth+4)A.forEach(function(a){{a.hidden=true}});A[0].onclick=function(){{T.scrollBy({{left:-T.clientWidth*.8,behavior:'smooth'}})}};A[1].onclick=function(){{T.scrollBy({{left:T.clientWidth*.8,behavior:'smooth'}})}}}})();</script>"""
     zonas = ('<ul class="chips">' + "".join(f"<li>{e(z)}</li>" for z in c["zonas_comunes"]) + "</ul>") if c.get("zonas_comunes") else \
         '<p class="nota">Estamos confirmando las zonas comunes con la administración. Pregúntanos por WhatsApp.</p>'
     texto = "".join(f"<p>{e(p)}</p>" for p in c.get("texto", [])) or (
@@ -1061,8 +1174,7 @@ o.addEventListener('change',function(){{var c=[].slice.call(l.children),v=o.valu
 document.querySelectorAll('.ivf button').forEach(function(b){{b.addEventListener('click',function(){{document.querySelectorAll('.ivf button').forEach(function(x){{x.setAttribute('aria-pressed',x===b)}});[].slice.call(l.children).forEach(function(c){{c.hidden=b.dataset.o&&c.dataset.op!=b.dataset.o}})}})}});
 document.querySelectorAll('.ivv button').forEach(function(b){{b.addEventListener('click',function(){{document.querySelectorAll('.ivv button').forEach(function(x){{x.setAttribute('aria-pressed',x===b)}});l.classList.toggle('lista',b.dataset.v=='l')}})}})}})();</script>
 {seccion_fotos.replace("{TEXTO}", texto)}
-<section aria-labelledby="zonas-t"><h2 id="zonas-t">Zonas comunes</h2>{zonas}</section>
-<section aria-labelledby="ubic-t"><h2 id="ubic-t">Ubicación</h2><p>{e(c.get('direccion') or 'Dirección por confirmar')}, {e(lugar)}.</p>{mapa}{mapa_link}</section>
+{seccion_zu}
 <section aria-labelledby="mas-t"><h2 id="mas-t">Otros conjuntos en {e(c['ciudad'])}</h2>
 <p>{f'<a href="/barrios/{c["barrio_slug"]}/">Inmuebles en {e(c["barrio"])}</a> · ' if c.get('barrio') else ''}<a href="/ciudades/{c['ciudad_slug']}/">Inmuebles en {e(c['ciudad'])}</a> · <a href="/#buscar">Buscar en todos los edificios</a></p>
 {('<div class="lista">' + ''.join(tarjeta_conj(x) for x in otros[:6]) + '</div>') if otros else ''}
