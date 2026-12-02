@@ -1268,6 +1268,30 @@ def landing():
 </div>
 </section>
 
+<section id="alertas" class="al" aria-labelledby="al-t">
+<div class="wrap"><div class="al-box">
+<div class="al-i">
+<span class="rec-ib al-ib">{icono('campana')}</span>
+<h2 id="al-t">Alertas <em>inteligentes</em></h2>
+<p>Dinos qué buscas y <b>PETRA te avisa por WhatsApp</b> apenas aparezca un inmueble que coincida.</p>
+<ul class="al-pasos"><li><b>1</b>Elige lo que buscas.</li><li><b>2</b>Activa la alerta en WhatsApp.</li><li><b>3</b>Recibe los inmuebles nuevos que coincidan.</li></ul>
+</div>
+<form class="al-f" id="al-f" onsubmit="return false">
+<div class="seg2" role="group" aria-label="Operación"><button type="button" data-op="arriendo" aria-pressed="true">{icono('llave')}Arriendo</button><button type="button" data-op="venta" aria-pressed="false">{icono('etiqueta')}Venta</button></div>
+<div class="sels2">
+<label>Tipo de inmueble<select name="tipo"><option value="">Cualquiera</option>{opts(tipos)}</select></label>
+<label>Habitaciones<select name="hab"><option value="">Cualquiera</option><option value="1">1 o más</option><option value="2">2 o más</option><option value="3">3 o más</option></select></label>
+<label>Ciudad<select name="ciudad"><option value="">Cualquiera</option>{opts(cdes)}</select></label>
+<label>Zona o conjunto<select name="zona"><option value="">Cualquiera</option>{''.join(f'<option value="{z}">{e(n_)}</option>' for z, n_ in zonas_al)}</select></label>
+</div>
+<label class="al-pr">Precio máximo<span class="al-pr-in"><span>$</span><input name="max" inputmode="numeric" placeholder="Ej.: 2.500.000" autocomplete="off"></span></label>
+<p class="al-res" aria-live="polite"></p>
+<a class="btn wa al-btn" id="al-btn" target="_blank" rel="noopener" data-num="{NUM_PETRA}" href="#">{WA_SVG}<span>Activar alerta por WhatsApp</span></a>
+<p class="al-nota">Te escribimos solo cuando haya un inmueble nuevo que coincida. Puedes cancelar la alerta cuando quieras respondiendo «cancelar alerta».</p>
+</form>
+</div></div>
+</section>
+
 <section id="recientes" class="rec" aria-labelledby="rec-t" hidden data-cj="{e(json.dumps(rec_data, ensure_ascii=False))}">
 <div class="wrap">
 <div class="rec-h"><span class="rec-ib">{icono('lupareloj')}</span><div><h2 id="rec-t">Búsquedas <em>recientes</em><i class="rayos" aria-hidden="true"></i></h2><p>Retoma fácilmente los conjuntos e inmuebles que estuviste explorando.</p></div></div>
@@ -1293,30 +1317,6 @@ def landing():
 <p class="of-sub">Aprovecha propiedades destacadas en <button type="button" class="of-f" data-op="venta" aria-pressed="false">{icono('casa')}Venta</button> o <button type="button" class="of-f" data-op="arriendo" aria-pressed="false">{icono('llave')}Arriendo</button></p></div></div>
 <div class="of-l">{ofertas_html}</div>
 </div>
-</section>
-
-<section id="alertas" class="al" aria-labelledby="al-t">
-<div class="wrap"><div class="al-box">
-<div class="al-i">
-<span class="rec-ib al-ib">{icono('campana')}</span>
-<h2 id="al-t">Alertas <em>inteligentes</em></h2>
-<p>Dinos qué buscas y <b>PETRA te avisa por WhatsApp</b> apenas aparezca un inmueble que coincida.</p>
-<ul class="al-pasos"><li><b>1</b>Elige lo que buscas.</li><li><b>2</b>Activa la alerta en WhatsApp.</li><li><b>3</b>Recibe los inmuebles nuevos que coincidan.</li></ul>
-</div>
-<form class="al-f" id="al-f" onsubmit="return false">
-<div class="seg2" role="group" aria-label="Operación"><button type="button" data-op="arriendo" aria-pressed="true">{icono('llave')}Arriendo</button><button type="button" data-op="venta" aria-pressed="false">{icono('etiqueta')}Venta</button></div>
-<div class="sels2">
-<label>Tipo de inmueble<select name="tipo"><option value="">Cualquiera</option>{opts(tipos)}</select></label>
-<label>Habitaciones<select name="hab"><option value="">Cualquiera</option><option value="1">1 o más</option><option value="2">2 o más</option><option value="3">3 o más</option></select></label>
-<label>Ciudad<select name="ciudad"><option value="">Cualquiera</option>{opts(cdes)}</select></label>
-<label>Zona o conjunto<select name="zona"><option value="">Cualquiera</option>{''.join(f'<option value="{z}">{e(n_)}</option>' for z, n_ in zonas_al)}</select></label>
-</div>
-<label class="al-pr">Precio máximo<span class="al-pr-in"><span>$</span><input name="max" inputmode="numeric" placeholder="Ej.: 2.500.000" autocomplete="off"></span></label>
-<p class="al-res" aria-live="polite"></p>
-<a class="btn wa al-btn" id="al-btn" target="_blank" rel="noopener" data-num="{NUM_PETRA}" href="#">{WA_SVG}<span>Activar alerta por WhatsApp</span></a>
-<p class="al-nota">Te escribimos solo cuando haya un inmueble nuevo que coincida. Puedes cancelar la alerta cuando quieras respondiendo «cancelar alerta».</p>
-</form>
-</div></div>
 </section>
 
 <section id="destinos" class="dst" aria-labelledby="dst-t">
