@@ -2062,12 +2062,12 @@ var eds=[].slice.call(document.querySelectorAll('.ed3')),f=document.querySelecto
 var segs=[].slice.call(document.querySelectorAll('.hh .seg2 button')),N={};if(mp)JSON.parse(mp.dataset.puntos).forEach(function(x){N[x.slug]=x.n});
 function n(s){return (s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,' ').trim()}
 var zsel='',zname='',invz=document.getElementById('invz'),edsw=document.querySelector('.eds'),dt=document.getElementById('der-t'),vb=document.getElementById('volver'),sinz=document.querySelector('.sin-z');
-function go(){var q=n(f.q.value),ti=f.tipo.value,h=+f.hab.value||0,k=0,activo=!!(q||op||ti||h),cm={},conjs={},kz=0;
- mis.forEach(function(c){var d=c.dataset,base=(!op||d.op==op)&&(!ti||d.tipo==ti)&&(!h||(+d.hab||0)>=h)&&(!q||q.split(' ').every(function(w){return d.q.indexOf(w)>-1}));if(base)cm[d.conj]=(cm[d.conj]||0)+1;var ok=base&&(!cj||d.conj==cj);if(ok){k++;conjs[d.conj]=1}var okz=base&&(zsel?d.zona==zsel:(!!cj&&d.conj==cj));if(okz)kz++;c.hidden=!okz});
+function go(){var q=n(f.q.value),ti=f.tipo.value,h=+f.hab.value||0,k=0,activo=!!(q||op||ti||h),cm={},conjs={},kz=0,V=q?null:window.petraVis;
+ mis.forEach(function(c){var d=c.dataset,base=(!op||d.op==op)&&(!ti||d.tipo==ti)&&(!h||(+d.hab||0)>=h)&&(!q||q.split(' ').every(function(w){return d.q.indexOf(w)>-1}));if(base)cm[d.conj]=(cm[d.conj]||0)+1;var ok=base&&(!cj||d.conj==cj)&&(cj||!V||V[d.conj]);if(ok){k++;conjs[d.conj]=1}var okz=base&&(zsel?d.zona==zsel:(!!cj&&d.conj==cj));if(okz)kz++;c.hidden=!okz});
  window.petraEstado={cm:cm,q:q,ci:'',activo:activo,cj:cj};window.petraPintar&&petraPintar();
  segs.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.op==op)});
  var nc=Object.keys(conjs).length;zc.textContent=k+(k==1?' inmueble':' inmuebles')+' en '+(cj?N[cj]:nc+(nc==1?' conjunto':' conjuntos'));
- var ne=0;eds.forEach(function(r){var d=r.dataset,kk=activo?(cm[d.conj]||0):+d.k,nom=q&&q.split(' ').every(function(w){return d.nom.indexOf(w)>-1}),v=(!cj||d.conj==cj)&&(!activo||kk>0||nom);r.hidden=!v;if(v)ne++;
+ var ne=0;eds.forEach(function(r){var d=r.dataset,kk=activo?(cm[d.conj]||0):+d.k,nom=q&&q.split(' ').every(function(w){return d.nom.indexOf(w)>-1}),v=(!cj||d.conj==cj)&&(cj||!V||V[d.conj])&&(!activo||kk>0||nom);r.hidden=!v;if(v)ne++;
   r.querySelector('.ed3-n b').textContent=kk?kk+(kk==1?' inmueble':' inmuebles'):'Pregunta por la oferta'});
  zc.textContent=ne+(ne==1?' edificio':' edificios')+' · '+k+(k==1?' inmueble':' inmuebles');
  sin.hidden=ne>0;ver.hidden=!k;ver.querySelector('span').textContent=k==1?'Ver el inmueble':'Ver los '+k+' inmuebles';
@@ -2082,7 +2082,7 @@ f.addEventListener('input',function(){cj='';go()});f.addEventListener('change',f
 document.getElementById('mi-ubicacion').addEventListener('click',function(){var b=this;if(!navigator.geolocation){b.querySelector('span').textContent='Tu navegador no permite ubicarte';return}
  navigator.geolocation.getCurrentPosition(function(p){window.petraYo&&petraYo(p.coords.latitude,p.coords.longitude)},function(){b.querySelector('span').textContent='No pudimos ubicarte'})});
 window.petraElegir=function(s){cj=s;zsel='';var w=document.getElementById('wa-z');w.setAttribute('data-wa','Hola, vi {origen} el conjunto '+N[s]+'. ¿Qué tienen disponible?');w.removeAttribute('data-listo');window.petraWA&&petraWA(sinz);go();document.querySelector('.mis').scrollTop=0;window.petraVisto&&petraVisto(s);pintarRec();if(window.innerWidth<1080)document.getElementById('resultados').scrollIntoView({behavior:'smooth',block:'start'})};
-go();
+window.petraGo=go;go();
 ver.addEventListener('click',function(){var q=[];if(cj)q.push('conjunto='+cj);if(op)q.push('op='+op);ver.href='/inmobiliaria/'+(q.length?'?'+q.join('&'):'')});
 // onda al hacer clic en los controles del buscador
 document.querySelectorAll('.hh-izq .seg2 button,.hh-izq .btn.nar').forEach(function(el){el.addEventListener('click',function(ev){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var r=el.getBoundingClientRect(),d=Math.max(r.width,r.height),o=document.createElement('span');o.className='petra-onda';o.style.width=o.style.height=d+'px';o.style.left=(ev.clientX-r.left-d/2)+'px';o.style.top=(ev.clientY-r.top-d/2)+'px';el.appendChild(o);setTimeout(function(){o.remove()},650)})});
@@ -2170,7 +2170,9 @@ function petraMapa(){var el=document.getElementById('mapa');if(!el||!window.L)re
  el.addEventListener('click',function(ev){var v=ev.target.closest&&ev.target.closest('.ver');if(!v)return;var x=petraP.filter(function(p){return p.slug==v.dataset.s})[0];petraInventario(x.zs,x.z,x.slug);petraM.closePopup()});
  petraM.on('popupopen',function(e){window.petraWA&&petraWA(e.popup.getElement())});
  var ini=petraP.filter(function(x){return x.c==el.dataset.inicio}),b=(ini.length?ini:petraP).map(function(x){return[x.lat,x.lng]});
- b.length>1?petraM.fitBounds(b,{padding:[90,90]}):petraM.setView(b[0],14);petraPintar();}
+ b.length>1?petraM.fitBounds(b,{padding:[90,90]}):petraM.setView(b[0],14);petraPintar();
+ function vis(){var bd=petraM.getBounds(),V={};petraP.forEach(function(x){if(bd.contains([x.lat,x.lng]))V[x.slug]=1});window.petraVis=V;window.petraGo&&petraGo()}
+ petraM.on('moveend',vis);vis();}
 """
 
 
