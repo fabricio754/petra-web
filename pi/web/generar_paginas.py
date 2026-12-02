@@ -261,15 +261,18 @@ def webp_landing():
 CSS = """
 /* página de conjunto: encabezado e inventario */
 .edh{display:grid;gap:20px;align-items:center;margin:10px 0 0}
-@media (min-width:900px){.edh{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
+@media (min-width:900px){.edh{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}}
 .edh-t{display:flex;gap:22px;align-items:center}
 .edh-ib{width:clamp(70px,8vw,120px);height:clamp(70px,8vw,120px);border-radius:24px;background:#E3FBF1;display:grid;place-items:center;flex:none}
 .edh-ib .ico{width:60%;height:60%;color:#0F5C45}
 .edh-t>div{border-left:4px solid #1E8F5F;padding-left:22px}
 body[data-pagina=edificio] main.wrap{max-width:1400px}
 .edh h1{margin:0 0 8px;line-height:1.05}
-.edh-pre{display:block;font-size:clamp(18px,1.9vw,28px);font-weight:700;color:var(--ink)}
-.edh-n{display:block;font-size:clamp(32px,4vw,56px);color:#1E8F5F}
+.edh-pre{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:clamp(16px,1.6vw,24px);font-weight:500;color:var(--ink);margin-top:10px}
+.edh-pill{background:#D9FBEC;color:#0F5C45;border-radius:999px;padding:6px 18px;font-weight:800}
+.edh-n em{font-style:normal;color:#1E8F5F}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.edh-n{display:block;font-size:clamp(30px,3.3vw,56px);color:var(--ink);white-space:nowrap}
 .edh .rayos{position:relative;display:inline-block;vertical-align:top;margin:-6px 0 0 10px;width:48px;height:48px;background:linear-gradient(var(--naranja),var(--naranja)) 24px 2px/8px 22px no-repeat,linear-gradient(var(--naranja),var(--naranja)) 2px 26px/22px 8px no-repeat;transform:rotate(25deg);border-radius:6px}
 .edh-l{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:clamp(15px,1.3vw,19px)}
 .edh-l .ico{width:22px;height:22px;color:var(--naranja);flex:none}
@@ -282,8 +285,14 @@ body[data-pagina=edificio] main.wrap{max-width:1400px}
 .ivs{border-top:0!important}
 .ivh{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin:0 0 20px}
 .ivh h2{margin:0;font-size:clamp(26px,2.6vw,38px)}
-.ivn{display:inline-flex;align-items:center;gap:8px;background:#D9FBEC;border-radius:999px;padding:8px 18px;font-weight:700;font-size:16px}
-.ivn .ico{width:24px;height:24px;color:#0F5C45}
+.ivn{display:inline-flex;align-items:center;gap:10px;background:#D9FBEC;border-radius:999px;padding:12px 26px;font-weight:800;font-size:clamp(16px,1.4vw,20px)}
+.ivf{display:flex;gap:10px;flex-wrap:wrap}
+.ivf button{font:inherit;font-weight:700;font-size:16px;display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 24px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;transition:background .2s,color .2s,transform .15s}
+.ivf button svg,.ivf button .ico{width:22px;height:22px}
+.ivf button:hover{transform:translateY(-2px);border-color:#1E8F5F}
+.ivf button[aria-pressed=true]{background:#0F5C45;border-color:#0F5C45;color:#fff}
+.ivc[hidden]{display:none}
+.ivn .ico{width:28px;height:28px;color:#0F5C45}
 .ivo{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:15px}
 .iv-ord{font:inherit;font-size:15px;font-weight:600;border:1.5px solid var(--line);border-radius:999px;padding:10px 42px 10px 18px;appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23001510' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right 14px center/16px no-repeat;cursor:pointer;transition:border-color .2s,box-shadow .2s}
 .iv-ord:hover{border-color:#1E8F5F;box-shadow:0 4px 12px rgba(0,21,16,.08)}
@@ -292,10 +301,16 @@ body[data-pagina=edificio] main.wrap{max-width:1400px}
 .ivv button svg{width:24px;height:24px}
 .ivv button[aria-pressed=true]{background:#0F5C45;border-color:#0F5C45;color:#fff}
 .ivv button:hover{transform:translateY(-2px)}
-.ivl{display:grid;gap:22px;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}
+.ivl{display:grid;gap:22px;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
+@media (min-width:1200px){.ivl:not(.lista){grid-template-columns:repeat(4,minmax(0,1fr))}}
+.ivc-m{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 10px}
+.ivc-m small{font-size:14px;font-weight:700;background:#D9FBEC;color:var(--bosque);border-radius:999px;padding:3px 12px}
+.ivc-v{display:inline-flex;align-items:center;gap:5px;font-size:14px}
+.ivc-v .ico{width:18px;height:18px}
+.ivc .ofc-d{flex-wrap:nowrap;justify-content:space-between;gap:8px;font-size:15px}
 .ivc{position:relative;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 10px 30px rgba(0,21,16,.10);display:flex;flex-direction:column;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
 .ivc:hover{transform:translateY(-6px);box-shadow:0 22px 46px rgba(0,21,16,.18)}
-.ivc-f{display:block;position:relative;height:220px;background:linear-gradient(135deg,var(--menta2),#BFF5DF);overflow:hidden}
+.ivc-f{display:block;position:relative;height:200px;background:linear-gradient(135deg,var(--menta2),#BFF5DF);overflow:hidden}
 .ivc-f img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 .ivc:hover .ivc-f img{transform:scale(1.08)}
 .ivc-f .ph{position:absolute;inset:0;display:grid;place-items:center;color:var(--bosque)}
@@ -308,11 +323,12 @@ body[data-pagina=edificio] main.wrap{max-width:1400px}
 .ivc-p{text-align:center;margin:4px 0 14px}
 .ivc-p b{display:inline-block;background:#D9FBEC;border-radius:999px;padding:9px 24px;font-size:clamp(18px,1.6vw,22px);font-weight:800;transition:transform .3s cubic-bezier(.34,1.56,.64,1),background .2s}
 .ivc:hover .ivc-p b{transform:scale(1.05);background:var(--menta)}
-.ivc-b{margin-top:auto;display:grid;grid-template-columns:1fr 1.15fr;gap:10px}
-.ivc-b .btn{min-height:52px;border-radius:999px;font-size:15px;line-height:1.1;padding:6px 12px;gap:8px}
-.ivc-det{background:#fff;border:2px solid var(--bosque);color:var(--bosque)}
+.ivc-b{margin-top:auto;display:grid;grid-template-columns:1fr 1.2fr;gap:8px}
+.ivc-b .btn{min-height:50px;border-radius:999px;font-size:15px;line-height:1.1;padding:6px 10px;gap:6px}
+.ivc-wa{font-size:13.5px!important;text-align:left}
+.ivc-det{background:#fff!important;border:2px solid var(--bosque)!important;color:var(--bosque)!important;white-space:nowrap;justify-content:center}
 .ivc-det .ico{width:20px;height:20px;transition:transform .3s}
-.ivc-det:hover{background:var(--bosque);color:#fff}.ivc-det:hover .ico{transform:translateX(4px)}
+.ivc-det:hover{background:var(--bosque)!important;color:#fff!important}.ivc-det:hover .ico{transform:translateX(4px)}
 .ivc-wa svg{width:26px;height:26px;fill:#fff;flex:none}
 .ivc-wa:hover{box-shadow:0 10px 22px rgba(232,124,72,.45);transform:translateY(-2px)}
 .ivl.lista{grid-template-columns:1fr}
@@ -802,8 +818,8 @@ def tarjeta_inv(c, i):
             f'<a class="ivc-f" href="{i["url"]}" tabindex="-1" aria-hidden="true">{foto}</a>'
             f'<span class="ofc-b {i["operacion"]}">{ico_op}{e(cap(i["operacion"]))}</span>'
             f'<button type="button" class="fav ofc-fav" data-cod="{e(i["codigo"])}" aria-pressed="false" aria-label="Guardar {e(i["codigo"])}">{icono("corazon")}</button>'
-            f'<div class="ivc-c"><h3><a href="{i["url"]}">{e(i["tipo_txt"])} en {e(i["operacion"])}</a> <small>{e(i["codigo"])}</small></h3>'
-            f'{sello_mini(c, i)}<p class="ofc-d">{"".join(f"<span>{ic}{e(t)}</span>" for ic, t in det)}</p>'
+            f'<div class="ivc-c"><h3><a href="{i["url"]}">{e(i["tipo_txt"])} en {e(i["operacion"])}</a></h3>'
+            f'<p class="ivc-m"><small>{e(i["codigo"])}</small><span class="ivc-v">{icono("escudo")}{"Verificado PETRA" if len(verificacion(c, i)) == 4 else "Verificación PETRA"}</span></p><p class="ofc-d">{"".join(f"<span>{ic}{e(t)}</span>" for ic, t in det)}</p>'
             f'<p class="ivc-p"><b>{e(precio)}</b></p>'
             f'<div class="ivc-b"><a class="btn ivc-det" href="{i["url"]}">Ver detalle {icono("flecha")}</a>'
             f'{boton_wa(msg_inm(c, i), "Consultar por WhatsApp", c["nombre"], i["codigo"], i["operacion"], clase="btn nar ivc-wa")}</div></div></article>')
@@ -917,18 +933,20 @@ for c in conjuntos:
     otros = [x for x in conjuntos if x is not c and (x.get("barrio_slug") == c.get("barrio_slug") or x["ciudad_slug"] == c["ciudad_slug"])]
     cuerpo = f"""{mig}
 <div class="hero edh">
-<div class="edh-t"><span class="edh-ib">{icono('casa' if c.get('tipo_conjunto') == 'casas' else 'edificio')}</span>
-<div><h1><span class="edh-pre">{e(c['tipo_plural'])} en {e(c['ops'])} en</span> <span class="edh-n">{e(c["nombre"])}<i class="rayos" aria-hidden="true"></i></span></h1>
-<p class="edh-l">{icono('pin')}{e(c.get('direccion') or '')}{' · ' if c.get('direccion') else ''}{e(', '.join(x for x in [c.get('barrio'), c.get('localidad'), c['ciudad']] if x))}</p>
-<div class="btns">{botones}</div></div></div>
+<div class="edh-t"><span class="edh-ib">{icono('casa')}</span>
+<div><h1><span class="edh-n">Inventario <em>disponible</em><i class="rayos" aria-hidden="true"></i></span><span class="edh-pre">{e(c['tipo_plural'])} en {e(c['ops'])} en <b class="edh-pill">{e(c["nombre"])}</b></span></h1>
+<p class="edh-l">{icono('pin')}{e(c.get('direccion') or '')}{' · ' if c.get('direccion') else ''}{e(', '.join(x for x in [c.get('barrio'), c.get('localidad'), c['ciudad']] if x))}</p></div></div>
 <div class="edh-f">{('<img src="' + fotos[0]['src'] + '" alt="' + e(fotos[0]['alt']) + '" fetchpriority="high">') if fotos else '<span class="edh-ph">' + icono('edificio') + '</span>'}</div>
 </div>
 <section class="ivs" aria-labelledby="inv-t">
-<div class="ivh"><h2 id="inv-t">Inventario disponible</h2><span class="ivn">{icono('casa')}{n} inmueble{'s' if n != 1 else ''} disponible{'s' if n != 1 else ''}</span>
+<h2 id="inv-t" class="sr">Inventario de {e(c['nombre'])}</h2>
+<div class="ivh"><span class="ivn">{icono('edificio')}{n} inmueble{'s' if n != 1 else ''} disponible{'s' if n != 1 else ''}</span>
+{('<div class="ivf" role="group" aria-label="Filtrar"><button type="button" data-o="" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>Todos</button><button type="button" data-o="venta" aria-pressed="false">' + icono('etiqueta') + 'Venta</button><button type="button" data-o="arriendo" aria-pressed="false">' + icono('llave') + 'Arriendo</button></div>') if n > 1 else ''}
 {('<label class="ivo">Ordenar por:<select class="iv-ord"><option value="pub">Más recientes</option><option value="pa">Menor precio</option><option value="pd">Mayor precio</option><option value="m2">Mayor área</option></select></label><div class="ivv" role="group" aria-label="Vista"><button type="button" data-v="g" aria-pressed="true" aria-label="Cuadrícula"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></button><button type="button" data-v="l" aria-pressed="false" aria-label="Lista"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></button></div>') if n > 1 else ''}</div>
 {inv}</section>
 <script>(function(){{var l=document.querySelector('.ivl'),o=document.querySelector('.iv-ord');if(!l||!o)return;
 o.addEventListener('change',function(){{var c=[].slice.call(l.children),v=o.value;c.sort(function(a,b){{var A=a.dataset,B=b.dataset;if(v=='pa')return ((+A.precio||9e15)-(+B.precio||9e15));if(v=='pd')return (+B.precio)-(+A.precio);if(v=='m2')return (+B.m2)-(+A.m2);return (B.pub||'').localeCompare(A.pub||'')}});c.forEach(function(x){{l.appendChild(x)}})}});
+document.querySelectorAll('.ivf button').forEach(function(b){{b.addEventListener('click',function(){{document.querySelectorAll('.ivf button').forEach(function(x){{x.setAttribute('aria-pressed',x===b)}});[].slice.call(l.children).forEach(function(c){{c.hidden=b.dataset.o&&c.dataset.op!=b.dataset.o}})}})}});
 document.querySelectorAll('.ivv button').forEach(function(b){{b.addEventListener('click',function(){{document.querySelectorAll('.ivv button').forEach(function(x){{x.setAttribute('aria-pressed',x===b)}});l.classList.toggle('lista',b.dataset.v=='l')}})}})}})();</script>
 <section aria-labelledby="fotos-t"><h2 id="fotos-t">Fotos y videos</h2>{galeria}{videos}</section>
 <section aria-labelledby="sobre-t" class="texto"><h2 id="sobre-t">Sobre {e(c['nombre'])}: transporte y lo que hay cerca</h2>{texto}</section>
