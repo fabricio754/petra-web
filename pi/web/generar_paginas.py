@@ -1336,7 +1336,7 @@ def landing():
 <p>Encuentra, agenda y conoce tu próximo hogar dentro de tu edificio, en 4 pasos muy simples.</p>
 <i class="rayita"></i>
 </div>
-<p class="burbuja"><span class="wa-i">{WA_SVG}</span><b>Todo tu edificio en un solo chat por WhatsApp</b></p>
+<a class="burbuja" href="{wa_href("Hola PETRA, quiero ver la oferta de mi edificio por WhatsApp", NUM_PETRA)}" target="_blank" rel="noopener" data-wa="Hola PETRA, vi {{origen}} y quiero ver la oferta de mi edificio por WhatsApp" data-conjunto="" data-inmueble="" data-op="" data-num="{NUM_PETRA}"><span class="wa-i">{WA_SVG}</span><b>Todo tu edificio en un solo chat por WhatsApp</b></a>
 </div>
 <ol class="k-pasos">
 <li><h3><span class="num">1</span>Escanea el QR de tu edificio.</h3><div class="k-img"><img src="/img/qr.webp" alt="QR de PETRA en la recepción de un edificio" loading="lazy" width="1000" height="1087"></div><p>{icono('edificio')}En la portería o cartelera del conjunto.</p></li>
@@ -1713,6 +1713,10 @@ main>section#edificios{padding-top:14px}
 .k-cf-tx p{color:#E3F1EB;font-size:17px;margin:0;max-width:260px}
 .burbuja{position:absolute;z-index:1;left:18px;bottom:18px;right:18px;display:flex;align-items:center;gap:12px;background:#fff;color:var(--ink);border-radius:20px;padding:12px 16px;margin:0;box-shadow:var(--shadow);max-width:270px}
 .burbuja b{font-size:15px;line-height:1.25}
+a.burbuja{text-decoration:none;cursor:pointer;transition:transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .25s}
+a.burbuja:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(37,211,102,.35)}
+a.burbuja:hover .wa-i{animation:petra-meneo .6s ease}
+a.burbuja:hover b{color:#1E8F5F}
 .wa-i{width:44px;height:44px;border-radius:50%;background:var(--wa);display:grid;place-items:center;flex:none}
 .wa-i svg{width:26px;height:26px;fill:#fff}
 .k-pasos{list-style:none;margin:0;padding:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));counter-reset:p}

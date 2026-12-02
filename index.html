@@ -287,7 +287,7 @@ main.wrap{padding-bottom:48px}
 <p>Encuentra, agenda y conoce tu próximo hogar dentro de tu edificio, en 4 pasos muy simples.</p>
 <i class="rayita"></i>
 </div>
-<p class="burbuja"><span class="wa-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2.1 1.3 2.4 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg></span><b>Todo tu edificio en un solo chat por WhatsApp</b></p>
+<a class="burbuja" href="https://wa.me/573001278631?text=Hola%20PETRA%2C%20quiero%20ver%20la%20oferta%20de%20mi%20edificio%20por%20WhatsApp" target="_blank" rel="noopener" data-wa="Hola PETRA, vi {origen} y quiero ver la oferta de mi edificio por WhatsApp" data-conjunto="" data-inmueble="" data-op="" data-num="573001278631"><span class="wa-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2.1 1.3 2.4 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg></span><b>Todo tu edificio en un solo chat por WhatsApp</b></a>
 </div>
 <ol class="k-pasos">
 <li><h3><span class="num">1</span>Escanea el QR de tu edificio.</h3><div class="k-img"><img src="/img/qr.webp" alt="QR de PETRA en la recepción de un edificio" loading="lazy" width="1000" height="1087"></div><p><svg class="ico " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v16M14 9h5a1 1 0 0 1 1 1v11M3 21h18M8 8h2M8 12h2M8 16h2M17 13h0M17 17h0"/></svg>En la portería o cartelera del conjunto.</p></li>
@@ -654,6 +654,10 @@ main>section#edificios{padding-top:14px}
 .k-cf-tx p{color:#E3F1EB;font-size:17px;margin:0;max-width:260px}
 .burbuja{position:absolute;z-index:1;left:18px;bottom:18px;right:18px;display:flex;align-items:center;gap:12px;background:#fff;color:var(--ink);border-radius:20px;padding:12px 16px;margin:0;box-shadow:var(--shadow);max-width:270px}
 .burbuja b{font-size:15px;line-height:1.25}
+a.burbuja{text-decoration:none;cursor:pointer;transition:transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .25s}
+a.burbuja:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(37,211,102,.35)}
+a.burbuja:hover .wa-i{animation:petra-meneo .6s ease}
+a.burbuja:hover b{color:#1E8F5F}
 .wa-i{width:44px;height:44px;border-radius:50%;background:var(--wa);display:grid;place-items:center;flex:none}
 .wa-i svg{width:26px;height:26px;fill:#fff}
 .k-pasos{list-style:none;margin:0;padding:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));counter-reset:p}
