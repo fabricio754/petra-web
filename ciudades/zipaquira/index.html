@@ -405,6 +405,89 @@ main.wrap{padding-bottom:48px}
 .pie a:hover{color:var(--menta)}
 .pie .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding-top:16px;font-size:13px;color:#8FB3A5}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+
+/* === interacciones generales (solo elementos que no tenían) === */
+@keyframes pv-salto{0%,100%{transform:translateY(0)}40%{transform:translateY(-6px) scale(1.12)}70%{transform:translateY(1px)}}
+@keyframes pv-giro{0%{transform:rotate(0)}30%{transform:rotate(-14deg) scale(1.1)}60%{transform:rotate(10deg)}100%{transform:rotate(0)}}
+@keyframes pv-latir{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.brand img{transition:transform .3s cubic-bezier(.34,1.56,.64,1),filter .3s}
+.brand:hover img{transform:scale(1.05) rotate(-1.5deg);filter:drop-shadow(0 0 10px rgba(156,251,215,.45))}
+.miga a{transition:color .2s}
+.miga a:hover{color:#1E8F5F;text-decoration:underline;text-underline-offset:3px}
+.hh-izq h1 span{display:inline-block;background:linear-gradient(90deg,var(--naranja),#F4A06F,var(--naranja));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;transition:transform .3s}
+.hh-izq h1:hover span{color:transparent;animation:pv-brillo 1.6s linear infinite;transform:translateX(4px)}
+@keyframes pv-brillo{to{background-position:-200% 0}}
+.franja2 li:not(.fb){border-radius:16px;transition:transform .25s,background .25s;padding-top:6px;padding-bottom:6px}
+.franja2 li:not(.fb):hover{transform:translateY(-4px);background:#F2FDF8}
+.franja2 li:not(.fb):hover>.ico{animation:pv-salto .6s ease;color:#1E8F5F}
+.vp-l li{transition:transform .3s,background .25s,box-shadow .3s}
+.vp-l li:hover{transform:translateY(-6px);background:#D2F8E7;box-shadow:0 14px 30px rgba(0,21,16,.12)}
+.vp-l li:hover .ico{animation:pv-giro .7s ease}
+.vp-sello{transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.vp-sello:hover{transform:rotate(-3deg) scale(1.05)}
+.vp-panel li{border-radius:10px;padding:4px 6px;transition:background .2s,transform .2s}
+.vp-panel li:hover{background:#F2FDF8;transform:translateX(4px)}
+.k-pasos li,.cf-pasos>li{transition:transform .3s,box-shadow .3s}
+.k-pasos li:hover,.cf-pasos>li:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(0,21,16,.16)}
+.k-pasos li .k-img img,.cf-v>img{transition:transform .6s}
+.k-pasos li:hover .k-img img,.cf-pasos>li:hover .cf-v>img{transform:scale(1.07)}
+.k-pasos li:hover .num,.cf-pasos>li:hover .num{animation:pv-giro .6s ease}
+.k-pasos .k-cal svg{transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
+.k-pasos li:hover .k-cal svg{transform:scale(1.08) rotate(-3deg)}
+.k-cf-i>img,.k-pp-i>img,.k-ag-i>img,.pp2-foto>img,.ag2-foto>img,.edh-f img{transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.k-cf-i:hover>img,.k-pp-i:hover>img,.k-ag-i:hover>img,.pp2-foto:hover>img,.ag2-foto:hover>img,.edh-f:hover img{transform:scale(1.05)}
+.k-card,.pp2-card,.ag2-card{transition:transform .3s,box-shadow .3s}
+.k-card:hover,.pp2-card:hover,.ag2-card:hover{transform:translateY(-4px);box-shadow:0 18px 38px rgba(0,21,16,.14)}
+.k-lst li,.pp2-card li,.ag2-card li{transition:transform .25s}
+.k-lst li:hover,.pp2-card li:hover,.ag2-card li:hover{transform:translateX(6px)}
+.k-lst .ic,.pp2-card .ic,.ag2-card .ic{transition:transform .35s cubic-bezier(.34,1.56,.64,1),background .2s}
+.k-lst li:hover .ic,.pp2-card li:hover .ic,.ag2-card li:hover .ic{transform:scale(1.12) rotate(-6deg);background:var(--menta)}
+.k-tarifas li,.pp2-tar li,.pp2-fin{transition:transform .3s,background .25s,box-shadow .3s}
+.k-tarifas li:hover,.pp2-tar li:hover,.pp2-fin:hover{transform:translateY(-4px);background:#C9F7E4;box-shadow:0 10px 22px rgba(0,21,16,.1)}
+.k-tarifas li:hover .ico,.pp2-tar li:hover .ico,.pp2-fin:hover .ico{animation:pv-salto .6s ease}
+.k-fin .fi .ico{transition:transform .35s}.k-fin:hover .fi .ico{transform:rotate(-8deg) scale(1.12)}
+.k-cifras li{transition:transform .3s}
+.k-cifras li:hover{transform:translateY(-4px)}
+.k-cifras li:hover .ico{animation:pv-salto .6s ease}
+.k-cifras li:hover b{animation:pv-latir .6s ease}
+.k-cap img{transition:transform .6s}.k-cap:hover img{transform:scale(1.06)}
+.k-cap{transition:transform .3s,box-shadow .3s}.k-cap:hover{transform:translateY(-4px)}
+.ag2-strip li,.ed2-strip li{transition:transform .25s}
+.ag2-strip li:hover,.ed2-strip li:hover{transform:translateY(-3px)}
+.ag2-strip li:hover .ico,.ed2-strip li:hover .ico{animation:pv-salto .6s ease}
+.edh-ib,.fv .rec-ib,.zc .rec-ib,.ub .rec-ib{transition:transform .35s cubic-bezier(.34,1.56,.64,1),background .25s,box-shadow .25s}
+.edh-t:hover .edh-ib,.fv .rec-h:hover .rec-ib,.zc .rec-h:hover .rec-ib,.ub .rec-h:hover .rec-ib{transform:rotate(-6deg) scale(1.06);background:var(--menta);box-shadow:0 14px 30px rgba(30,143,95,.25)}
+.edh-t:hover .edh-ib .ico,.fv .rec-h:hover .rec-ib .ico,.zc .rec-h:hover .rec-ib .ico,.ub .rec-h:hover .rec-ib .ico{animation:pv-salto .7s ease}
+.fv .rec-h:hover .rayos,.zc .rec-h:hover .rayos,.ub .rec-h:hover .rayos,.edh-t:hover .rayos{animation:pv-chispa .8s ease-in-out infinite alternate}
+@keyframes pv-chispa{from{transform:rotate(25deg) scale(1)}to{transform:rotate(40deg) scale(1.25)}}
+.edh-pill,.ivn{transition:transform .3s cubic-bezier(.34,1.56,.64,1),background .2s}
+.edh-pill:hover,.ivn:hover{transform:scale(1.05);background:var(--menta)}
+.ivn:hover .ico{animation:pv-salto .6s ease}
+.sb{transition:box-shadow .3s,border-color .3s}
+.sb:hover{border-color:#2BD38A;box-shadow:0 14px 34px rgba(0,21,16,.08)}
+.sb-ic{transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.sb:hover .sb-ic{animation:pv-salto .7s ease}
+.sb-bar{transition:width .5s ease}.sb:hover .sb-bar{width:200px}
+.ub-c{transition:transform .3s,box-shadow .3s}
+.ub-c:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,21,16,.12)}
+.ub-c img{transition:transform .5s}.ub-c:hover img{transform:scale(1.05)}
+.ub-s li{border-radius:10px;transition:background .2s,transform .2s}
+.ub-s li:hover{background:#F2FDF8;transform:translateX(4px)}
+.ub-s li:hover span{background:var(--menta)}
+.ub-exp{transition:transform .25s}.ub-exp:hover{transform:scale(1.1)}
+.dato{transition:transform .25s,border-color .25s,box-shadow .25s}
+.dato:hover{transform:translateY(-3px);border-color:#1E8F5F;box-shadow:0 10px 22px rgba(0,21,16,.1)}
+.chips li{transition:transform .2s,background .2s}
+.chips li:hover{transform:translateY(-2px);background:var(--menta)}
+.galeria figure{transition:transform .3s,box-shadow .3s}
+.galeria figure img{transition:transform .6s}
+.galeria figure:hover{transform:translateY(-4px)}
+.galeria figure:hover img{transform:scale(1.05)}
+.mercado li{transition:transform .3s}.mercado li:hover{transform:translateY(-4px)}
+.zc-vacio,.fv-vacio{transition:box-shadow .3s}
+.zc-vacio:hover,.fv-vacio:hover{box-shadow:0 12px 28px rgba(0,21,16,.1)}
+.pie img{transition:transform .3s}.pie img:hover{transform:scale(1.06)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-8K37R515DW"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-8K37R515DW');</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Apartamentos y casas en venta y arriendo en Zipaquirá | Conjuntos conectados | PETRA","url":"https://soypetra.com/ciudades/zipaquira/","description":"Apartamentos y casas en venta y arriendo en Zipaquirá, conjunto por conjunto: . 14 inmuebles publicados. Escríbenos por WhatsApp y agenda tu visita.","mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"url":"https://soypetra.com/conjuntos/los-sauces-zipaquira/","name":"Los Sauces"}]}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://soypetra.com/"},{"@type":"ListItem","position":2,"name":"Zipaquirá","item":"https://soypetra.com/ciudades/zipaquira/"}]}</script>
