@@ -701,6 +701,82 @@ main.wrap{padding-bottom:48px}
 .inm-ct:hover .inm-ct-i{transform:scale(1.1) rotate(-8deg)}
 .inm-ct:hover>.ico{opacity:1;transform:none}
 @media (max-width:860px){.inm-top,.inm-bx{grid-template-columns:1fr}.inm-in p,.inm-in .chips{margin-left:0}.inm-vp ul{padding-left:0}.inm-ct{padding:14px 16px;gap:14px}}
+/* === el conjunto (ficha de inmueble) === */
+.cj,.ots{width:min(1400px,calc(100vw - 64px));margin-left:calc(50% - min(700px,50vw - 32px));border-top:none!important}
+.cj .inm-k{margin:0 0 18px}
+.cj-tabs{display:flex;flex-wrap:wrap;border-bottom:2px solid #E6EBE8;margin:0 0 22px}
+.cj-tabs>*{display:inline-flex;align-items:center;gap:12px;padding:12px 28px;font:inherit;font-size:clamp(17px,1.5vw,22px);font-weight:500;color:var(--ink);background:none;border:0;border-bottom:4px solid transparent;margin-bottom:-2px;cursor:pointer;text-decoration:none;position:relative;transition:color .2s,border-color .2s,background .2s}
+.cj-tabs>*+*:before{content:"";position:absolute;left:0;top:22%;height:56%;border-left:1.5px solid #E1E6E3}
+.cj-tabs .ico{width:30px;height:30px;stroke-width:1.8;transition:transform .25s}
+.cj-tabs>*:hover{color:#1E8F5F;background:#F1FBF6}
+.cj-tabs>*:hover .ico{transform:translateY(-3px) scale(1.1)}
+.cj-tabs [aria-selected=true]{color:#1E8F5F;font-weight:700;border-bottom-color:#1E8F5F}
+.cg{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1.25fr);gap:10px}
+.cg-m{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/2.05;background:var(--bosque2)}
+.cg-m img{width:100%;height:100%;object-fit:cover;transition:opacity .15s,transform .6s}
+.cg-m:hover img{transform:scale(1.03)}
+.cg-ar{position:absolute;top:50%;width:46px;height:46px;margin-top:-23px;border-radius:50%;border:0;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.2);display:grid;place-items:center;cursor:pointer;transition:transform .2s,background .2s}
+.cg-ar .ico{width:24px;height:24px}
+.cg-ar.izq{left:16px}.cg-ar.izq .ico{transform:rotate(90deg)}
+.cg-ar.der{right:16px}.cg-ar.der .ico{transform:rotate(-90deg)}
+.cg-ar:hover{transform:scale(1.12);background:var(--menta)}
+.cg-n{position:absolute;right:14px;bottom:14px;display:inline-flex;align-items:center;gap:8px;background:rgba(0,21,16,.72);color:#fff;border-radius:10px;padding:6px 12px;font-size:18px;font-weight:600}
+.cg-n .ico{width:22px;height:22px}
+.cg.uno{grid-template-columns:1fr}.cg.uno .cg-m{aspect-ratio:16/7}
+.cg-ts{display:grid;grid-template-columns:repeat(var(--c,3),minmax(0,1fr));grid-auto-rows:1fr;gap:10px}
+.cg-t{position:relative;min-height:0;padding:0;border:0;border-radius:14px;overflow:hidden;cursor:pointer;background:var(--bosque2);outline:3px solid transparent;outline-offset:-3px;transition:outline-color .2s}
+.cg-t img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.cg-t:hover img{transform:scale(1.08)}
+.cg-t.on,.cg-t:hover{outline-color:var(--menta)}
+.cg-vt span{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:rgba(0,21,16,.45);color:#fff;font-size:18px;font-weight:700}
+.cg-vt .ico{width:52px;height:52px;transition:transform .3s}
+.cg-vt:hover .ico{transform:scale(1.15)}
+.cg-vs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}
+.cg-vs .video{position:relative;padding:0;border:0;border-radius:16px;overflow:hidden;cursor:pointer;aspect-ratio:16/9}
+.cg-vs .video img{width:100%;height:100%;object-fit:cover}
+.cg-vs .video span{position:absolute;inset:auto 0 0;display:flex;align-items:center;gap:8px;padding:12px;background:linear-gradient(transparent,rgba(0,0,0,.7));color:#fff;font-weight:700}
+.cg-vs .video .ico{width:30px;height:30px}
+.cg-vs iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:16px}
+.cg-vacio{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;background:#F2F4F5;border-radius:18px;padding:40px 20px}
+.cg-vacio>span{width:72px;height:72px;border-radius:20px;background:#E3FBF1;display:grid;place-items:center}
+.cg-vacio>span .ico{width:40px;height:40px;color:#0F5C45}
+.cg-vacio p{margin:0;font-size:18px}
+.ots h2{font-size:clamp(28px,3vw,42px);margin:0 0 22px}
+.ot-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:22px}
+@media (min-width:1200px){.ot-l{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.ot{position:relative;background:linear-gradient(180deg,#F3FBF7,#fff 45%);border-radius:20px;padding:16px;box-shadow:0 8px 24px rgba(0,21,16,.09);display:flex;flex-direction:column;gap:14px;transition:transform .25s,box-shadow .25s}
+.ot:hover{transform:translateY(-5px);box-shadow:0 16px 34px rgba(0,21,16,.14)}
+.ot-b{align-self:flex-start;background:var(--naranja);color:#fff;font-weight:700;font-size:17px;border-radius:999px;padding:4px 18px}
+.ot-b.arriendo{background:#1E8F5F}
+.ot .fav{position:absolute;top:14px;right:14px;width:42px;height:42px}
+.ot-m{display:grid;grid-template-columns:clamp(120px,11vw,160px) minmax(0,1fr);gap:14px;align-items:center}
+.ot-f{display:block;aspect-ratio:4/3.2;border-radius:12px;overflow:hidden;background:linear-gradient(135deg,var(--bosque2),#14523F)}
+.ot-f img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.ot:hover .ot-f img{transform:scale(1.08)}
+.ot-f .ph{display:grid;place-items:center;height:100%;color:var(--menta)}
+.ot-f .ph .ico{width:44px;height:44px;opacity:.6}
+.ot-p{margin:0;font-size:clamp(21px,1.8vw,27px);font-weight:800;color:var(--ink);line-height:1.1}
+.ot-p small{font-size:15px;font-weight:600}
+.ot-p .consultar{font-size:18px;color:var(--naranja)}
+.ot h3{margin:4px 0 8px;font-size:17px;font-weight:500}
+.ot h3 a{color:var(--ink);text-decoration:none}
+.ot h3 a:hover{color:#1E8F5F}
+.ot-c{display:inline-block;background:#D9FBEC;color:#0F5C45;font-weight:600;font-size:15px;border-radius:999px;padding:3px 12px}
+.ot-d{display:flex;gap:22px;margin:10px 0 0;font-size:18px}
+.ot-d span{display:inline-flex;align-items:center;gap:8px}
+.ot-d .ico{width:24px;height:24px}
+.ot-btn{display:grid;grid-template-columns:1fr 1.45fr;gap:10px}
+.ot-v,.ot-w{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:0 10px;white-space:nowrap;border-radius:999px;font-weight:700;font-size:clamp(14px,1.05vw,16px);text-decoration:none;transition:background .2s,color .2s,transform .2s}
+.ot-v{border:1.5px solid var(--naranja);color:#C4561F;background:#fff}
+.ot-v .ico{width:18px;height:18px;transform:rotate(-90deg)}
+.ot-v:hover{background:var(--naranja);color:#fff;transform:translateY(-2px)}
+.ot-w{background:#1E9E4F;color:#fff}
+.ot-w svg{width:20px;height:20px;fill:currentColor}
+.ot-w:hover{background:#137A3A;transform:translateY(-2px)}
+.ot-mas{text-align:center;margin:22px 0 0}
+.ot-mas a{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#0F5C45}
+.ot-mas .ico{width:20px;height:20px}
+@media (max-width:860px){.cj,.ots{width:auto;margin-left:0}.cg{grid-template-columns:1fr}.cg-m{aspect-ratio:4/3}.cj-tabs{flex-wrap:nowrap;overflow-x:auto}.cj-tabs>*{padding:10px 16px;white-space:nowrap}}
 /* === interacciones generales (solo elementos que no tenían) === */
 @keyframes pv-salto{0%,100%{transform:translateY(0)}40%{transform:translateY(-6px) scale(1.12)}70%{transform:translateY(1px)}}
 @keyframes pv-giro{0%{transform:rotate(0)}30%{transform:rotate(-14deg) scale(1.1)}60%{transform:rotate(10deg)}100%{transform:rotate(0)}}
@@ -824,6 +900,8 @@ ICONOS = {
     "persona": '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
     "info": '<circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.5v.5"/>',
     "check": '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+    "play": '<circle cx="12" cy="12" r="9.5"/><path d="M10 8.5l5.5 3.5-5.5 3.5z"/>',
+    "listado": '<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.3"/><circle cx="4.5" cy="12" r="1.3"/><circle cx="4.5" cy="18" r="1.3"/>',
     "reloj": '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
     "birrete": '<path d="M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5M22 9v6"/>',
     "corazon": '<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/>',
@@ -1114,6 +1192,23 @@ def tarjeta_inm(c, i, con_conjunto=False):
 </article>"""
 
 
+def tarjeta_ot(c, i):
+    f = foto_inm(c, i)
+    img = (f'<img src="{f["src_s"]}" alt="" loading="lazy" decoding="async" width="600" height="450">' if f
+           else f'<span class="ph">{icono(tipo_icono(i["tipo"]))}</span>')
+    pr = e(pesos(i["precio"])) + ('<small> / mes</small>' if i["operacion"] == "arriendo" else '') if i.get("precio") else '<span class="consultar">Precio: consultar</span>'
+    det = "".join(x for x in [f'<span>{icono("cama")}{i["habitaciones"]}</span>' if i.get("habitaciones") else "",
+                              f'<span>{icono("bano")}{i["banos"]}</span>' if i.get("banos") else ""])
+    return f"""<article class="ot" data-op="{i['operacion']}">
+<span class="ot-b {i['operacion']}">{e(cap(i['operacion']))}</span>
+<button type="button" class="fav" data-cod="{e(i['codigo'])}" aria-pressed="false" aria-label="Guardar {e(i['codigo'])} en favoritos">{icono('corazon')}</button>
+<div class="ot-m"><a class="ot-f" href="{i['url']}" tabindex="-1" aria-hidden="true">{img}</a>
+<div class="ot-t"><p class="ot-p">{pr}</p><h3><a href="{i['url']}">{e(i['tipo_txt'])} en {e(i['operacion'])}{' · ' + str(i['m2']) + ' m²' if i.get('m2') else ''}</a></h3>
+<span class="ot-c">{e(c['corto'])}</span>{('<p class="ot-d">' + det + '</p>') if det else ''}</div></div>
+<div class="ot-btn"><a class="ot-v" href="{i['url']}">Ver detalles {icono('chevron')}</a>{boton_wa(msg_inm(c, i), 'Consultar por WhatsApp', c['nombre'], i['codigo'], i['operacion'], clase='ot-w')}</div>
+</article>"""
+
+
 def tarjeta_inv(c, i):
     f = foto_inm(c, i)
     foto = (f'<img src="{f["src_s"]}" alt="{e(i["tipo_txt"])} en {e(i["operacion"])} en {e(c["corto"])}" loading="lazy" decoding="async" width="600" height="450">' if f
@@ -1255,7 +1350,7 @@ for c in conjuntos:
     lado_html = "".join(f'<button type="button" class="fv-side" data-i="{k + off}" aria-label="Ver foto en grande"><img src="{f["src_s"]}" alt="{e(f["alt"])}" loading="lazy">{exp}</button>' for k, f in enumerate(lado))
     gal = "".join(f'<button type="button" class="fv-th" data-i="{k}" aria-label="Ver foto {k + 1}"><img src="{f["src_s"]}" alt="{e(f["alt"])}" loading="lazy"></button>' for k, f in enumerate(media))
     fotos_json = e(json.dumps([{"s": f["src"], "a": f["alt"]} for f in media], ensure_ascii=False))
-    seccion_fotos = f"""<section class="fv" aria-labelledby="fotos-t" data-fotos="{fotos_json}">
+    seccion_fotos = f"""<section class="fv" id="fotos" aria-labelledby="fotos-t" data-fotos="{fotos_json}">
 <div class="rec-h"><span class="rec-ib">{icono('imgvideo')}</span><div><h2 id="fotos-t">Fotos y <em>videos</em><i class="rayos" aria-hidden="true"></i></h2><p>Conoce en detalle el conjunto, sus espacios y lo que te espera.</p></div></div>
 <div class="fv-top{' solo' if not lado else ''}">{principal}{('<div class="fv-lado">' + lado_html + '</div>') if lado else ''}</div>
 {('<div class="fv-gh"><span class="fv-gi">' + icono('camara') + '</span><h3>Galería de fotos</h3><button type="button" class="fv-todas" data-i="0">Ver todas (' + str(len(media)) + ') ' + icono('flecha') + '</button></div><div class="fv-car"><button type="button" class="fv-ar izq" aria-label="Anterior">' + icono('flecha') + '</button><div class="fv-tira">' + gal + '</div><button type="button" class="fv-ar der" aria-label="Siguiente">' + icono('flecha') + '</button></div>') if media else ''}
@@ -1298,11 +1393,11 @@ var T=S.querySelector('.fv-tira');if(T){{if(T.scrollWidth<=T.clientWidth+4)S.que
               f"https://www.google.com/maps/dir/?api=1&destination={q}")
     ubic_mapa = (f'<div class="ub-m"><div id="ubmapa" data-lat="{c["lat"]}" data-lng="{c["lng"]}" data-n="{e(c["corto"])}"></div><a class="ub-exp" href="{e(c.get("mapa") or llegar)}" target="_blank" rel="noopener" aria-label="Abrir mapa grande">{icono("expandir")}</a></div>'
                  if c.get("lat") else (mapa or '<p class="nota">Ubicación por confirmar.</p>'))
-    seccion_zu = f"""<section class="zc" aria-labelledby="zonas-t">
+    seccion_zu = f"""<section class="zc" id="zonas" aria-labelledby="zonas-t">
 <div class="rec-h"><span class="rec-ib">{icono('piscina')}</span><div><h2 id="zonas-t">Zonas <em>comunes</em><i class="rayos" aria-hidden="true"></i></h2><p>Disfruta de espacios diseñados para tu bienestar y el de tu familia.</p></div></div>
 {zonas_html}{zonas_car}
 </section>
-<section class="ub" aria-labelledby="ubic-t">
+<section class="ub" id="ubicacion" aria-labelledby="ubic-t">
 <div class="rec-h"><span class="rec-ib">{icono('pin')}</span><div><h2 id="ubic-t">Ubicación<i class="rayos" aria-hidden="true"></i></h2><p>Conoce la ubicación del conjunto y todo lo que tienes cerca.</p></div></div>
 <div class="ub-g">{ubic_mapa}
 <div class="ub-d">
@@ -1332,7 +1427,7 @@ L.marker(ll,{{icon:L.divIcon({{className:'ub-pin',html:'<span class="ub-lb">'+el
 <p class="edh-l">{icono('pin')}{e(c.get('direccion') or '')}{' · ' if c.get('direccion') else ''}{e(', '.join(x for x in [c.get('barrio'), c.get('localidad'), c['ciudad']] if x))}</p></div></div>
 <div class="edh-f">{('<img src="' + fotos[0]['src'] + '" alt="' + e(fotos[0]['alt']) + '" fetchpriority="high">') if fotos else '<span class="edh-ph">' + icono('edificio') + '</span>'}</div>
 </div>
-<section class="ivs" aria-labelledby="inv-t">
+<section class="ivs" id="inventario" aria-labelledby="inv-t">
 <h2 id="inv-t" class="sr">Inventario de {e(c['nombre'])}</h2>
 <div class="ivh"><span class="ivn">{icono('edificio')}{n} inmueble{'s' if n != 1 else ''} disponible{'s' if n != 1 else ''}</span>
 {('<div class="ivf" role="group" aria-label="Filtrar"><button type="button" data-o="" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>Todos</button><button type="button" data-o="venta" aria-pressed="false">' + icono('etiqueta') + 'Venta</button><button type="button" data-o="arriendo" aria-pressed="false">' + icono('llave') + 'Arriendo</button></div>') if n > 1 else ''}
@@ -1420,6 +1515,38 @@ document.querySelectorAll('.ivv button').forEach(function(b){{b.addEventListener
                     f'data-inmueble="{e(i["codigo"])}" data-op="{e(i["operacion"])}"><span class="inm-ct-i">{WA_SVG}</span>'
                     f'<span><b>Contacto:</b> Comunícate con nuestro equipo para conocer más detalles y agendar una visita.</span>{icono("flecha")}</a>')
         hermanos = [x for x in c["inmuebles"] if x is not i]
+        vistas, gal = set(), []
+        for f in (i.get("fotos_ok") or []) + (c.get("fotos_ok") or []):
+            if f["src"] not in vistas:
+                vistas.add(f["src"]); gal.append(f)
+        vids = c.get("videos") or []
+        if gal:
+            pv = ('<button type="button" class="cg-ar izq" aria-label="Foto anterior">' + icono("chevron") + '</button><button type="button" class="cg-ar der" aria-label="Foto siguiente">' + icono("chevron") + '</button>') if len(gal) > 1 else ''
+            mini = gal[1:7] if not vids else gal[1:6]
+            th = "".join(f'<button type="button" class="cg-t" data-n="{n + 1}" aria-label="Ver foto {n + 2}"><img src="{f["src_s"]}" alt="" loading="lazy" decoding="async"></button>' for n, f in enumerate(mini))
+            if vids:
+                th += (f'<button type="button" class="cg-t cg-vt" data-tab="videos" aria-label="Ver video"><img src="https://i.ytimg.com/vi_webp/{e(vids[0]["youtube"])}/hqdefault.webp" alt="" loading="lazy">'
+                       f'<span>{icono("play")}Ver video</span></button>')
+            p_fotos = (f'<div class="cg{"" if len(gal) > 1 else " uno"}" data-g="{e(json.dumps([f["src"] for f in gal]))}"><div class="cg-m"><img src="{gal[0]["src"]}" alt="{e(gal[0]["alt"])}" loading="lazy" decoding="async">{pv}'
+                       f'<span class="cg-n">{icono("imagen")}<b>1</b> / {len(gal)}</span></div>' + (f'<div class="cg-ts" style="--c:{min(3, th.count("cg-t"))}">{th}</div>' if th else '') + '</div>')
+        else:
+            p_fotos = (f'<div class="cg-vacio"><span>{icono("imagen")}</span><p>Aún no tenemos fotos publicadas de {e(c["corto"])}.</p>'
+                       f'{boton_wa("Hola, vi " + c["corto"] + " {origen}. ¿Me envían fotos?", "Pídelas por WhatsApp", c["nombre"], i["codigo"], i["operacion"])}</div>')
+        p_vids = ('<div class="cg-vs">' + "".join(f'<button class="video" data-id="{e(v["youtube"])}" aria-label="Reproducir video: {e(v["titulo"])}"><img src="https://i.ytimg.com/vi_webp/{e(v["youtube"])}/hqdefault.webp" alt="{e(v["titulo"])}" loading="lazy" width="480" height="360"><span>{icono("play")}{e(v["titulo"])}</span></button>' for v in vids) + '</div>') if vids else \
+            (f'<div class="cg-vacio"><span>{icono("play")}</span><p>Aún no tenemos videos publicados de {e(c["corto"])}.</p>'
+             f'{boton_wa("Hola, vi " + c["corto"] + " {origen}. ¿Me envían un video del conjunto?", "Pide un video por WhatsApp", c["nombre"], i["codigo"], i["operacion"])}</div>')
+        conj_html = f"""<section class="cj" aria-labelledby="conj-t">
+<h2 id="conj-t" class="inm-k"><span class="inm-ki">{icono('casa')}</span>El conjunto: {e(c['nombre'])}</h2>
+<div class="cj-tabs" role="tablist"><button type="button" role="tab" data-tab="fotos" aria-selected="true">{icono('imagen')}Fotos</button><button type="button" role="tab" data-tab="videos" aria-selected="false">{icono('play')}Videos</button><a href="{'#otros' if hermanos else ruta + '#inventario'}">{icono('listado')}Inventario</a><a href="{ruta}#ubicacion">{icono('pin')}Mapa</a><a href="{ruta}#zonas">{icono('personas')}Zonas comunes</a></div>
+<div class="cj-p" data-p="fotos">{p_fotos}</div><div class="cj-p" data-p="videos" hidden>{p_vids}</div>
+</section>
+<script>(function(){{var S=document.querySelector('.cj');if(!S)return;
+function tab(t){{S.querySelectorAll('[role=tab]').forEach(function(b){{b.setAttribute('aria-selected',b.dataset.tab==t)}});S.querySelectorAll('.cj-p').forEach(function(p){{p.hidden=p.dataset.p!=t}})}}
+S.querySelectorAll('[data-tab]').forEach(function(b){{b.addEventListener('click',function(){{tab(b.dataset.tab)}})}});
+var g=S.querySelector('.cg');if(!g)return;var L=JSON.parse(g.dataset.g),k=0,im=g.querySelector('.cg-m img'),n=g.querySelector('.cg-n b');
+function ir(x){{k=(x+L.length)%L.length;im.style.opacity=0;setTimeout(function(){{im.src=L[k];im.style.opacity=1}},150);n.textContent=k+1;g.querySelectorAll('.cg-t[data-n]').forEach(function(t){{t.classList.toggle('on',+t.dataset.n==k)}})}}
+g.querySelectorAll('.cg-ar').forEach(function(b){{b.addEventListener('click',function(){{ir(k+(b.classList.contains('der')?1:-1))}})}});
+g.querySelectorAll('.cg-t[data-n]').forEach(function(t){{t.addEventListener('click',function(){{ir(+t.dataset.n)}})}})}})();</script>"""
         cuerpo = f"""{mig}
 <div class="hero inm2">
 <p class="inm-k"><span class="inm-ki">{icono('casa')}</span>Inmueble en {e(i['operacion'])}</p>
@@ -1438,12 +1565,8 @@ document.querySelectorAll('.ivv button').forEach(function(b){{b.addEventListener
 </div>
 {contacto}
 </div>
-<section aria-labelledby="conj-t"><h2 id="conj-t">El conjunto: {e(c['nombre'])}</h2>
-{('<div class="galeria">' + ''.join(foto_html(f) for f in c['fotos_ok'][:2]) + '</div>') if c['fotos_ok'] else ''}
-<p>{e((c.get('texto') or [''])[0])}</p>
-<p><a href="{ruta}">Ver {e(c['nombre'])}: inventario, fotos, mapa y zonas comunes</a></p>
-</section>
-{('<section aria-labelledby="otros-t"><h2 id="otros-t">Otros inmuebles en ' + e(c['nombre']) + '</h2><div class="inv">' + ''.join(tarjeta_inm(c, x) for x in hermanos[:6]) + '</div></section>') if hermanos else ''}
+{conj_html}
+{('<section class="ots" id="otros" aria-labelledby="otros-t"><h2 id="otros-t">Otros inmuebles en ' + e(c['nombre']) + '</h2><div class="ot-l">' + ''.join(tarjeta_ot(c, x) for x in hermanos[:6]) + '</div>' + (f'<p class="ot-mas"><a href="{ruta}#inventario">Ver los {len(hermanos) + 1} inmuebles de {e(c["corto"])} {icono("flecha")}</a></p>' if len(hermanos) > 6 else '') + '</section>') if hermanos else ''}
 <section><p>{f'<a href="/barrios/{c["barrio_slug"]}/">Inmuebles en {e(c["barrio"])}</a> · ' if c.get('barrio') else ''}<a href="/ciudades/{c['ciudad_slug']}/">Inmuebles en {e(c['ciudad'])}</a> · <a href="/">Inicio</a></p></section>"""
         oferta = limpiar({"@type": "Offer", "businessFunction": "http://purl.org/goodrelations/v1#" + ("LeaseOut" if i["operacion"] == "arriendo" else "Sell"),
                           "priceCurrency": "COP", "price": i.get("precio"), "availability": "https://schema.org/InStock",
