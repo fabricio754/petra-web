@@ -2062,8 +2062,8 @@ var eds=[].slice.call(document.querySelectorAll('.ed3')),f=document.querySelecto
 var segs=[].slice.call(document.querySelectorAll('.hh .seg2 button')),N={};if(mp)JSON.parse(mp.dataset.puntos).forEach(function(x){N[x.slug]=x.n});
 function n(s){return (s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,' ').trim()}
 var zsel='',zname='',invz=document.getElementById('invz'),edsw=document.querySelector('.eds'),dt=document.getElementById('der-t'),vb=document.getElementById('volver'),sinz=document.querySelector('.sin-z');
-function go(){var q=n(f.q.value),ti=f.tipo.value,h=+f.hab.value||0,k=0,activo=!!(q||op||ti||h),cm={},conjs={},kz=0,V=q?null:window.petraVis;
- mis.forEach(function(c){var d=c.dataset,base=(!op||d.op==op)&&(!ti||d.tipo==ti)&&(!h||(+d.hab||0)>=h)&&(!q||q.split(' ').every(function(w){return d.q.indexOf(w)>-1}));if(base)cm[d.conj]=(cm[d.conj]||0)+1;var ok=base&&(!cj||d.conj==cj)&&(cj||!V||V[d.conj]);if(ok){k++;conjs[d.conj]=1}var okz=base&&(zsel?d.zona==zsel:(!!cj&&d.conj==cj));if(okz)kz++;c.hidden=!okz});
+function go(){var q=n(f.q.value),ti=f.tipo.value,h=+f.hab.value||0,k=0,activo=!!(q||op||ti||h),cm={},conjs={},kz=0,V=q?null:window.petraVis,nv=V?Object.keys(V).length:99,auto=!zsel&&!cj&&!!V&&nv>0&&(nv<=2||window.petraZoom>=13);
+ mis.forEach(function(c){var d=c.dataset,base=(!op||d.op==op)&&(!ti||d.tipo==ti)&&(!h||(+d.hab||0)>=h)&&(!q||q.split(' ').every(function(w){return d.q.indexOf(w)>-1}));if(base)cm[d.conj]=(cm[d.conj]||0)+1;var ok=base&&(!cj||d.conj==cj)&&(cj||!V||V[d.conj]);if(ok){k++;conjs[d.conj]=1}var okz=base&&(zsel?d.zona==zsel:cj?d.conj==cj:(auto&&!!V[d.conj]));if(okz)kz++;c.hidden=!okz});
  window.petraEstado={cm:cm,q:q,ci:'',activo:activo,cj:cj};window.petraPintar&&petraPintar();
  segs.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.op==op)});
  var nc=Object.keys(conjs).length;zc.textContent=k+(k==1?' inmueble':' inmuebles')+' en '+(cj?N[cj]:nc+(nc==1?' conjunto':' conjuntos'));
@@ -2071,8 +2071,8 @@ function go(){var q=n(f.q.value),ti=f.tipo.value,h=+f.hab.value||0,k=0,activo=!!
   r.querySelector('.ed3-n b').textContent=kk?kk+(kk==1?' inmueble':' inmuebles'):'Pregunta por la oferta'});
  zc.textContent=ne+(ne==1?' edificio':' edificios')+' · '+k+(k==1?' inmueble':' inmuebles');
  sin.hidden=ne>0;ver.hidden=!k;ver.querySelector('span').textContent=k==1?'Ver el inmueble':'Ver los '+k+' inmuebles';
- var inv=!!(zsel||cj);invz.hidden=!inv;edsw.hidden=inv;vb.hidden=!inv;sinz.hidden=!inv||kz>0;
- if(inv){dt.textContent=zsel?'Inventario en '+zname:N[cj];zc.textContent=kz+(kz==1?' inmueble disponible':' inmuebles disponibles');sin.hidden=true;ver.hidden=true}else dt.textContent='Edificios de la zona';}
+ var inv=!!(zsel||cj||auto);invz.hidden=!inv;edsw.hidden=inv;vb.hidden=!(zsel||cj);sinz.hidden=!inv||kz>0;
+ if(inv){dt.textContent=zsel?'Inventario en '+zname:cj?N[cj]:'Inmuebles en la zona';zc.textContent=kz+(kz==1?' inmueble disponible':' inmuebles disponibles')+(auto?' en '+nv+(nv==1?' edificio':' edificios'):'');sin.hidden=true;ver.hidden=!auto||!kz}else dt.textContent='Edificios de la zona';}
 window.petraInventario=function(zs,zn,sl){zsel=zs;zname=zn;cj=sl||'';var w=document.getElementById('wa-z');w.setAttribute('data-wa','Hola, vi {origen} la zona '+zn+'. ¿Qué tienen disponible?');w.removeAttribute('data-listo');window.petraWA&&petraWA(sinz);go();document.querySelector('.mis').scrollTop=0;
  if(window.innerWidth<1080)document.getElementById('resultados').scrollIntoView({behavior:'smooth',block:'start'})};
 vb.addEventListener('click',function(){zsel='';cj='';go();window.petraM&&petraM.closePopup()});
@@ -2171,7 +2171,7 @@ function petraMapa(){var el=document.getElementById('mapa');if(!el||!window.L)re
  petraM.on('popupopen',function(e){window.petraWA&&petraWA(e.popup.getElement())});
  var ini=petraP.filter(function(x){return x.c==el.dataset.inicio}),b=(ini.length?ini:petraP).map(function(x){return[x.lat,x.lng]});
  b.length>1?petraM.fitBounds(b,{padding:[90,90]}):petraM.setView(b[0],14);petraPintar();
- function vis(){var bd=petraM.getBounds(),V={};petraP.forEach(function(x){if(bd.contains([x.lat,x.lng]))V[x.slug]=1});window.petraVis=V;window.petraGo&&petraGo()}
+ function vis(){var bd=petraM.getBounds(),V={};petraP.forEach(function(x){if(bd.contains([x.lat,x.lng]))V[x.slug]=1});window.petraVis=V;window.petraZoom=petraM.getZoom();window.petraGo&&petraGo()}
  petraM.on('moveend',vis);vis();}
 """
 
