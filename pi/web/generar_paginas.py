@@ -263,6 +263,34 @@ def webp_landing():
 # ------------------------------------------------------------------ plantilla
 
 CSS = """
+/* listas (ciudad, barrio, conjuntos): tarjetas de conjunto */
+body[data-pagina=ciudad] main.wrap,body[data-pagina=barrio] main.wrap,body[data-pagina=conjuntos] main.wrap{max-width:1400px}
+.ed2-h{font-size:clamp(24px,2.4vw,34px);margin:0}
+.ivs>h2.ed2-h{margin:0 0 14px}
+.ed2-l{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+@media (min-width:1200px){.ed2-l{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.ed2c{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 8px 24px rgba(0,21,16,.10);display:flex;flex-direction:column;padding-bottom:14px;transition:transform .3s,box-shadow .3s}
+.ed2c:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(0,21,16,.18)}
+.ed2-f{display:block;position:relative;height:170px;overflow:hidden;background:linear-gradient(135deg,var(--bosque2),#14523F)}
+.ed2-f img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.ed2c:hover .ed2-f img{transform:scale(1.07)}
+.ed2-f .ph{position:absolute;inset:0;display:grid;place-items:center;color:var(--menta)}
+.ed2-f .ph .ico{width:60px;height:60px;opacity:.6}
+.ed2c .mas-of{position:absolute;top:0;left:0;display:inline-flex;align-items:center;gap:6px;background:var(--naranja);color:#fff;font-weight:700;font-size:15px;padding:7px 16px;border-radius:0 0 18px 0}
+.ed2c .mas-of .ico{width:17px;height:17px;fill:#fff}
+.ed2c h3{font-size:20px;margin:14px 14px 4px;line-height:1.2}
+.ed2c h3 a{text-decoration:none}.ed2c:hover h3 a{color:#1E8F5F}
+.ed2-l .ed2-l,.ed2c .ed2-l{display:flex;align-items:center;gap:6px;margin:0 14px;font-size:14.5px}
+.ed2c .ed2-l .ico{width:18px;height:18px;color:#0F5C45}
+.ed2-n{margin:14px 12px 0;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;background:#E6FBF2;border-radius:16px;padding:10px 12px;text-decoration:none;margin-top:auto}
+.ed2c h3+.ed2-l+.ed2-n{margin-top:14px}
+.ed2-n>.ico{width:30px;height:30px;color:#0F5C45}
+.ed2-n b{display:block;font-size:18px;line-height:1.15}
+.ed2-n small{font-size:13px;white-space:nowrap}
+.ed2-n i{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--menta);color:var(--bosque);transition:transform .25s}
+.ed2c:hover .ed2-n i{transform:translateX(3px)}
+.ed2-n i .ico{width:18px;height:18px}
+
 /* zonas comunes y ubicación */
 .zc,.ub{border-top:0!important}
 .zc .rec-h,.ub .rec-h{display:flex;align-items:center;gap:22px;margin:0 0 22px}
@@ -1254,14 +1282,58 @@ document.querySelectorAll('.ivv button').forEach(function(b){{b.addEventListener
                og_img=c["og"], tipo_pagina="inmueble")
 
 
+GRID_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>'
+LIST_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>'
+JS_INV = """<script>(function(){var l=document.querySelector('.ivl'),o=document.querySelector('.iv-ord');if(!l)return;
+o&&o.addEventListener('change',function(){var c=[].slice.call(l.children),v=o.value;c.sort(function(a,b){var A=a.dataset,B=b.dataset;if(v=='pa')return ((+A.precio||9e15)-(+B.precio||9e15));if(v=='pd')return (+B.precio)-(+A.precio);if(v=='m2')return (+B.m2)-(+A.m2);return (B.pub||'').localeCompare(A.pub||'')});c.forEach(function(x){l.appendChild(x)})});
+document.querySelectorAll('.ivf button').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.ivf button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});[].slice.call(l.children).forEach(function(c){c.hidden=b.dataset.o&&c.dataset.op!=b.dataset.o})})});
+document.querySelectorAll('.ivv button').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.ivv button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});l.classList.toggle('lista',b.dataset.v=='l')})})})();</script>"""
+
+
+def barra_inv(n):
+    tools = ""
+    if n > 1:
+        tools = (f'<div class="ivf" role="group" aria-label="Filtrar"><button type="button" data-o="" aria-pressed="true">{GRID_SVG}Todos</button>'
+                 f'<button type="button" data-o="venta" aria-pressed="false">{icono("etiqueta")}Venta</button><button type="button" data-o="arriendo" aria-pressed="false">{icono("llave")}Arriendo</button></div>'
+                 '<label class="ivo">Ordenar por:<select class="iv-ord"><option value="pub">Más recientes</option><option value="pa">Menor precio</option><option value="pd">Mayor precio</option><option value="m2">Mayor área</option></select></label>'
+                 f'<div class="ivv" role="group" aria-label="Vista"><button type="button" data-v="g" aria-pressed="true" aria-label="Cuadrícula">{GRID_SVG}</button><button type="button" data-v="l" aria-pressed="false" aria-label="Lista">{LIST_SVG}</button></div>')
+    return f'<div class="ivh"><span class="ivn">{icono("edificio")}{n} inmueble{"s" if n != 1 else ""} disponible{"s" if n != 1 else ""}</span>{tools}</div>'
+
+
+def tarjeta_ed2(c, top=False):
+    n = len(c["inmuebles"]); a, v = conteo_ops(c)
+    f = (c.get("fotos_ok") or [None])[0]
+    foto = (f'<img src="{f["src_s"]}" alt="{e(f["alt"])}" loading="lazy" width="600" height="450">' if f
+            else f'<span class="ph">{icono("casa" if c.get("tipo_conjunto") == "casas" else "edificio")}</span>')
+    lugar = ", ".join(x for x in [c.get("barrio"), c["ciudad"]] if x)
+    det = " | ".join(x for x in [f"{a} Arriendo" if a else "", f"{v} Venta" if v else ""] if x)
+    num = f"{n} inmueble{'s' if n != 1 else ''}" if n else "Conectado"
+    mas = f'<span class="mas-of">{icono("estrella")}Más oferta</span>' if top and n else ""
+    return (f'<article class="ed2c"><a class="ed2-f" href="{c["url"]}" tabindex="-1" aria-hidden="true">{foto}{mas}</a>'
+            f'<h3><a href="{c["url"]}">{e(c["nombre"])}</a></h3><p class="ed2-l">{icono("pin")}{e(lugar)}</p>'
+            f'<a class="ed2-n" href="{c["url"]}">{icono("casa")}<span><b>{num}</b><small>{e(det if n else "Pregunta por la oferta")}</small></span><i>{icono("derecha")}</i></a></article>')
+
+
 def pagina_lista(ruta, h1, titulo, desc, conjs, migas_items, intro, tipo_pagina, extra="", zona=""):
     mig, mig_ld = migas(migas_items)
-    inm = [(c, i) for c in conjs for i in c["inmuebles"]]
+    conjs_o = sorted(conjs, key=lambda c: -len(c["inmuebles"]))
+    inm = sorted([(c, i) for c in conjs for i in c["inmuebles"]], key=lambda x: completitud(x[1]))
+    f0 = next((c["fotos_ok"][0] for c in conjs_o if c.get("fotos_ok")), None)
+    pre, _, lugar_h = h1.rpartition(" en ")
+    lugar_h = lugar_h or zona
+    nconj = len(conjs)
     cuerpo = f"""{mig}
-<div class="hero"><h1>{e(h1)}</h1><p class="lead">{e(intro)}</p>
-<div class="btns">{boton_wa("Hola, vi {origen} los inmuebles" + (" de " + zona if zona else "") + ". ¿Qué tienen disponible?", 'Contáctanos', zona, '', '')}</div></div>
-<section aria-labelledby="ed-t"><h2 id="ed-t">Edificios y conjuntos conectados</h2><div class="lista">{''.join(tarjeta_conj(c) for c in conjs)}</div></section>
-{('<section aria-labelledby="in-t"><h2 id="in-t">Inmuebles publicados</h2><div class="inv">' + ''.join(tarjeta_inm(c, i, True) for c, i in inm) + '</div></section>') if inm else ''}
+<div class="hero edh">
+<div class="edh-t"><span class="edh-ib">{icono('edificio')}</span>
+<div><h1><span class="edh-n">Edificios <em>conectados</em><i class="rayos" aria-hidden="true"></i></span><span class="edh-pre">{e(pre or h1)} en <b class="edh-pill">{e(lugar_h)}</b></span></h1>
+<p class="edh-l">{icono('pin')}{e(intro)}</p></div></div>
+<div class="edh-f">{('<img src="' + f0['src'] + '" alt="' + e(f0['alt']) + '" fetchpriority="high">') if f0 else '<span class="edh-ph">' + icono('edificio') + '</span>'}</div>
+</div>
+<section class="ivs" aria-labelledby="ed-t">
+<div class="ivh"><h2 id="ed-t" class="ed2-h">Conjuntos en {e(lugar_h)}</h2><span class="ivn">{icono('edificio')}{nconj} conjunto{'s' if nconj != 1 else ''} conectado{'s' if nconj != 1 else ''}</span></div>
+<div class="ed2-l">{''.join(tarjeta_ed2(c, k == 0) for k, c in enumerate(conjs_o))}</div>
+</section>
+{('<section class="ivs" aria-labelledby="in-t"><h2 id="in-t" class="ed2-h">Inventario disponible en ' + e(lugar_h) + '</h2>' + barra_inv(len(inm)) + '<div class="ivl">' + ''.join(tarjeta_inv(c, i) for c, i in inm) + '</div></section>' + JS_INV) if inm else ''}
 {extra}"""
     lista_ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": titulo, "url": url_abs(ruta), "description": desc,
                 "mainEntity": {"@type": "ItemList", "itemListElement": [

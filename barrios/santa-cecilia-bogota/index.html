@@ -21,6 +21,34 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <style>
+/* listas (ciudad, barrio, conjuntos): tarjetas de conjunto */
+body[data-pagina=ciudad] main.wrap,body[data-pagina=barrio] main.wrap,body[data-pagina=conjuntos] main.wrap{max-width:1400px}
+.ed2-h{font-size:clamp(24px,2.4vw,34px);margin:0}
+.ivs>h2.ed2-h{margin:0 0 14px}
+.ed2-l{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+@media (min-width:1200px){.ed2-l{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.ed2c{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 8px 24px rgba(0,21,16,.10);display:flex;flex-direction:column;padding-bottom:14px;transition:transform .3s,box-shadow .3s}
+.ed2c:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(0,21,16,.18)}
+.ed2-f{display:block;position:relative;height:170px;overflow:hidden;background:linear-gradient(135deg,var(--bosque2),#14523F)}
+.ed2-f img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.ed2c:hover .ed2-f img{transform:scale(1.07)}
+.ed2-f .ph{position:absolute;inset:0;display:grid;place-items:center;color:var(--menta)}
+.ed2-f .ph .ico{width:60px;height:60px;opacity:.6}
+.ed2c .mas-of{position:absolute;top:0;left:0;display:inline-flex;align-items:center;gap:6px;background:var(--naranja);color:#fff;font-weight:700;font-size:15px;padding:7px 16px;border-radius:0 0 18px 0}
+.ed2c .mas-of .ico{width:17px;height:17px;fill:#fff}
+.ed2c h3{font-size:20px;margin:14px 14px 4px;line-height:1.2}
+.ed2c h3 a{text-decoration:none}.ed2c:hover h3 a{color:#1E8F5F}
+.ed2-l .ed2-l,.ed2c .ed2-l{display:flex;align-items:center;gap:6px;margin:0 14px;font-size:14.5px}
+.ed2c .ed2-l .ico{width:18px;height:18px;color:#0F5C45}
+.ed2-n{margin:14px 12px 0;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;background:#E6FBF2;border-radius:16px;padding:10px 12px;text-decoration:none;margin-top:auto}
+.ed2c h3+.ed2-l+.ed2-n{margin-top:14px}
+.ed2-n>.ico{width:30px;height:30px;color:#0F5C45}
+.ed2-n b{display:block;font-size:18px;line-height:1.15}
+.ed2-n small{font-size:13px;white-space:nowrap}
+.ed2-n i{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--menta);color:var(--bosque);transition:transform .25s}
+.ed2c:hover .ed2-n i{transform:translateX(3px)}
+.ed2-n i .ico{width:18px;height:18px}
+
 /* zonas comunes y ubicación */
 .zc,.ub{border-top:0!important}
 .zc .rec-h,.ub .rec-h{display:flex;align-items:center;gap:22px;margin:0 0 22px}
@@ -389,15 +417,16 @@ main.wrap{padding-bottom:48px}
 </div></header>
 <main class="wrap">
 <ol class="miga"><li><a href="/">Inicio</a></li><li><a href="/ciudades/bogota/">Bogotá</a></li><li aria-current="page">Santa Cecilia</li></ol>
-<div class="hero"><h1>Apartamentos en venta y arriendo en Santa Cecilia, Bogotá</h1><p class="lead">Conjuntos conectados a PETRA en Santa Cecilia, Bogotá.</p>
-<div class="btns"><a class="btn wa" href="https://wa.me/573001215868?text=Hola%2C%20vi%20en%20soypetra.com%20los%20inmuebles%20de%20Santa%20Cecilia.%20%C2%BFQu%C3%A9%20tienen%20disponible%3F" target="_blank" rel="noopener" data-wa="Hola, vi {origen} los inmuebles de Santa Cecilia. ¿Qué tienen disponible?" data-conjunto="Santa Cecilia" data-inmueble="" data-op=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2.1 1.3 2.4 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>Contáctanos</a></div></div>
-<section aria-labelledby="ed-t"><h2 id="ed-t">Edificios y conjuntos conectados</h2><div class="lista"><article class="card conj" data-ciudad="bogota" data-tipo="apartamentos">
-<a class="foto osc" href="/conjuntos/anillo-1-santa-cecilia-bogota/" tabindex="-1" aria-hidden="true"><span class="ph"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v16M14 9h5a1 1 0 0 1 1 1v11M3 21h18M8 8h2M8 12h2M8 16h2M17 13h0M17 17h0"/></svg></span><span class="badge">Conectado</span></a>
-<h3><a href="/conjuntos/anillo-1-santa-cecilia-bogota/">Anillo 1 Santa Cecilia</a></h3>
-<p class="meta"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> Santa Cecilia, Bogotá</p>
-<p class="fila"><span class="tipo"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v16M14 9h5a1 1 0 0 1 1 1v11M3 21h18M8 8h2M8 12h2M8 16h2M17 13h0M17 17h0"/></svg>Apartamentos</span><span>Pregunta por la oferta</span></p>
-<div class="btns"><a class="btn wa" href="https://wa.me/573001215868?text=Hola%2C%20vi%20Anillo%201%20en%20soypetra.com.%20%C2%BFQu%C3%A9%20tienen%20disponible%3F" target="_blank" rel="noopener" data-wa="Hola, vi Anillo 1 {origen}. ¿Qué tienen disponible?" data-conjunto="Anillo 1 Santa Cecilia" data-inmueble="" data-op=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2.1 1.3 2.4 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>Ver inmuebles por WhatsApp</a></div>
-</article></div></section>
+<div class="hero edh">
+<div class="edh-t"><span class="edh-ib"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v16M14 9h5a1 1 0 0 1 1 1v11M3 21h18M8 8h2M8 12h2M8 16h2M17 13h0M17 17h0"/></svg></span>
+<div><h1><span class="edh-n">Edificios <em>conectados</em><i class="rayos" aria-hidden="true"></i></span><span class="edh-pre">Apartamentos en venta y arriendo en <b class="edh-pill">Santa Cecilia, Bogotá</b></span></h1>
+<p class="edh-l"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Conjuntos conectados a PETRA en Santa Cecilia, Bogotá.</p></div></div>
+<div class="edh-f"><span class="edh-ph"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v16M14 9h5a1 1 0 0 1 1 1v11M3 21h18M8 8h2M8 12h2M8 16h2M17 13h0M17 17h0"/></svg></span></div>
+</div>
+<section class="ivs" aria-labelledby="ed-t">
+<div class="ivh"><h2 id="ed-t" class="ed2-h">Conjuntos en Santa Cecilia, Bogotá</h2><span class="ivn"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v16M14 9h5a1 1 0 0 1 1 1v11M3 21h18M8 8h2M8 12h2M8 16h2M17 13h0M17 17h0"/></svg>1 conjunto conectado</span></div>
+<div class="ed2-l"><article class="ed2c"><a class="ed2-f" href="/conjuntos/anillo-1-santa-cecilia-bogota/" tabindex="-1" aria-hidden="true"><span class="ph"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v16M14 9h5a1 1 0 0 1 1 1v11M3 21h18M8 8h2M8 12h2M8 16h2M17 13h0M17 17h0"/></svg></span></a><h3><a href="/conjuntos/anillo-1-santa-cecilia-bogota/">Anillo 1 Santa Cecilia</a></h3><p class="ed2-l"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Santa Cecilia, Bogotá</p><a class="ed2-n" href="/conjuntos/anillo-1-santa-cecilia-bogota/"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-5h4v5"/></svg><span><b>Conectado</b><small>Pregunta por la oferta</small></span><i><svg class="ico " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></i></a></article></div>
+</section>
 
 
 </main>

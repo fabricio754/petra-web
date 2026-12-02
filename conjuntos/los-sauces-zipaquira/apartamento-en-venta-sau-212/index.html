@@ -21,6 +21,34 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <style>
+/* listas (ciudad, barrio, conjuntos): tarjetas de conjunto */
+body[data-pagina=ciudad] main.wrap,body[data-pagina=barrio] main.wrap,body[data-pagina=conjuntos] main.wrap{max-width:1400px}
+.ed2-h{font-size:clamp(24px,2.4vw,34px);margin:0}
+.ivs>h2.ed2-h{margin:0 0 14px}
+.ed2-l{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+@media (min-width:1200px){.ed2-l{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.ed2c{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 8px 24px rgba(0,21,16,.10);display:flex;flex-direction:column;padding-bottom:14px;transition:transform .3s,box-shadow .3s}
+.ed2c:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(0,21,16,.18)}
+.ed2-f{display:block;position:relative;height:170px;overflow:hidden;background:linear-gradient(135deg,var(--bosque2),#14523F)}
+.ed2-f img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.ed2c:hover .ed2-f img{transform:scale(1.07)}
+.ed2-f .ph{position:absolute;inset:0;display:grid;place-items:center;color:var(--menta)}
+.ed2-f .ph .ico{width:60px;height:60px;opacity:.6}
+.ed2c .mas-of{position:absolute;top:0;left:0;display:inline-flex;align-items:center;gap:6px;background:var(--naranja);color:#fff;font-weight:700;font-size:15px;padding:7px 16px;border-radius:0 0 18px 0}
+.ed2c .mas-of .ico{width:17px;height:17px;fill:#fff}
+.ed2c h3{font-size:20px;margin:14px 14px 4px;line-height:1.2}
+.ed2c h3 a{text-decoration:none}.ed2c:hover h3 a{color:#1E8F5F}
+.ed2-l .ed2-l,.ed2c .ed2-l{display:flex;align-items:center;gap:6px;margin:0 14px;font-size:14.5px}
+.ed2c .ed2-l .ico{width:18px;height:18px;color:#0F5C45}
+.ed2-n{margin:14px 12px 0;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;background:#E6FBF2;border-radius:16px;padding:10px 12px;text-decoration:none;margin-top:auto}
+.ed2c h3+.ed2-l+.ed2-n{margin-top:14px}
+.ed2-n>.ico{width:30px;height:30px;color:#0F5C45}
+.ed2-n b{display:block;font-size:18px;line-height:1.15}
+.ed2-n small{font-size:13px;white-space:nowrap}
+.ed2-n i{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--menta);color:var(--bosque);transition:transform .25s}
+.ed2c:hover .ed2-n i{transform:translateX(3px)}
+.ed2-n i .ico{width:18px;height:18px}
+
 /* zonas comunes y ubicación */
 .zc,.ub{border-top:0!important}
 .zc .rec-h,.ub .rec-h{display:flex;align-items:center;gap:22px;margin:0 0 22px}
