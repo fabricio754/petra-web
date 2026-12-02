@@ -21,6 +21,75 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <style>
+/* fotos y videos del conjunto */
+.fv,.sb{border-top:0!important}
+.fv .rec-h{display:flex;align-items:center;gap:22px;margin:0 0 22px}
+.fv .rec-ib{width:clamp(70px,7vw,110px);height:clamp(70px,7vw,110px);border-radius:24px;background:#E3FBF1;display:grid;place-items:center;flex:none}
+.fv .rec-ib .ico{width:62%;height:62%;color:#0F5C45}
+.fv .rec-h>div{border-left:4px solid #1E8F5F;padding-left:22px}
+.fv .rec-h h2{font-size:clamp(30px,3.4vw,52px);margin:0 0 6px;line-height:1;display:inline-block;position:relative;padding-right:52px}
+.fv .rec-h h2 em{font-style:normal;color:#1E8F5F}
+.fv .rec-h .rayos{position:absolute;right:0;top:-16px;width:48px;height:48px;background:linear-gradient(var(--naranja),var(--naranja)) 24px 2px/8px 22px no-repeat,linear-gradient(var(--naranja),var(--naranja)) 2px 26px/22px 8px no-repeat;transform:rotate(25deg);border-radius:6px}
+.fv .rec-h p{margin:0;font-size:clamp(16px,1.4vw,20px)}
+.fv-top{display:grid;gap:16px}
+@media (min-width:800px){.fv-top{grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);height:clamp(300px,32vw,470px)}.fv-top.solo{grid-template-columns:1fr}.fv-top .fv-main,.fv-lado{height:100%}}
+.fv-main,.fv-side,.fv-th{position:relative;display:block;padding:0;border:6px solid #fff;border-radius:24px;overflow:hidden;cursor:zoom-in;background:#E3EEE8;box-shadow:0 10px 30px rgba(0,21,16,.12);font:inherit}
+.fv-main{height:clamp(260px,32vw,460px);width:100%}
+.fv-main img,.fv-side img,.fv-th img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.fv-main:hover img,.fv-side:hover img,.fv-th:hover img{transform:scale(1.06)}
+.fv-main.video{cursor:pointer}
+.fv-tag{position:absolute;top:16px;left:16px;display:inline-flex;align-items:center;gap:8px;background:var(--naranja);color:#fff;font-weight:800;font-size:clamp(15px,1.3vw,19px);border-radius:999px;padding:8px 18px}
+.fv-tag .ico{width:22px;height:22px}
+.fv-play{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;border:4px solid #fff;background:rgba(0,0,0,.25)}
+.fv-play:after{content:"";position:absolute;left:32px;top:22px;border-left:28px solid #fff;border-top:18px solid transparent;border-bottom:18px solid transparent}
+.fv-main:hover .fv-play{transform:scale(1.1);background:var(--naranja);transition:.25s}
+.fv-lado{display:grid;gap:16px;grid-auto-rows:1fr}
+@media (max-width:799px){.fv-lado{grid-template-columns:1fr 1fr;grid-template-rows:auto}}
+.fv-side{height:100%;min-height:150px;width:100%}
+.fv-lado{min-height:0}
+.fv-exp{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.92);display:grid;place-items:center;color:var(--ink);transition:transform .25s}
+.fv-exp .ico{width:22px;height:22px}
+.fv-main:hover .fv-exp,.fv-side:hover .fv-exp{transform:scale(1.12);background:#fff}
+.fv-vacio{cursor:default;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;background:linear-gradient(135deg,#E6FBF2,#C9F7E4);padding:20px}
+.fv-vacio>span .ico{width:80px;height:80px;color:#0F5C45;opacity:.6}
+.fv-gh{display:flex;align-items:center;gap:14px;margin:30px 0 14px}
+.fv-gi{width:60px;height:60px;border-radius:50%;background:#E3FBF1;display:grid;place-items:center}
+.fv-gi .ico{width:32px;height:32px;color:#0F5C45}
+.fv-gh h3{margin:0;font-size:clamp(22px,2.2vw,32px)}
+.fv-todas{margin-left:auto;font:inherit;font-weight:800;font-size:18px;color:#0F5C45;background:none;border:0;text-decoration:underline;text-underline-offset:4px;display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+.fv-todas .ico{width:22px;height:22px;transition:transform .25s}.fv-todas:hover .ico{transform:translateX(5px)}
+.fv-car{position:relative}
+.fv-tira{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,calc((100% - 64px)/5));gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px}
+.fv-tira::-webkit-scrollbar{display:none}
+.fv-th{height:150px;border-width:0;border-radius:16px;scroll-snap-align:start}
+.fv-ar{position:absolute;top:50%;z-index:2;width:52px;height:52px;margin-top:-26px;border-radius:50%;border:0;background:#fff;box-shadow:0 6px 18px rgba(0,21,16,.2);display:grid;place-items:center;cursor:pointer;transition:transform .2s,background .2s}
+.fv-ar .ico{width:26px;height:26px}
+.fv-ar.izq{left:-14px}.fv-ar.izq .ico{transform:rotate(180deg)}
+.fv-ar.der{right:-14px}
+.fv-ar[hidden]{display:none}
+.fv-ar:hover{transform:scale(1.1);background:var(--menta)}
+.fv-box{position:fixed;inset:0;z-index:100;background:rgba(0,21,16,.92);display:flex;align-items:center;justify-content:center;padding:20px}
+.fv-box[hidden]{display:none}
+.fv-box figure{margin:0;max-width:min(1100px,92vw);text-align:center}
+.fv-box img{max-width:100%;max-height:80vh;border-radius:18px}
+.fv-box figcaption{color:#E3F1EB;margin-top:10px}
+.fv-x{position:absolute;top:18px;right:22px;width:48px;height:48px;border-radius:50%;border:2px solid #fff;background:var(--bosque);color:#fff;font-size:30px;line-height:40px;cursor:pointer}
+.fv-x:hover{background:var(--naranja)}
+.fv-nav{position:absolute;top:50%;width:56px;height:56px;margin-top:-28px;border-radius:50%;border:0;background:#fff;display:grid;place-items:center;cursor:pointer}
+.fv-nav .ico{width:28px;height:28px}
+.fv-nav.izq{left:20px}.fv-nav.izq .ico{transform:rotate(180deg)}.fv-nav.der{right:20px}
+.sb{margin:24px 0}
+.sb{display:grid;gap:20px;background:#EEFBF5;border:1.5px solid #CDEFDF;border-radius:26px;padding:24px 28px;align-items:center}
+@media (min-width:900px){.sb{grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);align-items:start}.sb-h{position:sticky;top:90px}}
+.sb-h{display:flex;align-items:center;gap:18px}
+.sb-ic{width:84px;height:84px;border-radius:50%;background:#D9FBEC;display:grid;place-items:center;flex:none}
+.sb-ic .ico{width:44px;height:44px;color:#0F5C45}
+.sb-h h2{font-size:clamp(22px,2.2vw,32px);margin:0;line-height:1.2}
+.sb-h h2 span{display:block}
+.sb-bar{display:block;width:140px;height:5px;border-radius:9px;background:#2BD38A;margin-top:14px}
+.sb-t p{margin:0 0 10px;font-size:16px;line-height:1.55}
+.sb-t p:last-child{margin:0}
+
 /* página de conjunto: encabezado e inventario */
 .edh{display:grid;gap:20px;align-items:center;margin:10px 0 0}
 @media (min-width:900px){.edh{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}}
@@ -282,8 +351,20 @@ main.wrap{padding-bottom:48px}
 o.addEventListener('change',function(){var c=[].slice.call(l.children),v=o.value;c.sort(function(a,b){var A=a.dataset,B=b.dataset;if(v=='pa')return ((+A.precio||9e15)-(+B.precio||9e15));if(v=='pd')return (+B.precio)-(+A.precio);if(v=='m2')return (+B.m2)-(+A.m2);return (B.pub||'').localeCompare(A.pub||'')});c.forEach(function(x){l.appendChild(x)})});
 document.querySelectorAll('.ivf button').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.ivf button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});[].slice.call(l.children).forEach(function(c){c.hidden=b.dataset.o&&c.dataset.op!=b.dataset.o})})});
 document.querySelectorAll('.ivv button').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.ivv button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});l.classList.toggle('lista',b.dataset.v=='l')})})})();</script>
-<section aria-labelledby="fotos-t"><h2 id="fotos-t">Fotos y videos</h2><div class="galeria"><figure><img src="/img/conjuntos/torres-de-sevilla-ii-bogota/1-1200.webp" srcset="/img/conjuntos/torres-de-sevilla-ii-bogota/1-600.webp 600w, /img/conjuntos/torres-de-sevilla-ii-bogota/1-1200.webp 963w" sizes="(max-width:600px) 100vw, 500px" alt="Cartelera de la administración de Torres de Sevilla II con el afiche QR de PETRA para ver inmuebles en arriendo y venta" width="963" height="1280" fetchpriority="high" decoding="async"><figcaption>Cartelera de la administración de Torres de Sevilla II con el afiche QR de PETRA para ver inmuebles en arriendo y venta</figcaption></figure><figure><img src="/img/conjuntos/torres-de-sevilla-ii-bogota/2-1200.webp" srcset="/img/conjuntos/torres-de-sevilla-ii-bogota/2-600.webp 600w, /img/conjuntos/torres-de-sevilla-ii-bogota/2-1200.webp 963w" sizes="(max-width:600px) 100vw, 500px" alt="QR de PETRA en el escritorio de la administración de Torres de Sevilla II, Colina Campestre, Suba" width="963" height="1280" loading="lazy" decoding="async"><figcaption>QR de PETRA en el escritorio de la administración de Torres de Sevilla II, Colina Campestre, Suba</figcaption></figure></div></section>
-<section aria-labelledby="sobre-t" class="texto"><h2 id="sobre-t">Sobre Torres de Sevilla II: transporte y lo que hay cerca</h2><p>Torres de Sevilla II es un conjunto residencial de apartamentos ubicado en la Carrera 72 Bis # 152B-32, en el sector de Colina Campestre, localidad de Suba, en el noroccidente de Bogotá. Es un conjunto grande, organizado por bloques, con apartamentos familiares que en su mayoría tienen tres alcobas, dos baños, balcón, parqueadero y depósito, además de penthouse en los pisos altos.</p><p>Quien vive en Torres de Sevilla II valora la tranquilidad de una zona residencial sin perder la conexión con el resto de la ciudad. El conjunto queda junto a la Avenida Boyacá, uno de los ejes principales del occidente de Bogotá, por donde pasan rutas del SITP hacia el norte, hacia la Calle 80 y hacia el centro. Desde allí también se conecta con la troncal de TransMilenio de la Avenida Suba y con las vías que llevan a la Autopista Norte.</p><p>En los alrededores hay colegios, jardines infantiles, supermercados, droguerías, panaderías y comercio de barrio, y a pocos minutos están centros comerciales del sector como Parque La Colina. Es una buena opción para familias que buscan espacio, para parejas que quieren su primer apartamento propio y para quienes trabajan en el norte de la ciudad.</p><p>La administración del conjunto trabaja con PETRA: en la cartelera y en la oficina de administración hay un código QR para ver los apartamentos que están en arriendo y en venta. Abajo encuentras el inventario actualizado. Si un precio aparece como «consultar», escríbenos por WhatsApp y te contamos el valor, te enviamos fotos y te agendamos la visita con una Agente PETRA del conjunto.</p></section>
+<section class="fv" aria-labelledby="fotos-t" data-fotos="[{&quot;s&quot;: &quot;/img/conjuntos/torres-de-sevilla-ii-bogota/1-1200.webp&quot;, &quot;a&quot;: &quot;Cartelera de la administración de Torres de Sevilla II con el afiche QR de PETRA para ver inmuebles en arriendo y venta&quot;}, {&quot;s&quot;: &quot;/img/conjuntos/torres-de-sevilla-ii-bogota/2-1200.webp&quot;, &quot;a&quot;: &quot;QR de PETRA en el escritorio de la administración de Torres de Sevilla II, Colina Campestre, Suba&quot;}]">
+<div class="rec-h"><span class="rec-ib"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="13" height="11" rx="2"/><circle cx="7.5" cy="8" r="1.5"/><path d="M3 13l4-3 4 3"/><circle cx="16.5" cy="16" r="5"/><path d="M15.2 13.8l3.5 2.2-3.5 2.2z"/></svg></span><div><h2 id="fotos-t">Fotos y <em>videos</em><i class="rayos" aria-hidden="true"></i></h2><p>Conoce en detalle el conjunto, sus espacios y lo que te espera.</p></div></div>
+<div class="fv-top"><button type="button" class="fv-main" data-i="0" aria-label="Ver foto en grande"><img src="/img/conjuntos/torres-de-sevilla-ii-bogota/1-1200.webp" alt="Cartelera de la administración de Torres de Sevilla II con el afiche QR de PETRA para ver inmuebles en arriendo y venta" loading="lazy"><span class="fv-tag"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Fotos del conjunto</span><span class="fv-exp"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></span></button><div class="fv-lado"><button type="button" class="fv-side" data-i="1" aria-label="Ver foto en grande"><img src="/img/conjuntos/torres-de-sevilla-ii-bogota/2-600.webp" alt="QR de PETRA en el escritorio de la administración de Torres de Sevilla II, Colina Campestre, Suba" loading="lazy"><span class="fv-exp"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></span></button></div></div>
+<div class="fv-gh"><span class="fv-gi"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><h3>Galería de fotos</h3><button type="button" class="fv-todas" data-i="0">Ver todas (2) <svg class="ico " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div><div class="fv-car"><button type="button" class="fv-ar izq" aria-label="Anterior"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><div class="fv-tira"><button type="button" class="fv-th" data-i="0" aria-label="Ver foto 1"><img src="/img/conjuntos/torres-de-sevilla-ii-bogota/1-600.webp" alt="Cartelera de la administración de Torres de Sevilla II con el afiche QR de PETRA para ver inmuebles en arriendo y venta" loading="lazy"></button><button type="button" class="fv-th" data-i="1" aria-label="Ver foto 2"><img src="/img/conjuntos/torres-de-sevilla-ii-bogota/2-600.webp" alt="QR de PETRA en el escritorio de la administración de Torres de Sevilla II, Colina Campestre, Suba" loading="lazy"></button></div><button type="button" class="fv-ar der" aria-label="Siguiente"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+<div class="fv-box" hidden role="dialog" aria-modal="true" aria-label="Fotos del conjunto"><button type="button" class="fv-x" aria-label="Cerrar">×</button><button type="button" class="fv-nav izq" aria-label="Anterior"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><figure><img alt=""><figcaption></figcaption></figure><button type="button" class="fv-nav der" aria-label="Siguiente"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+</section>
+<section class="sb" aria-labelledby="sobre-t"><div class="sb-h"><span class="sb-ic"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div><h2 id="sobre-t">Sobre Torres de Sevilla II: <span>transporte y lo que hay cerca</span></h2><i class="sb-bar"></i></div></div><div class="sb-t texto"><p>Torres de Sevilla II es un conjunto residencial de apartamentos ubicado en la Carrera 72 Bis # 152B-32, en el sector de Colina Campestre, localidad de Suba, en el noroccidente de Bogotá. Es un conjunto grande, organizado por bloques, con apartamentos familiares que en su mayoría tienen tres alcobas, dos baños, balcón, parqueadero y depósito, además de penthouse en los pisos altos.</p><p>Quien vive en Torres de Sevilla II valora la tranquilidad de una zona residencial sin perder la conexión con el resto de la ciudad. El conjunto queda junto a la Avenida Boyacá, uno de los ejes principales del occidente de Bogotá, por donde pasan rutas del SITP hacia el norte, hacia la Calle 80 y hacia el centro. Desde allí también se conecta con la troncal de TransMilenio de la Avenida Suba y con las vías que llevan a la Autopista Norte.</p><p>En los alrededores hay colegios, jardines infantiles, supermercados, droguerías, panaderías y comercio de barrio, y a pocos minutos están centros comerciales del sector como Parque La Colina. Es una buena opción para familias que buscan espacio, para parejas que quieren su primer apartamento propio y para quienes trabajan en el norte de la ciudad.</p><p>La administración del conjunto trabaja con PETRA: en la cartelera y en la oficina de administración hay un código QR para ver los apartamentos que están en arriendo y en venta. Abajo encuentras el inventario actualizado. Si un precio aparece como «consultar», escríbenos por WhatsApp y te contamos el valor, te enviamos fotos y te agendamos la visita con una Agente PETRA del conjunto.</p></div></section>
+<script>(function(){var S=document.querySelector('.fv');if(!S)return;var F=JSON.parse(S.dataset.fotos||'[]'),B=S.querySelector('.fv-box'),im=B.querySelector('img'),cap=B.querySelector('figcaption'),i=0;
+function ver(n){if(!F.length)return;i=(n+F.length)%F.length;im.src=F[i].s;im.alt=F[i].a;cap.textContent=(i+1)+' / '+F.length+' · '+F[i].a;B.hidden=false;document.body.style.overflow='hidden'}
+function cerrar(){B.hidden=true;document.body.style.overflow=''}
+S.querySelectorAll('[data-i]').forEach(function(b){b.addEventListener('click',function(){ver(+b.dataset.i)})});
+B.querySelector('.fv-x').onclick=cerrar;B.querySelector('.fv-nav.izq').onclick=function(){ver(i-1)};B.querySelector('.fv-nav.der').onclick=function(){ver(i+1)};
+B.addEventListener('click',function(ev){if(ev.target===B)cerrar()});document.addEventListener('keydown',function(ev){if(B.hidden)return;if(ev.key=='Escape')cerrar();if(ev.key=='ArrowRight')ver(i+1);if(ev.key=='ArrowLeft')ver(i-1)});
+var T=S.querySelector('.fv-tira');if(T){if(T.scrollWidth<=T.clientWidth+4)S.querySelectorAll('.fv-ar').forEach(function(a){a.hidden=true});S.querySelector('.fv-ar.izq').onclick=function(){T.scrollBy({left:-T.clientWidth*.8,behavior:'smooth'})};S.querySelector('.fv-ar.der').onclick=function(){T.scrollBy({left:T.clientWidth*.8,behavior:'smooth'})}}})();</script>
 <section aria-labelledby="zonas-t"><h2 id="zonas-t">Zonas comunes</h2><p class="nota">Estamos confirmando las zonas comunes con la administración. Pregúntanos por WhatsApp.</p></section>
 <section aria-labelledby="ubic-t"><h2 id="ubic-t">Ubicación</h2><p>Carrera 72 Bis # 152B-32, Colina Campestre, Bogotá.</p><iframe class="mapa" title="Mapa de Torres de Sevilla II" src="https://www.google.com/maps?q=Carrera%2072%20Bis%20%23%20152B-32%2C%20Colina%20Campestre%2C%20Bogot%C3%A1%2C%20Colombia&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><p><a href="https://maps.app.goo.gl/R3fD9wNufktx2q8L8" target="_blank" rel="noopener">Abrir en Google Maps</a></p></section>
 <section aria-labelledby="mas-t"><h2 id="mas-t">Otros conjuntos en Bogotá</h2>
