@@ -2871,6 +2871,7 @@ function go(){var q=n(f.q.value),ti=f.tipo.value,h=0,k=0,a1=nm(f.m2min),a2=nm(f.
 window.petraInventario=function(zs,zn,sl){zsel=zs;zname=zn;cj=sl||'';var w=document.getElementById('wa-z');w.setAttribute('data-wa','Hola, vi {origen} la zona '+zn+'. ¿Qué tienen disponible?');w.removeAttribute('data-listo');window.petraWA&&petraWA(sinz);go();document.querySelector('.mis').scrollTop=0;
  if(window.innerWidth<1080)document.getElementById('resultados').scrollIntoView({behavior:'smooth',block:'start'})};
 vb.addEventListener('click',function(){zsel='';cj='';go();window.petraM&&petraM.closePopup()});
+window.petraVolver=function(){if(cj||zsel){zsel='';cj='';go()}};
 segs.forEach(function(b){b.addEventListener('click',function(){op=op==b.dataset.op?'':b.dataset.op;go()})});
 f.addEventListener('submit',function(ev){ev.preventDefault();cj='';go();window.petraEncuadrar&&petraEncuadrar();if(window.innerWidth<1080){var w=document.querySelector('.mapa-wrap');w&&w.scrollIntoView({behavior:'smooth',block:'start'})}});
 f.addEventListener('input',function(){cj='';go()});f.addEventListener('change',function(){cj='';go()});
@@ -2958,7 +2959,7 @@ function petraEncuadrar(){if(!petraM)return;var b=petraP.filter(function(x){retu
 function petraAbrir(s){var m=petraMk[s];if(m)m.openPopup()}
 function petraYo(lat,lng){if(!petraM)return;L.marker([lat,lng],{icon:L.divIcon({className:'',html:'<div class="yo"></div>',iconSize:[18,18]}),title:'Tu ubicación'}).addTo(petraM);petraM.flyTo([lat,lng],13)}
 function petraMapa(){var el=document.getElementById('mapa');if(!el||!window.L)return;petraP=JSON.parse(el.dataset.puntos);
- petraM=L.map(el,{scrollWheelZoom:false,zoomControl:false,doubleClickZoom:false});petraM.on('dblclick',function(ev){petraM.flyTo(ev.latlng,Math.min(petraM.getZoom()+2,petraM.getMaxZoom()||18),{duration:.6})});L.control.zoom({position:'bottomleft'}).addTo(petraM);L.control.scale({position:'bottomright',imperial:false}).addTo(petraM);
+ petraM=L.map(el,{scrollWheelZoom:false,zoomControl:false,doubleClickZoom:false});petraM.on('click',function(){window.petraVolver&&petraVolver()});petraM.on('dblclick',function(ev){petraM.flyTo(ev.latlng,Math.min(petraM.getZoom()+2,petraM.getMaxZoom()||18),{duration:.6})});L.control.zoom({position:'bottomleft'}).addTo(petraM);L.control.scale({position:'bottomright',imperial:false}).addTo(petraM);
  var calles=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'&copy; Esri, OpenStreetMap'}),
      sat=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Imágenes &copy; Esri'});
  calles.addTo(petraM);
