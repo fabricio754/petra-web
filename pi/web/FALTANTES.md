@@ -1,6 +1,6 @@
 # Datos que faltan
 
-Generado el 2026-12-02 por `pi/web/generar_paginas.py`. Mientras falten, la web muestra «Consultar».
+Generado el 2026-12-03 por `pi/web/generar_paginas.py`. Mientras falten, la web muestra «Consultar».
 
 
 ## Torres de Sevilla II
@@ -153,10 +153,6 @@ Generado el 2026-12-02 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - XC-219: falta baños
 - XC-220: falta habitaciones
 - XC-220: falta baños
-- XC-36403: falta precio
-- XC-36403: falta m²
-- XC-36403: falta habitaciones
-- XC-36403: falta baños
 
 ## Parque Residencial Sabana Grande 1D
 - conjunto: falta barrio
@@ -235,3 +231,48 @@ Generado el 2026-12-02 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 
 ## Prados 1
 - conjunto sin publicar: falta barrio, direccion
+
+## Conjunto Residencial Tierra Buena Reservado 2
+- conjunto sin publicar: marcado publicar=false
+
+## Tarento Apartamentos
+- conjunto sin publicar: marcado publicar=false
+
+## Conjunto Residencial Toscana Apartamentos P.H.
+- conjunto sin publicar: marcado publicar=false
+
+## Parque Central Salitre Etapa II
+- conjunto sin publicar: marcado publicar=false
+
+## Conjunto Pimiento
+- conjunto sin publicar: falta direccion
+
+## Conjunto Guayacán
+- conjunto sin publicar: marcado publicar=false
+
+## Conjunto Almendro
+- conjunto sin publicar: marcado publicar=false
+
+## Conjunto Roble
+- conjunto sin publicar: marcado publicar=false
+
+## Bonavista 1 Central Park
+- conjunto sin publicar: marcado publicar=false
+
+## Estancia 70 Club Residencial
+- conjunto sin publicar: marcado publicar=false
+
+## Conjunto Residencial Caminos de Ibiza
+- conjunto sin publicar: marcado publicar=false
+
+## Parque Central Tintal 3
+- conjunto sin publicar: marcado publicar=false
+
+## Conjunto Residencial Tierra Buena Reservado 1
+- conjunto sin publicar: marcado publicar=false
+
+## Parque Central Tintal Etapa 1
+- conjunto sin publicar: marcado publicar=false
+
+## Gerona del Porvenir
+- conjunto sin publicar: marcado publicar=false
