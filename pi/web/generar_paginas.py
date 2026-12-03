@@ -2206,7 +2206,8 @@ def landing():
 CSS_LANDING = """
 /* === chat «Cuéntanos qué inmueble necesitas» === */
 .cx{background:var(--bg);padding:34px 0!important}
-.cx-box{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:24px;max-width:1260px;margin:0 auto}
+.cx .wrap{max-width:1600px}
+.cx-box{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;margin:0 auto}
 .cx-i{position:relative;border-radius:28px;overflow:hidden;background:linear-gradient(175deg,#0A3A2B 0%,#0F5C45 50%,#167650 100%);color:#fff;padding:30px 28px 0;display:flex;flex-direction:column;box-shadow:0 14px 34px rgba(0,21,16,.16)}
 .cx-ib{flex:none;width:96px;height:96px;border-radius:22px;background:#D9FBEC;display:grid;place-items:center;transition:transform .3s}
 .cx-ib svg{width:60px;height:60px;fill:#1E8F5F}
@@ -2220,7 +2221,7 @@ CSS_LANDING = """
 .cx-l i{width:26px;height:26px;border-radius:6px;background:var(--naranja);display:grid;place-items:center;flex:none}
 .cx-l i svg{width:17px;height:17px;color:#fff}
 .cx-l small{display:block;font-size:13.5px;opacity:.9;margin-top:2px}
-.cx-foto{display:block;width:calc(100% + 56px);max-width:none;margin:auto -28px 0;flex:1 1 auto;min-height:0;height:auto;object-fit:cover;object-position:top center}
+.cx-foto{display:block;width:calc(100% + 56px);max-width:none;margin:auto -28px 0;flex:1 1 auto;min-height:0;height:auto;object-fit:cover;object-position:center 42%}
 .cx-chat{background:#fff;border-radius:28px;box-shadow:0 14px 34px rgba(0,21,16,.12);padding:14px;display:flex;flex-direction:column;height:100%;min-height:0;min-width:0}
 @media (min-width:901px){.cx-box{height:860px}}
 .cx-msgs{min-height:0;overflow-x:hidden}
