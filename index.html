@@ -748,8 +748,8 @@ function hora(){var d=new Date(),h=d.getHours(),m=d.getMinutes();return (h%12||1
 var Z=[];D.c.forEach(function(c){[[c.n,'c'],[c.co,'c'],[c.b,'b'],[c.l,'b'],[c.ci,'ci']].forEach(function(p){var t=nz(p[0]).replace(/[^a-z0-9 ]/g,' ').replace(/ +/g,' ').trim();if(!t||t.length<4)return;
  var z=Z.filter(function(x){return x.t==t})[0];if(!z){z={t:t,n:p[0],k:p[1],s:[]};Z.push(z)}if(z.s.indexOf(c.s)<0)z.s.push(c.s)})});
 Z.sort(function(a,b){return b.t.length-a.t.length});
-var st,fase,ultima;
-function reset(){st={op:'',tipo:'',zona:null,hab:0,max:0,nombre:''};fase='inicio';ultima=''}
+var st,paso,PASOS=['op','zona','m2','max','tel','nombre'];
+function reset(){st={op:'',tipo:'',zona:null,m2min:0,m2max:0,max:0,tel:'',nombre:'',ok:{}};paso='op'}
 function abajo(){M.scrollTop=M.scrollHeight}
 function burbuja(html,yo,cls){var d=document.createElement('div');d.className='cx-m'+(yo?' cx-yo':'')+(cls?' '+cls:'');d.innerHTML=html+'<time>'+hora()+(yo?' '+I.ok:'')+'</time>';M.appendChild(d);abajo();return d}
 function escribiendo(ms,fn){var d=document.createElement('div');d.className='cx-m cx-tp';d.innerHTML='<i></i><i></i><i></i>';M.appendChild(d);abajo();setTimeout(function(){d.remove();fn();abajo()},ms)}
@@ -757,9 +757,8 @@ function chips(arr){var d=document.createElement('div');d.className='cx-ch';arr.
 function quitarChips(){[].slice.call(M.querySelectorAll('.cx-ch')).forEach(function(x){x.remove()})}
 function waBtn(msg,txt,ev){var a=document.createElement('a');a.className='cx-wa';a.target='_blank';a.rel='noopener';a.setAttribute('data-wa',msg);a.setAttribute('data-num',D.np);a.setAttribute('data-conjunto',st.zona&&st.zona.s.length==1?st.zona.n:'');a.setAttribute('data-op',st.op||'');
  a.href='https://wa.me/'+D.np+'?text='+encodeURIComponent(msg.replace('{origen}','en soypetra.com'));a.innerHTML=I.wa+'<span>'+txt+'</span>';
- if(ev)a.addEventListener('click',function(){try{gtag('event',ev,{op:st.op,tipo:st.tipo,zona:st.zona?st.zona.n:'',hab:st.hab,max:st.max})}catch(e){}});
+ if(ev)a.addEventListener('click',function(){try{gtag('event',ev,{op:st.op,zona:st.zona?st.zona.n:'',m2min:st.m2min,m2max:st.m2max,max:st.max})}catch(e){}});
  var w=document.createElement('div');w.className='cx-ch';w.appendChild(a);M.appendChild(w);window.petraWA&&petraWA(w);abajo()}
-// ---------- lectura del mensaje
 function dinero(txt,forzar){var t=nz(txt),best=0;if(!forzar&&!/\$|presupuesto|precio|hasta|maximo|max |millon|mill|palo|mil |mil$|cop|canon|pagar|valor/.test(t))return 0;
  var re=/(\$ ?)?([0-9][0-9.,]*) *(millones|millon|mill|mll|palos|palo|m|mil|k)?(?![a-z])/g,m;
  while((m=re.exec(t))){var s=m[2].replace(/[.,]$/,''),u=m[3]||'',v;
@@ -773,67 +772,77 @@ function leer(txt){var t=nz(txt),o={};
  if(/arriend|arrend|alquil|rentar|renta /.test(t))o.op='arriendo';else if(/venta|compr|vend/.test(t))o.op='venta';
  var tk=['apartaestudio','aparta estudio','penthouse','apartamento','apto','casa','local','oficina','parqueadero','garaje','lote'],tv=['apartaestudio','apartaestudio','penthouse','apartamento','apartamento','casa','local','oficina','parqueadero','parqueadero','lote'];
  for(var i=0;i<tk.length;i++){if(has(t,tk[i]+'s?')){o.tipo=tv[i];break}}
- var h=t.match(/([0-9]+) *(?:o *[0-9]+ *|a *[0-9]+ *)?(?:hab|alcoba|cuarto|habitacion|dormitorio)/)||t.match(/(?:hab|alcoba|cuarto|habitacion|dormitorio)[a-z]*[ :]*([0-9]+)/);
- if(h&&+h[1]>0&&+h[1]<10)o.hab=+h[1];else if(fase=='preguntas'&&ultima=='hab'&&/^ *[1-9] *$/.test(t))o.hab=+t.trim();
- var d=dinero(txt,fase=='preguntas'&&ultima=='max');if(d)o.max=d;
+ var d=dinero(txt,false);if(d)o.max=d;
  for(var j=0;j<Z.length;j++){if(has(t.replace(/[^a-z0-9 \n]/g,' ').replace(/ +/g,' '),Z[j].t)){o.zona={s:Z[j].s,n:Z[j].n};break}}
- var nm=txt.match(/(?:me llamo|mi nombre es|nombre *:?) *([A-Za-zÁÉÍÓÚÑáéíóúñ]+)/i)||txt.match(/(?:^|[^a-z])soy ([A-ZÁÉÍÓÚÑ][a-záéíóúñ]+)/);
- if(nm&&!/^(de|del|la|el|un|una)$/i.test(nm[1]))o.nombre=nm[1].charAt(0).toUpperCase()+nm[1].slice(1).toLowerCase();
- if(!o.zona){var zl=txt.match(/(?:zona|barrio|sector|conjunto|localidad)[^:\n]*: *([^\n,]+)/i)||txt.match(/(?:en el barrio|en la zona de|cerca de|por el sector de|en) +([A-ZÁÉÍÓÚÑ][^\n,.]{2,30})/);if(zl)o.zlibre=zl[1].trim();else{var z2=t.match(/(?:barrio|sector|zona de|cerca de|cerca a|por| en) +([a-z][a-z ]{2,30}?)(?= hasta| de | por | con | que | y |,|\.|$|\n)/);if(z2&&!/^(arriendo|venta|alquiler|compra|el |la |un |una |apart|casa|local|ofic|parq|lote|pent|mes|bogota$)/.test(z2[1]))o.zlibre=z2[1].trim()}}
  return o}
+function leerM2(txt){var t=nz(txt).replace(/m2|m²|mts2?|metros?|cuadrados?/g,' '),n=(t.match(/[0-9]+/g)||[]).map(Number).filter(function(v){return v>=10&&v<=5000});if(!n.length)return null;
+ var mn=/min|desde|mas de|al menos|mayor/.test(t),mx=/max|hasta|menos de|menor/.test(t);
+ if(n.length>=2)return [Math.min(n[0],n[1]),Math.max(n[0],n[1])];
+ if(mx&&!mn)return [0,n[0]];return [n[0],0]}
+function leerTel(txt){var d=String(txt).replace(/[^0-9]/g,'');if(d.length==12&&d.indexOf('57')==0)d=d.slice(2);return /^3[0-9]{9}$/.test(d)?d:''}
+function leerNombre(txt){var s=String(txt).replace(/^\s*(hola[,!. ]*)?(me llamo|mi nombre es|soy|nombre:?)\s*/i,'').replace(/[^A-Za-zÁÉÍÓÚÑÜáéíóúñü ]/g,' ').trim().split(/\s+/).filter(Boolean).slice(0,2);
+ return s.map(function(w){return w.charAt(0).toUpperCase()+w.slice(1).toLowerCase()}).join(' ')}
+function noImporta(t){return /no importa|cualquier|da igual|indiferente|ninguna|todas|todos|sin preferencia|omitir|prefiero no|no tengo|^no$/.test(t)}
 // ---------- búsqueda
 function tipoTxt(){return st.tipo?TIP[st.tipo].toLowerCase():'inmueble'}
-function resumen(){return [tipoTxt(),'en '+st.op,st.zona?(st.zona.n.indexOf('cerca')==0?'':'en ')+st.zona.n:'',st.hab?'de '+st.hab+' o más habitaciones':'',st.max?'por máximo '+pesos(st.max)+(st.op=='arriendo'?' al mes':''):''].filter(Boolean).join(' ')}
-function filtrar(sinZona){var R=D.i.filter(function(x){return x.o==st.op&&(!st.tipo||x.t==st.tipo)&&(sinZona||!st.zona||st.zona.s.indexOf(x.s)>-1)&&(!st.hab||!x.h||x.h>=st.hab)&&(!st.max||!x.p||x.p<=st.max)});
- R.forEach(function(x){x.sc=(x.p?2:0)+(x.h?1:0)+(x.f?1:0)+(x.m?1:0)});R.sort(function(a,b){return b.sc-a.sc});return R}
+function m2Txt(){return st.m2min&&st.m2max?'de '+st.m2min+' a '+st.m2max+' m²':st.m2min?'desde '+st.m2min+' m²':st.m2max?'hasta '+st.m2max+' m²':''}
+function resumen(){return [tipoTxt(),'en '+st.op,st.zona?(st.zona.n.indexOf('cerca')==0?'':'en ')+st.zona.n:'',m2Txt(),st.max?'por máximo '+pesos(st.max)+(st.op=='arriendo'?' al mes':''):''].filter(Boolean).join(' ')}
+function datos(){return (st.nombre?' Me llamo '+st.nombre+'.':'')+(st.tel?' Mi WhatsApp: '+st.tel+'.':'')}
+function filtrar(sinZona){var R=D.i.filter(function(x){return x.o==st.op&&x.t!='habitacion'&&(!st.tipo||x.t==st.tipo)&&(sinZona||!st.zona||st.zona.s.indexOf(x.s)>-1)&&(!st.m2min||!x.m||x.m>=st.m2min)&&(!st.m2max||!x.m||x.m<=st.m2max)&&(!st.max||!x.p||x.p<=st.max)});
+ R.forEach(function(x){x.sc=(x.p?2:0)+(x.m?2:0)+(x.f?1:0)+(x.h?1:0)});R.sort(function(a,b){return b.sc-a.sc});return R}
 function tarjeta(x){var d=[x.h?'<span>'+I.cama+x.h+' hab.</span>':'',x.b?'<span>'+I.bano+x.b+(x.b==1?' baño':' baños')+'</span>':'',x.m?'<span>'+I.area+x.m+' m²</span>':''].join('');
  return '<article class="cx-c"><a class="cx-f" href="'+x.u+'">'+(x.f?'<img src="'+x.f+'" alt="" loading="lazy">':'<span class="cx-ph">'+I.casa+'</span>')+'<span class="cx-b '+x.o+'">'+(x.o=='venta'?'Venta':'Arriendo')+'</span></a>'+
  '<h4><a href="'+x.u+'">'+es(x.tt)+' – '+es(x.cn)+'</a></h4>'+(d?'<p class="cx-d">'+d+'</p>':'')+
  '<p class="cx-p">'+(x.p?'COP '+Math.round(x.p).toLocaleString('es-CO')+(x.o=='arriendo'?' / mes':''):'Precio: consultar')+'</p><a class="cx-v" href="'+x.u+'">Ver detalle '+I.fl+'</a></article>'}
-function mostrar(){var R=filtrar(false),otros=false;if(!R.length&&st.zona){R=filtrar(true);otros=true}
- try{gtag('event','chat_busqueda',{op:st.op,tipo:st.tipo,zona:st.zona?st.zona.n:'',hab:st.hab,max:st.max,resultados:otros?0:R.length})}catch(e){}
+function mostrar(){paso='resultados';var R=filtrar(false),otros=false;if(!R.length&&st.zona){R=filtrar(true);otros=true}
+ try{gtag('event','chat_busqueda',{op:st.op,zona:st.zona?st.zona.n:'',m2min:st.m2min,m2max:st.m2max,max:st.max,whatsapp:st.tel?1:0,resultados:otros?0:R.length})}catch(e){}
  escribiendo(900,function(){burbuja('¡Gracias'+(st.nombre?', '+es(st.nombre):'')+'! 🙌<br>Voy a buscar las mejores opciones que se ajusten a tu necesidad. En un momento te comparto las propiedades disponibles. 🏠');
   escribiendo(1300,function(){
    if(!R.length){burbuja('Hoy no tengo un '+es(resumen())+' disponible. 😕<br>Activa una alerta y te escribimos por WhatsApp apenas aparezca uno.')}
-   else{burbuja(otros?'En '+es(st.zona.n)+' no tengo eso disponible hoy, pero mira estas opciones '+(st.op=='venta'?'en venta':'en arriendo')+' en otros conjuntos:':'Encontré <b>'+R.length+(R.length==1?' inmueble':' inmuebles')+'</b> para ti: '+es(resumen())+'.');
+   else{burbuja(otros?(st.zona.n.indexOf('cerca')==0?'C'+es(st.zona.n.slice(1)):'En '+es(st.zona.n))+' no tengo eso disponible hoy, pero mira estas opciones '+(st.op=='venta'?'en venta':'en arriendo')+' en otros conjuntos:':'Encontré <b>'+R.length+(R.length==1?' inmueble':' inmuebles')+'</b> para ti: '+es(resumen())+'.');
     var c=document.createElement('div');c.className='cx-car';c.innerHTML=R.slice(0,8).map(tarjeta).join('')+(R.length>8?'<a class="cx-mas" href="#buscar">Ver los '+R.length+' en el mapa '+I.fl+'</a>':'');M.appendChild(c);abajo()}
    setTimeout(function(){burbuja('¿Quieres que te avise por WhatsApp cuando llegue algo nuevo que coincida? 🔔');
-    waBtn('Hola PETRA, quiero activar una alerta: avísenme cuando aparezca un '+resumen()+'.'+(st.nombre?' Me llamo '+st.nombre+'.':''),'Activar alerta por WhatsApp','alerta_creada');
-    chips(['Nueva búsqueda','Hablar con un asesor']);fase='resultados'},500)})})}
+    waBtn('Hola PETRA, quiero activar una alerta: avísenme cuando aparezca un '+resumen()+'.'+datos(),'Activar alerta por WhatsApp','alerta_creada');
+    chips(['Nueva búsqueda','Hablar con un asesor'])},500)})})}
 function geobuscar(q,fn){var u='https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=co&accept-language=es&viewbox=-74.35,5.15,-73.85,4.45&bounded=1&q='+encodeURIComponent(q);
  fetch(u).then(function(r){return r.json()}).then(function(a){if(!a||!a[0])return fn(null);var la=+a[0].lat,lo=+a[0].lon,P=D.c.filter(function(c){return c.lat&&c.k}).map(function(c){var r=Math.PI/180,x=Math.sin((c.lat-la)*r/2),y=Math.sin((c.lng-lo)*r/2);return {s:c.s,d:12742*Math.asin(Math.sqrt(x*x+Math.cos(la*r)*Math.cos(c.lat*r)*y*y))}}).sort(function(a,b){return a.d-b.d});
   var cerca=P.filter(function(p){return p.d<=4});if(!cerca.length)cerca=P.slice(0,1);fn(cerca.length?{s:cerca.map(function(p){return p.s}),n:'cerca de '+(a[0].name||q),d:P[0].d}:null)}).catch(function(){fn(null)})}
-function preguntas(){var f=[];if(!st.zona)f.push([I.pin,'¿En qué zona o conjunto te interesa?','Ej. '+es(D.c[0]?D.c[0].n:'')+(D.ej?', '+es(D.ej):''),'zona']);
- if(!st.hab&&!SINHAB[st.tipo])f.push([I.cama,'¿Cuántas habitaciones necesitas?','','hab']);
- if(!st.max)f.push([I.plata,st.op=='venta'?'¿Cuál es tu presupuesto?':'¿Cuál es tu presupuesto mensual?','','max']);
- if(!st.nombre)f.push([I.per,'¿Cómo te llamas?','Opcional','nombre']);return f}
-function siguiente(){quitarChips();if(!st.op){escribiendo(700,function(){burbuja('¡Con gusto! ¿Lo buscas en <b>arriendo</b> o en <b>venta</b>?');chips(['Arriendo','Venta']);fase='op'});return}
- var f=preguntas();if(fase!='preguntas'&&fase!='resultados'&&f.filter(function(x){return x[3]!='nombre'}).length){fase='preguntas';ultima=f.length==2?f[0][3]:'';
-  escribiendo(800,function(){burbuja('¡Perfecto! Para ayudarte mejor, cuéntame: 👇');escribiendo(600,function(){burbuja('<div class="cx-q">'+f.map(function(x){return '<p>'+x[0]+'<span>'+x[1]+(x[2]?'<small>'+x[2]+'</small>':'')+'</span></p>'}).join('')+'</div>','', 'cx-lista')})});return}
- mostrar()}
+// ---------- flujo: una pregunta a la vez
+function preguntar(p,pre){paso=p;escribiendo(700,function(){
+ if(pre)burbuja(pre);
+ if(p=='op'){burbuja('¿Qué estás buscando? 👇');chips(['Busco Arriendo','Busco Comprar','Quiero publicar mi inmueble'])}
+ else if(p=='zona'){burbuja(I.pin+' ¿En qué zona o conjunto te interesa?<small class="cx-ej">Ej. '+es(D.c[0]?D.c[0].n:'')+(D.ej?', '+es(D.ej):'')+'</small>','','cx-pq');chips(['Cualquier zona'])}
+ else if(p=='m2'){burbuja(I.area+' Metros cuadrados: ¿mínimo y/o máximo?<small class="cx-ej">Ej. «60 a 90», «mínimo 60» o «máximo 80»</small>','','cx-pq');chips(['No importa'])}
+ else if(p=='max'){burbuja(I.plata+(st.op=='venta'?' ¿Cuál es tu presupuesto?':' ¿Cuál es tu presupuesto mensual?')+'<small class="cx-ej">Ej. '+(st.op=='venta'?'«250 millones»':'«$1.500.000»')+'</small>','','cx-pq');chips(['No importa'])}
+ else if(p=='tel'){burbuja(I.wa+' ¿Cuál es tu número de WhatsApp?<small class="cx-ej">Para avisarte de nuevas opciones. Ej. 300 123 4567</small>','','cx-pq');chips(['Prefiero no darlo'])}
+ else if(p=='nombre'){burbuja(I.per+' ¿Cuál es tu nombre?','','cx-pq')}})}
+function siguiente(pre){quitarChips();for(var i=0;i<PASOS.length;i++){if(!st.ok[PASOS[i]])return preguntar(PASOS[i],pre)}mostrar()}
+function publicar(){escribiendo(800,function(){burbuja('¡Qué bien! 🙌 Publicar con PETRA no tiene costo inicial. Escríbenos por WhatsApp y te ayudamos a publicarlo en tu conjunto.');waBtn('Hola PETRA, quiero publicar mi inmueble.','Publicar mi inmueble por WhatsApp','publicar_click')})}
 function usuario(txt){txt=String(txt).trim();if(!txt)return;quitarChips();burbuja(es(txt).replace(/\n/g,'<br>'),true);var t=nz(txt);
- if(/nueva busqueda|reiniciar|empezar de nuevo|otra busqueda/.test(t)){reset();escribiendo(600,function(){burbuja('¡Listo! Empecemos de nuevo. Cuéntame qué inmueble necesitas. 🏠');chips(['Busco apartamento en arriendo','Busco apartamento en venta','Busco casa'])});return}
- if(/publicar|mi inmueble|mi apartamento|mi casa|vender mi|arrendar mi|soy propietari/.test(t)){escribiendo(800,function(){burbuja('¡Qué bien! 🙌 Publicar con PETRA no tiene costo inicial. Escríbenos por WhatsApp y te ayudamos a publicarlo en tu conjunto.');waBtn('Hola PETRA, quiero publicar mi inmueble.','Publicar mi inmueble por WhatsApp','publicar_click')});return}
- if(/asesor|humano|una persona|hablar con|agente/.test(t)){escribiendo(700,function(){burbuja('Claro, te paso con nuestro equipo por WhatsApp. 😊');waBtn('Hola PETRA, quiero hablar con un asesor. Busco un '+(st.op?resumen():'inmueble')+'.','Hablar con un asesor','asesor_click')});return}
- if(/alerta/.test(t)&&st.op){escribiendo(600,function(){burbuja('¡Hecho! Toca el botón para activarla en WhatsApp. 🔔');waBtn('Hola PETRA, quiero activar una alerta: avísenme cuando aparezca un '+resumen()+'.'+(st.nombre?' Me llamo '+st.nombre+'.':''),'Activar alerta por WhatsApp','alerta_creada')});return}
- if(/^(hola|buenas|buenos dias|buenas tardes|buenas noches|hey)[ !.]*$/.test(t)){escribiendo(600,function(){burbuja('¡Hola! 👋 Cuéntame qué inmueble buscas: tipo, arriendo o venta, zona y presupuesto.');chips(['Busco apartamento en arriendo','Busco apartamento en venta'])});return}
- if(/^(gracias|muchas gracias|ok|listo|vale|perfecto)[ !.]*$/.test(t)){escribiendo(500,function(){burbuja('¡Con gusto! Si quieres otra búsqueda, escríbeme. 😊');chips(['Nueva búsqueda','Hablar con un asesor'])});return}
- var o=leer(txt),antes=JSON.stringify(st);
- ['op','tipo','hab','max','nombre','zona'].forEach(function(k){if(o[k])st[k]=o[k]});
- if(fase=='op'&&!o.op){escribiendo(500,function(){burbuja('Para buscarte bien necesito saber: ¿<b>arriendo</b> o <b>venta</b>?');chips(['Arriendo','Venta'])});return}
- if(!o.zona&&(o.zlibre||(fase=='preguntas'&&ultima=='zona'&&!/[0-9]/.test(t)&&t.split(' ').length<=5))){var q=o.zlibre||txt;
-  escribiendo(700,function(){burbuja('Déjame ubicar «'+es(q)+'» en el mapa… 📍');geobuscar(q,function(z){if(z){st.zona=z;burbuja('Encontré conjuntos '+es(z.n)+'. 👌')}else burbuja('No ubiqué «'+es(q)+'», así que te muestro opciones en todas las zonas.');siguiente()})});return}
- if(fase=='resultados'&&antes==JSON.stringify(st)){escribiendo(600,function(){burbuja('No te entendí bien. 🤔 Puedes decirme, por ejemplo: «apartamento en arriendo en Suba hasta $2.000.000».');chips(['Nueva búsqueda','Hablar con un asesor'])});return}
- if(fase=='resultados')fase='ajuste';
- if(fase=='inicio'&&!o.op&&!o.tipo&&!o.zona&&!o.max&&!o.hab){escribiendo(600,function(){burbuja('Cuéntame qué buscas, por ejemplo: «apartamento en arriendo en Torres de Sevilla II». 🏠');chips(['Busco apartamento en arriendo','Busco apartamento en venta','Quiero publicar mi inmueble'])});return}
- siguiente()}
+ if(/nueva busqueda|reiniciar|empezar de nuevo|otra busqueda/.test(t)){reset();return siguiente('¡Listo! Empecemos de nuevo. 🏠')}
+ if(/publicar|mi inmueble|vender mi|arrendar mi|soy propietari/.test(t))return publicar();
+ if(/asesor|humano|una persona|hablar con|agente/.test(t)){escribiendo(700,function(){burbuja('Claro, te paso con nuestro equipo por WhatsApp. 😊');waBtn('Hola PETRA, quiero hablar con un asesor. Busco un '+(st.op?resumen():'inmueble')+'.'+datos(),'Hablar con un asesor','asesor_click')});return}
+ if(paso=='resultados'){escribiendo(500,function(){burbuja('¿Quieres hacer otra búsqueda o hablar con un asesor? 😊');chips(['Nueva búsqueda','Hablar con un asesor'])});return}
+ if(paso=='op'){var o=leer(txt);if(!o.op)return siguiente('Para ayudarte necesito saber si buscas en <b>arriendo</b> o para <b>comprar</b>.');
+  st.op=o.op;st.ok.op=1;if(o.tipo)st.tipo=o.tipo;if(o.zona){st.zona=o.zona;st.ok.zona=1}if(o.max){st.max=o.max;st.ok.max=1}
+  return siguiente('¡Perfecto! Te ayudo a encontrar '+(st.op=='venta'?'tu inmueble para comprar':'tu arriendo')+'. 🙌')}
+ if(paso=='zona'){st.ok.zona=1;if(noImporta(t)){st.zona=null;return siguiente()}
+  var z=leer(txt).zona;if(z){st.zona=z;return siguiente()}
+  escribiendo(700,function(){burbuja('Déjame ubicar «'+es(txt)+'» en el mapa… 📍');geobuscar(txt,function(g){if(g){st.zona=g;siguiente('Encontré conjuntos '+es(g.n)+'. 👌')}else{st.zona=null;siguiente('No ubiqué «'+es(txt)+'», así que buscaré en todas las zonas.')}})});return}
+ if(paso=='m2'){if(noImporta(t)){st.ok.m2=1;return siguiente()}var r=leerM2(txt);if(!r)return siguiente('No entendí los metros. 🤔 Escríbelos con números, por ejemplo «60 a 90».');
+  st.m2min=r[0];st.m2max=r[1];st.ok.m2=1;return siguiente()}
+ if(paso=='max'){if(noImporta(t)){st.ok.max=1;return siguiente()}var v=dinero(txt,true);if(!v)return siguiente('No entendí el valor. 🤔 Escríbelo con números, por ejemplo '+(st.op=='venta'?'«250 millones»':'«1.500.000»')+'.');
+  st.max=v;st.ok.max=1;return siguiente()}
+ if(paso=='tel'){if(noImporta(t)){st.ok.tel=1;return siguiente()}var n=leerTel(txt);if(!n)return siguiente('Ese número no parece un celular colombiano. 🤔 Escríbelo con 10 dígitos, por ejemplo 300 123 4567.');
+  st.tel=n;st.ok.tel=1;return siguiente()}
+ if(paso=='nombre'){var nm=leerNombre(txt);if(!nm)return siguiente('¿Me repites tu nombre, por favor?');st.nombre=nm;st.ok.nombre=1;return siguiente()}}
 F.addEventListener('submit',function(ev){ev.preventDefault();var v=T.value;T.value='';SB.innerHTML=I.mic;usuario(v)});
 T.addEventListener('input',function(){SB.innerHTML=T.value.trim()?I.env:I.mic});
 SB.addEventListener('click',function(ev){if(!T.value.trim()){ev.preventDefault();T.focus()}});
 var EB=X.querySelector('.cx-emo'),EP=X.querySelector('.cx-emos');EB.addEventListener('click',function(){EP.hidden=!EP.hidden});
 EP.addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;T.value+=b.textContent;EP.hidden=true;T.focus();SB.innerHTML=I.env});
 X.querySelector('.cx-menu').addEventListener('click',function(){M.innerHTML='';reset();inicio()});
-function inicio(){burbuja('¡Hola! 👋 Soy el Asistente Virtual de PETRA.<br>Cuéntanos qué inmueble necesitas y te ayudo a encontrarlo. 🏠');chips(['Busco apartamento en arriendo','Busco apartamento en venta','Busco casa','Quiero publicar mi inmueble'])}
+function inicio(){burbuja('¡Hola! 👋 Soy el Asistente Virtual de PETRA.<br>Te ayudo a encontrar tu inmueble ideal. 🏠');chips(['Busco Arriendo','Busco Comprar','Quiero publicar mi inmueble'])}
 reset();inicio()})();
 </script>
 </section>
@@ -1002,6 +1011,9 @@ reset();inicio()})();
 .cx-q p{display:flex;align-items:flex-start;gap:12px;margin:6px 0}
 .cx-q svg{width:26px;height:26px;color:var(--naranja);flex:none}
 .cx-q small{display:block;color:#6b7a74;font-size:14px}
+.cx-pq svg{width:22px;height:22px;color:var(--naranja);vertical-align:-5px;margin-right:4px}
+.cx-pq time svg{width:17px;height:12px;margin:0;vertical-align:0}
+.cx-ej{display:block;color:#6b7a74;font-size:13.5px;margin-top:4px}
 .cx-tp{display:flex;gap:5px;padding:14px 16px}
 .cx-tp i{width:8px;height:8px;border-radius:50%;background:#8aa39a;animation:cx-pt 1s infinite}
 .cx-tp i:nth-child(2){animation-delay:.15s}.cx-tp i:nth-child(3){animation-delay:.3s}
