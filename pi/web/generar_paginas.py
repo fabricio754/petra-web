@@ -2060,7 +2060,7 @@ def landing():
 <h2 id="cx-t">Cuéntanos qué <em>inmueble necesitas</em></h2>
 <p class="cx-sub">y PETRA te ayuda a buscar la mejor opción para ti.</p>
 <ul class="cx-l"><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Dinos qué buscas.</li><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Cuéntanos tus preferencias<small>(venta o arriendo, zona, presupuesto, etc.).</small></span></li><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Activa tu alerta por WhatsApp.</li><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Recibe propuestas personalizadas en tiempo real.</li></ul>
-<img class="cx-foto" src="/img/chat_mujer.webp" alt="Mujer buscando inmueble en el chat de PETRA desde su celular" width="346" height="528" loading="lazy">
+<img class="cx-foto" src="/img/chat_mujer.webp?v=2" alt="Mujer buscando inmueble en el chat de PETRA desde su celular" width="1038" height="1584" loading="lazy">
 </div>
 <div class="cx-chat" id="cx">
 <header class="cx-h"><span class="cx-av"><img src="/img/logo.png" alt="" width="60" height="11"></span>
