@@ -9,7 +9,8 @@ Después corre `python3 pi/web/generar_paginas.py` para regenerar las páginas.
 
 Reglas:
 - Solo inmuebles activos de conjuntos activos. Se excluyen los marcados es_inmobiliaria.
-- Nunca se publican teléfonos ni datos del propietario: la consulta no los pide.
+- Del anunciante solo se trae su WhatsApp (propietario_telefono), para que el botón «Contacto»
+  de la ficha le escriba directo. Ningún otro dato del propietario se publica.
 - Los inmuebles de un conjunto se reemplazan por los de la base. Lo editorial del conjunto
   (texto, fotos, zonas comunes, videos, publicar) se conserva tal cual está en el JSON.
 - Un conjunto nuevo en la base se agrega con publicar = qr_instalado. Para publicar uno sin QR
@@ -29,7 +30,7 @@ RAIZ = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 DATOS = os.path.join(RAIZ, "pi", "web", "conjuntos.json")
 
 SQL_INMUEBLES = """
-SELECT c.codigo AS conjunto_codigo, i.id, i.tipo, i.operacion, i.habitaciones, i.banos, i.m2, i.precio,
+SELECT c.codigo AS conjunto_codigo, i.id, i.tipo, i.operacion, i.habitaciones, i.banos, i.m2, i.precio, i.propietario_telefono,
        i.creado_en::date::text AS creado
 FROM inmuebles_visitante i JOIN conjuntos_visitante c ON c.id = i.conjunto_id
 WHERE i.activo AND c.estado = 'activo' AND NOT COALESCE(i.es_inmobiliaria, false)
@@ -91,6 +92,14 @@ def limpio(v, minimo=None, maximo=None):
     return v
 
 
+def tel_wa(t):
+    """Número de WhatsApp en formato internacional (57 + 10 dígitos para Colombia) o None."""
+    d = re.sub(r"\D", "", str(t or ""))
+    if len(d) == 10 and d.startswith("3"):
+        d = "57" + d
+    return d if 11 <= len(d) <= 15 else None
+
+
 def inmueble(fila, abrev):
     tipo = sin_tildes(fila["tipo"]) or "apartamento"
     op = sin_tildes(fila["operacion"])
@@ -109,6 +118,7 @@ def inmueble(fila, abrev):
         "habitaciones": None if sin_alcobas else limpio(fila.get("habitaciones"), 1, 12),
         "banos": None if tipo == "parqueadero" else limpio(fila.get("banos"), 1, 10),
         "publicado": fila.get("creado"),
+        "wa_anunciante": tel_wa(fila.get("propietario_telefono")),
         # Verificación PETRA: solo si la base lo trae (fecha de la revisión)
         "verificado": fila.get("verificado_en"),
         "disponible_confirmado": fila.get("disponibilidad_confirmada_en"),

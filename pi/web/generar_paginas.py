@@ -1533,7 +1533,8 @@ document.querySelectorAll('.ivv button').forEach(function(b){{b.addEventListener
         foto1 = (f'<img src="{f1["src"]}" alt="{e(i["tipo_txt"])} en {e(i["operacion"])} en {e(c["corto"])}" fetchpriority="high" width="960" height="720">' if f1
                  else f'<span class="ph">{icono(tipo_icono(i["tipo"]))}</span>')
         msg = msg_inm(c, i)
-        contacto = (f'<a class="inm-ct" href="{wa_href(msg)}" target="_blank" rel="noopener" data-wa="{e(msg)}" data-conjunto="{e(c["nombre"])}" '
+        num_an = i.get("wa_anunciante")
+        contacto = (f'<a class="inm-ct" href="{wa_href(msg, num_an)}" target="_blank" rel="noopener" data-wa="{e(msg)}"{(' data-num="' + e(num_an) + '"') if num_an else ''} data-conjunto="{e(c["nombre"])}" '
                     f'data-inmueble="{e(i["codigo"])}" data-op="{e(i["operacion"])}"><span class="inm-ct-i">{WA_SVG}</span>'
                     f'<span><b>Contacto:</b> Comunícate con nuestro equipo para conocer más detalles y agendar una visita.</span>{icono("flecha")}</a>')
         hermanos = [x for x in c["inmuebles"] if x is not i]
