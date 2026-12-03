@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Puente de video · PETRA</title>
+</head>
+<body>
+<p id="m">Preparando video…</p>
+<script>
+// Uso interno del Publicador: Business Suite abre esta página en una ventana
+// y aquí se descarga el video del repo de Soy Petra para pasárselo a la
+// ventana que la abrió (Facebook bloquea esa descarga en su propia página).
+(async () => {
+  const m = document.getElementById('m');
+  const src = new URLSearchParams(location.search).get('src') || '';
+  const ok = /^https:\/\/raw\.githubusercontent\.com\/fabricio754\/petra-videos\/[\w\-./%]+\.mp4$/.test(src);
+  const destino = 'https://business.facebook.com';
+  if (!ok || !window.opener) { m.textContent = 'Enlace no permitido o sin ventana de origen.'; return; }
+  try {
+    const r = await fetch(src);
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const blob = await r.blob();
+    const name = decodeURIComponent(src.split('/').pop());
+    window.opener.postMessage({ petraVideo: blob, name }, destino);
+    m.textContent = 'Video enviado (' + Math.round(blob.size / 1e6) + ' MB). Ya puedes cerrar esta ventana.';
+    setTimeout(() => window.close(), 1500);
+  } catch (e) {
+    window.opener.postMessage({ petraVideoError: String(e) }, destino);
+    m.textContent = 'Error: ' + e;
+  }
+})();
+</script>
+</body>
+</html>
