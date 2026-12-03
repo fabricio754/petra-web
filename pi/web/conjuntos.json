@@ -63,7 +63,8 @@
           "tipo": "apartamento",
           "operacion": "venta",
           "m2": 82,
-          "publicado": "2026-11-04"
+          "publicado": "2026-11-04",
+          "wa_anunciante": "573175154118"
         },
         {
           "ref": "TS2-57",
@@ -72,7 +73,8 @@
           "tipo": "apartamento",
           "operacion": "venta",
           "m2": 140,
-          "publicado": "2026-11-04"
+          "publicado": "2026-11-04",
+          "wa_anunciante": "573105410784"
         },
         {
           "ref": "TS2-60",
@@ -81,7 +83,8 @@
           "tipo": "apartamento",
           "operacion": "venta",
           "m2": 106,
-          "publicado": "2026-11-04"
+          "publicado": "2026-11-04",
+          "wa_anunciante": "573105578020"
         },
         {
           "ref": "TS2-61",
@@ -90,7 +93,8 @@
           "tipo": "apartamento",
           "operacion": "venta",
           "m2": 107,
-          "publicado": "2026-11-04"
+          "publicado": "2026-11-04",
+          "wa_anunciante": "573124546482"
         },
         {
           "ref": "TS2-62",
@@ -99,7 +103,8 @@
           "tipo": "apartamento",
           "operacion": "venta",
           "m2": 107,
-          "publicado": "2026-11-04"
+          "publicado": "2026-11-04",
+          "wa_anunciante": "573204572234"
         },
         {
           "ref": "TS2-64",
@@ -107,7 +112,8 @@
           "id_db": 64,
           "tipo": "apartamento",
           "operacion": "arriendo",
-          "publicado": "2026-11-04"
+          "publicado": "2026-11-04",
+          "wa_anunciante": "573016012063"
         },
         {
           "ref": "TS2-66",
@@ -116,7 +122,8 @@
           "tipo": "apartamento",
           "operacion": "arriendo",
           "m2": 160,
-          "publicado": "2026-11-04"
+          "publicado": "2026-11-04",
+          "wa_anunciante": "573102303030"
         },
         {
           "ref": "TS2-67",
@@ -125,7 +132,8 @@
           "tipo": "apartamento",
           "operacion": "arriendo",
           "m2": 83,
-          "publicado": "2026-11-04"
+          "publicado": "2026-11-04",
+          "wa_anunciante": "573107991782"
         },
         {
           "ref": "TS2-119",
@@ -135,7 +143,8 @@
           "operacion": "venta",
           "precio": 720000000,
           "m2": 106,
-          "publicado": "2026-11-10"
+          "publicado": "2026-11-10",
+          "wa_anunciante": "573105778020"
         }
       ],
       "lat": 4.7414686,
@@ -176,7 +185,8 @@
           "tipo": "habitacion",
           "operacion": "arriendo",
           "precio": 550000,
-          "publicado": "2026-11-24"
+          "publicado": "2026-11-24",
+          "wa_anunciante": "573176906086"
         },
         {
           "ref": "CT1-142",
@@ -184,7 +194,8 @@
           "id_db": 142,
           "tipo": "casa",
           "operacion": "venta",
-          "publicado": "2026-11-24"
+          "publicado": "2026-11-24",
+          "wa_anunciante": "573150517424"
         },
         {
           "ref": "CT1-143",
@@ -192,7 +203,8 @@
           "id_db": 143,
           "tipo": "casa",
           "operacion": "venta",
-          "publicado": "2026-11-24"
+          "publicado": "2026-11-24",
+          "wa_anunciante": "573118448459"
         },
         {
           "ref": "CT1-144",
@@ -200,7 +212,8 @@
           "id_db": 144,
           "tipo": "casa",
           "operacion": "venta",
-          "publicado": "2026-11-24"
+          "publicado": "2026-11-24",
+          "wa_anunciante": "573152360916"
         },
         {
           "ref": "CT1-145",
@@ -208,7 +221,8 @@
           "id_db": 145,
           "tipo": "casa",
           "operacion": "venta",
-          "publicado": "2026-11-24"
+          "publicado": "2026-11-24",
+          "wa_anunciante": "573247428310"
         },
         {
           "ref": "CT1-146",
@@ -216,7 +230,8 @@
           "id_db": 146,
           "tipo": "casa",
           "operacion": "venta",
-          "publicado": "2026-11-24"
+          "publicado": "2026-11-24",
+          "wa_anunciante": "573102500717"
         },
         {
           "ref": "CT1-148",
@@ -224,7 +239,8 @@
           "id_db": 148,
           "tipo": "casa",
           "operacion": "venta",
-          "publicado": "2026-11-24"
+          "publicado": "2026-11-24",
+          "wa_anunciante": "573237906063"
         },
         {
           "ref": "CT1-150",
@@ -232,7 +248,8 @@
           "id_db": 150,
           "tipo": "casa",
           "operacion": "venta",
-          "publicado": "2026-11-24"
+          "publicado": "2026-11-24",
+          "wa_anunciante": "573202274634"
         },
         {
           "ref": "CT1-151",
@@ -240,7 +257,8 @@
           "id_db": 151,
           "tipo": "casa",
           "operacion": "venta",
-          "publicado": "2026-11-24"
+          "publicado": "2026-11-24",
+          "wa_anunciante": "573144438126"
         },
         {
           "ref": "CT1-152",
@@ -248,7 +266,8 @@
           "id_db": 152,
           "tipo": "casa",
           "operacion": "venta",
-          "publicado": "2026-11-24"
+          "publicado": "2026-11-24",
+          "wa_anunciante": "573132207840"
         },
         {
           "ref": "CT1-154",
@@ -256,7 +275,8 @@
           "id_db": 154,
           "tipo": "casa",
           "operacion": "venta",
-          "publicado": "2026-11-24"
+          "publicado": "2026-11-24",
+          "wa_anunciante": "573138639561"
         },
         {
           "ref": "CT1-155",
@@ -264,7 +284,8 @@
           "id_db": 155,
           "tipo": "casa",
           "operacion": "venta",
-          "publicado": "2026-11-24"
+          "publicado": "2026-11-24",
+          "wa_anunciante": "573188656074"
         },
         {
           "ref": "CT1-156",
@@ -272,7 +293,8 @@
           "id_db": 156,
           "tipo": "casa",
           "operacion": "venta",
-          "publicado": "2026-11-24"
+          "publicado": "2026-11-24",
+          "wa_anunciante": "573174425556"
         },
         {
           "ref": "CT1-157",
@@ -280,7 +302,8 @@
           "id_db": 157,
           "tipo": "casa",
           "operacion": "venta",
-          "publicado": "2026-11-24"
+          "publicado": "2026-11-24",
+          "wa_anunciante": "573112863544"
         },
         {
           "ref": "CT1-172",
@@ -288,7 +311,8 @@
           "id_db": 172,
           "tipo": "casa",
           "operacion": "venta",
-          "publicado": "2026-11-25"
+          "publicado": "2026-11-25",
+          "wa_anunciante": "573212674734"
         },
         {
           "ref": "CT1-174",
@@ -298,7 +322,8 @@
           "operacion": "venta",
           "precio": 200000000,
           "m2": 53,
-          "publicado": "2026-11-25"
+          "publicado": "2026-11-25",
+          "wa_anunciante": "573114520134"
         },
         {
           "ref": "CT1-175",
@@ -306,7 +331,8 @@
           "id_db": 175,
           "tipo": "casa",
           "operacion": "venta",
-          "publicado": "2026-11-25"
+          "publicado": "2026-11-25",
+          "wa_anunciante": "573144438126"
         }
       ],
       "lat": 4.6572533,
@@ -429,7 +455,8 @@
           "id_db": 136,
           "tipo": "casa",
           "operacion": "venta",
-          "publicado": "2026-11-12"
+          "publicado": "2026-11-12",
+          "wa_anunciante": "573204510067"
         }
       ],
       "abreviatura": "SG"
@@ -453,7 +480,8 @@
           "precio": 1500000,
           "m2": 85,
           "banos": 1,
-          "publicado": "2026-11-03"
+          "publicado": "2026-11-03",
+          "wa_anunciante": "573227057375"
         },
         {
           "ref": "ARR-47",
@@ -464,7 +492,8 @@
           "precio": 450000000,
           "m2": 78,
           "banos": 1,
-          "publicado": "2026-11-03"
+          "publicado": "2026-11-03",
+          "wa_anunciante": "573227057375"
         },
         {
           "ref": "ARR-48",
@@ -473,7 +502,8 @@
           "tipo": "parqueadero",
           "operacion": "arriendo",
           "m2": 8,
-          "publicado": "2026-11-03"
+          "publicado": "2026-11-03",
+          "wa_anunciante": "573227057375"
         }
       ],
       "origen": "massi-db",
@@ -496,7 +526,8 @@
           "id_db": 217,
           "tipo": "local",
           "operacion": "arriendo",
-          "publicado": "2026-11-27"
+          "publicado": "2026-11-27",
+          "wa_anunciante": "573015012603"
         },
         {
           "ref": "XC-218",
@@ -504,7 +535,8 @@
           "id_db": 218,
           "tipo": "local",
           "operacion": "arriendo",
-          "publicado": "2026-11-27"
+          "publicado": "2026-11-27",
+          "wa_anunciante": "573184530174"
         },
         {
           "ref": "XC-219",
@@ -514,7 +546,8 @@
           "operacion": "arriendo",
           "precio": 3700000,
           "m2": 23,
-          "publicado": "2026-11-27"
+          "publicado": "2026-11-27",
+          "wa_anunciante": "573112284483"
         },
         {
           "ref": "XC-220",
@@ -524,7 +557,8 @@
           "operacion": "arriendo",
           "precio": 4087000,
           "m2": 25,
-          "publicado": "2026-11-27"
+          "publicado": "2026-11-27",
+          "wa_anunciante": "573142503861"
         }
       ],
       "origen": "massi-db",
@@ -554,7 +588,8 @@
           "operacion": "venta",
           "precio": 230000000,
           "m2": 54,
-          "publicado": "2026-11-12"
+          "publicado": "2026-11-12",
+          "wa_anunciante": "573144851727"
         }
       ],
       "origen": "massi-db",
@@ -582,7 +617,8 @@
           "id_db": 197,
           "tipo": "apartamento",
           "operacion": "arriendo",
-          "publicado": "2026-11-26"
+          "publicado": "2026-11-26",
+          "wa_anunciante": "573223341628"
         },
         {
           "ref": "SAU-198",
@@ -590,7 +626,8 @@
           "id_db": 198,
           "tipo": "habitacion",
           "operacion": "arriendo",
-          "publicado": "2026-11-26"
+          "publicado": "2026-11-26",
+          "wa_anunciante": "573125441171"
         },
         {
           "ref": "SAU-199",
@@ -599,7 +636,8 @@
           "tipo": "apartamento",
           "operacion": "arriendo",
           "precio": 1500000,
-          "publicado": "2026-11-26"
+          "publicado": "2026-11-26",
+          "wa_anunciante": "573145434199"
         },
         {
           "ref": "SAU-201",
@@ -609,7 +647,8 @@
           "operacion": "arriendo",
           "precio": 1400000,
           "m2": 67,
-          "publicado": "2026-11-26"
+          "publicado": "2026-11-26",
+          "wa_anunciante": "573102670395"
         },
         {
           "ref": "SAU-202",
@@ -617,7 +656,8 @@
           "id_db": 202,
           "tipo": "apartamento",
           "operacion": "arriendo",
-          "publicado": "2026-11-26"
+          "publicado": "2026-11-26",
+          "wa_anunciante": "573057125536"
         },
         {
           "ref": "SAU-203",
@@ -625,7 +665,8 @@
           "id_db": 203,
           "tipo": "apartamento",
           "operacion": "venta",
-          "publicado": "2026-11-26"
+          "publicado": "2026-11-26",
+          "wa_anunciante": "573244596014"
         },
         {
           "ref": "SAU-205",
@@ -633,7 +674,8 @@
           "id_db": 205,
           "tipo": "apartamento",
           "operacion": "venta",
-          "publicado": "2026-11-26"
+          "publicado": "2026-11-26",
+          "wa_anunciante": "573223453468"
         },
         {
           "ref": "SAU-206",
@@ -641,7 +683,8 @@
           "id_db": 206,
           "tipo": "apartamento",
           "operacion": "venta",
-          "publicado": "2026-11-26"
+          "publicado": "2026-11-26",
+          "wa_anunciante": "573145773391"
         },
         {
           "ref": "SAU-207",
@@ -651,7 +694,8 @@
           "operacion": "venta",
           "precio": 250000000,
           "m2": 72,
-          "publicado": "2026-11-26"
+          "publicado": "2026-11-26",
+          "wa_anunciante": "573002264840"
         },
         {
           "ref": "SAU-208",
@@ -661,7 +705,8 @@
           "operacion": "venta",
           "precio": 290000000,
           "m2": 73,
-          "publicado": "2026-11-26"
+          "publicado": "2026-11-26",
+          "wa_anunciante": "573112013223"
         },
         {
           "ref": "SAU-209",
@@ -671,7 +716,8 @@
           "operacion": "venta",
           "precio": 260000000,
           "m2": 72,
-          "publicado": "2026-11-26"
+          "publicado": "2026-11-26",
+          "wa_anunciante": "573118235572"
         },
         {
           "ref": "SAU-212",
@@ -680,7 +726,8 @@
           "tipo": "apartamento",
           "operacion": "venta",
           "m2": 72,
-          "publicado": "2026-11-26"
+          "publicado": "2026-11-26",
+          "wa_anunciante": "573153288361"
         },
         {
           "ref": "SAU-213",
@@ -688,7 +735,8 @@
           "id_db": 213,
           "tipo": "apartamento",
           "operacion": "venta",
-          "publicado": "2026-11-26"
+          "publicado": "2026-11-26",
+          "wa_anunciante": "573015339286"
         },
         {
           "ref": "SAU-214",
@@ -698,7 +746,8 @@
           "operacion": "venta",
           "precio": 249000000,
           "m2": 72,
-          "publicado": "2026-11-26"
+          "publicado": "2026-11-26",
+          "wa_anunciante": "573123516351"
         }
       ],
       "origen": "massi-db",
@@ -725,7 +774,8 @@
           "id_db": 70,
           "tipo": "apartamento",
           "operacion": "arriendo",
-          "publicado": "2026-11-06"
+          "publicado": "2026-11-06",
+          "wa_anunciante": "573122262130"
         },
         {
           "ref": "MIT-71",
@@ -735,7 +785,8 @@
           "operacion": "arriendo",
           "precio": 1600000,
           "m2": 72,
-          "publicado": "2026-11-06"
+          "publicado": "2026-11-06",
+          "wa_anunciante": "573158694840"
         },
         {
           "ref": "MIT-76",
@@ -745,7 +796,8 @@
           "operacion": "arriendo",
           "precio": 1820000,
           "m2": 72,
-          "publicado": "2026-11-06"
+          "publicado": "2026-11-06",
+          "wa_anunciante": "573004786885"
         },
         {
           "ref": "MIT-78",
@@ -755,7 +807,8 @@
           "operacion": "venta",
           "precio": 380000000,
           "m2": 80,
-          "publicado": "2026-11-06"
+          "publicado": "2026-11-06",
+          "wa_anunciante": "573204158280"
         },
         {
           "ref": "MIT-79",
@@ -765,7 +818,8 @@
           "operacion": "venta",
           "precio": 350000000,
           "m2": 65,
-          "publicado": "2026-11-06"
+          "publicado": "2026-11-06",
+          "wa_anunciante": "573132262130"
         },
         {
           "ref": "MIT-80",
@@ -775,7 +829,8 @@
           "operacion": "venta",
           "precio": 370000000,
           "m2": 73,
-          "publicado": "2026-11-06"
+          "publicado": "2026-11-06",
+          "wa_anunciante": "573232901691"
         },
         {
           "ref": "MIT-81",
@@ -783,7 +838,8 @@
           "id_db": 81,
           "tipo": "apartamento",
           "operacion": "venta",
-          "publicado": "2026-11-06"
+          "publicado": "2026-11-06",
+          "wa_anunciante": "573112459826"
         },
         {
           "ref": "MIT-82",
@@ -793,7 +849,8 @@
           "operacion": "venta",
           "precio": 400000000,
           "m2": 83,
-          "publicado": "2026-11-06"
+          "publicado": "2026-11-06",
+          "wa_anunciante": "573028567756"
         },
         {
           "ref": "MIT-84",
@@ -801,7 +858,8 @@
           "id_db": 84,
           "tipo": "apartamento",
           "operacion": "venta",
-          "publicado": "2026-11-06"
+          "publicado": "2026-11-06",
+          "wa_anunciante": "573214485683"
         },
         {
           "ref": "MIT-85",
@@ -809,7 +867,8 @@
           "id_db": 85,
           "tipo": "apartamento",
           "operacion": "venta",
-          "publicado": "2026-11-06"
+          "publicado": "2026-11-06",
+          "wa_anunciante": "573017365864"
         },
         {
           "ref": "MIT-87",
@@ -819,7 +878,8 @@
           "operacion": "venta",
           "precio": 390000000,
           "m2": 73,
-          "publicado": "2026-11-06"
+          "publicado": "2026-11-06",
+          "wa_anunciante": "573106254426"
         },
         {
           "ref": "MIT-88",
@@ -829,7 +889,8 @@
           "operacion": "arriendo",
           "precio": 1350000,
           "m2": 48,
-          "publicado": "2026-11-06"
+          "publicado": "2026-11-06",
+          "wa_anunciante": "573132526534"
         },
         {
           "ref": "MIT-90",
@@ -839,7 +900,8 @@
           "operacion": "venta",
           "precio": 415000000,
           "m2": 80,
-          "publicado": "2026-11-06"
+          "publicado": "2026-11-06",
+          "wa_anunciante": "573112368465"
         },
         {
           "ref": "MIT-91",
@@ -849,7 +911,8 @@
           "operacion": "venta",
           "precio": 360000000,
           "m2": 72,
-          "publicado": "2026-11-06"
+          "publicado": "2026-11-06",
+          "wa_anunciante": "573125260514"
         },
         {
           "ref": "MIT-92",
@@ -859,7 +922,8 @@
           "operacion": "arriendo",
           "precio": 1600000,
           "m2": 72,
-          "publicado": "2026-11-06"
+          "publicado": "2026-11-06",
+          "wa_anunciante": "573133206343"
         },
         {
           "ref": "MIT-93",
@@ -869,7 +933,8 @@
           "operacion": "venta",
           "precio": 365000000,
           "m2": 80,
-          "publicado": "2026-11-06"
+          "publicado": "2026-11-06",
+          "wa_anunciante": "573008290020"
         },
         {
           "ref": "MIT-94",
@@ -879,7 +944,8 @@
           "operacion": "venta",
           "precio": 365000000,
           "m2": 74,
-          "publicado": "2026-11-06"
+          "publicado": "2026-11-06",
+          "wa_anunciante": "573166225706"
         },
         {
           "ref": "MIT-98",
@@ -889,7 +955,8 @@
           "operacion": "venta",
           "precio": 415000000,
           "m2": 82,
-          "publicado": "2026-11-06"
+          "publicado": "2026-11-06",
+          "wa_anunciante": "573112368465"
         },
         {
           "ref": "MIT-99",
@@ -898,7 +965,8 @@
           "tipo": "apartamento",
           "operacion": "venta",
           "m2": 83,
-          "publicado": "2026-11-06"
+          "publicado": "2026-11-06",
+          "wa_anunciante": "573182268608"
         },
         {
           "ref": "MIT-100",
@@ -908,7 +976,8 @@
           "operacion": "venta",
           "precio": 380000000,
           "m2": 83,
-          "publicado": "2026-11-06"
+          "publicado": "2026-11-06",
+          "wa_anunciante": "573138328957"
         },
         {
           "ref": "MIT-105",
@@ -918,7 +987,8 @@
           "operacion": "arriendo",
           "precio": 1480000,
           "m2": 64,
-          "publicado": "2026-11-10"
+          "publicado": "2026-11-10",
+          "wa_anunciante": "573132262130"
         },
         {
           "ref": "MIT-108",
@@ -926,7 +996,8 @@
           "id_db": 108,
           "tipo": "apartamento",
           "operacion": "arriendo",
-          "publicado": "2026-11-10"
+          "publicado": "2026-11-10",
+          "wa_anunciante": "573223453477"
         },
         {
           "ref": "MIT-111",
@@ -936,7 +1007,8 @@
           "operacion": "venta",
           "precio": 410000000,
           "m2": 80,
-          "publicado": "2026-11-10"
+          "publicado": "2026-11-10",
+          "wa_anunciante": "573115624288"
         },
         {
           "ref": "MIT-114",
@@ -945,7 +1017,8 @@
           "tipo": "apartamento",
           "operacion": "venta",
           "m2": 72,
-          "publicado": "2026-11-10"
+          "publicado": "2026-11-10",
+          "wa_anunciante": "573105603070"
         },
         {
           "ref": "MIT-115",
@@ -953,7 +1026,8 @@
           "id_db": 115,
           "tipo": "apartamento",
           "operacion": "venta",
-          "publicado": "2026-11-10"
+          "publicado": "2026-11-10",
+          "wa_anunciante": "573165214251"
         },
         {
           "ref": "MIT-117",
@@ -961,7 +1035,8 @@
           "id_db": 117,
           "tipo": "parqueadero",
           "operacion": "arriendo",
-          "publicado": "2026-11-10"
+          "publicado": "2026-11-10",
+          "wa_anunciante": "573118185800"
         },
         {
           "ref": "MIT-118",
@@ -971,7 +1046,8 @@
           "operacion": "venta",
           "precio": 310000000,
           "m2": 59,
-          "publicado": "2026-11-10"
+          "publicado": "2026-11-10",
+          "wa_anunciante": "573132397099"
         },
         {
           "ref": "MIT-121",
@@ -979,7 +1055,8 @@
           "id_db": 121,
           "tipo": "apartamento",
           "operacion": "arriendo",
-          "publicado": "2026-11-10"
+          "publicado": "2026-11-10",
+          "wa_anunciante": "12362585063"
         },
         {
           "ref": "MIT-122",
@@ -987,7 +1064,8 @@
           "id_db": 122,
           "tipo": "parqueadero",
           "operacion": "arriendo",
-          "publicado": "2026-11-10"
+          "publicado": "2026-11-10",
+          "wa_anunciante": "573134351831"
         },
         {
           "ref": "MIT-126",
@@ -995,7 +1073,8 @@
           "id_db": 126,
           "tipo": "parqueadero",
           "operacion": "arriendo",
-          "publicado": "2026-11-10"
+          "publicado": "2026-11-10",
+          "wa_anunciante": "573115510312"
         },
         {
           "ref": "MIT-129",
@@ -1003,7 +1082,8 @@
           "id_db": 129,
           "tipo": "parqueadero",
           "operacion": "arriendo",
-          "publicado": "2026-11-10"
+          "publicado": "2026-11-10",
+          "wa_anunciante": "573164908439"
         },
         {
           "ref": "MIT-130",
@@ -1011,7 +1091,8 @@
           "id_db": 130,
           "tipo": "parqueadero",
           "operacion": "arriendo",
-          "publicado": "2026-11-10"
+          "publicado": "2026-11-10",
+          "wa_anunciante": "573123261263"
         }
       ],
       "origen": "massi-db",
@@ -1036,7 +1117,8 @@
           "operacion": "venta",
           "precio": 250000000,
           "m2": 56,
-          "publicado": "2026-11-27"
+          "publicado": "2026-11-27",
+          "wa_anunciante": "573115020772"
         }
       ],
       "origen": "massi-db",
@@ -1070,7 +1152,8 @@
           "m2": 55,
           "habitaciones": 2,
           "banos": 1,
-          "publicado": "2026-11-28"
+          "publicado": "2026-11-28",
+          "wa_anunciante": "573227057375"
         },
         {
           "ref": "P1-36073",
@@ -1082,7 +1165,8 @@
           "m2": 70,
           "habitaciones": 3,
           "banos": 2,
-          "publicado": "2026-11-28"
+          "publicado": "2026-11-28",
+          "wa_anunciante": "573227057375"
         },
         {
           "ref": "P1-36074",
@@ -1094,7 +1178,8 @@
           "m2": 60,
           "habitaciones": 2,
           "banos": 1,
-          "publicado": "2026-11-28"
+          "publicado": "2026-11-28",
+          "wa_anunciante": "573227057375"
         }
       ],
       "origen": "massi-db",
@@ -1126,7 +1211,8 @@
           "id_db": 36532,
           "tipo": "apartamento",
           "operacion": "venta",
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573225979015"
         },
         {
           "ref": "TBR-36533",
@@ -1136,7 +1222,8 @@
           "operacion": "venta",
           "habitaciones": 3,
           "banos": 2,
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573011279755"
         },
         {
           "ref": "TBR-36534",
@@ -1144,7 +1231,8 @@
           "id_db": 36534,
           "tipo": "apartamento",
           "operacion": "venta",
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573118003384"
         },
         {
           "ref": "TBR-36535",
@@ -1152,7 +1240,8 @@
           "id_db": 36535,
           "tipo": "apartamento",
           "operacion": "venta",
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573229199454"
         },
         {
           "ref": "TBR-36536",
@@ -1160,7 +1249,8 @@
           "id_db": 36536,
           "tipo": "apartamento",
           "operacion": "venta",
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573006637807"
         },
         {
           "ref": "TBR-36537",
@@ -1169,7 +1259,8 @@
           "tipo": "habitacion",
           "operacion": "arriendo",
           "precio": 350000,
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573105737804"
         }
       ],
       "origen": "massi-db",
@@ -1200,7 +1291,8 @@
           "id_db": 36404,
           "tipo": "apartamento",
           "operacion": "venta",
-          "publicado": "2026-12-02"
+          "publicado": "2026-12-02",
+          "wa_anunciante": "573213032127"
         },
         {
           "ref": "TA-36405",
@@ -1208,7 +1300,8 @@
           "id_db": 36405,
           "tipo": "apartamento",
           "operacion": "venta",
-          "publicado": "2026-12-02"
+          "publicado": "2026-12-02",
+          "wa_anunciante": "573166196007"
         },
         {
           "ref": "TA-36406",
@@ -1216,7 +1309,8 @@
           "id_db": 36406,
           "tipo": "apartamento",
           "operacion": "venta",
-          "publicado": "2026-12-02"
+          "publicado": "2026-12-02",
+          "wa_anunciante": "573156128393"
         },
         {
           "ref": "TA-36407",
@@ -1226,7 +1320,8 @@
           "operacion": "venta",
           "habitaciones": 3,
           "banos": 2,
-          "publicado": "2026-12-02"
+          "publicado": "2026-12-02",
+          "wa_anunciante": "573114448355"
         },
         {
           "ref": "TA-36408",
@@ -1234,7 +1329,8 @@
           "id_db": 36408,
           "tipo": "apartamento",
           "operacion": "venta",
-          "publicado": "2026-12-02"
+          "publicado": "2026-12-02",
+          "wa_anunciante": "573174639543"
         },
         {
           "ref": "TA-36409",
@@ -1242,7 +1338,8 @@
           "id_db": 36409,
           "tipo": "apartamento",
           "operacion": "venta",
-          "publicado": "2026-12-02"
+          "publicado": "2026-12-02",
+          "wa_anunciante": "573118120733"
         },
         {
           "ref": "TA-36410",
@@ -1250,7 +1347,8 @@
           "id_db": 36410,
           "tipo": "apartamento",
           "operacion": "venta",
-          "publicado": "2026-12-02"
+          "publicado": "2026-12-02",
+          "wa_anunciante": "573188700899"
         },
         {
           "ref": "TA-36411",
@@ -1258,7 +1356,8 @@
           "id_db": 36411,
           "tipo": "apartamento",
           "operacion": "venta",
-          "publicado": "2026-12-02"
+          "publicado": "2026-12-02",
+          "wa_anunciante": "573202264365"
         },
         {
           "ref": "TA-36412",
@@ -1268,7 +1367,8 @@
           "operacion": "venta",
           "habitaciones": 3,
           "banos": 2,
-          "publicado": "2026-12-02"
+          "publicado": "2026-12-02",
+          "wa_anunciante": "573166819679"
         },
         {
           "ref": "TA-36413",
@@ -1278,7 +1378,8 @@
           "operacion": "venta",
           "habitaciones": 3,
           "banos": 2,
-          "publicado": "2026-12-02"
+          "publicado": "2026-12-02",
+          "wa_anunciante": "573113202583"
         },
         {
           "ref": "TA-36414",
@@ -1286,7 +1387,8 @@
           "id_db": 36414,
           "tipo": "apartamento",
           "operacion": "venta",
-          "publicado": "2026-12-02"
+          "publicado": "2026-12-02",
+          "wa_anunciante": "573175180976"
         },
         {
           "ref": "TA-36415",
@@ -1294,7 +1396,8 @@
           "id_db": 36415,
           "tipo": "apartamento",
           "operacion": "venta",
-          "publicado": "2026-12-02"
+          "publicado": "2026-12-02",
+          "wa_anunciante": "573104815138"
         },
         {
           "ref": "TA-36416",
@@ -1303,7 +1406,8 @@
           "tipo": "apartamento",
           "operacion": "venta",
           "m2": 66,
-          "publicado": "2026-12-02"
+          "publicado": "2026-12-02",
+          "wa_anunciante": "573228174577"
         },
         {
           "ref": "TA-36417",
@@ -1311,7 +1415,8 @@
           "id_db": 36417,
           "tipo": "apartamento",
           "operacion": "venta",
-          "publicado": "2026-12-02"
+          "publicado": "2026-12-02",
+          "wa_anunciante": "573227013613"
         },
         {
           "ref": "TA-36418",
@@ -1319,7 +1424,8 @@
           "id_db": 36418,
           "tipo": "apartamento",
           "operacion": "venta",
-          "publicado": "2026-12-02"
+          "publicado": "2026-12-02",
+          "wa_anunciante": "573218885151"
         },
         {
           "ref": "TA-36419",
@@ -1327,7 +1433,8 @@
           "id_db": 36419,
           "tipo": "apartamento",
           "operacion": "venta",
-          "publicado": "2026-12-02"
+          "publicado": "2026-12-02",
+          "wa_anunciante": "573222468774"
         },
         {
           "ref": "TA-36420",
@@ -1335,7 +1442,8 @@
           "id_db": 36420,
           "tipo": "apartamento",
           "operacion": "venta",
-          "publicado": "2026-12-02"
+          "publicado": "2026-12-02",
+          "wa_anunciante": "573237906063"
         },
         {
           "ref": "TA-36421",
@@ -1345,7 +1453,8 @@
           "operacion": "venta",
           "habitaciones": 3,
           "banos": 2,
-          "publicado": "2026-12-02"
+          "publicado": "2026-12-02",
+          "wa_anunciante": "573185216936"
         },
         {
           "ref": "TA-36422",
@@ -1355,7 +1464,8 @@
           "operacion": "venta",
           "habitaciones": 3,
           "banos": 2,
-          "publicado": "2026-12-02"
+          "publicado": "2026-12-02",
+          "wa_anunciante": "573202854344"
         },
         {
           "ref": "TA-36423",
@@ -1363,7 +1473,8 @@
           "id_db": 36423,
           "tipo": "apartamento",
           "operacion": "venta",
-          "publicado": "2026-12-02"
+          "publicado": "2026-12-02",
+          "wa_anunciante": "573103932019"
         },
         {
           "ref": "TA-36424",
@@ -1371,7 +1482,8 @@
           "id_db": 36424,
           "tipo": "apartamento",
           "operacion": "venta",
-          "publicado": "2026-12-02"
+          "publicado": "2026-12-02",
+          "wa_anunciante": "573103932019"
         },
         {
           "ref": "TA-36440",
@@ -1379,7 +1491,8 @@
           "id_db": 36440,
           "tipo": "apartamento",
           "operacion": "venta",
-          "publicado": "2026-12-02"
+          "publicado": "2026-12-02",
+          "wa_anunciante": "573203509888"
         },
         {
           "ref": "TA-36441",
@@ -1387,7 +1500,8 @@
           "id_db": 36441,
           "tipo": "apartamento",
           "operacion": "venta",
-          "publicado": "2026-12-02"
+          "publicado": "2026-12-02",
+          "wa_anunciante": "573132138816"
         }
       ],
       "origen": "massi-db",
@@ -1412,7 +1526,8 @@
           "id_db": 36425,
           "tipo": "apartamento",
           "operacion": "arriendo",
-          "publicado": "2026-12-02"
+          "publicado": "2026-12-02",
+          "wa_anunciante": "573107853333"
         },
         {
           "ref": "TAP-36426",
@@ -1420,7 +1535,8 @@
           "id_db": 36426,
           "tipo": "apartamento",
           "operacion": "venta",
-          "publicado": "2026-12-02"
+          "publicado": "2026-12-02",
+          "wa_anunciante": "573107853333"
         },
         {
           "ref": "TAP-36427",
@@ -1428,7 +1544,8 @@
           "id_db": 36427,
           "tipo": "apartamento",
           "operacion": "venta",
-          "publicado": "2026-12-02"
+          "publicado": "2026-12-02",
+          "wa_anunciante": "573112206637"
         },
         {
           "ref": "TAP-36428",
@@ -1436,7 +1553,8 @@
           "id_db": 36428,
           "tipo": "apartamento",
           "operacion": "arriendo",
-          "publicado": "2026-12-02"
+          "publicado": "2026-12-02",
+          "wa_anunciante": "573176609569"
         },
         {
           "ref": "TAP-36429",
@@ -1444,7 +1562,8 @@
           "id_db": 36429,
           "tipo": "apartamento",
           "operacion": "arriendo",
-          "publicado": "2026-12-02"
+          "publicado": "2026-12-02",
+          "wa_anunciante": "573174273206"
         },
         {
           "ref": "TAP-36430",
@@ -1454,7 +1573,8 @@
           "operacion": "arriendo",
           "habitaciones": 3,
           "banos": 2,
-          "publicado": "2026-12-02"
+          "publicado": "2026-12-02",
+          "wa_anunciante": "573125529209"
         },
         {
           "ref": "TAP-36431",
@@ -1464,7 +1584,8 @@
           "operacion": "arriendo",
           "habitaciones": 3,
           "banos": 2,
-          "publicado": "2026-12-02"
+          "publicado": "2026-12-02",
+          "wa_anunciante": "573228332051"
         },
         {
           "ref": "TAP-36432",
@@ -1472,7 +1593,8 @@
           "id_db": 36432,
           "tipo": "apartamento",
           "operacion": "arriendo",
-          "publicado": "2026-12-02"
+          "publicado": "2026-12-02",
+          "wa_anunciante": "573115139890"
         },
         {
           "ref": "TAP-36433",
@@ -1480,7 +1602,8 @@
           "id_db": 36433,
           "tipo": "apartamento",
           "operacion": "arriendo",
-          "publicado": "2026-12-02"
+          "publicado": "2026-12-02",
+          "wa_anunciante": "573133735372"
         },
         {
           "ref": "TAP-36434",
@@ -1488,7 +1611,8 @@
           "id_db": 36434,
           "tipo": "apartamento",
           "operacion": "arriendo",
-          "publicado": "2026-12-02"
+          "publicado": "2026-12-02",
+          "wa_anunciante": "573194155727"
         },
         {
           "ref": "TAP-36435",
@@ -1496,7 +1620,8 @@
           "id_db": 36435,
           "tipo": "apartamento",
           "operacion": "arriendo",
-          "publicado": "2026-12-02"
+          "publicado": "2026-12-02",
+          "wa_anunciante": "573045766086"
         },
         {
           "ref": "TAP-36436",
@@ -1504,7 +1629,8 @@
           "id_db": 36436,
           "tipo": "apartamento",
           "operacion": "arriendo",
-          "publicado": "2026-12-02"
+          "publicado": "2026-12-02",
+          "wa_anunciante": "573219063980"
         },
         {
           "ref": "TAP-36437",
@@ -1512,7 +1638,8 @@
           "id_db": 36437,
           "tipo": "apartamento",
           "operacion": "arriendo",
-          "publicado": "2026-12-02"
+          "publicado": "2026-12-02",
+          "wa_anunciante": "573193541258"
         },
         {
           "ref": "TAP-36438",
@@ -1520,7 +1647,8 @@
           "id_db": 36438,
           "tipo": "apartamento",
           "operacion": "arriendo",
-          "publicado": "2026-12-02"
+          "publicado": "2026-12-02",
+          "wa_anunciante": "573144551636"
         },
         {
           "ref": "TAP-36439",
@@ -1528,7 +1656,8 @@
           "id_db": 36439,
           "tipo": "apartamento",
           "operacion": "venta",
-          "publicado": "2026-12-02"
+          "publicado": "2026-12-02",
+          "wa_anunciante": "573124349722"
         },
         {
           "ref": "TAP-36442",
@@ -1536,7 +1665,8 @@
           "id_db": 36442,
           "tipo": "apartamento",
           "operacion": "arriendo",
-          "publicado": "2026-12-02"
+          "publicado": "2026-12-02",
+          "wa_anunciante": "573173757670"
         },
         {
           "ref": "TAP-36443",
@@ -1544,7 +1674,8 @@
           "id_db": 36443,
           "tipo": "apartamento",
           "operacion": "venta",
-          "publicado": "2026-12-02"
+          "publicado": "2026-12-02",
+          "wa_anunciante": "573223704885"
         }
       ],
       "origen": "massi-db",
@@ -1574,7 +1705,8 @@
           "id_db": 36444,
           "tipo": "apartamento",
           "operacion": "arriendo",
-          "publicado": "2026-12-02"
+          "publicado": "2026-12-02",
+          "wa_anunciante": "573204036999"
         },
         {
           "ref": "CSE-36445",
@@ -1582,7 +1714,8 @@
           "id_db": 36445,
           "tipo": "apartamento",
           "operacion": "venta",
-          "publicado": "2026-12-02"
+          "publicado": "2026-12-02",
+          "wa_anunciante": "573002040236"
         },
         {
           "ref": "CSE-36446",
@@ -1590,7 +1723,8 @@
           "id_db": 36446,
           "tipo": "apartamento",
           "operacion": "arriendo",
-          "publicado": "2026-12-02"
+          "publicado": "2026-12-02",
+          "wa_anunciante": "573002040236"
         },
         {
           "ref": "CSE-36447",
@@ -1598,7 +1732,8 @@
           "id_db": 36447,
           "tipo": "apartamento",
           "operacion": "arriendo",
-          "publicado": "2026-12-02"
+          "publicado": "2026-12-02",
+          "wa_anunciante": "573023766994"
         },
         {
           "ref": "CSE-36448",
@@ -1606,7 +1741,8 @@
           "id_db": 36448,
           "tipo": "habitacion",
           "operacion": "arriendo",
-          "publicado": "2026-12-02"
+          "publicado": "2026-12-02",
+          "wa_anunciante": "573144442445"
         },
         {
           "ref": "CSE-36449",
@@ -1614,7 +1750,8 @@
           "id_db": 36449,
           "tipo": "parqueadero",
           "operacion": "arriendo",
-          "publicado": "2026-12-02"
+          "publicado": "2026-12-02",
+          "wa_anunciante": "573208818298"
         },
         {
           "ref": "CSE-36450",
@@ -1622,7 +1759,8 @@
           "id_db": 36450,
           "tipo": "habitacion",
           "operacion": "arriendo",
-          "publicado": "2026-12-02"
+          "publicado": "2026-12-02",
+          "wa_anunciante": "573144710101"
         },
         {
           "ref": "CSE-36451",
@@ -1630,7 +1768,8 @@
           "id_db": 36451,
           "tipo": "apartamento",
           "operacion": "venta",
-          "publicado": "2026-12-02"
+          "publicado": "2026-12-02",
+          "wa_anunciante": "573133820601"
         }
       ],
       "origen": "massi-db",
@@ -1660,7 +1799,8 @@
           "id_db": 36452,
           "tipo": "apartamento",
           "operacion": "venta",
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573167550448"
         },
         {
           "ref": "PIM-36453",
@@ -1668,7 +1808,8 @@
           "id_db": 36453,
           "tipo": "apartamento",
           "operacion": "arriendo",
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573167550448"
         },
         {
           "ref": "PIM-36454",
@@ -1676,7 +1817,8 @@
           "id_db": 36454,
           "tipo": "apartamento",
           "operacion": "venta",
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573108712321"
         },
         {
           "ref": "PIM-36455",
@@ -1684,7 +1826,8 @@
           "id_db": 36455,
           "tipo": "apartamento",
           "operacion": "arriendo",
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573108712321"
         },
         {
           "ref": "PIM-36458",
@@ -1692,7 +1835,8 @@
           "id_db": 36458,
           "tipo": "apartamento",
           "operacion": "arriendo",
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573167090600"
         },
         {
           "ref": "PIM-36459",
@@ -1700,7 +1844,8 @@
           "id_db": 36459,
           "tipo": "apartamento",
           "operacion": "venta",
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573107546559"
         },
         {
           "ref": "PIM-36460",
@@ -1708,7 +1853,8 @@
           "id_db": 36460,
           "tipo": "apartamento",
           "operacion": "venta",
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573004296595"
         },
         {
           "ref": "PIM-36461",
@@ -1716,7 +1862,8 @@
           "id_db": 36461,
           "tipo": "apartamento",
           "operacion": "venta",
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573178003286"
         },
         {
           "ref": "PIM-36482",
@@ -1724,7 +1871,8 @@
           "id_db": 36482,
           "tipo": "apartamento",
           "operacion": "venta",
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573178330533"
         },
         {
           "ref": "PIM-36483",
@@ -1732,7 +1880,8 @@
           "id_db": 36483,
           "tipo": "apartamento",
           "operacion": "arriendo",
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573205543345"
         },
         {
           "ref": "PIM-36484",
@@ -1740,7 +1889,8 @@
           "id_db": 36484,
           "tipo": "apartamento",
           "operacion": "arriendo",
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573008788813"
         }
       ],
       "origen": "massi-db",
@@ -1765,7 +1915,8 @@
           "id_db": 36462,
           "tipo": "apartamento",
           "operacion": "arriendo",
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573102227904"
         },
         {
           "ref": "GUA-36463",
@@ -1773,7 +1924,8 @@
           "id_db": 36463,
           "tipo": "apartamento",
           "operacion": "arriendo",
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573134607126"
         },
         {
           "ref": "GUA-36464",
@@ -1781,7 +1933,8 @@
           "id_db": 36464,
           "tipo": "apartamento",
           "operacion": "arriendo",
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573136240211"
         },
         {
           "ref": "GUA-36465",
@@ -1789,7 +1942,8 @@
           "id_db": 36465,
           "tipo": "apartamento",
           "operacion": "arriendo",
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573143348945"
         },
         {
           "ref": "GUA-36478",
@@ -1797,7 +1951,8 @@
           "id_db": 36478,
           "tipo": "apartamento",
           "operacion": "arriendo",
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573143828355"
         },
         {
           "ref": "GUA-36485",
@@ -1805,7 +1960,8 @@
           "id_db": 36485,
           "tipo": "apartamento",
           "operacion": "arriendo",
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573194178576"
         },
         {
           "ref": "GUA-36490",
@@ -1813,7 +1969,8 @@
           "id_db": 36490,
           "tipo": "apartamento",
           "operacion": "arriendo",
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573152556492"
         },
         {
           "ref": "GUA-36491",
@@ -1821,7 +1978,8 @@
           "id_db": 36491,
           "tipo": "apartamento",
           "operacion": "arriendo",
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573112687182"
         },
         {
           "ref": "GUA-36492",
@@ -1829,7 +1987,8 @@
           "id_db": 36492,
           "tipo": "apartamento",
           "operacion": "arriendo",
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573138712557"
         },
         {
           "ref": "GUA-36493",
@@ -1837,7 +1996,8 @@
           "id_db": 36493,
           "tipo": "apartamento",
           "operacion": "arriendo",
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573013350377"
         }
       ],
       "origen": "massi-db",
@@ -1868,7 +2028,8 @@
           "id_db": 36466,
           "tipo": "apartamento",
           "operacion": "arriendo",
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573053082615"
         },
         {
           "ref": "ALM-36467",
@@ -1876,7 +2037,8 @@
           "id_db": 36467,
           "tipo": "apartamento",
           "operacion": "arriendo",
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573156510852"
         },
         {
           "ref": "ALM-36479",
@@ -1884,7 +2046,8 @@
           "id_db": 36479,
           "tipo": "apartamento",
           "operacion": "arriendo",
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573180865240"
         },
         {
           "ref": "ALM-36494",
@@ -1892,7 +2055,8 @@
           "id_db": 36494,
           "tipo": "apartamento",
           "operacion": "arriendo",
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573133129958"
         }
       ],
       "origen": "massi-db",
@@ -1918,7 +2082,8 @@
           "id_db": 36468,
           "tipo": "apartamento",
           "operacion": "arriendo",
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573162691247"
         },
         {
           "ref": "ROB-36469",
@@ -1926,7 +2091,8 @@
           "id_db": 36469,
           "tipo": "apartamento",
           "operacion": "arriendo",
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573171559397"
         },
         {
           "ref": "ROB-36470",
@@ -1934,7 +2100,8 @@
           "id_db": 36470,
           "tipo": "apartamento",
           "operacion": "arriendo",
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573182918834"
         },
         {
           "ref": "ROB-36471",
@@ -1942,7 +2109,8 @@
           "id_db": 36471,
           "tipo": "apartamento",
           "operacion": "arriendo",
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573153285340"
         },
         {
           "ref": "ROB-36472",
@@ -1950,7 +2118,8 @@
           "id_db": 36472,
           "tipo": "apartamento",
           "operacion": "arriendo",
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573227883663"
         },
         {
           "ref": "ROB-36473",
@@ -1958,7 +2127,8 @@
           "id_db": 36473,
           "tipo": "apartamento",
           "operacion": "arriendo",
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573112928598"
         },
         {
           "ref": "ROB-36474",
@@ -1966,7 +2136,8 @@
           "id_db": 36474,
           "tipo": "apartamento",
           "operacion": "arriendo",
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573142866297"
         },
         {
           "ref": "ROB-36475",
@@ -1974,7 +2145,8 @@
           "id_db": 36475,
           "tipo": "apartamento",
           "operacion": "venta",
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573142866297"
         },
         {
           "ref": "ROB-36476",
@@ -1982,7 +2154,8 @@
           "id_db": 36476,
           "tipo": "apartamento",
           "operacion": "arriendo",
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573123979650"
         },
         {
           "ref": "ROB-36477",
@@ -1990,7 +2163,8 @@
           "id_db": 36477,
           "tipo": "apartamento",
           "operacion": "arriendo",
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573184093500"
         },
         {
           "ref": "ROB-36480",
@@ -1998,7 +2172,8 @@
           "id_db": 36480,
           "tipo": "apartamento",
           "operacion": "arriendo",
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573027812614"
         }
       ],
       "origen": "massi-db",
@@ -2026,7 +2201,8 @@
           "operacion": "venta",
           "habitaciones": 3,
           "banos": 2,
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573102634238"
         },
         {
           "ref": "B1C-36496",
@@ -2037,7 +2213,8 @@
           "precio": 210000000,
           "habitaciones": 3,
           "banos": 2,
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573213702249"
         },
         {
           "ref": "B1C-36497",
@@ -2045,7 +2222,8 @@
           "id_db": 36497,
           "tipo": "apartamento",
           "operacion": "venta",
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573024633871"
         },
         {
           "ref": "B1C-36498",
@@ -2053,7 +2231,8 @@
           "id_db": 36498,
           "tipo": "apartamento",
           "operacion": "venta",
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573123829121"
         },
         {
           "ref": "B1C-36499",
@@ -2063,7 +2242,8 @@
           "operacion": "venta",
           "habitaciones": 3,
           "banos": 2,
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573228139575"
         },
         {
           "ref": "B1C-36500",
@@ -2073,7 +2253,8 @@
           "operacion": "venta",
           "habitaciones": 3,
           "banos": 2,
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573108602721"
         },
         {
           "ref": "B1C-36501",
@@ -2082,7 +2263,8 @@
           "tipo": "apartamento",
           "operacion": "venta",
           "precio": 260000000,
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573144672066"
         },
         {
           "ref": "B1C-36502",
@@ -2093,7 +2275,8 @@
           "m2": 56,
           "habitaciones": 3,
           "banos": 2,
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573138911152"
         },
         {
           "ref": "B1C-36503",
@@ -2104,7 +2287,8 @@
           "m2": 56,
           "habitaciones": 3,
           "banos": 2,
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573125949887"
         },
         {
           "ref": "B1C-36504",
@@ -2114,7 +2298,8 @@
           "operacion": "venta",
           "m2": 55,
           "habitaciones": 3,
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573214239951"
         },
         {
           "ref": "B1C-36505",
@@ -2124,7 +2309,8 @@
           "operacion": "venta",
           "habitaciones": 3,
           "banos": 2,
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573116990381"
         },
         {
           "ref": "B1C-36506",
@@ -2134,7 +2320,8 @@
           "operacion": "venta",
           "habitaciones": 3,
           "banos": 2,
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573103342025"
         },
         {
           "ref": "B1C-36507",
@@ -2145,7 +2332,8 @@
           "m2": 56,
           "habitaciones": 3,
           "banos": 2,
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573506543603"
         },
         {
           "ref": "B1C-36508",
@@ -2155,7 +2343,8 @@
           "operacion": "venta",
           "habitaciones": 3,
           "banos": 2,
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573142322782"
         },
         {
           "ref": "B1C-36509",
@@ -2166,7 +2355,8 @@
           "m2": 55,
           "habitaciones": 3,
           "banos": 2,
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573186942692"
         },
         {
           "ref": "B1C-36510",
@@ -2178,7 +2368,8 @@
           "m2": 53,
           "habitaciones": 3,
           "banos": 2,
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573214749620"
         },
         {
           "ref": "B1C-36511",
@@ -2189,7 +2380,8 @@
           "m2": 55,
           "habitaciones": 3,
           "banos": 2,
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573125501968"
         },
         {
           "ref": "B1C-36512",
@@ -2200,7 +2392,8 @@
           "m2": 56,
           "habitaciones": 3,
           "banos": 2,
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573102482076"
         },
         {
           "ref": "B1C-36513",
@@ -2208,7 +2401,8 @@
           "id_db": 36513,
           "tipo": "habitacion",
           "operacion": "arriendo",
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573156163077"
         },
         {
           "ref": "B1C-36514",
@@ -2216,7 +2410,8 @@
           "id_db": 36514,
           "tipo": "habitacion",
           "operacion": "arriendo",
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573054606690"
         },
         {
           "ref": "B1C-36515",
@@ -2226,7 +2421,8 @@
           "operacion": "arriendo",
           "habitaciones": 3,
           "banos": 2,
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573124798517"
         },
         {
           "ref": "B1C-36516",
@@ -2236,7 +2432,8 @@
           "operacion": "arriendo",
           "habitaciones": 3,
           "banos": 2,
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573219285566"
         },
         {
           "ref": "B1C-36517",
@@ -2246,7 +2443,8 @@
           "operacion": "arriendo",
           "habitaciones": 3,
           "banos": 2,
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573223453471"
         }
       ],
       "origen": "massi-db",
@@ -2275,7 +2473,8 @@
           "m2": 41,
           "habitaciones": 2,
           "banos": 1,
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573133457048"
         },
         {
           "ref": "E70C-36519",
@@ -2286,7 +2485,8 @@
           "precio": 1300000,
           "habitaciones": 2,
           "banos": 1,
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573001820931"
         },
         {
           "ref": "E70C-36520",
@@ -2294,7 +2494,8 @@
           "id_db": 36520,
           "tipo": "apartamento",
           "operacion": "arriendo",
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573225084881"
         },
         {
           "ref": "E70C-36521",
@@ -2302,7 +2503,8 @@
           "id_db": 36521,
           "tipo": "apartamento",
           "operacion": "arriendo",
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573203233841"
         },
         {
           "ref": "E70C-36522",
@@ -2310,7 +2512,8 @@
           "id_db": 36522,
           "tipo": "apartamento",
           "operacion": "venta",
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573203233841"
         },
         {
           "ref": "E70C-36523",
@@ -2318,7 +2521,8 @@
           "id_db": 36523,
           "tipo": "apartamento",
           "operacion": "arriendo",
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573193127897"
         },
         {
           "ref": "E70C-36524",
@@ -2328,7 +2532,8 @@
           "operacion": "venta",
           "habitaciones": 2,
           "banos": 1,
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573057981174"
         },
         {
           "ref": "E70C-36525",
@@ -2338,7 +2543,8 @@
           "operacion": "venta",
           "habitaciones": 2,
           "banos": 1,
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573144077983"
         }
       ],
       "origen": "massi-db",
@@ -2364,7 +2570,8 @@
           "id_db": 36526,
           "tipo": "habitacion",
           "operacion": "arriendo",
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573158256860"
         },
         {
           "ref": "CI-36527",
@@ -2373,7 +2580,8 @@
           "tipo": "apartamento",
           "operacion": "arriendo",
           "habitaciones": 1,
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573158256860"
         },
         {
           "ref": "CI-36528",
@@ -2381,7 +2589,8 @@
           "id_db": 36528,
           "tipo": "apartamento",
           "operacion": "venta",
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573214999037"
         },
         {
           "ref": "CI-36529",
@@ -2390,7 +2599,8 @@
           "tipo": "habitacion",
           "operacion": "arriendo",
           "precio": 750000,
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573107675805"
         },
         {
           "ref": "CI-36530",
@@ -2402,7 +2612,8 @@
           "m2": 59,
           "habitaciones": 3,
           "banos": 2,
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573165315476"
         },
         {
           "ref": "CI-36531",
@@ -2410,7 +2621,8 @@
           "id_db": 36531,
           "tipo": "apartamento",
           "operacion": "arriendo",
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573125403061"
         }
       ],
       "origen": "massi-db",
@@ -2443,7 +2655,8 @@
           "operacion": "arriendo",
           "habitaciones": 1,
           "banos": 1,
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573023525071"
         },
         {
           "ref": "CT3-36539",
@@ -2453,7 +2666,8 @@
           "operacion": "venta",
           "habitaciones": 3,
           "banos": 2,
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573123134271"
         },
         {
           "ref": "CT3-36540",
@@ -2463,7 +2677,8 @@
           "operacion": "venta",
           "habitaciones": 2,
           "banos": 2,
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573174285379"
         },
         {
           "ref": "CT3-36541",
@@ -2474,7 +2689,8 @@
           "precio": 195000000,
           "habitaciones": 3,
           "banos": 2,
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573123115496"
         },
         {
           "ref": "CT3-36542",
@@ -2485,7 +2701,8 @@
           "precio": 225000000,
           "habitaciones": 3,
           "banos": 2,
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573214957990"
         },
         {
           "ref": "CT3-36543",
@@ -2495,7 +2712,8 @@
           "operacion": "venta",
           "habitaciones": 3,
           "banos": 1,
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573223606626"
         },
         {
           "ref": "CT3-36544",
@@ -2506,7 +2724,8 @@
           "precio": 1300000,
           "habitaciones": 2,
           "banos": 1,
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573009609300"
         },
         {
           "ref": "CT3-36545",
@@ -2517,7 +2736,8 @@
           "precio": 230000000,
           "habitaciones": 3,
           "banos": 2,
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573208169708"
         },
         {
           "ref": "CT3-36546",
@@ -2528,7 +2748,8 @@
           "precio": 1150000,
           "habitaciones": 3,
           "banos": 1,
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573125663606"
         },
         {
           "ref": "CT3-36547",
@@ -2539,7 +2760,8 @@
           "m2": 52,
           "habitaciones": 2,
           "banos": 1,
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573208144694"
         },
         {
           "ref": "CT3-36548",
@@ -2547,7 +2769,8 @@
           "id_db": 36548,
           "tipo": "apartamento",
           "operacion": "arriendo",
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573164118856"
         }
       ],
       "origen": "massi-db",
@@ -2579,7 +2802,8 @@
           "tipo": "apartamento",
           "operacion": "arriendo",
           "precio": 950000,
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573138648434"
         },
         {
           "ref": "TBR2-36553",
@@ -2589,7 +2813,8 @@
           "operacion": "arriendo",
           "habitaciones": 2,
           "banos": 1,
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573002145786"
         }
       ],
       "origen": "massi-db",
@@ -2624,7 +2849,8 @@
           "id_db": 36554,
           "tipo": "apartamento",
           "operacion": "venta",
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573243236808"
         },
         {
           "ref": "CTE-36555",
@@ -2632,7 +2858,8 @@
           "id_db": 36555,
           "tipo": "apartamento",
           "operacion": "venta",
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573506019720"
         },
         {
           "ref": "CTE-36556",
@@ -2640,7 +2867,8 @@
           "id_db": 36556,
           "tipo": "apartamento",
           "operacion": "venta",
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573132688510"
         },
         {
           "ref": "CTE-36557",
@@ -2649,7 +2877,8 @@
           "tipo": "apartamento",
           "operacion": "venta",
           "habitaciones": 1,
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573144656116"
         },
         {
           "ref": "CTE-36558",
@@ -2660,7 +2889,8 @@
           "m2": 53,
           "habitaciones": 2,
           "banos": 2,
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573214535500"
         },
         {
           "ref": "CTE-36559",
@@ -2669,7 +2899,8 @@
           "tipo": "apartamento",
           "operacion": "venta",
           "habitaciones": 2,
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573104768561"
         },
         {
           "ref": "CTE-36560",
@@ -2679,7 +2910,8 @@
           "operacion": "venta",
           "habitaciones": 2,
           "banos": 1,
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573006232674"
         },
         {
           "ref": "CTE-36561",
@@ -2690,7 +2922,8 @@
           "m2": 43,
           "habitaciones": 3,
           "banos": 2,
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573204035456"
         },
         {
           "ref": "CTE-36562",
@@ -2698,7 +2931,8 @@
           "id_db": 36562,
           "tipo": "apartamento",
           "operacion": "venta",
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573105842052"
         },
         {
           "ref": "CTE-36563",
@@ -2707,7 +2941,8 @@
           "tipo": "apartamento",
           "operacion": "venta",
           "m2": 47,
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573173400192"
         },
         {
           "ref": "CTE-36564",
@@ -2716,7 +2951,8 @@
           "tipo": "apartamento",
           "operacion": "venta",
           "m2": 47,
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573124669156"
         },
         {
           "ref": "CTE-36565",
@@ -2725,7 +2961,8 @@
           "tipo": "apartamento",
           "operacion": "venta",
           "m2": 53,
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573132254166"
         },
         {
           "ref": "CTE-36566",
@@ -2733,7 +2970,8 @@
           "id_db": 36566,
           "tipo": "apartamento",
           "operacion": "venta",
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573107795222"
         },
         {
           "ref": "CTE-36567",
@@ -2741,7 +2979,8 @@
           "id_db": 36567,
           "tipo": "apartamento",
           "operacion": "venta",
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573118003384"
         },
         {
           "ref": "CTE-36568",
@@ -2749,7 +2988,8 @@
           "id_db": 36568,
           "tipo": "apartamento",
           "operacion": "venta",
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573166449352"
         },
         {
           "ref": "CTE-36569",
@@ -2759,7 +2999,8 @@
           "operacion": "venta",
           "habitaciones": 3,
           "banos": 2,
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573112699149"
         },
         {
           "ref": "CTE-36570",
@@ -2768,7 +3009,8 @@
           "tipo": "apartamento",
           "operacion": "venta",
           "habitaciones": 3,
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573106964488"
         },
         {
           "ref": "CTE-36571",
@@ -2777,7 +3019,8 @@
           "tipo": "apartamento",
           "operacion": "venta",
           "habitaciones": 2,
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573106964488"
         },
         {
           "ref": "CTE-36572",
@@ -2785,7 +3028,8 @@
           "id_db": 36572,
           "tipo": "apartamento",
           "operacion": "venta",
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573123288826"
         },
         {
           "ref": "CTE-36573",
@@ -2793,7 +3037,8 @@
           "id_db": 36573,
           "tipo": "apartamento",
           "operacion": "venta",
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573105592009"
         },
         {
           "ref": "CTE-36574",
@@ -2801,7 +3046,8 @@
           "id_db": 36574,
           "tipo": "apartamento",
           "operacion": "venta",
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573114520134"
         },
         {
           "ref": "CTE-36575",
@@ -2809,7 +3055,8 @@
           "id_db": 36575,
           "tipo": "apartamento",
           "operacion": "arriendo",
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573118162506"
         },
         {
           "ref": "CTE-36576",
@@ -2817,7 +3064,8 @@
           "id_db": 36576,
           "tipo": "apartamento",
           "operacion": "arriendo",
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573189223042"
         },
         {
           "ref": "CTE-36577",
@@ -2827,7 +3075,8 @@
           "operacion": "arriendo",
           "habitaciones": 2,
           "banos": 1,
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573213436129"
         },
         {
           "ref": "CTE-36578",
@@ -2836,7 +3085,8 @@
           "tipo": "apartamento",
           "operacion": "arriendo",
           "habitaciones": 3,
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573508559692"
         }
       ],
       "origen": "massi-db",
@@ -2867,7 +3117,8 @@
           "id_db": 36580,
           "tipo": "apartamento",
           "operacion": "arriendo",
-          "publicado": "2026-12-03"
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573144437871"
         }
       ],
       "origen": "massi-db",
