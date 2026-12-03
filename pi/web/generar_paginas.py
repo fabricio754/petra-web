@@ -2030,7 +2030,7 @@ def landing():
 <form class="al-f" id="al-f" onsubmit="return false">
 <div class="seg2" role="group" aria-label="Operación"><button type="button" data-op="arriendo" aria-pressed="true">{icono('llave')}Arriendo</button><button type="button" data-op="venta" aria-pressed="false">{icono('etiqueta')}Venta</button></div>
 <div class="sels2">
-<label>Tipo de inmueble<select name="tipo"><option value="">Cualquiera</option>{opts(tipos)}</select></label>
+<label>Tipo de inmueble<select name="tipo"><option value="">Cualquiera</option>{opts([t for t in tipos if t[0] != "habitacion"])}</select></label>
 <label>Habitaciones<select name="hab"><option value="">Cualquiera</option><option value="1">1 o más</option><option value="2">2 o más</option><option value="3">3 o más</option></select></label>
 <label>Ciudad<select name="ciudad"><option value="">Cualquiera</option>{opts(cdes)}</select></label>
 <label>Zona o conjunto<select name="zona"><option value="">Cualquiera</option>{''.join(f'<option value="{z}">{e(n_)}</option>' for z, n_ in zonas_al)}</select></label>
