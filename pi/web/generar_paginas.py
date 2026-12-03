@@ -1429,7 +1429,7 @@ var T=S.querySelector('.fv-tira');if(T){{if(T.scrollWidth<=T.clientWidth+4)S.que
 </div></div>
 </section>
 {('<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" onload="petraUb()"></script>') if c.get('lat') else ''}
-<script>function petraUb(){{var el=document.getElementById('ubmapa');if(!el||!window.L)return;var ll=[+el.dataset.lat,+el.dataset.lng],m=L.map(el,{{scrollWheelZoom:false,zoomControl:false}}).setView(ll,16);L.control.zoom({{position:'bottomright'}}).addTo(m);
+<script>function petraUb(){{var el=document.getElementById('ubmapa');if(!el||!window.L)return;var ll=[+el.dataset.lat,+el.dataset.lng],m=L.map(el,{{scrollWheelZoom:false,zoomControl:false,doubleClickZoom:false}}).setView(ll,16);m.on('dblclick',function(ev){{m.flyTo(ev.latlng,Math.min(m.getZoom()+2,18),{{duration:.6}})}});L.control.zoom({{position:'bottomright'}}).addTo(m);
 L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{{z}}/{{y}}/{{x}}',{{maxZoom:19,attribution:'&copy; Esri, OpenStreetMap'}}).addTo(m);
 L.marker(ll,{{icon:L.divIcon({{className:'ub-pin',html:'<span class="ub-lb">'+el.dataset.n+'</span><span class="ub-pt"></span>',iconSize:[40,40],iconAnchor:[20,40]}})}}).addTo(m)}}
 (function(){{var T=document.querySelector('.zc-tira');if(!T)return;var A=document.querySelectorAll('.zc-ar');if(T.scrollWidth<=T.clientWidth+4)A.forEach(function(a){{a.hidden=true}});A[0].onclick=function(){{T.scrollBy({{left:-T.clientWidth*.8,behavior:'smooth'}})}};A[1].onclick=function(){{T.scrollBy({{left:T.clientWidth*.8,behavior:'smooth'}})}}}})();</script>"""
@@ -2958,7 +2958,7 @@ function petraEncuadrar(){if(!petraM)return;var b=petraP.filter(function(x){retu
 function petraAbrir(s){var m=petraMk[s];if(m)m.openPopup()}
 function petraYo(lat,lng){if(!petraM)return;L.marker([lat,lng],{icon:L.divIcon({className:'',html:'<div class="yo"></div>',iconSize:[18,18]}),title:'Tu ubicación'}).addTo(petraM);petraM.flyTo([lat,lng],13)}
 function petraMapa(){var el=document.getElementById('mapa');if(!el||!window.L)return;petraP=JSON.parse(el.dataset.puntos);
- petraM=L.map(el,{scrollWheelZoom:false,zoomControl:false});L.control.zoom({position:'bottomleft'}).addTo(petraM);L.control.scale({position:'bottomright',imperial:false}).addTo(petraM);
+ petraM=L.map(el,{scrollWheelZoom:false,zoomControl:false,doubleClickZoom:false});petraM.on('dblclick',function(ev){petraM.flyTo(ev.latlng,Math.min(petraM.getZoom()+2,petraM.getMaxZoom()||18),{duration:.6})});L.control.zoom({position:'bottomleft'}).addTo(petraM);L.control.scale({position:'bottomright',imperial:false}).addTo(petraM);
  var calles=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'&copy; Esri, OpenStreetMap'}),
      sat=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Imágenes &copy; Esri'});
  calles.addTo(petraM);
