@@ -1892,7 +1892,8 @@ def landing():
                 f'<a class="mi-f" href="{c["url"]}" tabindex="-1" aria-hidden="true">{foto}</a><div class="mi-b">'
                 f'<h3><a href="{c["url"]}">{e(c["nombre"])}</a></h3><p class="ed3-l">{icono("pin")}{e(lugar)}</p>'
                 f'<p class="ed3-n">{icono("casa")}<b>{(str(k) + " inmueble" + ("s" if k != 1 else "")) if k else "Pregunta por la oferta"}</b>{("<small>" + det + "</small>") if det else ""}</p>{rangos_html(c, "rg ed3-r")}'
-                f'{boton_wa("Hola, vi " + c["corto"] + " {origen}. ¿Me envías el portafolio disponible?", "Ver portafolio por WhatsApp", c["nombre"], "", "")}</div></article>')
+                + (f'<button type="button" class="ed3-inv" aria-label="Ver inventario de {e(c["nombre"])}">{icono("edificio")}<span>Ver inventario</span><b class="ed3-k">{k}</b>{icono("flecha", "ed3-fl")}</button>' if k else
+                 boton_wa("Hola, vi " + c["corto"] + " {origen}. ¿Qué tienen disponible?", "Preguntar por WhatsApp", c["nombre"], "", "")) + '</div></article>')
     rec_data = {c["slug"]: {"n": c["nombre"], "l": ", ".join(x for x in [c.get("barrio") or c.get("localidad"), c["ciudad"]] if x), "u": c["url"],
                             "f": (c.get("fotos_ok") or [{}])[0].get("src", "")} for c in conjuntos}
     def oferta(c, i):
@@ -2405,6 +2406,18 @@ main>section{padding:72px 0}
 .ed3-n small{width:100%;padding-left:21px;color:var(--muted);font-size:12.5px}
 .ed3 .btn.wa{min-height:32px;font-size:12px;padding:4px 10px;border-radius:10px;background:#DDF9EE;border-color:#DDF9EE;color:#0F5C45;white-space:nowrap;gap:5px}
 .ed3 .btn.wa svg{width:16px;height:16px;fill:#1E8F5F}
+.ed3-inv{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:6px 8px 6px 14px;border:0;border-radius:12px;background:linear-gradient(135deg,#0F5C45,#1E8F5F);color:#fff;font:inherit;font-size:13.5px;font-weight:800;cursor:pointer;box-shadow:0 6px 16px rgba(15,92,69,.25);transition:transform .2s,box-shadow .2s,background .3s}
+.ed3-inv .ico{width:17px;height:17px;flex:none}
+.ed3-inv .ed3-k{min-width:24px;height:24px;padding:0 7px;border-radius:999px;background:var(--menta,#7FF0C2);color:#0A3A2B;font-size:12.5px;display:inline-grid;place-items:center;transition:transform .3s}
+.ed3-inv .ed3-fl{width:15px;height:15px;transition:transform .25s}
+.ed3-inv:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);transition:transform .6s}
+.ed3:hover .ed3-inv,.ed3.hl .ed3-inv{background:linear-gradient(135deg,#F47A3A,#E8692A);box-shadow:0 8px 20px rgba(232,105,42,.35)}
+.ed3:hover .ed3-inv:after{transform:translateX(120%)}
+.ed3:hover .ed3-inv .ed3-k{transform:scale(1.12)}
+.ed3:hover .ed3-inv .ed3-fl{transform:translateX(4px)}
+.ed3-inv:active{transform:scale(.96)}
+.ed3-inv:focus-visible{outline:3px solid #F47A3A;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.ed3-inv,.ed3-inv:after,.ed3-inv .ed3-fl,.ed3-inv .ed3-k{transition:none}}
 .mi-f{border-radius:12px;overflow:hidden;height:112px;background:linear-gradient(135deg,var(--menta2),#BFF5DF);display:grid;place-items:center}
 .mi-f img{width:100%;height:100%;object-fit:cover}
 .mi-f .ico{width:40px;height:40px;color:var(--bosque);opacity:.4}
@@ -3100,7 +3113,7 @@ function go(){var q=window.petraQIgn?'':n(f.q.value),ti=f.tipo.value,h=0,k=0,a1=
  segs.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.op==op)});
  var nc=Object.keys(conjs).length;zc.textContent=k+(k==1?' inmueble':' inmuebles')+' en '+(cj?N[cj]:nc+(nc==1?' conjunto':' conjuntos'));
  var ne=0;eds.forEach(function(r){var d=r.dataset,kk=activo?(cm[d.conj]||0):+d.k,nom=q&&q.split(' ').every(function(w){return d.nom.indexOf(w)>-1}),v=(!cj||d.conj==cj)&&(cj||!V||V[d.conj])&&(!activo||kk>0||nom);r.hidden=!v;if(v)ne++;
-  r.querySelector('.ed3-n b').textContent=kk?kk+(kk==1?' inmueble':' inmuebles'):'Pregunta por la oferta'});
+  r.querySelector('.ed3-n b').textContent=kk?kk+(kk==1?' inmueble':' inmuebles'):'Pregunta por la oferta';var kb=r.querySelector('.ed3-k');if(kb)kb.textContent=kk});
  zc.textContent=ne+(ne==1?' edificio':' edificios')+' · '+k+(k==1?' inmueble':' inmuebles');
  sin.hidden=ne>0;ver.hidden=!k;ver.querySelector('span').textContent=k==1?'Ver el inmueble':'Ver los '+k+' inmuebles';
  var inv=!!(zsel||cj||auto);invz.hidden=!inv;edsw.hidden=inv;vb.hidden=!(zsel||cj);sinz.hidden=!inv||kz>0;
