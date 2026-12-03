@@ -777,10 +777,13 @@ main.wrap{padding-bottom:48px}
 .ot-mas a{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#0F5C45}
 .ot-mas .ico{width:20px;height:20px}
 @media (max-width:860px){.cj,.ots{width:auto;margin-left:0}.cg{grid-template-columns:1fr}.cg-m{aspect-ratio:4/3}.cj-tabs{flex-wrap:nowrap;overflow-x:auto}.cj-tabs>*{padding:10px 16px;white-space:nowrap}}
-/* toda la tarjeta del edificio lleva a su ficha (menos WhatsApp) */
-.ed3 h3 a:after{content:"";position:absolute;inset:0;z-index:1;border-radius:14px}
-.ed3 .btn.wa{position:relative;z-index:2}
+/* clic en la tarjeta del edificio: su inventario en el mismo panel */
 .ed3{cursor:pointer}
+#der-t a{color:inherit;text-decoration:none}
+#der-t a:hover{color:#1E8F5F}
+.der-ficha{display:inline-flex;align-items:center;gap:6px;margin-top:4px;font-size:14px;font-weight:700;color:#C4561F;text-decoration:none}
+.der-ficha:hover{text-decoration:underline}
+.der-ficha .ico{width:16px;height:16px}
 /* barrio más cercano */
 .cerca{margin:0;background:#E9F7F0;border-left:4px solid #1E8F5F;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.4}
 .cerca[hidden]{display:none}
@@ -2021,6 +2024,7 @@ def landing():
 <div class="hh-der" id="resultados">
 <button type="button" class="volver" id="volver" hidden>{icono('flecha')}Volver a edificios</button>
 <h2 id="der-t">Edificios de la zona</h2>
+<a class="der-ficha" id="der-ficha" href="#" hidden>Ver ficha del edificio{icono('flecha')}</a>
 <p class="zc" id="zc" aria-live="polite">{n_conj} edificios · {n_inm} inmuebles</p>
 <div class="mis"><div class="eds">{''.join(fila_ed(c) for c in sorted(conjuntos, key=lambda c: -len(c["inmuebles"])))}</div>
 <script type="application/json" id="al-precios">{e(json.dumps({i["codigo"]: i.get("precio") or 0 for _, i in todos_inm}))}</script>
@@ -2872,10 +2876,13 @@ function go(){var q=window.petraQIgn?'':n(f.q.value),ti=f.tipo.value,h=0,k=0,a1=
  zc.textContent=ne+(ne==1?' edificio':' edificios')+' · '+k+(k==1?' inmueble':' inmuebles');
  sin.hidden=ne>0;ver.hidden=!k;ver.querySelector('span').textContent=k==1?'Ver el inmueble':'Ver los '+k+' inmuebles';
  var inv=!!(zsel||cj||auto);invz.hidden=!inv;edsw.hidden=inv;vb.hidden=!(zsel||cj);sinz.hidden=!inv||kz>0;
- if(inv){dt.textContent=zsel?'Inventario en '+zname:cj?N[cj]:'Inmuebles en la zona';zc.textContent=kz+(kz==1?' inmueble disponible':' inmuebles disponibles')+(auto?' en '+nv+(nv==1?' edificio':' edificios'):'');sin.hidden=true;ver.hidden=!auto||!kz}else dt.textContent='Edificios de la zona';}
+ if(inv){if(cj&&UR[cj]){dt.innerHTML='<a href="'+UR[cj]+'">'+(NN[cj]||N[cj]).replace(/[<>&"]/g,'')+'</a>';df.href=UR[cj];df.hidden=false}else{dt.textContent=zsel?'Inventario en '+zname:'Inmuebles en la zona';df.hidden=true}zc.textContent=kz+(kz==1?' inmueble disponible':' inmuebles disponibles')+(auto?' en '+nv+(nv==1?' edificio':' edificios'):'');sin.hidden=true;ver.hidden=!auto||!kz}else{dt.textContent='Edificios de la zona';df.hidden=true}}
 window.petraInventario=function(zs,zn,sl){zsel=zs;zname=zn;cj=sl||'';var w=document.getElementById('wa-z');w.setAttribute('data-wa','Hola, vi {origen} la zona '+zn+'. ¿Qué tienen disponible?');w.removeAttribute('data-listo');window.petraWA&&petraWA(sinz);go();document.querySelector('.mis').scrollTop=0;
  if(window.innerWidth<1080)document.getElementById('resultados').scrollIntoView({behavior:'smooth',block:'start'})};
 vb.addEventListener('click',function(){zsel='';cj='';go();window.petraM&&petraM.closePopup()});
+var UR={},NN={},df=document.getElementById('der-ficha');eds.forEach(function(r){var a=r.querySelector('h3 a');UR[r.dataset.conj]=a.getAttribute('href');NN[r.dataset.conj]=a.textContent;
+ r.addEventListener('click',function(ev){if(ev.target.closest('.btn.wa')||ev.ctrlKey||ev.metaKey||ev.shiftKey)return;ev.preventDefault();petraElegir(r.dataset.conj);
+  var m=window.petraMk&&petraMk[r.dataset.conj];if(m&&window.petraM)petraM.flyTo(m.getLatLng(),Math.max(petraM.getZoom(),14),{duration:.7})})});
 window.petraVolver=function(){if(cj||zsel){zsel='';cj='';go()}};
 segs.forEach(function(b){b.addEventListener('click',function(){op=op==b.dataset.op?'':b.dataset.op;go()})});
 f.addEventListener('submit',function(ev){ev.preventDefault();cj='';var qq=n(f.q.value);if(qq&&window.petraBarrio&&!eds.some(function(r){return qq.split(' ').every(function(w){return r.dataset.nom.indexOf(w)>-1})})){petraBarrio(f.q.value);return}go();window.petraEncuadrar&&petraEncuadrar();if(window.innerWidth<1080){var w=document.querySelector('.mapa-wrap');w&&w.scrollIntoView({behavior:'smooth',block:'start'})}});
