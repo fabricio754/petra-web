@@ -535,10 +535,13 @@ main.wrap{padding-bottom:48px}
 .ot-mas a{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#0F5C45}
 .ot-mas .ico{width:20px;height:20px}
 @media (max-width:860px){.cj,.ots{width:auto;margin-left:0}.cg{grid-template-columns:1fr}.cg-m{aspect-ratio:4/3}.cj-tabs{flex-wrap:nowrap;overflow-x:auto}.cj-tabs>*{padding:10px 16px;white-space:nowrap}}
-/* toda la tarjeta del edificio lleva a su ficha (menos WhatsApp) */
-.ed3 h3 a:after{content:"";position:absolute;inset:0;z-index:1;border-radius:14px}
-.ed3 .btn.wa{position:relative;z-index:2}
+/* clic en la tarjeta del edificio: su inventario en el mismo panel */
 .ed3{cursor:pointer}
+#der-t a{color:inherit;text-decoration:none}
+#der-t a:hover{color:#1E8F5F}
+.der-ficha{display:inline-flex;align-items:center;gap:6px;margin-top:4px;font-size:14px;font-weight:700;color:#C4561F;text-decoration:none}
+.der-ficha:hover{text-decoration:underline}
+.der-ficha .ico{width:16px;height:16px}
 /* barrio más cercano */
 .cerca{margin:0;background:#E9F7F0;border-left:4px solid #1E8F5F;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.4}
 .cerca[hidden]{display:none}
