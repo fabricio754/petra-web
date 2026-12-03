@@ -535,6 +535,13 @@ main.wrap{padding-bottom:48px}
 .ot-mas a{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#0F5C45}
 .ot-mas .ico{width:20px;height:20px}
 @media (max-width:860px){.cj,.ots{width:auto;margin-left:0}.cg{grid-template-columns:1fr}.cg-m{aspect-ratio:4/3}.cj-tabs{flex-wrap:nowrap;overflow-x:auto}.cj-tabs>*{padding:10px 16px;white-space:nowrap}}
+/* rangos de m² y precio en tarjetas de conjunto */
+.rg{display:flex;flex-direction:column;gap:3px;margin:4px 0 8px;font-size:13.5px;color:#2a3a34}
+.rg span{display:flex;align-items:center;gap:6px;line-height:1.3}
+.rg .ico{width:16px;height:16px;color:#1E8F5F;flex:none;transition:transform .2s}
+.rg span:hover .ico{transform:scale(1.2)}
+.rg em{font-style:normal;color:var(--naranja)}
+.ed2-r{font-size:15px;margin:8px 14px 10px}.ed2-r .ico{width:18px;height:18px}
 /* === interacciones generales (solo elementos que no tenían) === */
 @keyframes pv-salto{0%,100%{transform:translateY(0)}40%{transform:translateY(-6px) scale(1.12)}70%{transform:translateY(1px)}}
 @keyframes pv-giro{0%{transform:rotate(0)}30%{transform:rotate(-14deg) scale(1.1)}60%{transform:rotate(10deg)}100%{transform:rotate(0)}}

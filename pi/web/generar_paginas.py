@@ -777,6 +777,13 @@ main.wrap{padding-bottom:48px}
 .ot-mas a{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#0F5C45}
 .ot-mas .ico{width:20px;height:20px}
 @media (max-width:860px){.cj,.ots{width:auto;margin-left:0}.cg{grid-template-columns:1fr}.cg-m{aspect-ratio:4/3}.cj-tabs{flex-wrap:nowrap;overflow-x:auto}.cj-tabs>*{padding:10px 16px;white-space:nowrap}}
+/* rangos de m² y precio en tarjetas de conjunto */
+.rg{display:flex;flex-direction:column;gap:3px;margin:4px 0 8px;font-size:13.5px;color:#2a3a34}
+.rg span{display:flex;align-items:center;gap:6px;line-height:1.3}
+.rg .ico{width:16px;height:16px;color:#1E8F5F;flex:none;transition:transform .2s}
+.rg span:hover .ico{transform:scale(1.2)}
+.rg em{font-style:normal;color:var(--naranja)}
+.ed2-r{font-size:15px;margin:8px 14px 10px}.ed2-r .ico{width:18px;height:18px}
 /* === interacciones generales (solo elementos que no tenían) === */
 @keyframes pv-salto{0%,100%{transform:translateY(0)}40%{transform:translateY(-6px) scale(1.12)}70%{transform:translateY(1px)}}
 @keyframes pv-giro{0%{transform:rotate(0)}30%{transform:rotate(-14deg) scale(1.1)}60%{transform:rotate(10deg)}100%{transform:rotate(0)}}
@@ -1603,6 +1610,33 @@ def barra_inv(n):
     return f'<div class="ivh"><span class="ivn">{icono("edificio")}{n} inmueble{"s" if n != 1 else ""} disponible{"s" if n != 1 else ""}</span>{tools}</div>'
 
 
+def precio_corto(v):
+    if v >= 1_000_000:
+        t = f"{v / 1_000_000:.1f}".rstrip("0").rstrip(".").replace(".", ",")
+        return f"${t} M"
+    return f"${round(v / 1000)} mil"
+
+
+def rangos_html(c, cls):
+    """Rango de m² y de precio (venta y arriendo por separado) con los datos reales de los inmuebles."""
+    I = c["inmuebles"]
+    if not I:
+        return ""
+    def rg(vals, f):
+        if not vals:
+            return ""
+        lo, hi = min(vals), max(vals)
+        return f(lo) if lo == hi else f"{f(lo)} – {f(hi)}"
+    m2 = rg([i["m2"] for i in I if i.get("m2")], lambda x: f"{x:g}")
+    filas = [f'<span>{icono("area")}{(m2 + " m²") if m2 else "<em>m²: consultar</em>"}</span>']
+    for op, ic, nom in (("venta", "etiqueta", "Venta"), ("arriendo", "llave", "Arriendo")):
+        ops = [i for i in I if i["operacion"] == op]
+        if ops:
+            r = rg([i["precio"] for i in ops if i.get("precio")], precio_corto)
+            filas.append(f'<span>{icono(ic)}{nom}: {r + (" /mes" if op == "arriendo" and r else "") if r else "<em>consultar</em>"}</span>')
+    return f'<p class="{cls}">{"".join(filas)}</p>'
+
+
 def tarjeta_ed2(c, top=False):
     n = len(c["inmuebles"]); a, v = conteo_ops(c)
     f = (c.get("fotos_ok") or [None])[0]
@@ -1614,7 +1648,7 @@ def tarjeta_ed2(c, top=False):
     mas = f'<span class="mas-of">{icono("estrella")}Más oferta</span>' if top and n else ""
     return (f'<article class="ed2c"><a class="ed2-f" href="{c["url"]}" tabindex="-1" aria-hidden="true">{foto}{mas}</a>'
             f'<h3><a href="{c["url"]}">{e(c["nombre"])}</a></h3><p class="ed2-l">{icono("pin")}{e(lugar)}</p>'
-            f'<a class="ed2-n" href="{c["url"]}">{icono("casa")}<span><b>{num}</b><small>{e(det if n else "Pregunta por la oferta")}</small></span><i>{icono("derecha")}</i></a></article>')
+            f'{rangos_html(c, "rg ed2-r")}<a class="ed2-n" href="{c["url"]}">{icono("casa")}<span><b>{num}</b><small>{e(det if n else "Pregunta por la oferta")}</small></span><i>{icono("derecha")}</i></a></article>')
 
 
 def pagina_lista(ruta, h1, titulo, desc, conjs, migas_items, intro, tipo_pagina, extra="", zona=""):
@@ -1834,7 +1868,7 @@ def landing():
         return (f'<article class="ed3" data-conj="{c["slug"]}" data-k="{k}" data-nom="{e(slug(" ".join([c["nombre"], c.get("barrio") or "", c.get("localidad") or "", c["ciudad"], c.get("direccion") or ""])).replace("-", " "))}">'
                 f'<a class="mi-f" href="{c["url"]}" tabindex="-1" aria-hidden="true">{foto}</a><div class="mi-b">'
                 f'<h3><a href="{c["url"]}">{e(c["nombre"])}</a></h3><p class="ed3-l">{icono("pin")}{e(lugar)}</p>'
-                f'<p class="ed3-n">{icono("casa")}<b>{(str(k) + " inmueble" + ("s" if k != 1 else "")) if k else "Pregunta por la oferta"}</b>{("<small>" + det + "</small>") if det else ""}</p>'
+                f'<p class="ed3-n">{icono("casa")}<b>{(str(k) + " inmueble" + ("s" if k != 1 else "")) if k else "Pregunta por la oferta"}</b>{("<small>" + det + "</small>") if det else ""}</p>{rangos_html(c, "rg ed3-r")}'
                 f'{boton_wa("Hola, vi " + c["corto"] + " {origen}. ¿Me envías el portafolio disponible?", "Ver portafolio por WhatsApp", c["nombre"], "", "")}</div></article>')
     rec_data = {c["slug"]: {"n": c["nombre"], "l": ", ".join(x for x in [c.get("barrio") or c.get("localidad"), c["ciudad"]] if x), "u": c["url"],
                             "f": (c.get("fotos_ok") or [{}])[0].get("src", "")} for c in conjuntos}
