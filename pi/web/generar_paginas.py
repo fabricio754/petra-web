@@ -777,6 +777,15 @@ main.wrap{padding-bottom:48px}
 .ot-mas a{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#0F5C45}
 .ot-mas .ico{width:20px;height:20px}
 @media (max-width:860px){.cj,.ots{width:auto;margin-left:0}.cg{grid-template-columns:1fr}.cg-m{aspect-ratio:4/3}.cj-tabs{flex-wrap:nowrap;overflow-x:auto}.cj-tabs>*{padding:10px 16px;white-space:nowrap}}
+/* rangos en el buscador del mapa */
+.rgo{border:0;margin:0;padding:0;min-width:0}
+.rgo legend{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;padding:0;margin:0 0 6px}
+.rgo legend .ico{width:17px;height:17px;color:#1E8F5F}
+.rgo div{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}
+.rgo span{color:#6b7a74;font-weight:700}
+.rgo input{font:inherit;font-size:15px;min-width:0;width:100%;min-height:46px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:#fff;color:var(--ink);transition:border-color .2s,box-shadow .2s}
+.rgo input:hover{border-color:#1E8F5F}
+.rgo input:focus{outline:none;border-color:#1E8F5F;box-shadow:0 0 0 3px rgba(156,251,215,.6)}
 /* buscador sin habitaciones */
 .sels2.uno{grid-template-columns:1fr!important}
 /* rangos de m² y precio en tarjetas de conjunto */
@@ -1250,7 +1259,7 @@ def tarjeta_mini(c, i):
     if i.get("m2"):
         det.append(f"<span>{icono('area')}{i['m2']} m²</span>")
     q = e(slug(" ".join([c["nombre"], c.get("barrio") or "", c.get("localidad") or "", c["ciudad"], c.get("direccion") or "", i["tipo_txt"], i["operacion"], i["codigo"]])).replace("-", " "))
-    return (f'<article class="mi" data-zona="{c.get("barrio_slug") or c["ciudad_slug"]}" data-op="{i["operacion"]}" data-tipo="{i["tipo"]}" data-conj="{c["slug"]}" data-hab="{i.get("habitaciones") or ""}" data-q="{q}">'
+    return (f'<article class="mi" data-zona="{c.get("barrio_slug") or c["ciudad_slug"]}" data-op="{i["operacion"]}" data-tipo="{i["tipo"]}" data-conj="{c["slug"]}" data-hab="{i.get("habitaciones") or ""}" data-m2="{i.get("m2") or ""}" data-precio="{i.get("precio") or ""}" data-q="{q}">'
             f'<a class="mi-f" href="{i["url"]}" tabindex="-1" aria-hidden="true">{foto}</a>'
             f'<div class="mi-b"><span class="badge {i["operacion"]}">{e(cap(i["operacion"]))}</span>'
             f'<button type="button" class="fav" data-cod="{e(i["codigo"])}" aria-pressed="false" aria-label="Guardar {e(i["codigo"])} en favoritos">{icono("corazon")}</button>'
@@ -1990,6 +1999,8 @@ def landing():
 <div class="sels2 uno">
 <label>Tipo de inmueble<select name="tipo"><option value="">Todos</option>{opts([t for t in tipos if t[0] != "habitacion"])}</select></label>
 </div>
+<fieldset class="rgo"><legend>{icono('area')}Área (m²)</legend><div><input name="m2min" inputmode="numeric" placeholder="Mínimo" aria-label="Área mínima en m²" autocomplete="off"><span aria-hidden="true">–</span><input name="m2max" inputmode="numeric" placeholder="Máximo" aria-label="Área máxima en m²" autocomplete="off"></div></fieldset>
+<fieldset class="rgo"><legend>{icono('monedas')}Precio</legend><div><input name="pmin" inputmode="numeric" placeholder="$ Mínimo" aria-label="Precio mínimo" autocomplete="off" data-pesos><span aria-hidden="true">–</span><input name="pmax" inputmode="numeric" placeholder="$ Máximo" aria-label="Precio máximo" autocomplete="off" data-pesos></div></fieldset>
 <button type="submit" class="btn nar">{icono('lupa')}Buscar en el mapa</button>
 <button type="button" class="ubic" id="mi-ubicacion">{icono('objetivo')}<span>Usar mi ubicación</span></button>
 </form>
@@ -2185,7 +2196,8 @@ main>section{padding:72px 0}
 .hh{background:var(--bg);padding:16px 0 10px;color:var(--ink)}
 .hh .wrap{max-width:1600px}
 .hh-box{display:grid;grid-template-columns:minmax(0,1fr);background:#fff;border-radius:26px;overflow:hidden;box-shadow:0 14px 40px rgba(0,21,16,.12)}
-@media (min-width:1080px){.hh-box{grid-template-columns:minmax(300px,360px) minmax(0,1fr) minmax(300px,360px);height:min(700px,calc(100vh - 100px));min-height:620px}}
+@media (min-width:1080px){.hh-box{grid-template-columns:minmax(300px,360px) minmax(0,1fr) minmax(300px,360px);height:min(800px,calc(100vh - 90px));min-height:700px}}
+@media (min-width:1080px){.hh-izq{overflow-y:auto;scrollbar-width:thin;gap:11px}.hh-izq .rgo input,.hh-izq .sels2 select{min-height:42px}}
 .hh-izq{padding:24px;display:flex;flex-direction:column;gap:14px;min-height:0}
 .hh-izq h1{font-size:clamp(30px,2.5vw,40px);line-height:1.08;margin:0}
 .hh-izq h1 span{color:var(--naranja)}
@@ -2838,8 +2850,10 @@ var eds=[].slice.call(document.querySelectorAll('.ed3')),f=document.querySelecto
 var segs=[].slice.call(document.querySelectorAll('.hh .seg2 button')),N={};if(mp)JSON.parse(mp.dataset.puntos).forEach(function(x){N[x.slug]=x.n});
 function n(s){return (s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,' ').trim()}
 var zsel='',zname='',invz=document.getElementById('invz'),edsw=document.querySelector('.eds'),dt=document.getElementById('der-t'),vb=document.getElementById('volver'),sinz=document.querySelector('.sin-z');
-function go(){var q=n(f.q.value),ti=f.tipo.value,h=0,k=0,activo=!!(q||op||ti||h),cm={},conjs={},kz=0,V=q?null:window.petraVis,nv=V?Object.keys(V).length:99,auto=false;
- mis.forEach(function(c){var d=c.dataset,base=(!op||d.op==op)&&(!ti||d.tipo==ti)&&(!h||(+d.hab||0)>=h)&&(!q||q.split(' ').every(function(w){return d.q.indexOf(w)>-1}));if(base)cm[d.conj]=(cm[d.conj]||0)+1;var ok=base&&(!cj||d.conj==cj)&&(cj||!V||V[d.conj]);if(ok){k++;conjs[d.conj]=1}var okz=base&&(zsel?d.zona==zsel:cj?d.conj==cj:(auto&&!!V[d.conj]));if(okz)kz++;c.hidden=!okz});
+function nm(x){return +String(x.value).replace(/[^0-9]/g,'')||0}
+f.querySelectorAll('[data-pesos]').forEach(function(x){x.addEventListener('input',function(){var v=nm(x);x.value=v?'$ '+v.toLocaleString('es-CO'):''})});
+function go(){var q=n(f.q.value),ti=f.tipo.value,h=0,k=0,a1=nm(f.m2min),a2=nm(f.m2max),p1=nm(f.pmin),p2=nm(f.pmax),activo=!!(q||op||ti||h||a1||a2||p1||p2),cm={},conjs={},kz=0,V=q?null:window.petraVis,nv=V?Object.keys(V).length:99,auto=false;
+ mis.forEach(function(c){var d=c.dataset,base=(!op||d.op==op)&&(!ti||d.tipo==ti)&&(!h||(+d.hab||0)>=h)&&(!(a1||a2)||(+d.m2&&(!a1||+d.m2>=a1)&&(!a2||+d.m2<=a2)))&&(!(p1||p2)||(+d.precio&&(!p1||+d.precio>=p1)&&(!p2||+d.precio<=p2)))&&(!q||q.split(' ').every(function(w){return d.q.indexOf(w)>-1}));if(base)cm[d.conj]=(cm[d.conj]||0)+1;var ok=base&&(!cj||d.conj==cj)&&(cj||!V||V[d.conj]);if(ok){k++;conjs[d.conj]=1}var okz=base&&(zsel?d.zona==zsel:cj?d.conj==cj:(auto&&!!V[d.conj]));if(okz)kz++;c.hidden=!okz});
  window.petraEstado={cm:cm,q:q,ci:'',activo:activo,cj:cj};window.petraPintar&&petraPintar();
  segs.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.op==op)});
  var nc=Object.keys(conjs).length;zc.textContent=k+(k==1?' inmueble':' inmuebles')+' en '+(cj?N[cj]:nc+(nc==1?' conjunto':' conjuntos'));
