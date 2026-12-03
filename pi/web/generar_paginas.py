@@ -1988,7 +1988,7 @@ def landing():
 <label class="qbox">{icono('lupa')}<span class="sr">Buscar</span><input name="q" type="search" placeholder="Buscar zona, barrio o conjunto…" autocomplete="off"></label>
 <div class="seg2" role="group" aria-label="Operación"><button type="button" data-op="arriendo" aria-pressed="false">{icono('casa')}Arriendo</button><button type="button" data-op="venta" aria-pressed="false">{icono('etiqueta')}Venta</button></div>
 <div class="sels2 uno">
-<label>Tipo de inmueble<select name="tipo"><option value="">Todos</option>{opts(tipos)}</select></label>
+<label>Tipo de inmueble<select name="tipo"><option value="">Todos</option>{opts([t for t in tipos if t[0] != "habitacion"])}</select></label>
 </div>
 <button type="submit" class="btn nar">{icono('lupa')}Buscar en el mapa</button>
 <button type="button" class="ubic" id="mi-ubicacion">{icono('objetivo')}<span>Usar mi ubicación</span></button>
