@@ -777,6 +777,8 @@ main.wrap{padding-bottom:48px}
 .ot-mas a{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#0F5C45}
 .ot-mas .ico{width:20px;height:20px}
 @media (max-width:860px){.cj,.ots{width:auto;margin-left:0}.cg{grid-template-columns:1fr}.cg-m{aspect-ratio:4/3}.cj-tabs{flex-wrap:nowrap;overflow-x:auto}.cj-tabs>*{padding:10px 16px;white-space:nowrap}}
+/* buscador sin habitaciones */
+.sels2.uno{grid-template-columns:1fr!important}
 /* rangos de m² y precio en tarjetas de conjunto */
 .rg{display:flex;flex-direction:column;gap:3px;margin:4px 0 8px;font-size:13.5px;color:#2a3a34}
 .rg span{display:flex;align-items:center;gap:6px;line-height:1.3}
@@ -1985,9 +1987,8 @@ def landing():
 <form class="filtros" role="search">
 <label class="qbox">{icono('lupa')}<span class="sr">Buscar</span><input name="q" type="search" placeholder="Buscar zona, barrio o conjunto…" autocomplete="off"></label>
 <div class="seg2" role="group" aria-label="Operación"><button type="button" data-op="arriendo" aria-pressed="false">{icono('casa')}Arriendo</button><button type="button" data-op="venta" aria-pressed="false">{icono('etiqueta')}Venta</button></div>
-<div class="sels2">
+<div class="sels2 uno">
 <label>Tipo de inmueble<select name="tipo"><option value="">Todos</option>{opts(tipos)}</select></label>
-<label>Habitaciones<select name="hab"><option value="">Cualquiera</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option></select></label>
 </div>
 <button type="submit" class="btn nar">{icono('lupa')}Buscar en el mapa</button>
 <button type="button" class="ubic" id="mi-ubicacion">{icono('objetivo')}<span>Usar mi ubicación</span></button>
@@ -2837,7 +2838,7 @@ var eds=[].slice.call(document.querySelectorAll('.ed3')),f=document.querySelecto
 var segs=[].slice.call(document.querySelectorAll('.hh .seg2 button')),N={};if(mp)JSON.parse(mp.dataset.puntos).forEach(function(x){N[x.slug]=x.n});
 function n(s){return (s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,' ').trim()}
 var zsel='',zname='',invz=document.getElementById('invz'),edsw=document.querySelector('.eds'),dt=document.getElementById('der-t'),vb=document.getElementById('volver'),sinz=document.querySelector('.sin-z');
-function go(){var q=n(f.q.value),ti=f.tipo.value,h=+f.hab.value||0,k=0,activo=!!(q||op||ti||h),cm={},conjs={},kz=0,V=q?null:window.petraVis,nv=V?Object.keys(V).length:99,auto=false;
+function go(){var q=n(f.q.value),ti=f.tipo.value,h=0,k=0,activo=!!(q||op||ti||h),cm={},conjs={},kz=0,V=q?null:window.petraVis,nv=V?Object.keys(V).length:99,auto=false;
  mis.forEach(function(c){var d=c.dataset,base=(!op||d.op==op)&&(!ti||d.tipo==ti)&&(!h||(+d.hab||0)>=h)&&(!q||q.split(' ').every(function(w){return d.q.indexOf(w)>-1}));if(base)cm[d.conj]=(cm[d.conj]||0)+1;var ok=base&&(!cj||d.conj==cj)&&(cj||!V||V[d.conj]);if(ok){k++;conjs[d.conj]=1}var okz=base&&(zsel?d.zona==zsel:cj?d.conj==cj:(auto&&!!V[d.conj]));if(okz)kz++;c.hidden=!okz});
  window.petraEstado={cm:cm,q:q,ci:'',activo:activo,cj:cj};window.petraPintar&&petraPintar();
  segs.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.op==op)});
