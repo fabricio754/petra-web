@@ -2058,9 +2058,9 @@ def landing():
 <div class="wrap"><div class="cx-box">
 <div class="cx-i">
 <span class="cx-ib">{WA_SVG}</span>
-<h2 id="cx-t">Cuéntanos qué <em>inmueble necesitas</em></h2>
+<h2 id="cx-t">Cuéntanos<br>qué <em>inmueble</em><br><em>necesitas</em></h2>
 <p class="cx-sub">y PETRA te ayuda a buscar la mejor opción para ti.</p>
-<ul class="cx-l"><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Dinos qué buscas.</li><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Cuéntanos tus preferencias<small>(venta o arriendo, zona, presupuesto, etc.).</small></span></li><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Activa tu alerta por WhatsApp.</li><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Recibe propuestas personalizadas en tiempo real.</li></ul>
+<ul class="cx-l"><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Dinos qué buscas.</li><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Cuéntanos tus preferencias<small>(venta o arriendo, zona, presupuesto, etc.).</small></span></li><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Déjanos tus datos de contacto.</li><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Recibe propuestas personalizadas en tiempo real.</li></ul>
 <img class="cx-foto" src="/img/chat_mujer.webp?v=2" alt="Mujer buscando inmueble en el chat de PETRA desde su celular" width="1038" height="1584" loading="lazy">
 </div>
 <div class="cx-chat" id="cx">
@@ -2210,21 +2210,21 @@ CSS_LANDING = """
 /* === chat «Cuéntanos qué inmueble necesitas» === */
 .cx{background:var(--bg);padding:34px 0!important}
 .cx .wrap{max-width:1600px}
-.cx-box{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;margin:0 auto}
+.cx-box{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:28px;margin:0 auto}
 .cx-i{position:relative;border-radius:28px;overflow:hidden;background:linear-gradient(175deg,#0A3A2B 0%,#0F5C45 50%,#167650 100%);color:#fff;padding:30px 28px 0;display:flex;flex-direction:column;box-shadow:0 14px 34px rgba(0,21,16,.16)}
-.cx-ib{flex:none;width:96px;height:96px;border-radius:22px;background:#D9FBEC;display:grid;place-items:center;transition:transform .3s}
-.cx-ib svg{width:60px;height:60px;fill:#1E8F5F}
+.cx-ib{flex:none;width:78px;height:78px;border-radius:22px;background:#D9FBEC;display:grid;place-items:center;transition:transform .3s}
+.cx-ib svg{width:48px;height:48px;fill:#1E8F5F}
 .cx-i:hover .cx-ib{transform:rotate(-6deg) scale(1.05)}
-.cx-i h2{color:#fff;font-size:clamp(34px,3.3vw,48px);line-height:1.02;margin:22px 0 10px;letter-spacing:-.02em}
+.cx-i h2{color:#fff;font-size:clamp(32px,2.9vw,42px);line-height:1.04;margin:16px 0 8px;letter-spacing:-.02em}
 .cx-i h2 em{font-style:normal;color:var(--menta)}
-.cx-sub{font-size:clamp(19px,1.7vw,24px);line-height:1.3;margin:0 0 22px;color:#E9FFF6}
-.cx-l{list-style:none;margin:0 0 10px;padding:0 0 0 8px;display:grid;gap:14px}
-.cx-l li{display:flex;align-items:flex-start;gap:12px;font-size:17px;line-height:1.3;transition:transform .2s}
+.cx-sub{font-size:clamp(17px,1.4vw,20px);line-height:1.3;margin:0 0 16px;color:#E9FFF6}
+.cx-l{list-style:none;margin:0 0 6px;padding:0 0 0 8px;display:grid;gap:10px}
+.cx-l li{display:flex;align-items:flex-start;gap:12px;font-size:15.5px;line-height:1.3;transition:transform .2s}
 .cx-l li:hover{transform:translateX(5px)}
 .cx-l i{width:26px;height:26px;border-radius:6px;background:var(--naranja);display:grid;place-items:center;flex:none}
 .cx-l i svg{width:17px;height:17px;color:#fff}
 .cx-l small{display:block;font-size:13.5px;opacity:.9;margin-top:2px}
-.cx-foto{display:block;width:calc(100% + 56px);max-width:none;margin:auto -28px 0;flex:1 1 auto;min-height:0;height:auto;object-fit:cover;object-position:center 42%}
+.cx-foto{display:block;width:calc(100% + 56px);max-width:none;margin:auto -28px 0;flex:1 1 auto;min-height:0;height:auto;object-fit:cover;object-position:center 34%;-webkit-mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.35) 10%,#000 32%);mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.35) 10%,#000 32%)}
 .cx-chat{background:#fff;border-radius:28px;box-shadow:0 14px 34px rgba(0,21,16,.12);padding:14px;display:flex;flex-direction:column;height:100%;min-height:0;min-width:0}
 @media (min-width:901px){.cx-box{height:860px}}
 .cx-msgs{min-height:0;overflow-x:hidden}
