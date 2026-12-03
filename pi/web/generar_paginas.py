@@ -781,6 +781,10 @@ main.wrap{padding-bottom:48px}
 .ed3 h3 a:after{content:"";position:absolute;inset:0;z-index:1;border-radius:14px}
 .ed3 .btn.wa{position:relative;z-index:2}
 .ed3{cursor:pointer}
+/* barrio más cercano */
+.cerca{margin:0;background:#E9F7F0;border-left:4px solid #1E8F5F;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.4}
+.cerca[hidden]{display:none}
+.cerca a{color:#0F5C45;font-weight:700}
 /* rangos en el buscador del mapa */
 .rgo{border:0;margin:0;padding:0;min-width:0}
 .rgo legend{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;padding:0;margin:0 0 6px}
@@ -2007,6 +2011,7 @@ def landing():
 <fieldset class="rgo"><legend>{icono('area')}Área (m²)</legend><div><input name="m2min" inputmode="numeric" placeholder="Mínimo" aria-label="Área mínima en m²" autocomplete="off"><span aria-hidden="true">–</span><input name="m2max" inputmode="numeric" placeholder="Máximo" aria-label="Área máxima en m²" autocomplete="off"></div></fieldset>
 <fieldset class="rgo"><legend>{icono('monedas')}Precio</legend><div><input name="pmin" inputmode="numeric" placeholder="$ Mínimo" aria-label="Precio mínimo" autocomplete="off" data-pesos><span aria-hidden="true">–</span><input name="pmax" inputmode="numeric" placeholder="$ Máximo" aria-label="Precio máximo" autocomplete="off" data-pesos></div></fieldset>
 <button type="submit" class="btn nar">{icono('lupa')}Buscar en el mapa</button>
+<p class="cerca" id="cerca" hidden role="status"></p>
 <button type="button" class="ubic" id="mi-ubicacion">{icono('objetivo')}<span>Usar mi ubicación</span></button>
 </form>
 </div>
@@ -2857,7 +2862,7 @@ function n(s){return (s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'
 var zsel='',zname='',invz=document.getElementById('invz'),edsw=document.querySelector('.eds'),dt=document.getElementById('der-t'),vb=document.getElementById('volver'),sinz=document.querySelector('.sin-z');
 function nm(x){return +String(x.value).replace(/[^0-9]/g,'')||0}
 f.querySelectorAll('[data-pesos]').forEach(function(x){x.addEventListener('input',function(){var v=nm(x);x.value=v?'$ '+v.toLocaleString('es-CO'):''})});
-function go(){var q=n(f.q.value),ti=f.tipo.value,h=0,k=0,a1=nm(f.m2min),a2=nm(f.m2max),p1=nm(f.pmin),p2=nm(f.pmax),activo=!!(q||op||ti||h||a1||a2||p1||p2),cm={},conjs={},kz=0,V=q?null:window.petraVis,nv=V?Object.keys(V).length:99,auto=false;
+function go(){var q=window.petraQIgn?'':n(f.q.value),ti=f.tipo.value,h=0,k=0,a1=nm(f.m2min),a2=nm(f.m2max),p1=nm(f.pmin),p2=nm(f.pmax),activo=!!(q||op||ti||h||a1||a2||p1||p2),cm={},conjs={},kz=0,V=q?null:window.petraVis,nv=V?Object.keys(V).length:99,auto=false;
  mis.forEach(function(c){var d=c.dataset,base=(!op||d.op==op)&&(!ti||d.tipo==ti)&&(!h||(+d.hab||0)>=h)&&(!(a1||a2)||(+d.m2&&(!a1||+d.m2>=a1)&&(!a2||+d.m2<=a2)))&&(!(p1||p2)||(+d.precio&&(!p1||+d.precio>=p1)&&(!p2||+d.precio<=p2)))&&(!q||q.split(' ').every(function(w){return d.q.indexOf(w)>-1}));if(base)cm[d.conj]=(cm[d.conj]||0)+1;var ok=base&&(!cj||d.conj==cj)&&(cj||!V||V[d.conj]);if(ok){k++;conjs[d.conj]=1}var okz=base&&(zsel?d.zona==zsel:cj?d.conj==cj:(auto&&!!V[d.conj]));if(okz)kz++;c.hidden=!okz});
  window.petraEstado={cm:cm,q:q,ci:'',activo:activo,cj:cj};window.petraPintar&&petraPintar();
  segs.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.op==op)});
@@ -2873,8 +2878,8 @@ window.petraInventario=function(zs,zn,sl){zsel=zs;zname=zn;cj=sl||'';var w=docum
 vb.addEventListener('click',function(){zsel='';cj='';go();window.petraM&&petraM.closePopup()});
 window.petraVolver=function(){if(cj||zsel){zsel='';cj='';go()}};
 segs.forEach(function(b){b.addEventListener('click',function(){op=op==b.dataset.op?'':b.dataset.op;go()})});
-f.addEventListener('submit',function(ev){ev.preventDefault();cj='';go();window.petraEncuadrar&&petraEncuadrar();if(window.innerWidth<1080){var w=document.querySelector('.mapa-wrap');w&&w.scrollIntoView({behavior:'smooth',block:'start'})}});
-f.addEventListener('input',function(){cj='';go()});f.addEventListener('change',function(){cj='';go()});
+f.addEventListener('submit',function(ev){ev.preventDefault();cj='';var qq=n(f.q.value);if(qq&&window.petraBarrio&&!eds.some(function(r){return qq.split(' ').every(function(w){return r.dataset.nom.indexOf(w)>-1})})){petraBarrio(f.q.value);return}go();window.petraEncuadrar&&petraEncuadrar();if(window.innerWidth<1080){var w=document.querySelector('.mapa-wrap');w&&w.scrollIntoView({behavior:'smooth',block:'start'})}});
+f.addEventListener('input',function(){cj='';window.petraQIgn=false;var c=document.getElementById('cerca');if(c)c.hidden=true;go()});f.addEventListener('change',function(){cj='';go()});
 document.getElementById('mi-ubicacion').addEventListener('click',function(){var b=this;if(!navigator.geolocation){b.querySelector('span').textContent='Tu navegador no permite ubicarte';return}
  navigator.geolocation.getCurrentPosition(function(p){window.petraYo&&petraYo(p.coords.latitude,p.coords.longitude)},function(){b.querySelector('span').textContent='No pudimos ubicarte'})});
 window.petraElegir=function(s){cj=s;zsel='';var w=document.getElementById('wa-z');w.setAttribute('data-wa','Hola, vi {origen} el conjunto '+N[s]+'. ¿Qué tienen disponible?');w.removeAttribute('data-listo');window.petraWA&&petraWA(sinz);go();document.querySelector('.mis').scrollTop=0;window.petraVisto&&petraVisto(s);pintarRec();if(window.innerWidth<1080)document.getElementById('resultados').scrollIntoView({behavior:'smooth',block:'start'})};
@@ -2944,7 +2949,23 @@ function edir(){var todo=!ef.ciudad&&!ef.tipo&&!ef.ar&&!ef.ve;
 eb.forEach(function(b){b.addEventListener('click',function(){var t=b.dataset.f;if(t=='todos'){ef={ciudad:'',tipo:'',ar:0,ve:0};es.value=''}else if(t=='ciudad')ef.ciudad=ef.ciudad==b.dataset.v?'':b.dataset.v;else ef[t]=ef[t]?0:1;edir()})});
 es&&es.addEventListener('change',function(){ef.tipo=es.value;edir()});
 })();
-var petraM,petraMk={},petraP=[];
+var petraM,petraMk={},petraP=[],petraBz;
+function petraKm(a,b,c,d){var R=6371,r=Math.PI/180,x=Math.sin((c-a)*r/2),y=Math.sin((d-b)*r/2);return 2*R*Math.asin(Math.sqrt(x*x+Math.cos(a*r)*Math.cos(c*r)*y*y))}
+window.petraBarrio=function(txt){var nota=document.getElementById('cerca'),cache={};try{cache=JSON.parse(sessionStorage.getItem('petra_geo')||'{}')}catch(e){}
+ function msg(h){nota.innerHTML=h;nota.hidden=false}
+ msg('Buscando «'+txt.replace(/[<>&"]/g,'')+'» en el mapa…');
+ function listo(g){if(!g){msg('No encontramos «'+txt.replace(/[<>&"]/g,'')+'». Prueba con otro barrio, zona o conjunto.');return}
+  var P=petraP.filter(function(x){return x.k>0});if(!P.length)P=petraP;var best=null,dm=1e9;P.forEach(function(x){var d=petraKm(g.lat,g.lng,x.lat,x.lng);if(d<dm){dm=d;best=x}});if(!best)return;
+  window.petraQIgn=true;
+  if(petraM){petraBz&&petraM.removeLayer(petraBz);petraBz=L.circleMarker([g.lat,g.lng],{radius:9,color:'#E87C48',weight:3,fillColor:'#E87C48',fillOpacity:.35}).addTo(petraM).bindTooltip(g.n,{permanent:false});
+   petraM.flyToBounds(L.latLngBounds([[g.lat,g.lng],[best.lat,best.lng]]),{padding:[80,80],maxZoom:15,duration:.8})}
+  window.petraElegir&&petraElegir(best.slug);
+  msg('Conjunto más cercano a <b>'+g.n.replace(/[<>&"]/g,'')+'</b>: <a href="'+best.u+'">'+best.nm.replace(/[<>&"]/g,'')+'</a> · a '+(dm<1?Math.round(dm*1000)+' m':dm.toFixed(1).replace('.',',')+' km'));
+  if(typeof gtag=='function')gtag('event','busqueda_barrio',{termino:txt,conjunto:best.nm,distancia_km:+dm.toFixed(1)})}
+ var k=txt.toLowerCase().trim();if(cache[k]!==undefined){listo(cache[k]);return}
+ var u='https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=co&accept-language=es&viewbox=-74.35,5.15,-73.85,4.45&bounded=1&q='+encodeURIComponent(txt);
+ fetch(u).then(function(r){return r.json()}).then(function(a){var g=a&&a[0]?{lat:+a[0].lat,lng:+a[0].lon,n:(a[0].name||txt)}:null;cache[k]=g;try{sessionStorage.setItem('petra_geo',JSON.stringify(cache))}catch(e){}listo(g)})
+ .catch(function(){msg('No pudimos buscar el barrio ahora. Intenta de nuevo o escríbenos por WhatsApp.')})};
 function petraEsc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function petraIcono(x,k,clase){var et=k?'<small>'+k+(k==1?' inmueble':' inmuebles')+'</small>':'<small class="ok">Disponible</small>';
  return L.divIcon({className:'pin'+(clase||''),html:'<span class="pn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-5h4v5"/></svg></span><span class="pl"><b>'+petraEsc(x.n)+'</b>'+et+'</span>',iconSize:[44,44],iconAnchor:[22,62],popupAnchor:[0,-60]})}
