@@ -2426,18 +2426,6 @@ body.vlista .hh-box>.mapa-wrap{display:none}
 .leaflet-right .leaflet-control-zoom{border:0!important;border-radius:14px;overflow:hidden;box-shadow:0 6px 16px rgba(0,21,16,.22);margin:10px 12px 0 0}
 .loc-b{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--bosque);box-shadow:0 6px 16px rgba(0,21,16,.22);cursor:pointer;margin:12px 10px 0 0!important}
 .loc-b svg{width:22px;height:22px}
-.pin .pn{width:40px;height:40px;border-radius:50%;transform:none;background:#0F3D2E;border:2.5px solid #fff;box-sizing:border-box}
-.pin .pn svg{transform:none;width:19px;height:19px}
-.pin.cnt .pn svg{display:none}
-.pin .pk{display:block;font-style:normal;color:#fff;font-weight:800;font-size:15px;line-height:1}
-.pin:hover .pn,.pin.hl .pn{animation:none!important;border-color:#fff!important;background:#0F3D2E}
-.pin:hover .pl,.pin .pl{display:none}
-.pin.sel .pn{width:46px;height:46px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#0F3D2E!important;border:3px solid #fff}
-.pin.sel .pn>*{transform:rotate(45deg)}
-.pin.sel .pk{font-size:16px}
-.pin.sel .pl{display:block;left:50%;top:62px;transform:translateX(-50%);padding:5px 11px;border-radius:9px;background:#0F3D2E;max-width:64vw;overflow:hidden;text-overflow:ellipsis}
-.pin.sel .pl b{color:#fff;font-size:13px}
-.pin.sel .pl small{display:none}
 .fr-sheet:not([hidden]){display:block;position:absolute;left:0;right:0;bottom:0;z-index:1000;background:#fff;border-radius:22px 22px 0 0;box-shadow:0 -10px 30px rgba(0,21,16,.25);padding:8px 0 calc(12px + env(safe-area-inset-bottom));animation:fh-sube .28s cubic-bezier(.2,.8,.2,1)}
 .fs-hd{width:44px;height:5px;border-radius:3px;background:#D5DDD9;margin:0 auto 4px}
 .fs-h{display:flex;align-items:center;justify-content:space-between;padding:2px 16px 8px}
@@ -3457,7 +3445,7 @@ window.petraBarrio=function(txt){var nota=document.getElementById('cerca'),cache
  .catch(function(){msg('No pudimos buscar el barrio ahora. Intenta de nuevo o escríbenos por WhatsApp.')})};
 function petraEsc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 var petraMovil=window.matchMedia('(max-width:1079px)').matches;
-function petraIcono(x,k,clase){var et=k?'<small>'+k+(k==1?' inmueble':' inmuebles')+'</small>':'<small class="ok">Disponible</small>',s=(clase||'').indexOf(' sel')>-1,sz=petraMovil?(s?[46,46]:[40,40]):[44,44],an=petraMovil?(s?[23,56]:[20,20]):[22,62];
+function petraIcono(x,k,clase){var et=k?'<small>'+k+(k==1?' inmueble':' inmuebles')+'</small>':'<small class="ok">Disponible</small>',s=(clase||'').indexOf(' sel')>-1,sz=[44,44],an=[22,62];
  return L.divIcon({className:'pin'+(clase||'')+(k?' cnt':'')+petraFC(x.slug),html:'<span class="pn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-5h4v5"/></svg><i class="pk">'+(k||'')+'</i></span><span class="pl"><b>'+petraEsc(x.n)+'</b>'+et+'</span>',iconSize:sz,iconAnchor:an,popupAnchor:[0,-60]})}
 function petraFavC(){try{return JSON.parse(localStorage.getItem('petra_favs_conj')||'[]')}catch(e){return[]}}
 function petraFavV(){try{return JSON.parse(localStorage.getItem('petra_favs_vistos')||'[]')}catch(e){return[]}}
