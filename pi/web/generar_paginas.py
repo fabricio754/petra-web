@@ -2089,7 +2089,7 @@ def landing():
 <h2 id="vp-h" class="sr-only">Verificación PETRA</h2>
 <div class="vp2-g">
 <picture><source srcset="/img/sello_gestionados.webp" type="image/webp"><img src="/img/sello_gestionados.jpg" width="800" height="848" loading="lazy" decoding="async" alt="Gestionados PETRA: inmueble verificado (revisamos la información antes de publicarlo), fotografías reales (imágenes auténticas del inmueble, sin retoques) y agente responsable (un Agente PETRA te acompaña en todo el proceso)."></picture>
-<picture><source srcset="/img/sello_verificados.webp" type="image/webp"><img src="/img/sello_verificados.jpg" width="800" height="875" loading="lazy" decoding="async" alt="Verificados PETRA: inmueble verificado (revisamos la información antes de publicarlo), fotografías reales (imágenes auténticas del inmueble, sin retoques) y agente responsable (un Agente PETRA te acompaña en todo el proceso)."></picture>
+<picture><source srcset="/img/sello_verificados.webp?v=2" type="image/webp"><img src="/img/sello_verificados.jpg?v=2" width="800" height="875" loading="lazy" decoding="async" alt="Verificados PETRA: disponibilidad confirmada. Constatamos con el propietario que el inmueble sigue disponible."></picture>
 </div>
 </div>
 </section>
