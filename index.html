@@ -322,6 +322,25 @@ main.wrap{max-width:1080px}
 .links a:hover{color:var(--menta);border-color:var(--menta)}
 .top .btn.wa{min-height:42px;padding:8px 16px;font-size:15px}
 @media (max-width:980px){.lema{display:none}.links{order:3;width:100%;margin:0}.top .nav{gap:6px 14px}.top .btn.wa{margin-left:auto}}
+.hmb,.campana,.menu-m{display:none}
+@media (max-width:1079px){
+.top .links,.top .btn.wa-top{display:none!important}
+.top .nav{flex-wrap:nowrap!important;min-height:60px;gap:8px!important}
+.top .brand{border-right:0;padding-right:0}
+.campana{display:grid;place-items:center;position:relative;margin-left:auto;width:44px;height:44px;border-radius:50%;color:#fff;flex:none}
+.campana svg{width:25px;height:25px}
+.campana i{position:absolute;top:9px;right:10px;width:10px;height:10px;border-radius:50%;background:var(--naranja);border:2px solid var(--bosque)}
+.hmb{display:flex;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;border:0;background:none;padding:10px;cursor:pointer;margin-left:auto;flex:none}
+.campana+.hmb{margin-left:0}
+.hmb span{display:block;height:2.5px;border-radius:2px;background:#fff;transition:transform .2s,opacity .2s}
+.hmb[aria-expanded=true] span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+.hmb[aria-expanded=true] span:nth-child(2){opacity:0}
+.hmb[aria-expanded=true] span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+.menu-m:not([hidden]){display:flex;flex-direction:column;position:absolute;left:0;right:0;top:60px;background:var(--bosque);padding:4px 20px 20px;box-shadow:0 20px 30px rgba(0,21,16,.35);z-index:2000;animation:mm-in .2s ease-out}
+.menu-m a{color:#fff;text-decoration:none;font-weight:700;font-size:17px;padding:14px 2px;border-bottom:1px solid rgba(255,255,255,.12)}
+.menu-m a.menu-wa{align-self:stretch;margin-top:16px;justify-content:center;border:0;min-height:50px;border-radius:14px}
+@keyframes mm-in{from{opacity:0;transform:translateY(-8px)}}
+}
 .miga{font-size:14px;color:var(--muted);margin:18px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:4px}
 .miga li+li:before{content:"›";margin-right:4px}
 .miga a{text-decoration:none}
@@ -669,7 +688,10 @@ main.wrap{padding-bottom:48px}
 <a class="brand" href="/"><img src="/img/logo.png" alt="PETRA Plataforma Inmobiliaria" width="126" height="22"><small>PLATAFORMA INMOBILIARIA</small></a>
 <nav class="links" aria-label="Principal"><a href="/#buscar" data-s="buscar">Mapa</a><a href="/conjuntos/" data-s="edificios">Conjuntos</a></nav>
 <a class="btn wa-top" href="https://wa.me/573001215868?text=Hola%2C%20vi%20PETRA%20en%20soypetra.com.%20Quiero%20informaci%C3%B3n." target="_blank" rel="noopener" data-wa="Hola, vi PETRA {origen}. Quiero información." data-conjunto="" data-inmueble="" data-op=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2.1 1.3 2.4 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>Contáctanos por WhatsApp</a>
-</div><form class="btop" role="search" id="btop"><label class="btop-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="sr">Buscar</span><input type="search" id="btop-in" placeholder="Buscar conjunto, ciudad o dirección..." autocomplete="off" enterkeyhint="search"></label><button type="button" class="btop-f" id="btop-f" aria-label="Filtros" aria-expanded="false" aria-controls="filtros-hoja"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="9" cy="7" r="2.2" fill="#E87C48"/><circle cx="15" cy="12" r="2.2" fill="#E87C48"/><circle cx="9" cy="17" r="2.2" fill="#E87C48"/></svg></button></form></header>
+<a class="campana" target="_blank" rel="noopener" aria-label="Avísame cuando haya inmuebles nuevos" title="Alertas" data-wa="Hola PETRA, vi {origen} y quiero que me avisen por WhatsApp cuando haya inmuebles nuevos." data-conjunto="" data-inmueble="" data-op="" data-num="573001278631" href="https://wa.me/573001278631"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><i></i></a><button type="button" class="hmb" id="hmb" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-m"><span></span><span></span><span></span></button>
+</div>
+<nav class="menu-m" id="menu-m" aria-label="Menú" hidden><a href="/#buscar">Mapa</a><a href="/conjuntos/">Conjuntos</a><a href="/inmobiliaria/">Inmuebles disponibles hoy</a><a href="/#como-funciona">Cómo funciona</a><a href="/#propietarios">Propietarios</a><a href="/#agentes">Agentes PETRA</a><a class="btn wa menu-wa" href="https://wa.me/573001215868?text=Hola%2C%20vi%20PETRA%20en%20soypetra.com.%20Quiero%20informaci%C3%B3n." target="_blank" rel="noopener" data-wa="Hola, vi PETRA {origen}. Quiero información." data-conjunto="" data-inmueble="" data-op=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2.1 1.3 2.4 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>Escríbenos por WhatsApp</a></nav>
+<div class="bwrap"><form class="btop" role="search" id="btop"><label class="btop-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="sr">Buscar</span><input type="search" id="btop-in" placeholder="Busca zona, conjunto o referencia" autocomplete="off" enterkeyhint="search"></label></form><div class="chips"><button type="button" class="chip" id="btop-f" aria-label="Filtros" aria-expanded="false" aria-controls="filtros-hoja"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Filtros<b class="chip-n" id="chip-n" hidden>0</b></button><button type="button" class="chip area" id="chip-area" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg><span id="chip-area-t">Área seleccionada</span><i aria-label="Quitar selección"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg></i></button><button type="button" class="chip" id="chip-lista" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h0M4 12h0M4 18h0"/></svg><span>Lista</span></button></div></div></header>
 <main>
 <section id="buscar" class="hh" aria-labelledby="h1">
 <div class="wrap">
@@ -975,6 +997,82 @@ main>section{padding:72px 0}
 .mis{flex:1 1 auto;min-height:0;overflow:auto;scrollbar-width:thin;padding-right:4px}
 .btop{display:none}
 .hh-izq .fh-x,.hh-izq .fh-t{display:none}
+.bwrap,.fr-sheet,.pin .pk{display:none}
+@media (max-width:1079px){
+.bwrap{display:block;background:#fff;border-radius:22px 22px 0 0;margin-top:2px;padding:14px 16px 10px;color:var(--ink)}
+.bwrap .btop{margin:0;background:#F1F3F2;box-shadow:none;padding:3px 16px;border-radius:999px}
+.bwrap .btop-q input{padding:10px 0}
+.chips{display:flex;flex-wrap:nowrap!important;gap:8px;margin-top:10px;overflow-x:auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 14px;border-radius:999px;border:1.5px solid #D5DDD9;background:#fff;color:var(--ink);font:inherit;font-size:14.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+.chip svg{width:18px;height:18px;flex:none}
+.chip-n{min-width:20px;height:20px;border-radius:999px;background:var(--naranja);color:#fff;font-size:12px;display:inline-grid;place-items:center;padding:0 5px;box-sizing:border-box}
+.chip[hidden],.chip-n[hidden]{display:none}
+.chip.area{background:var(--bosque);border-color:var(--bosque);color:#fff;max-width:58vw;padding-right:8px}
+.chip.area span{overflow:hidden;text-overflow:ellipsis}
+.chip.area i{display:grid;place-items:center;width:24px;height:24px}
+.chip.area i svg{width:20px;height:20px}
+.chip[aria-pressed=true]{border-color:var(--bosque);background:#E6FBF2;color:var(--bosque)}
+.hh{padding:0!important}
+.hh>.wrap{padding:0!important;max-width:none}
+.hh-box{border-radius:0!important;box-shadow:none!important}
+.hh-box>.mapa-wrap{height:calc(100svh - var(--hdr,170px));min-height:420px}
+body:not(.vlista) .hh-box>.hh-der{display:none}
+body.vlista .hh-box>.mapa-wrap{display:none}
+.hh-box>.hh-der{padding:16px}
+.mapa-wrap .leaflet-control-scale{display:none}
+.leaflet-top.leaflet-right{margin-top:4px}
+.leaflet-right .leaflet-control-zoom{border:0!important;border-radius:14px;overflow:hidden;box-shadow:0 6px 16px rgba(0,21,16,.22);margin:10px 12px 0 0}
+.loc-b{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--bosque);box-shadow:0 6px 16px rgba(0,21,16,.22);cursor:pointer;margin:12px 10px 0 0!important}
+.loc-b svg{width:22px;height:22px}
+.pin .pn{width:40px;height:40px;border-radius:50%;transform:none;background:#0F3D2E;border:2.5px solid #fff;box-sizing:border-box}
+.pin .pn svg{transform:none;width:19px;height:19px}
+.pin.cnt .pn svg{display:none}
+.pin .pk{display:block;font-style:normal;color:#fff;font-weight:800;font-size:15px;line-height:1}
+.pin:hover .pn,.pin.hl .pn{animation:none!important;border-color:#fff!important;background:#0F3D2E}
+.pin:hover .pl,.pin .pl{display:none}
+.pin.sel .pn{width:46px;height:46px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#0F3D2E!important;border:3px solid #fff}
+.pin.sel .pn>*{transform:rotate(45deg)}
+.pin.sel .pk{font-size:16px}
+.pin.sel .pl{display:block;left:50%;top:62px;transform:translateX(-50%);padding:5px 11px;border-radius:9px;background:#0F3D2E;max-width:64vw;overflow:hidden;text-overflow:ellipsis}
+.pin.sel .pl b{color:#fff;font-size:13px}
+.pin.sel .pl small{display:none}
+.fr-sheet:not([hidden]){display:block;position:absolute;left:0;right:0;bottom:0;z-index:1000;background:#fff;border-radius:22px 22px 0 0;box-shadow:0 -10px 30px rgba(0,21,16,.25);padding:8px 0 calc(12px + env(safe-area-inset-bottom));animation:fh-sube .28s cubic-bezier(.2,.8,.2,1)}
+.fs-hd{width:44px;height:5px;border-radius:3px;background:#D5DDD9;margin:0 auto 4px}
+.fs-h{display:flex;align-items:center;justify-content:space-between;padding:2px 16px 8px}
+.fs-n{font-weight:800;font-size:15px;color:var(--ink)}
+.fs-x{width:34px;height:34px;border-radius:50%;border:0;background:#F1F3F2;color:var(--ink);font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.fs-tr{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 16px 4px;scroll-padding-left:16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.fs-tr::-webkit-scrollbar{display:none}
+.fs-c{flex:0 0 calc(100% - 40px);max-width:420px;scroll-snap-align:start;display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;border:1px solid #E3E9E6;border-radius:16px;padding:8px;background:#fff;position:relative;box-sizing:border-box}
+.fs-f{position:relative;display:block;border-radius:12px;overflow:hidden;height:100%;min-height:138px;background:linear-gradient(135deg,var(--bosque2),#14523F);color:var(--menta)}
+.fs-f img{width:100%;height:100%;object-fit:cover;display:block}
+.fs-f .ico{position:absolute;inset:0;margin:auto;width:42px;height:42px;opacity:.6}
+.fs-b{position:absolute;top:8px;left:8px;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:800;background:#fff;color:var(--bosque)}
+.fs-b.venta{background:var(--naranja);color:#fff}
+.fs-b.arriendo{background:var(--bosque);color:#fff}
+.fs-fav{position:absolute;left:86px;top:14px;width:30px;height:30px;border-radius:50%;border:0;background:#fff;display:grid;place-items:center;padding:0;cursor:pointer;box-shadow:0 3px 8px rgba(0,21,16,.25);color:var(--ink)}
+.fs-fav svg,.fs-fav .ico{width:17px;height:17px}
+.fs-fav[aria-pressed=true]{color:#E0262B}
+.fs-fav[aria-pressed=true] svg,.fs-fav[aria-pressed=true] .ico{fill:#E0262B}
+.fs-i{display:flex;flex-direction:column;min-width:0;gap:3px}
+.fs-p{margin:2px 0 0;font-weight:800;font-size:17px;color:var(--ink);line-height:1.15}
+.fs-p.sin{font-size:14px;color:var(--muted)}
+.fs-t{margin:0;font-size:14px;line-height:1.25;font-weight:700}
+.fs-t a{text-decoration:none;color:var(--ink)}
+.fs-s{margin:0;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fs-d{display:flex;flex-wrap:wrap;gap:4px 10px;margin:2px 0 0;font-size:12.5px;color:var(--ink)}
+.fs-d span{display:inline-flex;align-items:center;gap:3px}
+.fs-d .ico{width:15px;height:15px;color:#0F5C45}
+.fs-ac{display:flex;gap:6px;margin-top:auto;padding-top:6px}
+.fs-ac .fs-ct{flex:1;min-width:0;display:grid;place-items:center;height:38px;border-radius:11px;background:var(--bosque);color:#fff;font-weight:800;font-size:13.5px;text-decoration:none}
+.fs-ac .fs-ic{flex:none;width:38px;height:38px;border-radius:11px;border:1.5px solid #D5DDD9;display:grid;place-items:center;color:var(--bosque);background:#fff;text-decoration:none;padding:0}
+.fs-ac .fs-ic svg{width:19px;height:19px}
+.fs-ac .fs-ic.wa{border-color:#25D366;background:#25D366}
+.fs-ac .fs-ic.wa svg{fill:#fff}
+.fs-v{flex:1;padding:4px 0 6px;font-size:14.5px;line-height:1.4}
+.fs-v p{margin:0 0 10px}
+}
 @media (max-width:1079px){
 .btop{display:flex;align-items:center;gap:6px;background:#fff;border-radius:999px;padding:6px 6px 6px 14px;margin:2px 16px 12px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
 .btop-q{flex:1;min-width:0;display:flex;align-items:center;gap:8px;color:var(--ink);margin:0}
@@ -1674,9 +1772,10 @@ function go(){var q=window.petraQIgn?'':n(f.q.value),ti=f.tipo.value,h=0,k=0,a1=
  zc.textContent=ne?'Selecciona el edificio y mira toda la oferta':'No hay edificios con esos filtros';
  sin.hidden=ne>0;ver.hidden=!k;ver.querySelector('span').textContent=k==1?'Ver el inmueble':'Ver los '+k+' inmuebles';
  var inv=!!(zsel||cj||auto);invz.hidden=!inv;edsw.hidden=inv;vb.hidden=!(zsel||cj);sinz.hidden=!inv||kz>0;
- if(inv){if(cj&&UR[cj]){dt.innerHTML='<a href="'+UR[cj]+'">'+(NN[cj]||N[cj]).replace(/[<>&"]/g,'')+'</a>';df.href=UR[cj];df.hidden=false;var dv=document.getElementById('der-fav');if(dv){var fv=window.petraFavC&&petraFavC().indexOf(cj)>-1;dv.dataset.s=cj;dv.setAttribute('aria-pressed',!!fv);dv.setAttribute('aria-label',(fv?'Quitar de':'Guardar en')+' favoritos');dv.hidden=false}}else{var dv2=document.getElementById('der-fav');if(dv2)dv2.hidden=true;dt.textContent=zsel?'Inventario en '+zname:'Inmuebles en la zona';df.hidden=true}zc.textContent=kz+(kz==1?' inmueble disponible':' inmuebles disponibles')+(auto?' en '+nv+(nv==1?' edificio':' edificios'):'');sin.hidden=true;ver.hidden=!auto||!kz;window.petraAlz&&petraAlz(cj?(NN[cj]||N[cj]):(zsel?zname:'esta zona'),op)}else{dt.textContent='Edificios de la zona';df.hidden=true;window.petraAlz&&petraAlz('')}}
+ if(inv){if(cj&&UR[cj]){dt.innerHTML='<a href="'+UR[cj]+'">'+(NN[cj]||N[cj]).replace(/[<>&"]/g,'')+'</a>';df.href=UR[cj];df.hidden=false;var dv=document.getElementById('der-fav');if(dv){var fv=window.petraFavC&&petraFavC().indexOf(cj)>-1;dv.dataset.s=cj;dv.setAttribute('aria-pressed',!!fv);dv.setAttribute('aria-label',(fv?'Quitar de':'Guardar en')+' favoritos');dv.hidden=false}}else{var dv2=document.getElementById('der-fav');if(dv2)dv2.hidden=true;dt.textContent=zsel?'Inventario en '+zname:'Inmuebles en la zona';df.hidden=true}zc.textContent=kz+(kz==1?' inmueble disponible':' inmuebles disponibles')+(auto?' en '+nv+(nv==1?' edificio':' edificios'):'');sin.hidden=true;ver.hidden=!auto||!kz;window.petraAlz&&petraAlz(cj?(NN[cj]||N[cj]):(zsel?zname:'esta zona'),op)}else{dt.textContent='Edificios de la zona';df.hidden=true;window.petraAlz&&petraAlz('')}
+ window.petraMov&&petraMov({cj:cj,zsel:zsel,nom:cj?(NN[cj]||N[cj]):zname,op:op,ti:ti,a:a1||a2,p:p1||p2})}
 window.petraInventario=function(zs,zn,sl){zsel=zs;zname=zn;cj=sl||'';var w=document.getElementById('wa-z');w.setAttribute('data-wa','Hola, vi {origen} la zona '+zn+'. ¿Qué tienen disponible?');w.removeAttribute('data-listo');window.petraWA&&petraWA(sinz);go();document.querySelector('.mis').scrollTop=0;invz.scrollLeft=0;
- if(window.innerWidth<1080)document.getElementById('resultados').scrollIntoView({behavior:'smooth',block:'start'})};
+ if(window.innerWidth<1080&&document.body.classList.contains('vlista'))document.getElementById('resultados').scrollIntoView({behavior:'smooth',block:'start'})};
 vb.addEventListener('click',function(){zsel='';cj='';go();window.petraM&&petraM.closePopup()});
 var UR={},NN={},df=document.getElementById('der-ficha');eds.forEach(function(r){var a=r.querySelector('h3 a');UR[r.dataset.conj]=a.getAttribute('href').split('#')[0];NN[r.dataset.conj]=a.textContent;
  r.addEventListener('click',function(ev){if(ev.target.closest('.btn.wa')||ev.ctrlKey||ev.metaKey||ev.shiftKey)return;ev.preventDefault();petraElegir(r.dataset.conj);
@@ -1687,7 +1786,7 @@ f.addEventListener('submit',function(ev){ev.preventDefault();cj='';var qq=n(f.q.
 f.addEventListener('input',function(){cj='';window.petraQIgn=false;var c=document.getElementById('cerca');if(c)c.hidden=true;go()});f.addEventListener('change',function(){cj='';go()});
 document.getElementById('mi-ubicacion').addEventListener('click',function(){var b=this;if(!navigator.geolocation){b.querySelector('span').textContent='Tu navegador no permite ubicarte';return}
  navigator.geolocation.getCurrentPosition(function(p){window.petraYo&&petraYo(p.coords.latitude,p.coords.longitude)},function(){b.querySelector('span').textContent='No pudimos ubicarte'})});
-window.petraElegir=function(s){cj=s;zsel='';var w=document.getElementById('wa-z');w.setAttribute('data-wa','Hola, vi {origen} el conjunto '+N[s]+'. ¿Qué tienen disponible?');w.removeAttribute('data-listo');window.petraWA&&petraWA(sinz);go();document.querySelector('.mis').scrollTop=0;window.petraVisto&&petraVisto(s);pintarRec();if(window.innerWidth<1080)document.getElementById('resultados').scrollIntoView({behavior:'smooth',block:'start'})};
+window.petraElegir=function(s){cj=s;zsel='';var w=document.getElementById('wa-z');w.setAttribute('data-wa','Hola, vi {origen} el conjunto '+N[s]+'. ¿Qué tienen disponible?');w.removeAttribute('data-listo');window.petraWA&&petraWA(sinz);go();document.querySelector('.mis').scrollTop=0;window.petraVisto&&petraVisto(s);pintarRec();if(window.innerWidth<1080&&document.body.classList.contains('vlista'))document.getElementById('resultados').scrollIntoView({behavior:'smooth',block:'start'})};
 window.petraGo=go;go();
 ver.addEventListener('click',function(){var q=[];if(cj)q.push('conjunto='+cj);if(op)q.push('op='+op);ver.href='/inmobiliaria/'+(q.length?'?'+q.join('&'):'')});
 // onda al hacer clic en los controles del buscador
@@ -1736,6 +1835,36 @@ document.querySelectorAll('.rec-h h2').forEach(function(h){var i=0;h.setAttribut
  function abrir(o){document.body.classList.toggle('fhoja',o);B.setAttribute('aria-expanded',o)}
  B.addEventListener('click',function(){abrir(!document.body.classList.contains('fhoja'))});bk.addEventListener('click',function(){abrir(false)});x.addEventListener('click',function(){abrir(false)});
  F.addEventListener('submit',function(){abrir(false)});document.addEventListener('keydown',function(e){if(e.key=='Escape')abrir(false)});
+})();
+// celular: chips, modo lista y carrusel inferior estilo portal
+(function(){var W=document.querySelector('.mapa-wrap'),A=document.getElementById('chip-area'),AT=document.getElementById('chip-area-t'),CN=document.getElementById('chip-n'),LI=document.getElementById('chip-lista'),vb=document.getElementById('volver'),TP=document.querySelector('.top');if(!W||!A)return;
+ function hd(){document.documentElement.style.setProperty('--hdr',TP.offsetHeight+'px')}hd();addEventListener('resize',hd);
+ var sh=document.createElement('div');sh.className='fr-sheet';sh.hidden=true;sh.innerHTML='<div class="fs-hd"></div><div class="fs-h"><b class="fs-n" aria-live="polite"></b><button type="button" class="fs-x" aria-label="Cerrar">×</button></div><div class="fs-tr"></div>';W.appendChild(sh);
+ var tr=sh.querySelector('.fs-tr'),nn=sh.querySelector('.fs-n'),tot=0,firma='',ult='';
+ sh.querySelector('.fs-x').addEventListener('click',function(){vb.click()});A.addEventListener('click',function(){vb.click()});
+ function cuenta(){if(!tot)return;var c=tr.firstElementChild,w=(c?c.offsetWidth:1)+12,i=Math.min(tot,Math.round(tr.scrollLeft/w)+1);nn.textContent=i+' de '+tot+(tot==1?' inmueble':' inmuebles')}
+ tr.addEventListener('scroll',cuenta,{passive:true});
+ var TEL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>';
+ function tarjeta(m,nom){var a=m.querySelector('h3 a'),img=m.querySelector('.mi-f img'),fv=m.querySelector('.fav'),bd=m.querySelector('.badge'),p=m.querySelector('.mi-p'),d=m.querySelector('.mi-d'),w=m.querySelector('.mi-ac a[data-wa]'),hr=a.getAttribute('href'),cod=fv?fv.dataset.cod:'',num=w?(w.dataset.num||((w.getAttribute('href')||'').match(/wa\.me\/(\d+)/)||[])[1]||''):'';
+  var c=document.createElement('article');c.className='fs-c';
+  c.innerHTML='<a class="fs-f" href="'+hr+'" tabindex="-1" aria-hidden="true">'+(img?'<img src="'+img.getAttribute('src')+'" alt="" loading="lazy">':m.querySelector('.mi-f').innerHTML)+(bd?'<span class="fs-b '+m.dataset.op+'">'+petraE(bd.textContent)+'</span>':'')+'</a>'+
+   (fv?'<button type="button" class="fs-fav" data-cod="'+petraE(cod)+'" aria-pressed="'+fv.getAttribute('aria-pressed')+'" aria-label="'+petraE(fv.getAttribute('aria-label'))+'">'+fv.innerHTML+'</button>':'')+
+   '<div class="fs-i"><p class="fs-p'+(p&&p.classList.contains('sin')?' sin':'')+'">'+(p?petraE(p.textContent):'')+'</p><h3 class="fs-t"><a href="'+hr+'">'+petraE(a.firstChild.textContent)+'</a></h3><p class="fs-s">'+petraE((nom||'')+(cod?' · '+cod:''))+'</p>'+(d?'<p class="fs-d">'+d.innerHTML+'</p>':'')+'<div class="fs-ac"></div></div>';
+  var ac=c.querySelector('.fs-ac');if(w){var k1=w.cloneNode(false);k1.className='fs-ct';k1.removeAttribute('data-listo');k1.textContent='Contactar';ac.appendChild(k1)}
+  if(num){var t=document.createElement('a');t.className='fs-ic';t.href='tel:+'+num;t.setAttribute('aria-label','Llamar');t.innerHTML=TEL;ac.appendChild(t)}
+  if(w){var k2=w.cloneNode(true);k2.className='fs-ic wa';k2.removeAttribute('data-listo');k2.setAttribute('aria-label','WhatsApp');[].slice.call(k2.childNodes).forEach(function(n){if(n.nodeType==3)n.remove()});ac.appendChild(k2)}
+  return c}
+ tr.addEventListener('click',function(ev){var b=ev.target.closest('.fs-fav');if(!b)return;ev.preventDefault();var o=document.querySelector('#invz .fav[data-cod="'+(window.CSS&&CSS.escape?CSS.escape(b.dataset.cod):b.dataset.cod)+'"]');if(!o)return;o.click();b.setAttribute('aria-pressed',o.getAttribute('aria-pressed'));b.setAttribute('aria-label',o.getAttribute('aria-label'))});
+ LI.addEventListener('click',function(){var o=!document.body.classList.contains('vlista');document.body.classList.toggle('vlista',o);LI.setAttribute('aria-pressed',o);LI.querySelector('span').textContent=o?'Mapa':'Lista';if(!o&&window.petraM)setTimeout(function(){petraM.invalidateSize()},60);scrollTo(0,0)});
+ window.petraMov=function(st){var on=!!(st.cj||st.zsel);A.hidden=!on;if(on)AT.textContent=st.nom||'Área seleccionada';
+  var n=(st.op?1:0)+(st.ti?1:0)+(st.a?1:0)+(st.p?1:0);CN.textContent=n;CN.hidden=!n;
+  if(!on){sh.hidden=true;firma='';ult='';return}
+  var ms=[].slice.call(document.querySelectorAll('#invz .mi')).filter(function(m){return !m.hidden}),fi=(st.cj||st.zsel)+'|'+ms.map(function(m){var f=m.querySelector('.fav');return f?f.dataset.cod:''}).join(',');
+  sh.hidden=false;if(fi==firma)return;firma=fi;tot=ms.length;tr.innerHTML='';
+  if(!tot){nn.textContent='0 inmuebles disponibles';var e=document.createElement('div');e.className='fs-v';e.innerHTML='<p>Aún no hay inmuebles publicados aquí. Escríbenos y te avisamos apenas haya uno.</p>';var wz=document.getElementById('wa-z').cloneNode(true);wz.removeAttribute('id');wz.removeAttribute('data-listo');e.appendChild(wz);tr.appendChild(e)}
+  else{ms.forEach(function(m){tr.appendChild(tarjeta(m,st.nom))});tr.scrollLeft=0;cuenta()}
+  window.petraWA&&petraWA(tr);
+  var k=st.cj||st.zsel;if(k!=ult){ult=k;var mk=st.cj&&window.petraMk&&petraMk[st.cj];if(mk&&window.petraM&&window.petraMovil){setTimeout(function(){var pt=petraM.latLngToContainerPoint(mk.getLatLng()),lim=petraM.getSize().y-sh.offsetHeight-80;if(pt.y>lim)petraM.panBy([0,pt.y-lim],{duration:.4})},60)}}};
 })();
 // búsquedas recientes
 var RS=document.getElementById('recientes'),RD=RS?JSON.parse(RS.dataset.cj):{},RT=false;
@@ -1787,8 +1916,9 @@ window.petraBarrio=function(txt){var nota=document.getElementById('cerca'),cache
  fetch(u).then(function(r){return r.json()}).then(function(a){var g=a&&a[0]?{lat:+a[0].lat,lng:+a[0].lon,n:(a[0].name||txt)}:null;cache[k]=g;try{sessionStorage.setItem('petra_geo',JSON.stringify(cache))}catch(e){}listo(g)})
  .catch(function(){msg('No pudimos buscar el barrio ahora. Intenta de nuevo o escríbenos por WhatsApp.')})};
 function petraEsc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function petraIcono(x,k,clase){var et=k?'<small>'+k+(k==1?' inmueble':' inmuebles')+'</small>':'<small class="ok">Disponible</small>';
- return L.divIcon({className:'pin'+(clase||'')+petraFC(x.slug),html:'<span class="pn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-5h4v5"/></svg></span><span class="pl"><b>'+petraEsc(x.n)+'</b>'+et+'</span>',iconSize:[44,44],iconAnchor:[22,62],popupAnchor:[0,-60]})}
+var petraMovil=window.matchMedia('(max-width:1079px)').matches;
+function petraIcono(x,k,clase){var et=k?'<small>'+k+(k==1?' inmueble':' inmuebles')+'</small>':'<small class="ok">Disponible</small>',s=(clase||'').indexOf(' sel')>-1,sz=petraMovil?(s?[46,46]:[40,40]):[44,44],an=petraMovil?(s?[23,56]:[20,20]):[22,62];
+ return L.divIcon({className:'pin'+(clase||'')+(k?' cnt':'')+petraFC(x.slug),html:'<span class="pn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-5h4v5"/></svg><i class="pk">'+(k||'')+'</i></span><span class="pl"><b>'+petraEsc(x.n)+'</b>'+et+'</span>',iconSize:sz,iconAnchor:an,popupAnchor:[0,-60]})}
 function petraFavC(){try{return JSON.parse(localStorage.getItem('petra_favs_conj')||'[]')}catch(e){return[]}}
 function petraFavV(){try{return JSON.parse(localStorage.getItem('petra_favs_vistos')||'[]')}catch(e){return[]}}
 var petraVM=[];try{petraVM=JSON.parse(sessionStorage.getItem('petra_mapa_vistos')||'[]')}catch(e){}
@@ -1813,7 +1943,8 @@ function petraEncuadrar(){if(!petraM)return;var b=petraP.filter(function(x){retu
 function petraAbrir(s){var m=petraMk[s];if(m)m.openPopup()}
 function petraYo(lat,lng){if(!petraM)return;L.marker([lat,lng],{icon:L.divIcon({className:'',html:'<div class="yo"></div>',iconSize:[18,18]}),title:'Tu ubicación'}).addTo(petraM);petraM.flyTo([lat,lng],13)}
 function petraMapa(){var el=document.getElementById('mapa');if(!el||!window.L)return;petraP=JSON.parse(el.dataset.puntos);
- petraM=L.map(el,{scrollWheelZoom:false,zoomControl:false,doubleClickZoom:false});petraM.on('click',function(){window.petraVolver&&petraVolver()});petraM.on('dblclick',function(ev){petraM.flyTo(ev.latlng,Math.min(petraM.getZoom()+2,petraM.getMaxZoom()||18),{duration:.6})});L.control.zoom({position:'bottomleft'}).addTo(petraM);L.control.scale({position:'bottomright',imperial:false}).addTo(petraM);
+ petraM=L.map(el,{scrollWheelZoom:false,zoomControl:false,doubleClickZoom:false});petraM.on('click',function(){window.petraVolver&&petraVolver()});petraM.on('dblclick',function(ev){petraM.flyTo(ev.latlng,Math.min(petraM.getZoom()+2,petraM.getMaxZoom()||18),{duration:.6})});if(petraMovil){var LC=L.control({position:'topright'});LC.onAdd=function(){var b=L.DomUtil.create('button','loc-b');b.type='button';b.setAttribute('aria-label','Usar mi ubicación');b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>';L.DomEvent.disableClickPropagation(b);b.addEventListener('click',function(){document.getElementById('mi-ubicacion').click()});return b};LC.addTo(petraM)}
+ L.control.zoom({position:petraMovil?'topright':'bottomleft'}).addTo(petraM);L.control.scale({position:'bottomright',imperial:false}).addTo(petraM);
  var calles=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'&copy; Esri, OpenStreetMap'}),
      sat=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Imágenes &copy; Esri'});
  calles.addTo(petraM);
@@ -1850,6 +1981,8 @@ window.petraWA=function(r){(r||document).querySelectorAll('a[data-wa]').forEach(
     gtag('event','whatsapp_click',{conjunto:a.dataset.conjunto||'',inmueble:a.dataset.inmueble||'',operacion:a.dataset.op||'',tipo_pagina:document.body.dataset.pagina||'',fuente:f||'web',transport_type:'beacon'});
   });
 })};petraWA();
+(function(){var b=document.getElementById('hmb'),m=document.getElementById('menu-m');if(!b||!m)return;function t(o){m.hidden=!o;b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Cerrar menú':'Abrir menú');if(o)m.style.top=b.closest('.nav').offsetHeight+'px'}
+ b.addEventListener('click',function(){t(m.hidden)});m.addEventListener('click',function(e){if(e.target.closest('a'))t(false)});document.addEventListener('keydown',function(e){if(e.key=='Escape')t(false)})})();
 window.petraVisto=function(sl){if(!sl)return;try{var V=JSON.parse(localStorage.getItem('petra_vistos')||'[]').filter(function(x){return x!=sl});V.unshift(sl);localStorage.setItem('petra_vistos',JSON.stringify(V.slice(0,12)))}catch(e){}};
 (function(){var v=document.getElementById('visto');v&&petraVisto(v.dataset.conj)})();
 (function(){var L=[].slice.call(document.querySelectorAll('.links a')),pg=document.body.dataset.pagina,mapa={bio:'portafolio',inmueble:'portafolio',edificio:'edificios',conjuntos:'edificios',barrio:'edificios',ciudad:'edificios'};var ULT='';function act(k){L.forEach(function(a){a.classList.toggle('act',a.dataset.s==k)});if(k==ULT)return;ULT=k;var a=L.filter(function(x){return x.dataset.s==k})[0],n=a&&a.parentNode;if(n&&n.scrollWidth>n.clientWidth)n.scrollTo({left:Math.max(0,a.offsetLeft-n.offsetLeft-16),behavior:'smooth'})}
