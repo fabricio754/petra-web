@@ -1070,7 +1070,7 @@ NUM_AGENTES = "573181419767"   # Quiero ser Agente PETRA
 def encabezado():
     return f"""<header class="top"><div class="wrap nav">
 <a class="brand" href="/"><img src="/img/logo.png" alt="PETRA Plataforma Inmobiliaria" width="126" height="22"><small>PLATAFORMA INMOBILIARIA</small></a>
-<nav class="links" aria-label="Principal"><a href="/#buscar" data-s="buscar">Inicio</a><a href="/conjuntos/" data-s="edificios">Edificios conectados</a><a href="/#como-funciona" data-s="como-funciona">Cómo funciona</a><a href="/#propietarios" data-s="propietarios">Propietarios</a><a href="/#agentes" data-s="agentes">Agentes PETRA</a></nav>
+<nav class="links" aria-label="Principal"><a href="/#buscar" data-s="buscar">Mapa</a><a href="/conjuntos/" data-s="edificios">Conjuntos</a></nav>
 {boton_wa("Hola, vi PETRA {origen}. Quiero información.", "Contáctanos por WhatsApp", clase="btn wa-top")}
 </div></header>"""
 
@@ -2344,7 +2344,17 @@ main>section{padding:72px 0}
 .hh-der h2{font-size:clamp(24px,2vw,30px);margin:0}
 .zc{color:var(--ink);margin:2px 0 8px;font-size:15px}
 .mis{flex:1 1 auto;min-height:0;overflow:auto;scrollbar-width:thin;padding-right:4px}
-@media (max-width:1079px){.mis{max-height:560px}}
+@media (max-width:1079px){.mis{max-height:560px}
+.mis:has(#invz:not([hidden])){max-height:none;overflow:visible}
+#invz:not([hidden]){display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:4px 18px 16px;scroll-padding-left:18px;scrollbar-width:thin;scrollbar-color:#1E8F5F transparent;-webkit-overflow-scrolling:touch}
+#invz .mi:not([hidden]){flex:0 0 min(78%,300px);scroll-snap-align:start;display:flex;flex-direction:column;margin:0;padding:10px;gap:6px}
+#invz .mi .mi-f{height:180px;width:100%;flex:none}
+#invz .mi .mi-b{padding-right:0;position:static}
+#resultados{scroll-margin-top:96px}
+#invz .mi .fav{top:18px;right:18px;width:38px;height:38px;background:#fff;border-radius:50%;box-shadow:0 4px 12px rgba(0,21,16,.2)}
+#invz .mi .vsel-mi{top:16px;left:16px}
+#invz .mi .mi-ac{margin-top:auto}
+}
 .mi{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
 .mi[hidden],.ed3[hidden]{display:none}
 .volver{font:inherit;font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:6px;border:0;background:none;color:#0F5C45;cursor:pointer;padding:0;margin:0 0 6px}
@@ -3138,7 +3148,7 @@ function go(){var q=window.petraQIgn?'':n(f.q.value),ti=f.tipo.value,h=0,k=0,a1=
  sin.hidden=ne>0;ver.hidden=!k;ver.querySelector('span').textContent=k==1?'Ver el inmueble':'Ver los '+k+' inmuebles';
  var inv=!!(zsel||cj||auto);invz.hidden=!inv;edsw.hidden=inv;vb.hidden=!(zsel||cj);sinz.hidden=!inv||kz>0;
  if(inv){if(cj&&UR[cj]){dt.innerHTML='<a href="'+UR[cj]+'">'+(NN[cj]||N[cj]).replace(/[<>&"]/g,'')+'</a>';df.href=UR[cj];df.hidden=false}else{dt.textContent=zsel?'Inventario en '+zname:'Inmuebles en la zona';df.hidden=true}zc.textContent=kz+(kz==1?' inmueble disponible':' inmuebles disponibles')+(auto?' en '+nv+(nv==1?' edificio':' edificios'):'');sin.hidden=true;ver.hidden=!auto||!kz;window.petraAlz&&petraAlz(cj?(NN[cj]||N[cj]):(zsel?zname:'esta zona'),op)}else{dt.textContent='Edificios de la zona';df.hidden=true;window.petraAlz&&petraAlz('')}}
-window.petraInventario=function(zs,zn,sl){zsel=zs;zname=zn;cj=sl||'';var w=document.getElementById('wa-z');w.setAttribute('data-wa','Hola, vi {origen} la zona '+zn+'. ¿Qué tienen disponible?');w.removeAttribute('data-listo');window.petraWA&&petraWA(sinz);go();document.querySelector('.mis').scrollTop=0;
+window.petraInventario=function(zs,zn,sl){zsel=zs;zname=zn;cj=sl||'';var w=document.getElementById('wa-z');w.setAttribute('data-wa','Hola, vi {origen} la zona '+zn+'. ¿Qué tienen disponible?');w.removeAttribute('data-listo');window.petraWA&&petraWA(sinz);go();document.querySelector('.mis').scrollTop=0;invz.scrollLeft=0;
  if(window.innerWidth<1080)document.getElementById('resultados').scrollIntoView({behavior:'smooth',block:'start'})};
 vb.addEventListener('click',function(){zsel='';cj='';go();window.petraM&&petraM.closePopup()});
 var UR={},NN={},df=document.getElementById('der-ficha');eds.forEach(function(r){var a=r.querySelector('h3 a');UR[r.dataset.conj]=a.getAttribute('href').split('#')[0];NN[r.dataset.conj]=a.textContent;
