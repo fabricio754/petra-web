@@ -1277,6 +1277,7 @@ def tarjeta_mini(c, i):
             f'<button type="button" class="fav" data-cod="{e(i["codigo"])}" aria-pressed="false" aria-label="Guardar {e(i["codigo"])} en favoritos">{icono("corazon")}</button>'
             f'<h3><a href="{i["url"]}">{e(i["tipo_txt"])}<small>{e(i["codigo"])}</small></a></h3>'
             f'{"<p class=mi-d>" + "".join(det) + "</p>" if det else ""}'
+            f'<p class="mi-p{"" if precio_txt(i) else " sin"}">{e(precio_txt(i)) if precio_txt(i) else "Precio: Consultar"}</p>'
             f'{boton_wa(msg_inm(c, i), "Consultar por WhatsApp", c["nombre"], i["codigo"], i["operacion"])}</div></article>')
 
 
@@ -2314,6 +2315,7 @@ main>section{padding:72px 0}
 .mi h3 a{text-decoration:none}
 .mi h3 small{display:block;font-size:16px}
 .mi-d{display:flex;gap:12px;font-size:14px;margin:0 0 8px;flex-wrap:wrap}
+.mi-p{margin:0 0 8px;font-size:16.5px;font-weight:800;color:var(--ink);letter-spacing:-.01em}.mi-p.sin{font-size:14px;font-weight:700;color:#C4561F}
 .mi-d span{display:inline-flex;gap:4px;align-items:center}
 .mi-d .ico{width:17px;height:17px}
 .mi .btn.wa{white-space:nowrap;gap:5px;min-height:32px;font-size:12px;padding:4px 9px;border-radius:10px;background:#DDF9EE;border-color:#DDF9EE;color:#0F5C45;margin-right:-34px}
