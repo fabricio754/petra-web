@@ -587,15 +587,20 @@ main.wrap{max-width:1080px}
 @media (max-width:1079px){
 .hmb,.menu-m{display:none!important}
 .campana{margin-left:auto!important}
-.tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:2500;background:var(--bosque);border-radius:22px 22px 0 0;padding:8px 6px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(0,21,16,.25);gap:2px}
-.tabbar a{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 2px;border-radius:16px;color:#fff;text-decoration:none;font-size:11px;font-weight:600;line-height:1.15;text-align:center;-webkit-tap-highlight-color:transparent;transition:background .2s}
-.tabbar a svg{width:24px;height:24px;flex:none}
-.tabbar a.act{background:#1E5C47}
-body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
-:root{--tb:calc(78px + env(safe-area-inset-bottom))}
+.tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:2500;background:linear-gradient(180deg,#0B2A21,#06170F);border-radius:24px 24px 0 0;padding:8px 4px calc(6px + env(safe-area-inset-bottom) * .55);box-shadow:0 -10px 28px rgba(0,21,16,.28);border-top:1px solid rgba(156,251,215,.12)}
+.tabbar a{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;padding:0 1px;color:#A9C4B9;text-decoration:none;font-size:10.5px;font-weight:600;line-height:1.15;text-align:center;letter-spacing:-.1px;-webkit-tap-highlight-color:transparent}
+.tabbar a svg{width:22px;height:22px;flex:none;box-sizing:content-box;padding:5px 14px;border-radius:999px;transition:background .25s,color .25s}
+.tabbar a span{display:block;min-height:24px;max-width:100%;overflow-wrap:normal;word-break:normal}
+.tabbar a.act{color:#fff;font-weight:800}
+.tabbar a.act svg{background:var(--menta);color:var(--bosque)}
+.tabbar a:active svg{background:rgba(156,251,215,.18)}
+body{padding-bottom:calc(80px + env(safe-area-inset-bottom) * .55)}
+:root{--tb:calc(70px + env(safe-area-inset-bottom) * .55)}
+.mapa-wrap .leaflet-control-attribution{font-size:9px!important;opacity:.75;padding:0 4px!important}
+.leaflet-top.leaflet-right{margin-top:10px!important}
 section[id]{scroll-margin-top:90px}
 }
-@media (max-width:360px){.tabbar a{font-size:10px}.tabbar a svg{width:22px;height:22px}}
+@media (max-width:360px){.tabbar a{font-size:9.5px}.tabbar a svg{padding:5px 9px;width:20px;height:20px}}
 @media (max-width:640px){
 html,body{overflow-x:clip}
 h1,h2,h3,h4,p,li,a,span,b{overflow-wrap:break-word}
