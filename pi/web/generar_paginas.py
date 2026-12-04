@@ -3436,7 +3436,7 @@ document.querySelectorAll('.rec-h h2').forEach(function(h){var i=0;h.setAttribut
  LI.addEventListener('click',function(){var o=!document.body.classList.contains('vlista');document.body.classList.toggle('vlista',o);LI.setAttribute('aria-pressed',o);LI.querySelector('span').textContent=o?'Mapa':'Lista';if(!o&&window.petraM)setTimeout(function(){petraM.invalidateSize()},60);scrollTo(0,0)});
  window.petraMov=function(st){var on=!!(st.cj||st.zsel);A.hidden=!on;if(on)AT.textContent=st.nom||'Área seleccionada';
   var n=(st.op?1:0)+(st.ti?1:0)+(st.a?1:0)+(st.p?1:0);CN.textContent=n;CN.hidden=!n;
-  if(!on){ult='';edif();return}cerrado=false;
+  if(!on){ult='';sh.hidden=true;firma='';return}cerrado=false;
   var ms=[].slice.call(document.querySelectorAll('#invz .mi')).filter(function(m){return !m.hidden}),fi=(st.cj||st.zsel)+'|'+ms.map(function(m){var f=m.querySelector('.fav');return f?f.dataset.cod:''}).join(',');
   sh.hidden=false;if(fi!=firma)sh.classList.remove('min');sh.classList.remove('ed');uni=' inmueble';unis=' inmuebles';if(fi==firma)return;firma=fi;tot=ms.length;tr.innerHTML='';
   if(!tot){nn.textContent='0 inmuebles disponibles';var e=document.createElement('div');e.className='fs-v';e.innerHTML='<p>Aún no hay inmuebles publicados aquí. Escríbenos y te avisamos apenas haya uno.</p>';var wz=document.getElementById('wa-z').cloneNode(true);wz.removeAttribute('id');wz.removeAttribute('data-listo');e.appendChild(wz);tr.appendChild(e)}
