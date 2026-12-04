@@ -2019,7 +2019,7 @@ def landing():
 <label class="qbox">{icono('lupa')}<span class="sr">Buscar</span><input name="q" type="search" placeholder="Buscar zona, barrio o conjunto…" autocomplete="off"></label>
 <div class="seg2" role="group" aria-label="Operación"><button type="button" data-op="arriendo" aria-pressed="false">{icono('casa')}Arriendo</button><button type="button" data-op="venta" aria-pressed="false">{icono('etiqueta')}Venta</button></div>
 <div class="sels2 uno">
-<label>Tipo de inmueble<select name="tipo"><option value="">Todos</option>{opts([(k, v[0]) for k, v in TIPOS.items() if k != "habitacion"])}</select></label>
+<label>Tipo de inmueble<select name="tipo"><option value="">Todos</option>{opts([(k, v[0]) for k, v in TIPOS.items() if k not in ("penthouse", "lote", "apartaestudio")])}</select></label>
 </div>
 <fieldset class="rgo"><legend>{icono('area')}Área (m²)</legend><div><input name="m2min" inputmode="numeric" placeholder="Mínimo" aria-label="Área mínima en m²" autocomplete="off"><span aria-hidden="true">–</span><input name="m2max" inputmode="numeric" placeholder="Máximo" aria-label="Área máxima en m²" autocomplete="off"></div></fieldset>
 <fieldset class="rgo"><legend>{icono('monedas')}Precio</legend><div><input name="pmin" inputmode="numeric" placeholder="$ Mínimo" aria-label="Precio mínimo" autocomplete="off" data-pesos><span aria-hidden="true">–</span><input name="pmax" inputmode="numeric" placeholder="$ Máximo" aria-label="Precio máximo" autocomplete="off" data-pesos></div></fieldset>
