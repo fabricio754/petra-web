@@ -1277,8 +1277,9 @@ def tarjeta_mini(c, i):
             f'<button type="button" class="fav" data-cod="{e(i["codigo"])}" aria-pressed="false" aria-label="Guardar {e(i["codigo"])} en favoritos">{icono("corazon")}</button>'
             f'<h3><a href="{i["url"]}">{e(i["tipo_txt"])}<small>{e(i["codigo"])}</small></a></h3>'
             f'{"<p class=mi-d>" + "".join(det) + "</p>" if det else ""}'
-            f'<p class="mi-p{"" if precio_txt(i) else " sin"}">{e(precio_txt(i)) if precio_txt(i) else "Precio: Consultar"}</p>'
-            f'{boton_wa(msg_inm(c, i), "Consultar por WhatsApp", c["nombre"], i["codigo"], i["operacion"])}</div></article>')
+            f'<p class="mi-p{"" if precio_txt(i) else " sin"}">{e(precio_txt(i)) if precio_txt(i) else "Precio: Consultar"}</p></div>'
+            f'<div class="mi-ac"><a class="mi-ver" href="{i["url"]}">Ver detalle{icono("flecha")}</a>'
+            f'{boton_wa(msg_inm(c, i), "WhatsApp", c["nombre"], i["codigo"], i["operacion"])}</div></article>')
 
 
 def conteo_ops(c):
@@ -2037,6 +2038,10 @@ def landing():
 <h2 id="der-t">Edificios de la zona</h2>
 <a class="der-ficha" id="der-ficha" href="#" hidden>Ver ficha del edificio{icono('flecha')}</a>
 <p class="zc" id="zc" aria-live="polite">Selecciona el edificio y mira toda la oferta</p>
+<div class="alz" id="alz" data-num="{NUM_PETRA}" hidden><button type="button" class="alz-b" id="alz-b" aria-expanded="false" aria-controls="alz-f"><span class="alz-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span><span><b>Crear alerta</b><small id="alz-s">Te avisamos cuando llegue algo nuevo</small></span>{icono('flecha', 'alz-fl')}</button>
+<form class="alz-f" id="alz-f" hidden novalidate><label>Tu nombre<input name="nombre" autocomplete="given-name" required maxlength="40" placeholder="Ej. Laura"></label><label>Tu WhatsApp<input name="tel" type="tel" inputmode="tel" autocomplete="tel" required placeholder="300 123 4567"></label>
+<label class="alz-ok"><input type="checkbox" name="ok" required> Autorizo a PETRA a contactarme por WhatsApp sobre esta alerta.</label><p class="alz-err" id="alz-err" role="alert" hidden></p>
+<button type="submit" class="alz-go">{WA_SVG}Activar alerta por WhatsApp</button></form><p class="alz-listo" id="alz-listo" hidden></p></div>
 <div class="mis"><div class="eds">{''.join(fila_ed(c) for c in sorted(conjuntos, key=lambda c: -len(c["inmuebles"])))}</div>
 <script type="application/json" id="al-precios">{e(json.dumps({i["codigo"]: i.get("precio") or 0 for _, i in todos_inm}))}</script>
 <div class="inm-ocultos" id="invz" hidden>{''.join(tarjeta_mini(c, i) for c, i in todos_inm)}</div>
@@ -2314,7 +2319,42 @@ main>section{padding:72px 0}
 .mi h3{font-size:16px;margin:4px 0 4px;line-height:1.2}
 .mi h3 a{text-decoration:none}
 .mi h3 small{display:block;font-size:16px}
-.mi-d{display:flex;gap:12px;font-size:14px;margin:0 0 8px;flex-wrap:wrap}
+.mi-d{display:flex;gap:12px;font-size:14px;margin:0 0 6px;flex-wrap:wrap;color:#33433d}
+.mis .mi{grid-template-columns:104px minmax(0,1fr);gap:4px 12px;padding:10px;margin:0 0 10px;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 2px 8px rgba(0,21,16,.05)}
+.mis .mi .mi-f{height:104px}
+.mis .mi .mi-b{padding-right:30px}
+.mis .mi h3{font-size:15.5px;margin:6px 0 4px}
+.mis .mi h3 small{display:inline;font-size:13px;font-weight:600;color:var(--muted);margin-left:6px}
+.mi-p{margin:2px 0 0}
+.mi-ac{grid-column:1/-1;display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:8px}
+.mi-ver{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;border-radius:12px;background:#0F5C45;color:#fff;font-weight:800;font-size:14px;text-decoration:none;transition:background .2s,transform .2s}
+.mi-ver .ico{width:16px;height:16px;transition:transform .2s}
+.mi-ver:hover{background:#1E8F5F}.mi-ver:hover .ico{transform:translateX(3px)}
+.mis .mi .mi-ac .btn.wa{margin:0;min-height:38px;font-size:13.5px;padding:4px 14px;border-radius:12px;background:#25D366;border-color:#25D366;color:#04210F}
+.mis .mi .mi-ac .btn.wa svg{fill:#04210F}
+.mis{overflow-x:hidden}
+.alz{flex:none;margin:10px 0 12px;border-radius:16px;background:linear-gradient(135deg,#FFF4EC,#FFE7D6);border:1px solid #FBD3B7;overflow:hidden}
+.alz[hidden]{display:none}
+.alz-b{width:100%;display:flex;align-items:center;gap:10px;padding:10px 12px;border:0;background:none;font:inherit;text-align:left;cursor:pointer;color:var(--ink)}
+.alz-b b{display:block;font-size:15px}.alz-b small{display:block;font-size:12.5px;color:#7a4a2a}
+.alz-b>span:nth-child(2){flex:1;min-width:0}
+.alz-ic{width:38px;height:38px;border-radius:12px;background:var(--naranja);color:#fff;display:grid;place-items:center;flex:none}
+.alz-ic svg{width:21px;height:21px;animation:pop-bell 2.4s ease-in-out infinite;transform-origin:50% 10%}
+.alz-fl{width:18px;height:18px;color:#C4561F;transition:transform .25s}
+.alz-b[aria-expanded=true] .alz-fl{transform:rotate(90deg)}
+.alz-f{display:grid;gap:8px;padding:0 12px 12px}
+.alz-f[hidden]{display:none}
+.alz-f label{display:grid;gap:3px;font-size:13px;font-weight:700;color:#5b3a22}
+.alz-f input[name=nombre],.alz-f input[name=tel]{font:inherit;font-size:15px;padding:9px 12px;border:1.5px solid #F3C3A0;border-radius:10px;background:#fff;outline:0}
+.alz-f input:focus{border-color:var(--naranja);box-shadow:0 0 0 3px rgba(232,105,42,.18)}
+.alz-f .alz-ok{display:flex;gap:8px;align-items:flex-start;font-weight:500;font-size:12px;color:#5b3a22}
+.alz-ok input{margin-top:2px;accent-color:var(--naranja)}
+.alz-err{margin:0;font-size:13px;font-weight:700;color:#B3261E}
+.alz-go{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;border:0;border-radius:12px;background:#25D366;color:#04210F;font:inherit;font-weight:800;font-size:14.5px;cursor:pointer;transition:transform .2s,background .2s}
+.alz-go svg{width:20px;height:20px;fill:#04210F}.alz-go:hover{background:#1FBE5B;transform:translateY(-1px)}
+.alz-listo{margin:0;padding:0 12px 12px;font-size:14px;color:#0F5C45;font-weight:700}
+@keyframes pop-bell{0%,70%,100%{transform:rotate(0)}75%{transform:rotate(14deg)}85%{transform:rotate(-12deg)}93%{transform:rotate(6deg)}}
+@media (prefers-reduced-motion:reduce){.alz-ic svg{animation:none}}
 .mi-p{margin:0 0 8px;font-size:16.5px;font-weight:800;color:var(--ink);letter-spacing:-.01em}.mi-p.sin{font-size:14px;font-weight:700;color:#C4561F}
 .mi-d span{display:inline-flex;gap:4px;align-items:center}
 .mi-d .ico{width:17px;height:17px}
@@ -3004,7 +3044,7 @@ function go(){var q=window.petraQIgn?'':n(f.q.value),ti=f.tipo.value,h=0,k=0,a1=
  zc.textContent=ne?'Selecciona el edificio y mira toda la oferta':'No hay edificios con esos filtros';
  sin.hidden=ne>0;ver.hidden=!k;ver.querySelector('span').textContent=k==1?'Ver el inmueble':'Ver los '+k+' inmuebles';
  var inv=!!(zsel||cj||auto);invz.hidden=!inv;edsw.hidden=inv;vb.hidden=!(zsel||cj);sinz.hidden=!inv||kz>0;
- if(inv){if(cj&&UR[cj]){dt.innerHTML='<a href="'+UR[cj]+'">'+(NN[cj]||N[cj]).replace(/[<>&"]/g,'')+'</a>';df.href=UR[cj];df.hidden=false}else{dt.textContent=zsel?'Inventario en '+zname:'Inmuebles en la zona';df.hidden=true}zc.textContent=kz+(kz==1?' inmueble disponible':' inmuebles disponibles')+(auto?' en '+nv+(nv==1?' edificio':' edificios'):'');sin.hidden=true;ver.hidden=!auto||!kz}else{dt.textContent='Edificios de la zona';df.hidden=true}}
+ if(inv){if(cj&&UR[cj]){dt.innerHTML='<a href="'+UR[cj]+'">'+(NN[cj]||N[cj]).replace(/[<>&"]/g,'')+'</a>';df.href=UR[cj];df.hidden=false}else{dt.textContent=zsel?'Inventario en '+zname:'Inmuebles en la zona';df.hidden=true}zc.textContent=kz+(kz==1?' inmueble disponible':' inmuebles disponibles')+(auto?' en '+nv+(nv==1?' edificio':' edificios'):'');sin.hidden=true;ver.hidden=!auto||!kz;window.petraAlz&&petraAlz(cj?(NN[cj]||N[cj]):(zsel?zname:'esta zona'),op)}else{dt.textContent='Edificios de la zona';df.hidden=true;window.petraAlz&&petraAlz('')}}
 window.petraInventario=function(zs,zn,sl){zsel=zs;zname=zn;cj=sl||'';var w=document.getElementById('wa-z');w.setAttribute('data-wa','Hola, vi {origen} la zona '+zn+'. ¿Qué tienen disponible?');w.removeAttribute('data-listo');window.petraWA&&petraWA(sinz);go();document.querySelector('.mis').scrollTop=0;
  if(window.innerWidth<1080)document.getElementById('resultados').scrollIntoView({behavior:'smooth',block:'start'})};
 vb.addEventListener('click',function(){zsel='';cj='';go();window.petraM&&petraM.closePopup()});
@@ -3042,6 +3082,20 @@ document.querySelectorAll('.mi,.ed3').forEach(function(e){e.addEventListener('mo
 // separar letras de los títulos para la ola
 document.querySelectorAll('.rec-h h2').forEach(function(h){var i=0;h.setAttribute('aria-label',h.textContent.trim());
  (function rec(n){[].slice.call(n.childNodes).forEach(function(c){if(c.nodeType==3){var fr=document.createDocumentFragment();c.textContent.split('').forEach(function(ch){if(ch==' '){fr.appendChild(document.createTextNode(' '));return}var sp=document.createElement('span');sp.className='lt';sp.setAttribute('aria-hidden','true');sp.style.setProperty('--i',i++);sp.textContent=ch;fr.appendChild(sp)});c.replaceWith(fr)}else if(c.nodeType==1&&!c.classList.contains('rayos'))rec(c)})})(h)});
+// alerta del inventario (nombre + WhatsApp)
+(function(){var A=document.getElementById('alz');if(!A)return;var B=document.getElementById('alz-b'),F=document.getElementById('alz-f'),S=document.getElementById('alz-s'),E=document.getElementById('alz-err'),OK=document.getElementById('alz-listo'),dest='',dop='';
+ try{var g=JSON.parse(localStorage.getItem('petra_alerta')||'{}');if(g.n)F.nombre.value=g.n;if(g.t)F.tel.value=g.t}catch(e){}
+ window.petraAlz=function(d,o){if(!d){A.hidden=true;return}if(d!==dest){F.hidden=true;B.setAttribute('aria-expanded','false');OK.hidden=true;E.hidden=true}dest=d;dop=o||'';A.hidden=false;S.textContent='Te avisamos cuando llegue algo nuevo'+(dop?' en '+dop:'')+' a '+d};
+ F.addEventListener('input',function(){E.hidden=true});
+ B.addEventListener('click',function(){var ab=F.hidden;F.hidden=!ab;OK.hidden=true;B.setAttribute('aria-expanded',ab?'true':'false');if(ab)F.nombre.focus()});
+ F.addEventListener('submit',function(ev){ev.preventDefault();var n=F.nombre.value.trim().replace(/ +/g,' '),d=F.tel.value.replace(/[^0-9]/g,'');if(d.length==12&&d.indexOf('57')==0)d=d.slice(2);
+  var err=!n?'Escribe tu nombre.':!/^3[0-9]{9}$/.test(d)?'Escribe un celular de 10 dígitos (ej. 300 123 4567).':!F.ok.checked?'Marca la autorización para poder avisarte.':'';
+  if(err){E.textContent=err;E.hidden=false;return}E.hidden=true;try{localStorage.setItem('petra_alerta',JSON.stringify({n:n,t:d}))}catch(e){}
+  var m='Hola PETRA, soy '+n+' (WhatsApp '+d+'). Quiero activar una alerta: avísenme cuando llegue un inmueble nuevo'+(dop?' en '+dop:'')+' en '+dest+'. Autorizo que me contacten por WhatsApp.';
+  window.open('https://wa.me/'+A.dataset.num+'?text='+encodeURIComponent(m),'_blank','noopener');
+  try{gtag('event','alerta_creada',{conjunto:dest,operacion:dop})}catch(e){}
+  F.hidden=true;B.setAttribute('aria-expanded','false');OK.textContent='¡Listo, '+n.split(' ')[0]+'! Envía el mensaje en WhatsApp y quedará activa tu alerta. 🔔';OK.hidden=false});
+})();
 // búsquedas recientes
 var RS=document.getElementById('recientes'),RD=RS?JSON.parse(RS.dataset.cj):{},RT=false;
 function petraE(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
