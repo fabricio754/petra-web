@@ -2537,6 +2537,23 @@ body.vlista .hh-box>.mapa-wrap{display:none}
 .fr-sheet.min .fs-hd{background:#9AA5A1}
 .fs-n b{font-weight:800}
 .fs-x{background:none!important;font-size:26px!important}
+.fr-sheet:not([hidden]){left:10px;right:10px;bottom:14px;border-radius:22px;border:1px solid rgba(255,255,255,.7);padding:4px 0 12px!important;box-shadow:0 12px 32px rgba(0,21,16,.28)}
+.fs-h{padding:2px 16px 8px!important}
+.fs-n{font-size:14.5px!important;color:var(--ink)}
+.fs-x{width:32px!important;height:32px!important;background:rgba(255,255,255,.75)!important;font-size:22px!important;box-shadow:0 2px 6px rgba(0,21,16,.12)}
+.fs-tr{gap:10px!important;padding:0 12px 4px!important;scroll-padding-left:12px}
+.fs-c{flex:0 0 calc(100% - 34px)!important;grid-template-columns:92px minmax(0,1fr)!important;gap:10px!important;padding:8px!important;background:#fff!important;border-radius:18px;box-shadow:0 4px 14px rgba(0,21,16,.12)}
+.fs-f{min-height:0!important;height:96px!important;max-height:none;border-radius:13px!important}
+.fs-fav{left:68px!important;top:12px!important;width:28px!important;height:28px!important}
+.fs-b{top:6px!important;left:6px!important}
+.fs-i{justify-content:flex-start;padding:2px 2px 0 0!important;text-shadow:none!important}
+.fs-p{font-size:17px!important;letter-spacing:-.2px}
+.fs-ac{margin-top:auto;padding-top:6px!important}
+.fs-ac .fs-ct,.fs-ac .fs-ic{height:34px!important;border-radius:11px!important}
+.fs-h{padding:0 14px 6px!important}
+.fs-ac .fs-ct{font-size:13px!important;gap:5px!important;padding:0 8px!important;justify-content:center}
+.fs-ac .fs-ct span{overflow:hidden;text-overflow:ellipsis}
+@media (max-width:380px){.fs-c{grid-template-columns:78px minmax(0,1fr)!important;gap:9px!important}.fs-f{height:88px!important}.fs-fav{left:56px!important;width:26px!important;height:26px!important}.fs-ac{gap:5px!important}.fs-ac .fs-ct svg{display:none}.fs-ac .fs-ct{font-size:12.5px!important}.fs-p{font-size:15.5px!important}}
 .fs-v{flex:1;padding:4px 0 6px;font-size:14.5px;line-height:1.4}
 .fs-v p{margin:0 0 10px}
 .fs-p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;overflow-wrap:normal}
