@@ -392,7 +392,7 @@ body[data-pagina=ciudad] main.wrap,body[data-pagina=barrio] main.wrap,body[data-
 .fv-ar.der{right:-14px}
 .fv-ar[hidden]{display:none}
 .fv-ar:hover{transform:scale(1.1);background:var(--menta)}
-.fv-box{position:fixed;inset:0;z-index:100;background:rgba(0,21,16,.92);display:flex;align-items:center;justify-content:center;padding:20px}
+.fv-box{position:fixed;inset:0;z-index:3000;background:rgba(0,21,16,.92);display:flex;align-items:center;justify-content:center;padding:20px}
 .fv-box[hidden]{display:none}
 .fv-box figure{margin:0;max-width:min(1100px,92vw);text-align:center}
 .fv-box img{max-width:100%;max-height:80vh;border-radius:18px}
@@ -583,6 +583,19 @@ main.wrap{max-width:1080px}
 .menu-m a.menu-wa{align-self:stretch;margin-top:16px;justify-content:center;border:0;min-height:50px;border-radius:14px}
 @keyframes mm-in{from{opacity:0;transform:translateY(-8px)}}
 }
+.tabbar{display:none}
+@media (max-width:1079px){
+.hmb,.menu-m{display:none!important}
+.campana{margin-left:auto!important}
+.tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:2500;background:var(--bosque);border-radius:22px 22px 0 0;padding:8px 6px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(0,21,16,.25);gap:2px}
+.tabbar a{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 2px;border-radius:16px;color:#fff;text-decoration:none;font-size:11px;font-weight:600;line-height:1.15;text-align:center;-webkit-tap-highlight-color:transparent;transition:background .2s}
+.tabbar a svg{width:24px;height:24px;flex:none}
+.tabbar a.act{background:#1E5C47}
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+:root{--tb:calc(78px + env(safe-area-inset-bottom))}
+section[id]{scroll-margin-top:90px}
+}
+@media (max-width:360px){.tabbar a{font-size:10px}.tabbar a svg{width:22px;height:22px}}
 @media (max-width:640px){
 html,body{overflow-x:clip}
 h1,h2,h3,h4,p,li,a,span,b{overflow-wrap:break-word}
@@ -1055,6 +1068,10 @@ window.petraWA=function(r){(r||document).querySelectorAll('a[data-wa]').forEach(
 })};petraWA();
 (function(){var b=document.getElementById('hmb'),m=document.getElementById('menu-m');if(!b||!m)return;function t(o){m.hidden=!o;b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Cerrar menú':'Abrir menú');if(o)m.style.top=b.closest('.nav').offsetHeight+'px'}
  b.addEventListener('click',function(){t(m.hidden)});m.addEventListener('click',function(e){if(e.target.closest('a'))t(false)});document.addEventListener('keydown',function(e){if(e.key=='Escape')t(false)})})();
+(function(){var T=document.getElementById('tabbar');if(!T)return;var A=[].slice.call(T.querySelectorAll('a')),pg=location.pathname;function act(k){A.forEach(function(a){a.classList.toggle('act',a.dataset.t==k)})}
+ if(pg.indexOf('/conjuntos')==0||pg.indexOf('/barrios')==0||pg.indexOf('/ciudades')==0){act('conj');return}if(pg.indexOf('/inmobiliaria')==0){act('inm');return}if(pg!='/'&&pg!='/index.html'){act('');return}
+ var S=['como-funciona','propietarios','agentes'].map(function(i){return document.getElementById(i)}).filter(Boolean);function spy(){var y=scrollY+innerHeight*.45,k='mapa';S.forEach(function(s){if(s.offsetTop<=y)k=s.id});act(k)}addEventListener('scroll',spy,{passive:true});spy();
+ A.forEach(function(a){var h=a.getAttribute('href');if(h.indexOf('/#')!=0)return;a.addEventListener('click',function(ev){var id=h.slice(2),el=document.getElementById(id);if(!el)return;ev.preventDefault();if(id=='buscar')scrollTo({top:0,behavior:'smooth'});else{document.body.classList.add('hdr-oc');scrollTo({top:el.getBoundingClientRect().top+scrollY-8,behavior:'smooth'})}history.replaceState(null,'',id=='buscar'?'/':'#'+id)})})})();
 window.petraVisto=function(sl){if(!sl)return;try{var V=JSON.parse(localStorage.getItem('petra_vistos')||'[]').filter(function(x){return x!=sl});V.unshift(sl);localStorage.setItem('petra_vistos',JSON.stringify(V.slice(0,12)))}catch(e){}};
 (function(){var v=document.getElementById('visto');v&&petraVisto(v.dataset.conj)})();
 (function(){var L=[].slice.call(document.querySelectorAll('.links a')),pg=document.body.dataset.pagina,mapa={bio:'portafolio',inmueble:'portafolio',edificio:'edificios',conjuntos:'edificios',barrio:'edificios',ciudad:'edificios'};var ULT='';function act(k){L.forEach(function(a){a.classList.toggle('act',a.dataset.s==k)});if(k==ULT)return;ULT=k;var a=L.filter(function(x){return x.dataset.s==k})[0],n=a&&a.parentNode;if(n&&n.scrollWidth>n.clientWidth)n.scrollTo({left:Math.max(0,a.offsetLeft-n.offsetLeft-16),behavior:'smooth'})}
@@ -1120,7 +1137,8 @@ def encabezado(tipo=""):
 {CAMPANA if tipo == "inicio" else ""}<button type="button" class="hmb" id="hmb" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-m"><span></span><span></span><span></span></button>
 </div>
 <nav class="menu-m" id="menu-m" aria-label="Menú" hidden><a href="/#buscar">Mapa</a><a href="/conjuntos/">Conjuntos</a><a href="/inmobiliaria/">Inmuebles disponibles hoy</a><a href="/#como-funciona">Cómo funciona</a><a href="/#propietarios">Propietarios</a><a href="/#agentes">Agentes PETRA</a>{boton_wa("Hola, vi PETRA {origen}. Quiero información.", "Escríbenos por WhatsApp", clase="btn wa menu-wa")}</nav>
-{BUSCA_TOP if tipo == "inicio" else ""}</header>"""
+{BUSCA_TOP if tipo == "inicio" else ""}</header>
+<nav class="tabbar" id="tabbar" aria-label="Menú principal"><a href="/#buscar" data-t="mapa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-5h4v5"/></svg><span>Mapa</span></a><a href="/conjuntos/" data-t="conj"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/><path d="M3 17.5l9 5 9-5"/></svg><span>Conjuntos</span></a><a href="/inmobiliaria/" data-t="inm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v16M14 9h5a1 1 0 0 1 1 1v11M3 21h18M8 8h2M8 12h2M8 16h2M17 13h0M17 17h0"/></svg><span>Inmuebles hoy</span></a><a href="/#como-funciona" data-t="como-funciona"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h0"/></svg><span>Cómo funciona</span></a><a href="/#propietarios" data-t="propietarios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.6"/><path d="M15.5 14.2c3 .1 5.5 2.6 5.5 5.8"/></svg><span>Propietarios</span></a><a href="/#agentes" data-t="agentes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><span>Agentes PETRA</span></a></nav>"""
 
 
 def pie():
@@ -2413,7 +2431,7 @@ body.hdr-oc .top{transform:translateY(-100%)}
 .hh{padding:0!important}
 .hh>.wrap{padding:0!important;max-width:none}
 .hh-box{border-radius:0!important;box-shadow:none!important}
-.hh-box>.mapa-wrap{height:calc(100svh - var(--hdr,170px));min-height:360px}
+.hh-box>.mapa-wrap{height:calc(100svh - var(--hdr,170px) - var(--tb,78px));min-height:300px}
 body:not(.vlista) .hh-box>.hh-der{display:none}
 body.vlista .hh-box>.mapa-wrap{display:none}
 .hh-box>.hh-der{padding:16px}
@@ -2518,12 +2536,12 @@ body.vlista .hh-box>.mapa-wrap{display:none}
 .btop-f:active{transform:scale(.95)}.btop-f svg{width:26px;height:26px}
 body:not(.fhoja) .hh-box>.hh-izq{display:none}
 body.fhoja{overflow:hidden}
-body.fhoja .hh-box>.hh-izq{position:fixed;left:0;right:0;bottom:0;z-index:300;max-height:86vh;overflow-y:auto;background:#fff;border-radius:26px 26px 0 0;box-shadow:0 -14px 40px rgba(0,21,16,.3);padding:18px 20px calc(20px + env(safe-area-inset-bottom));animation:fh-sube .28s cubic-bezier(.2,.8,.2,1);border-top:0}
+body.fhoja .hh-box>.hh-izq{position:fixed;left:0;right:0;bottom:0;z-index:3001;max-height:86vh;overflow-y:auto;background:#fff;border-radius:26px 26px 0 0;box-shadow:0 -14px 40px rgba(0,21,16,.3);padding:18px 20px calc(20px + env(safe-area-inset-bottom));animation:fh-sube .28s cubic-bezier(.2,.8,.2,1);border-top:0}
 body.fhoja .hh-izq h1,body.fhoja .hh-izq .hh-lead,body.fhoja .hh-izq .qbox{display:none}
 body.fhoja .hh-izq .fh-t{display:block;font-weight:800;font-size:22px;margin:4px 0 2px}
 body.fhoja .hh-izq .fh-x{display:grid;place-items:center;position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:0;background:#EEF3F1;color:var(--ink);font-size:24px;line-height:1;cursor:pointer}
 .fh-bk{display:none}
-body.fhoja .fh-bk{display:block;position:fixed;inset:0;z-index:299;background:rgba(0,21,16,.45);animation:fh-fade .2s}
+body.fhoja .fh-bk{display:block;position:fixed;inset:0;z-index:3000;background:rgba(0,21,16,.45);animation:fh-fade .2s}
 @keyframes fh-sube{from{transform:translateY(100%)}to{transform:none}}@keyframes fh-fade{from{opacity:0}}
 #resultados{scroll-margin-top:150px!important}
 }
