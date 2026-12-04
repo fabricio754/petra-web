@@ -583,6 +583,21 @@ main.wrap{max-width:1080px}
 .menu-m a.menu-wa{align-self:stretch;margin-top:16px;justify-content:center;border:0;min-height:50px;border-radius:14px}
 @keyframes mm-in{from{opacity:0;transform:translateY(-8px)}}
 }
+@media (max-width:640px){
+html,body{overflow-x:clip}
+h1,h2,h3,h4,p,li,a,span,b{overflow-wrap:break-word}
+.rec-h{gap:12px!important}
+.rec-h>div{min-width:0;padding-left:14px!important}
+.rec-h h2{font-size:clamp(24px,7.6vw,32px)!important;padding-right:0!important;max-width:100%}
+.rec-h .rayos{display:none!important}
+.rec-h .rec-ib{flex:none}
+.ub-g>*,.k-ag>*{min-width:0}
+.ub-b{grid-template-columns:minmax(0,1fr)!important}
+.ivc-b{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)!important}
+.ivc-b .btn{font-size:13.5px!important;padding:6px 8px!important}
+.card.inm .fila{flex-wrap:wrap!important;white-space:normal!important}
+.card.inm .fila .sep{display:none}
+}
 .miga{font-size:14px;color:var(--muted);margin:18px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:4px}
 .miga li+li:before{content:"›";margin-right:4px}
 .miga a{text-decoration:none}
@@ -1089,7 +1104,7 @@ NUM_AGENTES = "573181419767"   # Quiero ser Agente PETRA
 
 
 BUSCA_TOP = ('<div class="bwrap"><form class="btop" role="search" id="btop"><label class="btop-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>'
-             '<span class="sr">Buscar</span><input type="search" id="btop-in" placeholder="Busca zona, conjunto o referencia" autocomplete="off" enterkeyhint="search"></label></form>'
+             '<span class="sr">Buscar</span><input type="search" id="btop-in" placeholder="Busca zona o conjunto" autocomplete="off" enterkeyhint="search"></label></form>'
              '<div class="chips"><button type="button" class="chip" id="btop-f" aria-label="Filtros" aria-expanded="false" aria-controls="filtros-hoja"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Filtros<b class="chip-n" id="chip-n" hidden>0</b></button>'
              '<button type="button" class="chip area" id="chip-area" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg><span id="chip-area-t">Área seleccionada</span><i aria-label="Quitar selección"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg></i></button>'
              '<button type="button" class="chip" id="chip-lista" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h0M4 12h0M4 18h0"/></svg><span>Lista</span></button></div></div>')
@@ -2393,7 +2408,7 @@ main>section{padding:72px 0}
 .chip svg{width:18px;height:18px;flex:none}
 .chip-n{min-width:20px;height:20px;border-radius:999px;background:var(--naranja);color:#fff;font-size:12px;display:inline-grid;place-items:center;padding:0 5px;box-sizing:border-box}
 .chip[hidden],.chip-n[hidden]{display:none}
-.chip.area{background:var(--bosque);border-color:var(--bosque);color:#fff;max-width:58vw;padding-right:8px}
+.chip.area{flex:0 1 auto;min-width:0;background:var(--bosque);border-color:var(--bosque);color:#fff;padding-right:8px}
 .chip.area span{overflow:hidden;text-overflow:ellipsis}
 .chip.area i{display:grid;place-items:center;width:24px;height:24px}
 .chip.area i svg{width:20px;height:20px}
@@ -2401,7 +2416,7 @@ main>section{padding:72px 0}
 .hh{padding:0!important}
 .hh>.wrap{padding:0!important;max-width:none}
 .hh-box{border-radius:0!important;box-shadow:none!important}
-.hh-box>.mapa-wrap{height:calc(100svh - var(--hdr,170px));min-height:420px}
+.hh-box>.mapa-wrap{height:calc(100svh - var(--hdr,170px));min-height:360px}
 body:not(.vlista) .hh-box>.hh-der{display:none}
 body.vlista .hh-box>.mapa-wrap{display:none}
 .hh-box>.hh-der{padding:16px}
@@ -2457,6 +2472,20 @@ body.vlista .hh-box>.mapa-wrap{display:none}
 .fs-ac .fs-ic.wa svg{fill:#fff}
 .fs-v{flex:1;padding:4px 0 6px;font-size:14.5px;line-height:1.4}
 .fs-v p{margin:0 0 10px}
+.fs-p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;overflow-wrap:normal}
+}
+@media (max-width:389px){
+.chip{padding:0 11px;gap:6px;font-size:14px}
+.chips:has(#chip-area:not([hidden])) #chip-lista span{display:none}
+.chips:has(#chip-area:not([hidden])) #chip-lista{padding:0 11px}
+.chip.area{flex:1 1 auto}
+.fs-c{grid-template-columns:96px minmax(0,1fr);gap:10px;flex-basis:calc(100% - 28px)}
+.fs-fav{left:72px}
+.fs-f{min-height:124px}
+.fs-p{font-size:15.5px}
+.fs-ac .fs-ic,.fs-ac .fs-ct{height:36px}
+.fs-ac .fs-ic{width:36px}
+.fs-ac .fs-ic.wa{display:none}
 }
 @media (max-width:1079px){
 .btop{display:flex;align-items:center;gap:6px;background:#fff;border-radius:999px;padding:6px 6px 6px 14px;margin:2px 16px 12px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
@@ -3373,7 +3402,7 @@ document.querySelectorAll('.rec-h h2').forEach(function(h){var i=0;h.setAttribut
   if(!tot){nn.textContent='0 inmuebles disponibles';var e=document.createElement('div');e.className='fs-v';e.innerHTML='<p>Aún no hay inmuebles publicados aquí. Escríbenos y te avisamos apenas haya uno.</p>';var wz=document.getElementById('wa-z').cloneNode(true);wz.removeAttribute('id');wz.removeAttribute('data-listo');e.appendChild(wz);tr.appendChild(e)}
   else{ms.forEach(function(m){tr.appendChild(tarjeta(m,st.nom))});tr.scrollLeft=0;cuenta()}
   window.petraWA&&petraWA(tr);
-  var k=st.cj||st.zsel;if(k!=ult){ult=k;var mk=st.cj&&window.petraMk&&petraMk[st.cj];if(mk&&window.petraM&&window.petraMovil){setTimeout(function(){var pt=petraM.latLngToContainerPoint(mk.getLatLng()),lim=petraM.getSize().y-sh.offsetHeight-80;if(pt.y>lim)petraM.panBy([0,pt.y-lim],{duration:.4})},60)}}};
+  var k=st.cj||st.zsel;if(k!=ult){ult=k;var mk=st.cj&&window.petraMk&&petraMk[st.cj];if(mk&&window.petraM&&innerWidth<1080){setTimeout(function(){var pt=petraM.latLngToContainerPoint(mk.getLatLng()),H=petraM.getSize().y,sv=sh.offsetHeight,obj=Math.max(70,(H-sv)/2+10);if(pt.y>H-sv-50||pt.y<60)petraM.panBy([0,pt.y-obj],{duration:.4})},60)}}};
 })();
 // búsquedas recientes
 var RS=document.getElementById('recientes'),RD=RS?JSON.parse(RS.dataset.cj):{},RT=false;

@@ -341,6 +341,21 @@ main.wrap{max-width:1080px}
 .menu-m a.menu-wa{align-self:stretch;margin-top:16px;justify-content:center;border:0;min-height:50px;border-radius:14px}
 @keyframes mm-in{from{opacity:0;transform:translateY(-8px)}}
 }
+@media (max-width:640px){
+html,body{overflow-x:clip}
+h1,h2,h3,h4,p,li,a,span,b{overflow-wrap:break-word}
+.rec-h{gap:12px!important}
+.rec-h>div{min-width:0;padding-left:14px!important}
+.rec-h h2{font-size:clamp(24px,7.6vw,32px)!important;padding-right:0!important;max-width:100%}
+.rec-h .rayos{display:none!important}
+.rec-h .rec-ib{flex:none}
+.ub-g>*,.k-ag>*{min-width:0}
+.ub-b{grid-template-columns:minmax(0,1fr)!important}
+.ivc-b{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)!important}
+.ivc-b .btn{font-size:13.5px!important;padding:6px 8px!important}
+.card.inm .fila{flex-wrap:wrap!important;white-space:normal!important}
+.card.inm .fila .sep{display:none}
+}
 .miga{font-size:14px;color:var(--muted);margin:18px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:4px}
 .miga li+li:before{content:"›";margin-right:4px}
 .miga a{text-decoration:none}
