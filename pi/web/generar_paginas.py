@@ -2266,17 +2266,13 @@ main>section{padding:72px 0}
 .pin:hover .pl{display:block}
 .pin.vacio{opacity:.35;filter:grayscale(1)}
 .pin:hover,.pin.sel{z-index:1000!important}
-.pin.favr .pn{background:#E0262B!important;border-color:#fff!important}
+.pin.favr .pn{background:#E0262B!important;border-color:#fff!important;animation:none!important}
 .pin.favr .pn svg{color:#fff!important}
-.pin.favr::before,.pin.favr::after{content:"";position:absolute;left:0;top:0;width:44px;height:44px;border-radius:50%;border:3px solid #E0262B;background:rgba(224,38,43,.18);animation:petra-radar 1.8s ease-out infinite;pointer-events:none;z-index:-1}
-.pin.favr::after{animation-delay:.9s}
 .pin.favr{z-index:900!important}
-@keyframes petra-radar{0%{transform:scale(.9);opacity:.9}100%{transform:scale(2.8);opacity:0}}
 .pin.favg:not(.sel) .pn{background:#8A9490!important;animation:none!important;border-color:#fff!important}
 .pin.favg .pn svg{color:#fff!important}
 .pin.visto:not(.sel):not(.favr) .pn{background:#8A9490;animation:none}
 .pin.visto:not(.sel):not(.favr):hover .pn{background:#6E7874}
-@media (prefers-reduced-motion:reduce){.pin.favr::before,.pin.favr::after{animation:none;opacity:.5}}
 .yo{width:18px;height:18px;border-radius:50%;background:#2E7CF6;border:3px solid #fff;box-shadow:0 0 0 6px rgba(46,124,246,.25)}
 .pop .leaflet-popup-content-wrapper{border-radius:22px;padding:8px;overflow:hidden}
 .pop .leaflet-popup-content{margin:0;width:290px!important;font:inherit;font-size:15px}
