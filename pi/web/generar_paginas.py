@@ -2097,7 +2097,7 @@ def landing():
 </div>
 <fieldset class="rgo"><legend>{icono('area')}Área (m²)</legend><div><input name="m2min" inputmode="numeric" placeholder="Mínimo" aria-label="Área mínima en m²" autocomplete="off"><span aria-hidden="true">–</span><input name="m2max" inputmode="numeric" placeholder="Máximo" aria-label="Área máxima en m²" autocomplete="off"></div></fieldset>
 <fieldset class="rgo"><legend>{icono('monedas')}Precio</legend><div><input name="pmin" inputmode="numeric" placeholder="$ Mínimo" aria-label="Precio mínimo" autocomplete="off" data-pesos><span aria-hidden="true">–</span><input name="pmax" inputmode="numeric" placeholder="$ Máximo" aria-label="Precio máximo" autocomplete="off" data-pesos></div></fieldset>
-<button type="submit" class="btn nar">{icono('lupa')}Buscar en el mapa</button>
+<button type="submit" class="btn nar bmapa">{icono('lupa')}Buscar en el mapa</button>
 <p class="cerca" id="cerca" hidden role="status"></p>
 <button type="button" class="ubic" id="mi-ubicacion">{icono('objetivo')}<span>Usar mi ubicación</span></button>
 </form>
@@ -2398,6 +2398,7 @@ main>section{padding:72px 0}
 .btop{display:none}
 .hh-izq .fh-x,.hh-izq .fh-t{display:none}
 .bwrap,.fr-sheet,.pin .pk{display:none}
+@media (min-width:1080px){.hh-izq .bmapa{position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;border:0!important}}
 @media (max-width:1079px){
 .bwrap{display:block;background:#fff;border-radius:22px 22px 0 0;margin-top:2px;padding:14px 16px 10px;color:var(--ink)}
 .bwrap .btop{margin:0;background:#F1F3F2;box-shadow:none;padding:3px 16px;border-radius:999px}
