@@ -2054,30 +2054,6 @@ def landing():
 </div>
 </section>
 
-<section id="alertas" class="cx" aria-labelledby="cx-t">
-<div class="wrap"><div class="cx-box">
-<div class="cx-i">
-<span class="cx-ib">{WA_SVG}</span>
-<h2 id="cx-t">Cuéntanos<br>qué <em>inmueble</em><br><em>necesitas</em></h2>
-<p class="cx-sub">y PETRA te ayuda a buscar la mejor opción para ti.</p>
-<ul class="cx-l"><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Dinos qué buscas.</li><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Cuéntanos tus preferencias<small>(venta o arriendo, zona, presupuesto, etc.).</small></span></li><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Déjanos tus datos de contacto.</li><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Recibe propuestas personalizadas en tiempo real.</li></ul>
-<img class="cx-foto" src="/img/chat_mujer.webp?v=2" alt="Mujer buscando inmueble en el chat de PETRA desde su celular" width="1038" height="1584" loading="lazy">
-</div>
-<div class="cx-chat" id="cx">
-<header class="cx-h"><span class="cx-av"><img src="/img/logo.png" alt="" width="60" height="11"></span>
-<div class="cx-n"><b>Agente Virtual PETRA <svg class="cx-ver" viewBox="0 0 24 24" aria-label="Verificado"><path fill="#1E9E4F" d="M12 1.5l2.6 1.9 3.2-.2 1 3 2.6 1.9-1 3.1 1 3.1-2.6 1.9-1 3-3.2-.2L12 22.5l-2.6-1.9-3.2.2-1-3-2.6-1.9 1-3.1-1-3.1 2.6-1.9 1-3 3.2.2z"/><path d="M8 12.3l2.7 2.7L16.2 9.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></b><small>En línea</small></div>
-<nav class="cx-act" aria-label="Más formas de contacto"><a href="https://wa.me/{NUM_PETRA}" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.5l6-3.5v10l-6-3.5z"/></svg></a><a href="tel:+{S['whatsapp']}" aria-label="Llamar a PETRA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></a><button type="button" class="cx-menu" aria-label="Reiniciar conversación" title="Reiniciar conversación"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></button></nav></header>
-<div class="cx-msgs" id="cx-msgs" aria-live="polite"></div>
-<form class="cx-in" id="cx-in" autocomplete="off"><div class="cx-cam"><button type="button" class="cx-emo" aria-label="Emojis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 14.5a5 5 0 0 0 8 0M9 9.5h.01M15 9.5h.01"/></svg></button>
-<div class="cx-emos" hidden><button type="button">🏠</button><button type="button">👍</button><button type="button">🙌</button><button type="button">😊</button><button type="button">🔑</button><button type="button">💰</button></div>
-<input id="cx-txt" type="text" placeholder="Escribe tu mensaje..." aria-label="Escribe tu mensaje" enterkeyhint="send"></div>
-<button type="submit" class="cx-send" aria-label="Enviar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></form>
-</div>
-</div></div>
-<script type="application/json" id="cx-data">{chat_json}</script>
-{JS_CHAT}
-</section>
-
 <section id="recientes" class="rec" aria-labelledby="rec-t" hidden data-cj="{e(json.dumps(rec_data, ensure_ascii=False))}">
 <div class="wrap">
 <div class="rec-h"><span class="rec-ib">{icono('lupareloj')}</span><div><h2 id="rec-t">Búsquedas <em>recientes</em><i class="rayos" aria-hidden="true"></i></h2><p>Retoma fácilmente los conjuntos e inmuebles que estuviste explorando.</p></div></div>
@@ -2207,103 +2183,6 @@ def landing():
 
 
 CSS_LANDING = """
-/* === chat «Cuéntanos qué inmueble necesitas» === */
-.cx{background:var(--bg);padding:34px 0!important}
-.cx .wrap{max-width:1600px}
-.cx-box{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:28px;margin:0 auto}
-.cx-i{position:relative;border-radius:28px;overflow:hidden;background:linear-gradient(175deg,#0A3A2B 0%,#0F5C45 50%,#167650 100%);color:#fff;padding:30px 28px 0;display:flex;flex-direction:column;box-shadow:0 14px 34px rgba(0,21,16,.16)}
-.cx-ib{flex:none;width:78px;height:78px;border-radius:22px;background:#D9FBEC;display:grid;place-items:center;transition:transform .3s}
-.cx-ib svg{width:48px;height:48px;fill:#1E8F5F}
-.cx-i:hover .cx-ib{transform:rotate(-6deg) scale(1.05)}
-.cx-i h2{color:#fff;font-size:clamp(32px,2.9vw,42px);line-height:1.04;margin:16px 0 8px;letter-spacing:-.02em}
-.cx-i h2 em{font-style:normal;color:var(--menta)}
-.cx-sub{font-size:clamp(17px,1.4vw,20px);line-height:1.3;margin:0 0 16px;color:#E9FFF6}
-.cx-l{list-style:none;margin:0 0 6px;padding:0 0 0 8px;display:grid;gap:10px}
-.cx-l li{display:flex;align-items:flex-start;gap:12px;font-size:15.5px;line-height:1.3;transition:transform .2s}
-.cx-l li:hover{transform:translateX(5px)}
-.cx-l i{width:26px;height:26px;border-radius:6px;background:var(--naranja);display:grid;place-items:center;flex:none}
-.cx-l i svg{width:17px;height:17px;color:#fff}
-.cx-l small{display:block;font-size:13.5px;opacity:.9;margin-top:2px}
-.cx-foto{display:block;width:calc(100% + 56px);max-width:none;margin:auto -28px 0;flex:1 1 auto;min-height:0;height:auto;object-fit:cover;object-position:center 34%;-webkit-mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.35) 10%,#000 32%);mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.35) 10%,#000 32%)}
-.cx-chat{background:#fff;border-radius:28px;box-shadow:0 14px 34px rgba(0,21,16,.12);padding:14px;display:flex;flex-direction:column;height:100%;min-height:0;min-width:0}
-@media (min-width:901px){.cx-box{height:860px}}
-.cx-msgs{min-height:0;overflow-x:hidden}
-.cx-car{min-width:0;width:100%}
-.cx-h{display:flex;align-items:center;gap:16px;background:#F0F3F2;border-radius:20px 20px 0 0;padding:12px 20px}
-.cx-av{width:74px;height:74px;border-radius:50%;background:#001510;border:3px solid #1E8F5F;display:grid;place-items:center;flex:none}
-.cx-av img{width:56px;height:auto}
-.cx-n{flex:1;min-width:0}
-.cx-n b{display:flex;align-items:center;gap:8px;font-size:clamp(18px,1.7vw,24px)}
-.cx-ver{width:24px;height:24px;flex:none}
-.cx-n small{display:flex;align-items:center;gap:6px;font-size:16px;color:#1E8F5F;margin-top:2px}
-.cx-n small:before{content:"";width:8px;height:8px;border-radius:50%;background:#25D366;animation:cx-pulso 1.6s infinite}
-@keyframes cx-pulso{50%{opacity:.3}}
-.cx-act{display:flex;align-items:center;gap:18px}
-.cx-act a,.cx-act button{color:var(--ink);background:none;border:0;padding:4px;cursor:pointer;display:grid;place-items:center;border-radius:10px;transition:background .2s,color .2s,transform .2s}
-.cx-act svg{width:30px;height:30px}
-.cx-act button svg{width:26px;height:26px}
-.cx-act a:hover,.cx-act button:hover{background:#D9FBEC;color:#0F5C45;transform:translateY(-2px)}
-.cx-msgs{flex:1;overflow-y:auto;background-color:#EFE9DF;background-image:radial-gradient(rgba(15,92,69,.07) 1.2px,transparent 1.3px);background-size:22px 22px;padding:20px 24px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth;overscroll-behavior:contain}
-.cx-m{align-self:flex-start;max-width:min(78%,520px);background:#fff;border-radius:4px 16px 16px 16px;padding:10px 14px 6px;font-size:16px;line-height:1.45;color:#16231f;box-shadow:0 1px 2px rgba(0,0,0,.08);animation:cx-in .25s ease}
-.cx-m.cx-yo{align-self:flex-end;background:#D7FBC9;border-radius:16px 4px 16px 16px}
-.cx-m time{display:flex;justify-content:flex-end;align-items:center;gap:4px;font-size:11.5px;color:#6b7a74;margin-top:2px}
-.cx-m time svg{width:17px;height:12px}
-.cx-m b{font-weight:700}
-@keyframes cx-in{from{opacity:0;transform:translateY(6px)}}
-.cx-q p{display:flex;align-items:flex-start;gap:12px;margin:6px 0}
-.cx-q svg{width:26px;height:26px;color:var(--naranja);flex:none}
-.cx-q small{display:block;color:#6b7a74;font-size:14px}
-.cx-pq svg{width:22px;height:22px;color:var(--naranja);vertical-align:-5px;margin-right:4px}
-.cx-pq time svg{width:17px;height:12px;margin:0;vertical-align:0}
-.cx-ej{display:block;color:#6b7a74;font-size:13.5px;margin-top:4px}
-.cx-tp{display:flex;gap:5px;padding:14px 16px}
-.cx-tp i{width:8px;height:8px;border-radius:50%;background:#8aa39a;animation:cx-pt 1s infinite}
-.cx-tp i:nth-child(2){animation-delay:.15s}.cx-tp i:nth-child(3){animation-delay:.3s}
-@keyframes cx-pt{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-5px);opacity:1}}
-.cx-ch{display:flex;flex-wrap:wrap;gap:8px;align-self:flex-start;max-width:90%}
-.cx-ch button{font:inherit;font-size:15px;font-weight:600;background:#fff;border:1.5px solid #1E8F5F;color:#0F5C45;border-radius:999px;padding:8px 16px;cursor:pointer;transition:background .2s,transform .2s,box-shadow .2s}
-.cx-ch button:hover{background:var(--menta);transform:translateY(-2px);box-shadow:0 6px 14px rgba(0,21,16,.12)}
-.cx-wa{display:inline-flex;align-items:center;gap:10px;background:#25D366;color:#04210F;font-weight:800;font-size:16px;border-radius:999px;padding:11px 20px;text-decoration:none;box-shadow:0 6px 16px rgba(37,211,102,.35);transition:transform .2s,background .2s}
-.cx-wa svg{width:22px;height:22px}
-.cx-wa:hover{transform:translateY(-2px) scale(1.02);background:#1FBE5B}
-.cx-car{display:flex;gap:12px;overflow-x:auto;padding:10px;background:#fff;border-radius:18px;align-self:stretch;scroll-snap-type:x mandatory;flex:none;animation:cx-in .3s ease}
-.cx-c{flex:0 0 260px;border:1px solid #E3E9E6;border-radius:16px;padding:10px;scroll-snap-align:start;display:flex;flex-direction:column;gap:8px;transition:transform .2s,box-shadow .2s}
-.cx-c:hover{transform:translateY(-4px);box-shadow:0 12px 24px rgba(0,21,16,.12)}
-.cx-f{position:relative;display:block;height:130px;border-radius:12px;overflow:hidden;background:linear-gradient(135deg,var(--bosque2),#14523F)}
-.cx-f img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
-.cx-c:hover .cx-f img{transform:scale(1.08)}
-.cx-ph{display:grid;place-items:center;height:100%;color:var(--menta)}
-.cx-ph svg{width:46px;height:46px;opacity:.6}
-.cx-b{position:absolute;top:8px;left:8px;background:var(--naranja);color:#fff;font-weight:800;font-size:14px;border-radius:999px;padding:3px 14px}
-.cx-b.venta{background:#0F5C45}
-.cx-c h4{margin:0;font-size:15px;line-height:1.25}
-.cx-c h4 a{color:var(--ink);text-decoration:none}
-.cx-c h4 a:hover{color:#1E8F5F}
-.cx-d{display:flex;flex-wrap:wrap;gap:12px;margin:0;font-size:13.5px}
-.cx-d span{display:inline-flex;align-items:center;gap:5px}
-.cx-d svg{width:18px;height:18px}
-.cx-p{margin:auto 0 0;background:#D9FBEC;color:var(--ink);font-weight:800;font-size:16px;text-align:center;border-radius:999px;padding:7px 10px}
-.cx-v{display:flex;align-items:center;justify-content:center;gap:6px;background:#E3FBF1;color:var(--ink);font-weight:700;font-size:15px;border-radius:999px;padding:8px;text-decoration:none;transition:background .2s}
-.cx-v svg{width:18px;height:18px;transition:transform .2s}
-.cx-v:hover{background:var(--menta)}.cx-v:hover svg{transform:translateX(4px)}
-.cx-mas{flex:0 0 150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;font-weight:700;color:#0F5C45;text-decoration:none;border:2px dashed #BFE9D7;border-radius:16px}
-.cx-mas svg{width:24px;height:24px}
-.cx-in{display:flex;align-items:center;gap:12px;padding:14px 4px 2px}
-.cx-cam{position:relative;flex:1;display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid #DDE5E1;border-radius:999px;padding:0 16px;min-height:62px;transition:border-color .2s,box-shadow .2s}
-.cx-cam:focus-within{border-color:#1E8F5F;box-shadow:0 0 0 4px rgba(156,251,215,.5)}
-.cx-cam input{flex:1;min-width:0;border:0;outline:0;font:inherit;font-size:17px;background:none;color:var(--ink)}
-.cx-emo{background:none;border:0;padding:0;cursor:pointer;color:#33413c;display:grid;transition:transform .2s,color .2s}
-.cx-emo svg{width:30px;height:30px}
-.cx-emo:hover{transform:scale(1.12) rotate(-8deg);color:#1E8F5F}
-.cx-emos{position:absolute;bottom:68px;left:8px;display:flex;gap:4px;background:#fff;border-radius:14px;padding:6px;box-shadow:0 10px 24px rgba(0,0,0,.15);z-index:3}
-.cx-emos[hidden]{display:none}
-.cx-emos button{font-size:22px;background:none;border:0;cursor:pointer;border-radius:8px;padding:4px 6px}
-.cx-emos button:hover{background:#E3FBF1}
-.cx-send{width:62px;height:62px;border-radius:50%;border:0;background:#1E8F5F;color:#fff;display:grid;place-items:center;cursor:pointer;flex:none;box-shadow:0 6px 16px rgba(30,143,95,.35);transition:transform .2s,background .2s}
-.cx-send svg{width:28px;height:28px}
-.cx-send:hover{transform:scale(1.08);background:#0F5C45}
-@media (max-width:900px){.cx-box{grid-template-columns:1fr}.cx-i{padding-bottom:0}.cx-foto{max-width:360px;max-height:320px;margin:6px auto 0;width:100%;flex:none}.cx-n b{font-size:17px}.cx-act a:first-child{display:none}.cx-chat{height:640px;padding:8px}.cx-h{padding:10px 12px;gap:10px}.cx-av{width:54px;height:54px}.cx-av img{width:40px}.cx-act{gap:6px}.cx-act svg{width:24px;height:24px}.cx-msgs{padding:14px 12px}.cx-m{max-width:88%}.cx-cam{min-height:52px}.cx-send{width:52px;height:52px}}
-@media (prefers-reduced-motion:reduce){.cx-m,.cx-car,.cx-tp i,.cx-n small:before{animation:none}}
 
 .ico{width:1.2em;height:1.2em;flex:none}
 .ico.grande{width:38px;height:38px}
