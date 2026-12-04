@@ -2027,7 +2027,8 @@ function petraMapa(){var el=document.getElementById('mapa');if(!el||!window.L)re
  var ini=petraP.filter(function(x){return x.c==el.dataset.inicio}),b=(ini.length?ini:petraP).map(function(x){return[x.lat,x.lng]});
  b.length>1?petraM.fitBounds(b,{padding:[90,90]}):petraM.setView(b[0],14);petraPintar();
  function vis(){var bd=petraM.getBounds(),V={};petraP.forEach(function(x){if(bd.contains([x.lat,x.lng]))V[x.slug]=1});window.petraVis=V;window.petraZoom=petraM.getZoom();window.petraGo&&petraGo()}
- petraM.on('moveend',vis);vis();}
+ petraM.on('moveend',vis);vis();
+ petraM.on('moveend',function(){if(!petraMovil||document.body.classList.contains('vlista')||petraM.getZoom()<15)return;var c=petraM.getSize(),sh=document.querySelector('.fr-sheet'),hb=sh&&!sh.hidden?sh.offsetHeight:0,cx=c.x/2,cy=(c.y-hb)/2,best=null,dm=1e9;petraP.forEach(function(x){var p=petraM.latLngToContainerPoint([x.lat,x.lng]);if(p.x<0||p.x>c.x||p.y<0||p.y>c.y-hb)return;var d=Math.hypot(p.x-cx,p.y-cy);if(d<dm){dm=d;best=x}});if(best&&dm<150&&(!window.petraEstado||petraEstado.cj!=best.slug)&&window.petraElegir)petraElegir(best.slug)});}
 </script>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" onload="petraMapa()"></script>
 <footer class="pie"><div class="wrap">
