@@ -1879,7 +1879,8 @@ def landing():
     ciudad_top = max(cdes, key=lambda x: sum(1 for c in con_coord if c["ciudad_slug"] == x[0]))[0] if con_coord else ""
     puntos = [{"slug": c["slug"], "n": c["corto"], "nm": c["nombre"], "lat": c["lat"], "lng": c["lng"], "k": len(c["inmuebles"]), "u": c["url"],
                "b": ", ".join(x for x in [c.get("barrio"), c["ciudad"]] if x), "c": c["ciudad_slug"], "z": c.get("barrio") or c["corto"], "zs": c.get("barrio_slug") or c["ciudad_slug"],
-               "f": (c.get("fotos_ok") or [{}])[0].get("src_s", ""), "w": msg_conj(c)} for c in con_coord]
+               "f": (c.get("fotos_ok") or [{}])[0].get("src_s", ""), "w": msg_conj(c), "v": 1 if conj_verificado(c) else 0,
+               "ar": conteo_ops(c)[0], "ve": conteo_ops(c)[1]} for c in con_coord]
     sel_def = max(con_coord, key=lambda c: len(c["inmuebles"]))["slug"] if con_coord else ""
     mapa = (f'<div id="mapa" class="mapa-home" role="region" aria-label="Mapa de conjuntos conectados" data-inicio="{ciudad_top}" data-sel="{sel_def}" '
             f'data-puntos="{e(json.dumps(puntos, ensure_ascii=False))}"><noscript>Activa JavaScript para ver el mapa.</noscript></div>'
@@ -2300,6 +2301,38 @@ main>section{padding:72px 0}
 .pop .btn.wa svg{fill:#fff}
 .pop .bts{grid-template-columns:1fr}.pop .btn.al{display:flex;align-items:center;justify-content:center;text-align:left;gap:10px;min-height:50px;padding:8px 16px}.pop .btn.al svg{fill:none;stroke:#fff;width:20px;height:20px;flex:none;animation:pop-bell 2.4s ease-in-out infinite;transform-origin:50% 10%}@keyframes pop-bell{0%,70%,100%{transform:rotate(0)}75%{transform:rotate(14deg)}85%{transform:rotate(-12deg)}93%{transform:rotate(6deg)}}@media (prefers-reduced-motion:reduce){.pop .btn.al svg{animation:none}}
 .pop .ver{background:var(--menta2);border-color:var(--menta2);color:var(--bosque)}
+/* popup v2 */
+.leaflet-popup.pop .leaflet-popup-content-wrapper{border-radius:26px;padding:0;box-shadow:0 24px 60px rgba(0,21,16,.28),0 2px 6px rgba(0,21,16,.08)}
+.leaflet-popup.pop .leaflet-popup-content{width:300px!important}
+.leaflet-popup.pop .leaflet-popup-tip{box-shadow:none}
+.leaflet-popup.pop a.leaflet-popup-close-button{top:12px!important;right:12px!important;width:36px!important;height:36px!important;border-radius:50%;background:rgba(0,21,16,.55)!important;backdrop-filter:blur(6px);color:#fff!important;font:400 22px/34px system-ui!important;text-align:center;z-index:4;transition:background .2s,transform .2s}
+.leaflet-popup.pop a.leaflet-popup-close-button:hover{background:rgba(0,21,16,.85)!important;transform:rotate(90deg)}
+.pop .ph{position:relative;height:168px;border-radius:26px 26px 0 0}
+.pop .ph img{height:168px;transition:transform .6s cubic-bezier(.2,.8,.2,1)}.pop .ph:hover img{transform:scale(1.06)}
+.pop .ph::after{content:"";position:absolute;inset:auto 0 0 0;height:60%;background:linear-gradient(transparent,rgba(0,21,16,.55));pointer-events:none}
+.pop .pp-ph{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(circle at 30% 20%,#1F7A5A 0,transparent 55%),radial-gradient(circle at 85% 90%,#0B3B2D 0,transparent 60%),linear-gradient(135deg,#0E4A38,#082E23)}
+.pop .pp-ph::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(176,245,214,.16) 1.2px,transparent 1.3px);background-size:16px 16px}
+.pop .pp-ph svg{position:relative;width:46px;height:46px;padding:20px;border-radius:24px;background:rgba(176,245,214,.12);border:1.5px solid rgba(176,245,214,.35);color:var(--menta);box-sizing:content-box}
+.pop .pp-v{position:absolute;left:12px;bottom:12px;z-index:2;display:inline-flex;align-items:center;gap:6px;padding:5px 11px 5px 8px;border-radius:999px;background:var(--bosque);border:1.5px solid var(--menta);color:#fff;font-weight:700;font-size:12.5px}
+.pop .pp-v svg{width:16px;height:16px;color:var(--menta)}
+.pop .pfav{top:12px;left:12px;width:38px;height:38px}
+.pop .pc{padding:14px 18px 18px}
+.pop h3{font-size:21px;margin:0 0 4px;letter-spacing:-.01em}
+.pop p.pp-l{margin:0 0 10px;color:var(--muted);font-size:14px}.pop p.pp-l .ico{width:16px;height:16px;color:var(--naranja)}
+.pp-cs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.pp-c{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;font-size:13px;font-weight:700;background:#E6FBF2;color:#0F5C45}
+.pp-c svg{width:15px;height:15px}
+.pp-c.ve{background:#FDE9DD;color:#C25A22}
+.pp-c.q{background:#F1F3F2;color:var(--ink);font-weight:600}
+.pop .bts{gap:8px;margin:0}
+.pop .btn.ver{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;border-radius:14px;background:var(--bosque);border-color:var(--bosque);color:#fff;font-size:15px;font-weight:700;transition:transform .2s,box-shadow .2s,background .2s}
+.pop .btn.ver b{min-width:26px;height:26px;padding:0 7px;border-radius:999px;background:var(--menta);color:var(--bosque);display:grid;place-items:center;font-size:13px;box-sizing:border-box}
+.pop .btn.ver svg{width:18px;height:18px;transition:transform .25s}
+.pop .btn.ver:hover{background:#0F5C45;transform:translateY(-2px);box-shadow:0 10px 22px rgba(0,21,16,.25)}.pop .btn.ver:hover svg{transform:translateX(4px)}
+.pop .btn.wa.al{justify-content:flex-start;gap:12px;min-height:54px;padding:8px 14px;border-radius:14px;background:#FFF4EC;border:1.5px solid #FBD5BF;color:var(--ink)!important;font-size:13.5px;font-weight:600;transition:background .2s,border-color .2s,transform .2s}
+.pop .btn.wa.al:hover{background:#FFE9DA;border-color:var(--naranja);transform:translateY(-2px)}
+.pop .btn.wa.al i{flex:none;width:34px;height:34px;border-radius:50%;background:var(--naranja);display:grid;place-items:center}
+.pop .btn.wa.al i svg{width:18px;height:18px;stroke:#fff;fill:none}
 .leaflet-container a.leaflet-popup-close-button{top:18px!important;right:18px!important;width:36px!important;height:36px!important;background:var(--bosque)!important;border:2px solid #fff;border-radius:50%;font:700 24px/31px Inter,sans-serif!important;color:#fff!important;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,.35);z-index:5}
 .leaflet-container a.leaflet-popup-close-button:hover{background:var(--naranja)!important;color:#fff!important}
 .hh-der{padding:22px 18px 18px;display:flex;flex-direction:column;min-height:0}
@@ -3203,9 +3236,15 @@ function petraFC(sl){var f=petraFavC().indexOf(sl)>-1;if(f&&petraFavV().indexOf(
 function petraFavMarca(sl,visto){var V=petraFavV().filter(function(z){return z!=sl});if(visto)V.push(sl);try{localStorage.setItem('petra_favs_vistos',JSON.stringify(V))}catch(e){}
  var m=window.petraMk&&petraMk[sl],x=m&&petraP.filter(function(p){return p.slug==sl})[0];if(!x)return;var E=window.petraEstado||{};m.setIcon(petraIcono(x,m._k==null?x.k:m._k,(m._v?' vacio':'')+(E.cj==sl?' sel':'')))}
 document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('.pfav');if(!b)return;ev.preventDefault();ev.stopPropagation();var F=petraFavC(),i=F.indexOf(b.dataset.s);i>-1?F.splice(i,1):F.push(b.dataset.s);b.setAttribute('aria-pressed',i<0);b.setAttribute('aria-label',(i<0?'Quitar de':'Guardar en')+' favoritos');b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');try{localStorage.setItem('petra_favs_conj',JSON.stringify(F))}catch(e){}petraFavMarca(b.dataset.s,false);if(i<0&&window.gtag)gtag('event','favorito_conjunto',{conjunto:b.dataset.s})},true);
-function petraPop(x,k){var fv=petraFavC().indexOf(x.slug)>-1,foto=x.f?'<img src="'+x.f+'" alt="" loading="lazy">':'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 21V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v16M14 9h5a1 1 0 0 1 1 1v11M3 21h18M8 8h2M8 12h2M8 16h2"/></svg>';
- var iv=x.u+(k?'#inventario':'');return '<button type="button" class="pfav" data-s="'+x.slug+'" aria-pressed="'+fv+'" aria-label="'+(fv?'Quitar de':'Guardar en')+' favoritos" title="Favorito"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.6 0 5.8 3.6 4.5 7.1-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg></button><a class="ph" href="'+iv+'" aria-hidden="true" tabindex="-1">'+foto+'</a><div class="pc"><h3><a href="'+iv+'">'+petraEsc(x.nm)+'</a></h3><p><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>'+petraEsc(x.b)+'</p><p><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 21V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v16M14 9h5a1 1 0 0 1 1 1v11M3 21h18"/></svg>'+(k?k+(k==1?' inmueble disponible':' inmuebles disponibles'):'Pregunta por la oferta disponible')+'</p>'+
- '<div class="bts"><button type="button" class="btn ver" data-s="'+x.slug+'">Ver inventario</button><a class="btn wa al" target="_blank" rel="noopener" data-wa="'+petraEsc('Hola PETRA, vi '+x.nm+' {origen}. Quiero que me avisen por WhatsApp cuando haya algo nuevo en este conjunto.')+'" data-conjunto="'+petraEsc(x.nm)+'" data-inmueble="" data-op=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>¿Quieres que te avisemos cuando haya algo nuevo?</a></div></div>'}
+function petraPop(x,k){var fv=petraFavC().indexOf(x.slug)>-1,foto=x.f?'<img src="'+x.f+'" alt="" loading="lazy">':'<span class="pp-ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v16M14 9h5a1 1 0 0 1 1 1v11M3 21h18M8 8h2M8 12h2M8 16h2M17 13h0M17 17h0"/></svg></span>';
+ var iv=x.u+(k?'#inventario':''),pins='';
+ if(k&&k!=x.k)pins='<span class="pp-c">'+k+(k==1?' inmueble':' inmuebles')+' con tus filtros</span>';
+ else if(k){if(x.ar)pins+='<span class="pp-c ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3"/></svg>'+x.ar+' Arriendo</span>';if(x.ve)pins+='<span class="pp-c ve"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg>'+x.ve+' Venta</span>'}
+ else pins='<span class="pp-c q">Pregunta por la oferta disponible</span>';
+ return '<button type="button" class="pfav" data-s="'+x.slug+'" aria-pressed="'+fv+'" aria-label="'+(fv?'Quitar de':'Guardar en')+' favoritos" title="Favorito"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.6 0 5.8 3.6 4.5 7.1-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg></button>'+
+ '<a class="ph" href="'+iv+'" aria-hidden="true" tabindex="-1">'+foto+(x.v?'<span class="pp-v"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Verificado PETRA</span>':'')+'</a>'+
+ '<div class="pc"><h3><a href="'+iv+'">'+petraEsc(x.nm)+'</a></h3><p class="pp-l"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>'+petraEsc(x.b)+'</p><div class="pp-cs">'+pins+'</div>'+
+ '<div class="bts"><button type="button" class="btn ver" data-s="'+x.slug+'"><span>Ver inventario</span>'+(k?'<b>'+k+'</b>':'')+'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><a class="btn wa al" target="_blank" rel="noopener" data-wa="'+petraEsc('Hola PETRA, vi '+x.nm+' {origen}. Quiero que me avisen por WhatsApp cuando haya algo nuevo en este conjunto.')+'" data-conjunto="'+petraEsc(x.nm)+'" data-inmueble="" data-op=""><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></i><span>¿Quieres que te avisemos cuando haya algo nuevo?</span></a></div></div>'}
 function petraPintar(){if(!petraM)return;var E=window.petraEstado||{cm:{},activo:false};if(E.cj&&petraVM.indexOf(E.cj)<0){petraVM.push(E.cj);try{sessionStorage.setItem('petra_mapa_vistos',JSON.stringify(petraVM))}catch(e){}}
  petraP.forEach(function(x){var k=E.activo?(E.cm[x.slug]||0):x.k,nombre=E.q&&(x.n+' '+x.b).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').indexOf(E.q)>-1;
   var vacio=E.activo&&!k&&!nombre&&!(E.ci&&E.ci==x.c&&!E.q),m=petraMk[x.slug];m._k=k;m._v=vacio;m.setIcon(petraIcono(x,k,(vacio?' vacio':'')+(E.cj==x.slug?' sel':'')));m.setPopupContent(petraPop(x,k))})}
