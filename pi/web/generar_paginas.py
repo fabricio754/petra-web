@@ -2887,6 +2887,11 @@ a.burbuja:hover b{color:#1E8F5F}
 .rc-t small svg{width:18px;height:18px;color:var(--naranja);flex:none}
 .rc-a{width:50px;height:50px;border-radius:50%;background:var(--naranja);color:#fff;display:grid;place-items:center}
 .rc-a svg{width:24px;height:24px}
+.rc-al{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 16px 16px;min-height:50px;padding:8px 16px;border-radius:14px;background:#1E8F5F;color:#fff!important;font-weight:700;font-size:15px;line-height:1.2;text-decoration:none;transition:background .2s,transform .2s,box-shadow .2s}
+.rc-al:hover{background:var(--bosque);transform:translateY(-2px);box-shadow:0 10px 22px rgba(30,143,95,.3)}
+.rc-al svg{width:21px;height:21px;flex:none;animation:pop-bell 2.4s ease-in-out infinite;transform-origin:50% 10%}
+@media (prefers-reduced-motion:reduce){.rc-al svg{animation:none}}
+@media (max-width:640px){.rc-al{margin:0 12px 12px;font-size:13.5px;text-align:left}}
 .rec-m{text-align:center;margin:26px 0 0}
 .rec-b{min-height:66px;padding:0 34px;border:2.5px solid var(--bosque);color:var(--bosque);background:#fff;font-size:clamp(18px,1.6vw,24px);gap:14px}
 .rec-b .ico{width:30px;height:30px;fill:none!important}
@@ -3132,8 +3137,10 @@ function pintarRec(){if(!RS)return;var V=[];try{V=JSON.parse(localStorage.getIte
  RS.querySelector('.rec-l').innerHTML=V.slice(0,12).map(function(sl){var x=RD[sl];
   return '<article class="rc"><a class="rc-f" href="'+x.u+'">'+(x.f?'<img src="'+x.f+'" alt="" loading="lazy">':'<span class="rc-ph">'+ed+'</span>')+'<span class="rc-v">'+hist+'Visto recientemente</span></a>'+
   '<button type="button" class="fav rc-fav" data-s="'+sl+'" aria-pressed="'+(FV.indexOf(sl)>-1)+'" aria-label="Guardar '+petraE(x.n)+'">'+cor+'</button>'+
-  '<a class="rc-b" href="'+x.u+'"><span class="rc-i">'+ed+'</span><span class="rc-t"><b>'+petraE(x.n)+'</b><small>'+pin+petraE(x.l)+'</small></span><span class="rc-a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></article>'}).join('');
- RS.querySelectorAll('.rc-fav').forEach(function(b){b.addEventListener('click',function(){var i=FV.indexOf(b.dataset.s);i>-1?FV.splice(i,1):FV.push(b.dataset.s);b.setAttribute('aria-pressed',i<0);try{localStorage.setItem('petra_favs_conj',JSON.stringify(FV))}catch(e){}})});
+  '<a class="rc-b" href="'+x.u+'"><span class="rc-i">'+ed+'</span><span class="rc-t"><b>'+petraE(x.n)+'</b><small>'+pin+petraE(x.l)+'</small></span><span class="rc-a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>'+
+  '<a class="rc-al" target="_blank" rel="noopener" data-wa="'+petraE('Hola PETRA, vi '+x.n+' {origen}. Quiero que me avisen por WhatsApp cuando haya algo nuevo en este conjunto.')+'" data-conjunto="'+petraE(x.n)+'" data-inmueble="" data-op=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span>¿Quieres que te avisemos cuando haya algo nuevo?</span></a></article>'}).join('');
+ window.petraWA&&petraWA(RS);
+ RS.querySelectorAll('.rc-fav').forEach(function(b){b.addEventListener('click',function(){var i=FV.indexOf(b.dataset.s);i>-1?FV.splice(i,1):FV.push(b.dataset.s);b.setAttribute('aria-pressed',i<0);try{localStorage.setItem('petra_favs_conj',JSON.stringify(FV))}catch(e){}window.petraFavMarca&&petraFavMarca(b.dataset.s,false)})});
  RL.scrollLeft=0;recFl()}
 var RL=RS&&RS.querySelector('.rec-l');
 function recFl(){if(!RL)return;var a=RS.querySelector('.rec-fl.izq'),b=RS.querySelector('.rec-fl.der'),mx=RL.scrollWidth-RL.clientWidth;a.hidden=RL.scrollLeft<8;b.hidden=RL.scrollLeft>mx-8}
