@@ -2084,15 +2084,14 @@ def landing():
 </div>
 </section>
 
-<section id="verificacion" class="vp" aria-labelledby="vp-h">
-<div class="wrap"><div class="vp-box">
-<div class="vp-i">
-<span class="vp-sello">{icono('escudo')}<b>Verificado<br>PETRA</b></span>
-<h2 id="vp-h">Verificación <em>PETRA</em></h2>
-<p>Algunos inmuebles pasan por nuestra revisión. Busca este sello: es nuestra garantía de que lo que ves es real.</p>
+<section id="verificacion" class="vp2" aria-labelledby="vp-h">
+<div class="wrap">
+<h2 id="vp-h" class="sr-only">Verificación PETRA</h2>
+<div class="vp2-g">
+<picture><source srcset="/img/sello_gestionados.webp" type="image/webp"><img src="/img/sello_gestionados.jpg" width="800" height="848" loading="lazy" decoding="async" alt="Gestionados PETRA: inmueble verificado (revisamos la información antes de publicarlo), fotografías reales (imágenes auténticas del inmueble, sin retoques) y agente responsable (un Agente PETRA te acompaña en todo el proceso)."></picture>
+<picture><source srcset="/img/sello_verificados.webp" type="image/webp"><img src="/img/sello_verificados.jpg" width="800" height="875" loading="lazy" decoding="async" alt="Verificados PETRA: inmueble verificado (revisamos la información antes de publicarlo), fotografías reales (imágenes auténticas del inmueble, sin retoques) y agente responsable (un Agente PETRA te acompaña en todo el proceso)."></picture>
 </div>
-<ul class="vp-l">{''.join(f'<li>{icono(ic)}<b>{t}</b><span>{d}</span></li>' for k, ic, t, d in SELLOS if k == "disponible")}</ul>
-</div></div>
+</div>
 </section>
 
 <section id="ofertas" class="of" aria-labelledby="of-t">
@@ -2670,6 +2669,12 @@ a.burbuja:hover b{color:#1E8F5F}
 .vp-l b{font-size:18px}
 .vp-l span{font-size:15px;color:var(--muted)}
 .vp-l li:only-child{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:20px;row-gap:4px;align-items:center;padding:26px 28px}.vp-l li:only-child .ico{grid-row:span 2;margin:0;width:48px;height:48px}.vp-l li:only-child b{font-size:22px;align-self:end}.vp-l li:only-child span{font-size:17px;align-self:start}
+.vp2{padding:34px 0}
+.vp2-g{display:grid;grid-template-columns:repeat(2,minmax(0,380px));justify-content:center;gap:clamp(12px,3vw,36px)}
+.vp2-g img{display:block;width:100%;height:auto;border-radius:clamp(16px,2vw,28px);transition:transform .35s cubic-bezier(.34,1.56,.64,1),filter .3s}
+@media (max-width:560px){.vp2-g{grid-template-columns:minmax(0,360px)}}
+.vp2-g picture:hover img{transform:translateY(-6px) rotate(-1deg);filter:drop-shadow(0 18px 30px rgba(0,21,16,.18))}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 /* alertas */
 .al{background:var(--bg);padding:30px 0 20px!important}
 .al .wrap{max-width:1600px}
