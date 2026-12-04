@@ -1115,7 +1115,7 @@ CAMPANA = ('<a class="campana" target="_blank" rel="noopener" aria-label="Avísa
 def encabezado(tipo=""):
     return f"""<header class="top"><div class="wrap nav">
 <a class="brand" href="/"><img src="/img/logo.png" alt="PETRA Plataforma Inmobiliaria" width="126" height="22"><small>PLATAFORMA INMOBILIARIA</small></a>
-<nav class="links" aria-label="Principal"><a href="/#buscar" data-s="buscar">Mapa</a><a href="/conjuntos/" data-s="edificios">Conjuntos</a></nav>
+<nav class="links" aria-label="Principal"><a href="/#buscar" data-s="buscar">Inicio</a><a href="/conjuntos/" data-s="edificios">Edificios conectados</a><a href="/#como-funciona" data-s="como-funciona">Cómo funciona</a><a href="/#propietarios" data-s="propietarios">Propietarios</a><a href="/#agentes" data-s="agentes">Agentes PETRA</a></nav>
 {boton_wa("Hola, vi PETRA {origen}. Quiero información.", "Contáctanos por WhatsApp", clase="btn wa-top")}
 {CAMPANA if tipo == "inicio" else ""}<button type="button" class="hmb" id="hmb" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-m"><span></span><span></span><span></span></button>
 </div>
