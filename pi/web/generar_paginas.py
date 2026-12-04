@@ -3408,7 +3408,7 @@ document.querySelectorAll('.rec-h h2').forEach(function(h){var i=0;h.setAttribut
  sh.querySelector('.fs-h').addEventListener('click',function(ev){if(!ev.target.closest('.fs-x'))plegar(!sh.classList.contains('min'))});
  sh.addEventListener('touchstart',function(ev){if(!ev.target.closest('.fs-tr'))y0=ev.touches[0].clientY},{passive:true});
  sh.addEventListener('touchend',function(ev){if(y0==null)return;var d=ev.changedTouches[0].clientY-y0;y0=null;if(d>25)plegar(true);else if(d<-25)plegar(false)},{passive:true});
- sh.querySelector('.fs-x').addEventListener('click',function(){if(sh.classList.contains('ed'))sh.hidden=true;else vb.click()});A.addEventListener('click',function(){vb.click()});
+ var cerrado=false;sh.querySelector('.fs-x').addEventListener('click',function(){cerrado=true;sh.hidden=true;if(!sh.classList.contains('ed'))vb.click()});A.addEventListener('click',function(){vb.click()});
  function cuenta(){if(!tot)return;var c=tr.firstElementChild,w=(c?c.offsetWidth:1)+12,i=Math.min(tot,Math.round(tr.scrollLeft/w)+1);nn.innerHTML=i+' de <b>'+tot+'</b>'+(tot==1?uni:unis)}
  tr.addEventListener('scroll',cuenta,{passive:true});
  var TEL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>';
@@ -3424,7 +3424,7 @@ document.querySelectorAll('.rec-h h2').forEach(function(h){var i=0;h.setAttribut
   if(w){var k2=w.cloneNode(true);k2.className='fs-ic wa';k2.removeAttribute('data-listo');k2.setAttribute('aria-label','WhatsApp');[].slice.call(k2.childNodes).forEach(function(n){if(n.nodeType==3)n.remove()});ac.appendChild(k2)}
   return c}
  function edif(){var es=[].slice.call(document.querySelectorAll('.eds .ed3')).filter(function(r){return !r.hidden}),fi='E|'+es.map(function(r){var kb=r.querySelector('.ed3-k');return r.dataset.conj+(kb?kb.textContent:'')}).join(',');
-  uni=' edificio';unis=' edificios';sh.classList.add('ed');if(!es.length){sh.hidden=true;firma='';return}sh.hidden=false;if(fi==firma)return;firma=fi;tot=es.length;tr.innerHTML='';
+  uni=' edificio';unis=' edificios';sh.classList.add('ed');if(cerrado){sh.hidden=true;firma='';return}if(!es.length){sh.hidden=true;firma='';return}sh.hidden=false;if(fi==firma)return;firma=fi;tot=es.length;tr.innerHTML='';
   es.forEach(function(r){var a=r.querySelector('h3 a'),l=r.querySelector('.ed3-l'),d=r.querySelector('.ed3-d span'),kb=r.querySelector('.ed3-k'),k=kb?+kb.textContent:0,f=r.querySelector('.mi-f'),w=r.querySelector('a[data-wa]'),c=document.createElement('article');c.className='fs-c fs-e';c.dataset.conj=r.dataset.conj;
    c.innerHTML='<a class="fs-f" href="'+a.getAttribute('href')+'" tabindex="-1" aria-hidden="true">'+f.innerHTML+'</a><div class="fs-i"><h3 class="fs-en"><a href="'+a.getAttribute('href')+'">'+petraE(a.textContent)+'</a></h3>'+(l?'<p class="fs-el">'+petraE(l.textContent)+'</p>':'')+'<p class="fs-ek">'+(k?'<b>'+k+'</b>'+(k==1?' inmueble':' inmuebles')+(d?' · '+petraE(d.textContent.replace(/ \\| /g,', ')):''):'Pregunta por la oferta')+'</p><div class="fs-ac"></div></div>';
    var ac=c.querySelector('.fs-ac');if(k){var b=document.createElement('button');b.type='button';b.className='fs-ct fs-vi';b.innerHTML='<span>Ver inmuebles</span>';b.addEventListener('click',function(){r.click()});ac.appendChild(b)}
@@ -3436,7 +3436,7 @@ document.querySelectorAll('.rec-h h2').forEach(function(h){var i=0;h.setAttribut
  LI.addEventListener('click',function(){var o=!document.body.classList.contains('vlista');document.body.classList.toggle('vlista',o);LI.setAttribute('aria-pressed',o);LI.querySelector('span').textContent=o?'Mapa':'Lista';if(!o&&window.petraM)setTimeout(function(){petraM.invalidateSize()},60);scrollTo(0,0)});
  window.petraMov=function(st){var on=!!(st.cj||st.zsel);A.hidden=!on;if(on)AT.textContent=st.nom||'Área seleccionada';
   var n=(st.op?1:0)+(st.ti?1:0)+(st.a?1:0)+(st.p?1:0);CN.textContent=n;CN.hidden=!n;
-  if(!on){ult='';edif();return}
+  if(!on){ult='';edif();return}cerrado=false;
   var ms=[].slice.call(document.querySelectorAll('#invz .mi')).filter(function(m){return !m.hidden}),fi=(st.cj||st.zsel)+'|'+ms.map(function(m){var f=m.querySelector('.fav');return f?f.dataset.cod:''}).join(',');
   sh.hidden=false;if(fi!=firma)sh.classList.remove('min');sh.classList.remove('ed');uni=' inmueble';unis=' inmuebles';if(fi==firma)return;firma=fi;tot=ms.length;tr.innerHTML='';
   if(!tot){nn.textContent='0 inmuebles disponibles';var e=document.createElement('div');e.className='fs-v';e.innerHTML='<p>Aún no hay inmuebles publicados aquí. Escríbenos y te avisamos apenas haya uno.</p>';var wz=document.getElementById('wa-z').cloneNode(true);wz.removeAttribute('id');wz.removeAttribute('data-listo');e.appendChild(wz);tr.appendChild(e)}
