@@ -2394,6 +2394,8 @@ main>section{padding:72px 0}
 .bwrap,.fr-sheet,.pin .pk{display:none}
 .hh-izq .bmapa{position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;border:0!important}
 @media (max-width:1079px){
+.top{transition:transform .28s ease}
+body.hdr-oc .top{transform:translateY(-100%)}
 .bwrap{display:block;background:#fff;border-radius:22px 22px 0 0;margin-top:2px;padding:14px 16px 10px;color:var(--ink)}
 .bwrap .btop{margin:0;background:#F1F3F2;box-shadow:none;padding:3px 16px;border-radius:999px}
 .bwrap .btop-q input{padding:10px 0}
@@ -3397,6 +3399,8 @@ document.querySelectorAll('.rec-h h2').forEach(function(h){var i=0;h.setAttribut
 // celular: chips, modo lista y carrusel inferior estilo portal
 (function(){var W=document.querySelector('.mapa-wrap'),A=document.getElementById('chip-area'),AT=document.getElementById('chip-area-t'),CN=document.getElementById('chip-n'),LI=document.getElementById('chip-lista'),vb=document.getElementById('volver'),TP=document.querySelector('.top');if(!W||!A)return;
  function hd(){document.documentElement.style.setProperty('--hdr',TP.offsetHeight+'px')}hd();addEventListener('resize',hd);
+ var yA=scrollY;addEventListener('scroll',function(){var y=scrollY,m=document.getElementById('menu-m');if(innerWidth>=1080||document.body.classList.contains('fhoja')||(m&&!m.hidden)){document.body.classList.remove('hdr-oc');yA=y;return}
+  if(y<120)document.body.classList.remove('hdr-oc');else if(y>yA+8)document.body.classList.add('hdr-oc');else if(y<yA-8)document.body.classList.remove('hdr-oc');if(Math.abs(y-yA)>8)yA=y},{passive:true});
  var sh=document.createElement('div');sh.className='fr-sheet';sh.hidden=true;sh.innerHTML='<div class="fs-hd"></div><div class="fs-h"><b class="fs-n" aria-live="polite"></b><button type="button" class="fs-x" aria-label="Cerrar">×</button></div><div class="fs-tr"></div>';W.appendChild(sh);
  var tr=sh.querySelector('.fs-tr'),nn=sh.querySelector('.fs-n'),tot=0,firma='',ult='',uni=' inmueble',unis=' inmuebles';
  var y0=null;function plegar(o){sh.classList.toggle('min',o)}
