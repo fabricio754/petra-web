@@ -1226,15 +1226,6 @@
           "wa_anunciante": "573011279755"
         },
         {
-          "ref": "TBR-36534",
-          "codigo": "TBR-36534",
-          "id_db": 36534,
-          "tipo": "apartamento",
-          "operacion": "venta",
-          "publicado": "2026-12-03",
-          "wa_anunciante": "573118003384"
-        },
-        {
           "ref": "TBR-36535",
           "codigo": "TBR-36535",
           "id_db": 36535,
@@ -2189,7 +2180,12 @@
       "nombre": "Bonavista 1 Central Park",
       "tipo_conjunto": "apartamentos",
       "zonas_comunes": [],
-      "fotos": [],
+      "fotos": [
+        {
+          "origen": "https://petra-inmuebles.onrender.com/inm-media/conjuntos/1059/dad3a5561aba4d67b9702053979a5ce8.jpg",
+          "alt": "Comprobante de pago incentivo #21 a Jana Espejo (3-dic)"
+        }
+      ],
       "videos": [],
       "texto": [],
       "inmuebles": [
@@ -2560,7 +2556,12 @@
       "nombre": "Conjunto Residencial Caminos de Ibiza",
       "tipo_conjunto": "apartamentos",
       "zonas_comunes": [],
-      "fotos": [],
+      "fotos": [
+        {
+          "origen": "https://petra-inmuebles.onrender.com/inm-media/conjuntos/1061/615e7ff145e54138ac17e45423cc8e36.jpg",
+          "alt": "Comprobante de pago incentivo #10 a Saray (3-dic)"
+        }
+      ],
       "videos": [],
       "texto": [],
       "inmuebles": [
@@ -2844,15 +2845,6 @@
       "texto": [],
       "inmuebles": [
         {
-          "ref": "CTE-36554",
-          "codigo": "CTE-36554",
-          "id_db": 36554,
-          "tipo": "apartamento",
-          "operacion": "venta",
-          "publicado": "2026-12-03",
-          "wa_anunciante": "573243236808"
-        },
-        {
           "ref": "CTE-36555",
           "codigo": "CTE-36555",
           "id_db": 36555,
@@ -2935,16 +2927,6 @@
           "wa_anunciante": "573105842052"
         },
         {
-          "ref": "CTE-36563",
-          "codigo": "CTE-36563",
-          "id_db": 36563,
-          "tipo": "apartamento",
-          "operacion": "venta",
-          "m2": 47,
-          "publicado": "2026-12-03",
-          "wa_anunciante": "573173400192"
-        },
-        {
           "ref": "CTE-36564",
           "codigo": "CTE-36564",
           "id_db": 36564,
@@ -2965,24 +2947,6 @@
           "wa_anunciante": "573132254166"
         },
         {
-          "ref": "CTE-36566",
-          "codigo": "CTE-36566",
-          "id_db": 36566,
-          "tipo": "apartamento",
-          "operacion": "venta",
-          "publicado": "2026-12-03",
-          "wa_anunciante": "573107795222"
-        },
-        {
-          "ref": "CTE-36567",
-          "codigo": "CTE-36567",
-          "id_db": 36567,
-          "tipo": "apartamento",
-          "operacion": "venta",
-          "publicado": "2026-12-03",
-          "wa_anunciante": "573118003384"
-        },
-        {
           "ref": "CTE-36568",
           "codigo": "CTE-36568",
           "id_db": 36568,
@@ -3001,26 +2965,6 @@
           "banos": 2,
           "publicado": "2026-12-03",
           "wa_anunciante": "573112699149"
-        },
-        {
-          "ref": "CTE-36570",
-          "codigo": "CTE-36570",
-          "id_db": 36570,
-          "tipo": "apartamento",
-          "operacion": "venta",
-          "habitaciones": 3,
-          "publicado": "2026-12-03",
-          "wa_anunciante": "573106964488"
-        },
-        {
-          "ref": "CTE-36571",
-          "codigo": "CTE-36571",
-          "id_db": 36571,
-          "tipo": "apartamento",
-          "operacion": "venta",
-          "habitaciones": 2,
-          "publicado": "2026-12-03",
-          "wa_anunciante": "573106964488"
         },
         {
           "ref": "CTE-36572",
@@ -3057,15 +3001,6 @@
           "operacion": "arriendo",
           "publicado": "2026-12-03",
           "wa_anunciante": "573118162506"
-        },
-        {
-          "ref": "CTE-36576",
-          "codigo": "CTE-36576",
-          "id_db": 36576,
-          "tipo": "apartamento",
-          "operacion": "arriendo",
-          "publicado": "2026-12-03",
-          "wa_anunciante": "573189223042"
         },
         {
           "ref": "CTE-36577",
@@ -3127,6 +3062,682 @@
       "barrio": "Kennedy",
       "direccion": "Carrera 95A #26-38 Sur",
       "mapa": "https://www.google.com/maps/search/?api=1&query=Conjunto+Residencial+Gerona+Del+Porvenir&query_place_id=ChIJTwdZZDWcP44RK1URSGxDcEc"
+    },
+    {
+      "codigo": "1034",
+      "publicar": false,
+      "nombre": "Ciudadela Tierra Buena 2",
+      "tipo_conjunto": "apartamentos",
+      "zonas_comunes": [],
+      "fotos": [
+        {
+          "origen": "https://petra-inmuebles.onrender.com/inm-media/conjuntos/1034/4bed5e074037450ebed3a4805661ac92.jpg",
+          "alt": "Display Petra con QR en el mostrador de portería"
+        },
+        {
+          "origen": "https://petra-inmuebles.onrender.com/inm-media/conjuntos/1034/38b2793024ca4513ac4972e2d81b8a80.jpg",
+          "alt": "Afiche Petra con QR en el tablero"
+        },
+        {
+          "origen": "https://petra-inmuebles.onrender.com/inm-media/conjuntos/1034/87cdb9713328447bab3342dd643c46ad.jpg",
+          "alt": "Entrada Ciudadela Tierra Buena 2"
+        }
+      ],
+      "videos": [],
+      "texto": [],
+      "inmuebles": [
+        {
+          "ref": "CTB-36596",
+          "codigo": "CTB-36596",
+          "id_db": 36596,
+          "tipo": "casa",
+          "operacion": "venta",
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573116114355"
+        },
+        {
+          "ref": "CTB-36597",
+          "codigo": "CTB-36597",
+          "id_db": 36597,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573232442960"
+        },
+        {
+          "ref": "CTB-36598",
+          "codigo": "CTB-36598",
+          "id_db": 36598,
+          "tipo": "casa",
+          "operacion": "venta",
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573017064458"
+        },
+        {
+          "ref": "CTB-36599",
+          "codigo": "CTB-36599",
+          "id_db": 36599,
+          "tipo": "casa",
+          "operacion": "venta",
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573134215653"
+        }
+      ],
+      "origen": "massi-db",
+      "abreviatura": "CTB",
+      "ciudad": "Bogotá",
+      "barrio": "Kennedy",
+      "direccion": "Carrera 95A #26-86 Sur",
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Ciudadela+Tierra+Buena+2&query_place_id=ChIJuQ-3vbWdP44RxAlwS92W9YI"
+    },
+    {
+      "codigo": "1066",
+      "publicar": false,
+      "nombre": "Botanika Alameda",
+      "tipo_conjunto": "apartamentos",
+      "zonas_comunes": [],
+      "fotos": [
+        {
+          "origen": "https://petra-inmuebles.onrender.com/inm-media/conjuntos/1066/901660cfb4994a95abc7556ac1890520.jpg",
+          "alt": "Comprobante de pago incentivos #17 y #18 a Aida Ariza (3-dic)"
+        }
+      ],
+      "videos": [],
+      "texto": [],
+      "inmuebles": [
+        {
+          "ref": "BA-36582",
+          "codigo": "BA-36582",
+          "id_db": 36582,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573138449769"
+        },
+        {
+          "ref": "BA-36583",
+          "codigo": "BA-36583",
+          "id_db": 36583,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573133480850"
+        },
+        {
+          "ref": "BA-36584",
+          "codigo": "BA-36584",
+          "id_db": 36584,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573106198717"
+        },
+        {
+          "ref": "BA-36585",
+          "codigo": "BA-36585",
+          "id_db": 36585,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573203584476"
+        },
+        {
+          "ref": "BA-36586",
+          "codigo": "BA-36586",
+          "id_db": 36586,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573197853433"
+        },
+        {
+          "ref": "BA-36587",
+          "codigo": "BA-36587",
+          "id_db": 36587,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573223232846"
+        }
+      ],
+      "origen": "massi-db",
+      "abreviatura": "BA",
+      "ciudad": "Zipaquirá",
+      "barrio": "Alameda",
+      "direccion": "Calle 6 #20-33",
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Botanika+Alameda+Conjunto+Residencial&query_place_id=ChIJNeitXgBxQI4RHYFp_Xpi4mw"
+    },
+    {
+      "codigo": "1067",
+      "publicar": false,
+      "nombre": "Arbórea Alameda",
+      "tipo_conjunto": "apartamentos",
+      "zonas_comunes": [],
+      "fotos": [],
+      "videos": [],
+      "texto": [],
+      "inmuebles": [
+        {
+          "ref": "AA-36588",
+          "codigo": "AA-36588",
+          "id_db": 36588,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "precio": 1500000,
+          "m2": 65,
+          "habitaciones": 3,
+          "banos": 2,
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573155387110"
+        },
+        {
+          "ref": "AA-36589",
+          "codigo": "AA-36589",
+          "id_db": 36589,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "m2": 75,
+          "habitaciones": 3,
+          "banos": 2,
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573102581685"
+        },
+        {
+          "ref": "AA-36590",
+          "codigo": "AA-36590",
+          "id_db": 36590,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "m2": 84,
+          "habitaciones": 3,
+          "banos": 2,
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573205899288"
+        },
+        {
+          "ref": "AA-36591",
+          "codigo": "AA-36591",
+          "id_db": 36591,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "precio": 1564000,
+          "m2": 74,
+          "habitaciones": 3,
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573057387162"
+        },
+        {
+          "ref": "AA-36592",
+          "codigo": "AA-36592",
+          "id_db": 36592,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "m2": 87,
+          "habitaciones": 3,
+          "banos": 2,
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573007494981"
+        },
+        {
+          "ref": "AA-36593",
+          "codigo": "AA-36593",
+          "id_db": 36593,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "precio": 330000000,
+          "m2": 63,
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573106600386"
+        },
+        {
+          "ref": "AA-36594",
+          "codigo": "AA-36594",
+          "id_db": 36594,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "precio": 1800000,
+          "habitaciones": 3,
+          "banos": 2,
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573162571619"
+        },
+        {
+          "ref": "AA-36595",
+          "codigo": "AA-36595",
+          "id_db": 36595,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "precio": 1550000,
+          "habitaciones": 3,
+          "banos": 2,
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573143516702"
+        }
+      ],
+      "origen": "massi-db",
+      "abreviatura": "AA",
+      "ciudad": "Zipaquirá",
+      "barrio": "Alameda",
+      "direccion": "Calle 6 #22-53",
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Conjunto+Residencial+Arborea+Alameda&query_place_id=ChIJrTHtygZxQI4RLDaTr5ywbbg"
+    },
+    {
+      "codigo": "1068",
+      "publicar": false,
+      "nombre": "Conjunto Residencial Sauce 3",
+      "tipo_conjunto": "apartamentos",
+      "zonas_comunes": [],
+      "fotos": [
+        {
+          "origen": "https://petra-inmuebles.onrender.com/inm-media/conjuntos/1068/ef2e01a91066426a952f0b78ef33fa4a.jpg",
+          "alt": "Comprobante de pago incentivo #22 a Ana Bustos (3-dic)"
+        }
+      ],
+      "videos": [],
+      "texto": [],
+      "inmuebles": [
+        {
+          "ref": "S3-36601",
+          "codigo": "S3-36601",
+          "id_db": 36601,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573132375596"
+        },
+        {
+          "ref": "S3-36602",
+          "codigo": "S3-36602",
+          "id_db": 36602,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573142557931"
+        },
+        {
+          "ref": "S3-36604",
+          "codigo": "S3-36604",
+          "id_db": 36604,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573007618547"
+        },
+        {
+          "ref": "S3-36605",
+          "codigo": "S3-36605",
+          "id_db": 36605,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573113648543"
+        },
+        {
+          "ref": "S3-36606",
+          "codigo": "S3-36606",
+          "id_db": 36606,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "habitaciones": 2,
+          "banos": 1,
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573196658646"
+        },
+        {
+          "ref": "S3-36607",
+          "codigo": "S3-36607",
+          "id_db": 36607,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573214193033"
+        },
+        {
+          "ref": "S3-36608",
+          "codigo": "S3-36608",
+          "id_db": 36608,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573197261414"
+        }
+      ],
+      "origen": "massi-db",
+      "abreviatura": "S3",
+      "ciudad": "Soacha",
+      "barrio": "Ciudad Verde",
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Conjunto+Residencial+Sauce+3&query_place_id=ChIJtU38WfN1P44RdpLqYBOPRMk"
+    },
+    {
+      "codigo": "1069",
+      "publicar": false,
+      "nombre": "Prados de Ipanema",
+      "tipo_conjunto": "apartamentos",
+      "zonas_comunes": [],
+      "fotos": [
+        {
+          "origen": "https://petra-inmuebles.onrender.com/inm-media/conjuntos/1069/1c24a6591d70428aad6f6aee24cac055.jpg",
+          "alt": "Entrada Prados de Ipanema, Calle 2 #93D-45"
+        }
+      ],
+      "videos": [],
+      "texto": [],
+      "inmuebles": [
+        {
+          "ref": "PI-36609",
+          "codigo": "PI-36609",
+          "id_db": 36609,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573183299202"
+        },
+        {
+          "ref": "PI-36610",
+          "codigo": "PI-36610",
+          "id_db": 36610,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573143568378"
+        },
+        {
+          "ref": "PI-36611",
+          "codigo": "PI-36611",
+          "id_db": 36611,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573189047800"
+        },
+        {
+          "ref": "PI-36612",
+          "codigo": "PI-36612",
+          "id_db": 36612,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573152988430"
+        },
+        {
+          "ref": "PI-36613",
+          "codigo": "PI-36613",
+          "id_db": 36613,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573107597808"
+        },
+        {
+          "ref": "PI-36614",
+          "codigo": "PI-36614",
+          "id_db": 36614,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573189047800"
+        }
+      ],
+      "origen": "massi-db",
+      "abreviatura": "PI",
+      "ciudad": "Bogotá",
+      "barrio": "Tintal, Kennedy",
+      "direccion": "Calle 2 #93D-45",
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Prados+de+Ipanema&query_place_id=ChIJY3jfXUqcP44RpDgSUhaPrqA"
+    },
+    {
+      "codigo": "1070",
+      "publicar": false,
+      "nombre": "Parque Central Tintal Etapa 2",
+      "tipo_conjunto": "apartamentos",
+      "zonas_comunes": [],
+      "fotos": [
+        {
+          "origen": "https://petra-inmuebles.onrender.com/inm-media/conjuntos/1034/81188f572b85460b8988c2f226e55538.jpg",
+          "alt": "Fachada Parque Central Tintal Etapa 2"
+        },
+        {
+          "origen": "https://petra-inmuebles.onrender.com/inm-media/conjuntos/1034/4f6cf020bdb74f11920ca3e451661bd4.jpg",
+          "alt": "TEMP Parque Central Etapa 2 (02)"
+        },
+        {
+          "origen": "https://petra-inmuebles.onrender.com/inm-media/conjuntos/1034/0b48957681954993bdd1aa3ff5f05496.jpg",
+          "alt": "TEMP Parque Central Etapa 2 (03)"
+        }
+      ],
+      "videos": [],
+      "texto": [],
+      "inmuebles": [
+        {
+          "ref": "CTE2-36618",
+          "codigo": "CTE2-36618",
+          "id_db": 36618,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573502884568"
+        },
+        {
+          "ref": "CTE2-36619",
+          "codigo": "CTE2-36619",
+          "id_db": 36619,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "habitaciones": 3,
+          "banos": 1,
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573208275319"
+        },
+        {
+          "ref": "CTE2-36620",
+          "codigo": "CTE2-36620",
+          "id_db": 36620,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573115917032"
+        },
+        {
+          "ref": "CTE2-36621",
+          "codigo": "CTE2-36621",
+          "id_db": 36621,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573023751644"
+        },
+        {
+          "ref": "CTE2-36624",
+          "codigo": "CTE2-36624",
+          "id_db": 36624,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573205690183"
+        },
+        {
+          "ref": "CTE2-36626",
+          "codigo": "CTE2-36626",
+          "id_db": 36626,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "habitaciones": 2,
+          "banos": 2,
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573105866932"
+        }
+      ],
+      "origen": "massi-db",
+      "abreviatura": "CTE2",
+      "ciudad": "Bogotá",
+      "barrio": "Tierra Buena, Kennedy",
+      "direccion": "Carrera 98 #0-41",
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Parque+Central+Tintal+Etapa+2&query_place_id=ChIJ-7uy2EqcP44RhSAm3eVLp6o"
+    },
+    {
+      "codigo": "1071",
+      "publicar": false,
+      "nombre": "Los Condominios Tierra Buena II",
+      "tipo_conjunto": "apartamentos",
+      "zonas_comunes": [],
+      "fotos": [
+        {
+          "origen": "https://petra-inmuebles.onrender.com/inm-media/conjuntos/1034/c93259ed344d4d439776bae8473f3633.jpg",
+          "alt": "Fachada Los Condominios Tierra Buena II, Cra 95A #34-75 Sur"
+        }
+      ],
+      "videos": [],
+      "texto": [],
+      "inmuebles": [
+        {
+          "ref": "CTB2-36627",
+          "codigo": "CTB2-36627",
+          "id_db": 36627,
+          "tipo": "habitacion",
+          "operacion": "arriendo",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573026220554"
+        },
+        {
+          "ref": "CTB2-36628",
+          "codigo": "CTB2-36628",
+          "id_db": 36628,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573102351067"
+        },
+        {
+          "ref": "CTB2-36629",
+          "codigo": "CTB2-36629",
+          "id_db": 36629,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573112945721"
+        },
+        {
+          "ref": "CTB2-36630",
+          "codigo": "CTB2-36630",
+          "id_db": 36630,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573204950790"
+        },
+        {
+          "ref": "CTB2-36631",
+          "codigo": "CTB2-36631",
+          "id_db": 36631,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573112009695"
+        },
+        {
+          "ref": "CTB2-36632",
+          "codigo": "CTB2-36632",
+          "id_db": 36632,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573052106819"
+        },
+        {
+          "ref": "CTB2-36633",
+          "codigo": "CTB2-36633",
+          "id_db": 36633,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573124692647"
+        },
+        {
+          "ref": "CTB2-36634",
+          "codigo": "CTB2-36634",
+          "id_db": 36634,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "19297045448"
+        }
+      ],
+      "origen": "massi-db",
+      "abreviatura": "CTB2",
+      "ciudad": "Bogotá",
+      "barrio": "Tierra Buena, Kennedy",
+      "direccion": "Carrera 95A #34-75 Sur",
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Los+Condominios+de+Tierra+Buena+II&query_place_id=ChIJjwgSwBOdP44RB5UvXgWhNvs"
+    },
+    {
+      "codigo": "1072",
+      "publicar": false,
+      "nombre": "Reserva de Ipanema",
+      "tipo_conjunto": "apartamentos",
+      "zonas_comunes": [],
+      "fotos": [
+        {
+          "origen": "https://petra-inmuebles.onrender.com/inm-media/conjuntos/1072/899235eb44364cf5a2095e29b1093295.jpg",
+          "alt": "Entrada Reserva de Ipanema, Cra 93D #0-40"
+        }
+      ],
+      "videos": [],
+      "texto": [],
+      "inmuebles": [
+        {
+          "ref": "RI-36635",
+          "codigo": "RI-36635",
+          "id_db": 36635,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573004214158"
+        },
+        {
+          "ref": "RI-36636",
+          "codigo": "RI-36636",
+          "id_db": 36636,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573059152796"
+        },
+        {
+          "ref": "RI-36637",
+          "codigo": "RI-36637",
+          "id_db": 36637,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573138425382"
+        },
+        {
+          "ref": "RI-36638",
+          "codigo": "RI-36638",
+          "id_db": 36638,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573028430245"
+        },
+        {
+          "ref": "RI-36639",
+          "codigo": "RI-36639",
+          "id_db": 36639,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "habitaciones": 3,
+          "banos": 2,
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573208586133"
+        }
+      ],
+      "origen": "massi-db",
+      "abreviatura": "RI",
+      "ciudad": "Bogotá",
+      "barrio": "Tintal, Kennedy",
+      "direccion": "Carrera 93D #0-40",
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Reserva+De+Ipanema&query_place_id=ChIJG2rlijWcP44R9jeCUnC2cLQ"
     }
   ],
   "redirecciones": {

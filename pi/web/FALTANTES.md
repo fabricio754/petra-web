@@ -276,3 +276,27 @@ Generado el 2026-12-04 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 
 ## Gerona del Porvenir
 - conjunto sin publicar: marcado publicar=false
+
+## Ciudadela Tierra Buena 2
+- conjunto sin publicar: marcado publicar=false
+
+## Botanika Alameda
+- conjunto sin publicar: marcado publicar=false
+
+## Arbórea Alameda
+- conjunto sin publicar: marcado publicar=false
+
+## Conjunto Residencial Sauce 3
+- conjunto sin publicar: falta direccion
+
+## Prados de Ipanema
+- conjunto sin publicar: marcado publicar=false
+
+## Parque Central Tintal Etapa 2
+- conjunto sin publicar: marcado publicar=false
+
+## Los Condominios Tierra Buena II
+- conjunto sin publicar: marcado publicar=false
+
+## Reserva de Ipanema
+- conjunto sin publicar: marcado publicar=false
