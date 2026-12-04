@@ -1279,7 +1279,7 @@ def tarjeta_mini(c, i):
             f'{"<p class=mi-d>" + "".join(det) + "</p>" if det else ""}'
             f'<p class="mi-p{"" if precio_txt(i) else " sin"}">{e(precio_txt(i)) if precio_txt(i) else "Precio: Consultar"}</p></div>'
             f'<div class="mi-ac"><a class="mi-ver" href="{i["url"]}">Ver detalle{icono("flecha")}</a>'
-            f'{boton_wa(msg_inm(c, i), "WhatsApp", c["nombre"], i["codigo"], i["operacion"])}</div></article>')
+            f'{boton_wa(msg_inm(c, i), "Consultar", c["nombre"], i["codigo"], i["operacion"])}</div></article>')
 
 
 def conteo_ops(c):
