@@ -837,7 +837,7 @@ main.wrap{padding-bottom:48px}
 .vsel{position:absolute;z-index:3;display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:var(--bosque);border:2.5px solid var(--menta);color:var(--menta);box-shadow:0 4px 12px rgba(0,21,16,.25);pointer-events:auto;cursor:help;transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
 .vsel .ico{width:20px;height:20px}
 .vsel:hover{transform:rotate(-6deg) scale(1.12)}
-.vsel-ed{top:10px;right:10px}.vsel-ed+.mi-b h3{padding-right:40px}
+.ed3 .mi-f{position:relative}.vsel-ed{top:6px;left:6px;width:30px;height:30px;border-radius:10px}.ed3 .mi-f .vsel-ed .ico{width:17px!important;height:17px!important;opacity:1!important;transform:none!important;color:var(--menta)!important}
 .vsel-mi{top:6px;left:6px;width:30px;height:30px;border-radius:10px}.vsel-mi .ico{width:17px;height:17px}
 .vp-panel li{border-radius:10px;padding:4px 6px;transition:background .2s,transform .2s}
 .vp-panel li:hover{background:#F2FDF8;transform:translateX(4px)}
@@ -1923,8 +1923,7 @@ def landing():
         lugar = ", ".join(x for x in [c.get("barrio"), c["ciudad"]] if x)
         det = " | ".join(x for x in [f"{a} Arriendo" if a else "", f"{v} Venta" if v else ""] if x)
         return (f'<article class="ed3" data-conj="{c["slug"]}" data-k="{k}" data-nom="{e(slug(" ".join([c["nombre"], c.get("barrio") or "", c.get("localidad") or "", c["ciudad"], c.get("direccion") or ""])).replace("-", " "))}">'
-                f'<a class="mi-f" href="{c["url"]}{"#inventario" if k else ""}" tabindex="-1" aria-hidden="true">{foto}</a>'
-                + (sello_esq("vsel-ed") if conj_verificado(c) else "") + '<div class="mi-b">'
+                f'<a class="mi-f" href="{c["url"]}{"#inventario" if k else ""}" tabindex="-1" aria-hidden="true">{foto}' + (sello_esq("vsel-ed") if conj_verificado(c) else "") + '</a><div class="mi-b">'
                 f'<h3><a href="{c["url"]}{"#inventario" if k else ""}">{e(c["nombre"])}</a></h3><p class="ed3-l">{icono("pin")}{e(lugar)}</p>'
                 + (f'<p class="ed3-n ed3-d">{icono("casa")}<span>{det}</span></p>' if k and det else f'<p class="ed3-n">{icono("casa")}<b>Pregunta por la oferta</b></p>' if not k else "") + f'{rangos_html(c, "rg ed3-r")}'
                 + (f'<button type="button" class="ed3-inv" aria-label="Ver inventario de {e(c["nombre"])}">{icono("edificio")}<span>Ver inventario</span><b class="ed3-k">{k}</b>{icono("flecha", "ed3-fl")}</button>' if k else
