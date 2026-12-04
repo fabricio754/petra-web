@@ -1067,12 +1067,18 @@ NUM_PETRA = "573001278631"     # Asistente PETRA: buscar o publicar inmueble
 NUM_AGENTES = "573181419767"   # Quiero ser Agente PETRA
 
 
-def encabezado():
+BUSCA_TOP = ('<form class="btop" role="search" id="btop"><label class="btop-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>'
+             '<span class="sr">Buscar</span><input type="search" id="btop-in" placeholder="Buscar conjunto, ciudad o dirección..." autocomplete="off" enterkeyhint="search"></label>'
+             '<button type="button" class="btop-f" id="btop-f" aria-label="Filtros" aria-expanded="false" aria-controls="filtros-hoja"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">'
+             '<path d="M4 7h16M4 12h16M4 17h16"/><circle cx="9" cy="7" r="2.2" fill="#E87C48"/><circle cx="15" cy="12" r="2.2" fill="#E87C48"/><circle cx="9" cy="17" r="2.2" fill="#E87C48"/></svg></button></form>')
+
+
+def encabezado(tipo=""):
     return f"""<header class="top"><div class="wrap nav">
 <a class="brand" href="/"><img src="/img/logo.png" alt="PETRA Plataforma Inmobiliaria" width="126" height="22"><small>PLATAFORMA INMOBILIARIA</small></a>
 <nav class="links" aria-label="Principal"><a href="/#buscar" data-s="buscar">Mapa</a><a href="/conjuntos/" data-s="edificios">Conjuntos</a></nav>
 {boton_wa("Hola, vi PETRA {origen}. Quiero información.", "Contáctanos por WhatsApp", clase="btn wa-top")}
-</div></header>"""
+</div>{BUSCA_TOP if tipo == "inicio" else ""}</header>"""
 
 
 def pie():
@@ -1104,7 +1110,7 @@ def documento(ruta, titulo, desc, main_html, ld=(), og_img=None, tipo_pagina="",
 {ld_html}
 </head>
 <body data-pagina="{tipo_pagina}">
-{encabezado()}
+{encabezado(tipo_pagina)}
 {main_html}
 {pie()}
 {JS}
@@ -2344,6 +2350,27 @@ main>section{padding:72px 0}
 .hh-der h2{font-size:clamp(24px,2vw,30px);margin:0}
 .zc{color:var(--ink);margin:2px 0 8px;font-size:15px}
 .mis{flex:1 1 auto;min-height:0;overflow:auto;scrollbar-width:thin;padding-right:4px}
+.btop{display:none}
+@media (max-width:1079px){
+.btop{display:flex;align-items:center;gap:6px;background:#fff;border-radius:999px;padding:6px 6px 6px 14px;margin:2px 16px 12px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.btop-q{flex:1;min-width:0;display:flex;align-items:center;gap:8px;color:var(--ink);margin:0}
+.btop-q svg{width:21px;height:21px;flex:none}
+.btop-q input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:16px;color:var(--ink);padding:8px 0;-webkit-appearance:none;appearance:none}
+.btop-q input::placeholder{color:#7A8580}
+.btop-f{flex:none;width:54px;height:44px;border-radius:14px;border:0;background:var(--naranja);color:#fff;display:grid;place-items:center;cursor:pointer;transition:transform .15s,background .2s}
+.btop-f:active{transform:scale(.95)}.btop-f svg{width:26px;height:26px}
+body:not(.fhoja) .hh-box>.hh-izq{display:none}
+.hh-izq .fh-x,.hh-izq .fh-t{display:none}
+body.fhoja{overflow:hidden}
+body.fhoja .hh-box>.hh-izq{position:fixed;left:0;right:0;bottom:0;z-index:300;max-height:86vh;overflow-y:auto;background:#fff;border-radius:26px 26px 0 0;box-shadow:0 -14px 40px rgba(0,21,16,.3);padding:18px 20px calc(20px + env(safe-area-inset-bottom));animation:fh-sube .28s cubic-bezier(.2,.8,.2,1);border-top:0}
+body.fhoja .hh-izq h1,body.fhoja .hh-izq .hh-lead,body.fhoja .hh-izq .qbox{display:none}
+body.fhoja .hh-izq .fh-t{display:block;font-weight:800;font-size:22px;margin:4px 0 2px}
+body.fhoja .hh-izq .fh-x{display:grid;place-items:center;position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:0;background:#EEF3F1;color:var(--ink);font-size:24px;line-height:1;cursor:pointer}
+.fh-bk{display:none}
+body.fhoja .fh-bk{display:block;position:fixed;inset:0;z-index:299;background:rgba(0,21,16,.45);animation:fh-fade .2s}
+@keyframes fh-sube{from{transform:translateY(100%)}to{transform:none}}@keyframes fh-fade{from{opacity:0}}
+#resultados{scroll-margin-top:150px!important}
+}
 @media (max-width:1079px){.mis{max-height:560px}
 .hh-box>.mapa-wrap{order:1}.hh-box>.hh-der{order:2}.hh-box>.hh-izq{order:3;border-top:1px solid var(--line)}
 .mis:has(#invz:not([hidden])){max-height:none;overflow:visible}
@@ -3199,6 +3226,17 @@ document.querySelectorAll('.rec-h h2').forEach(function(h){var i=0;h.setAttribut
   window.open('https://wa.me/'+A.dataset.num+'?text='+encodeURIComponent(m),'_blank','noopener');
   try{gtag('event','alerta_creada',{conjunto:dest,operacion:dop})}catch(e){}
   F.hidden=true;B.setAttribute('aria-expanded','false');OK.textContent='¡Listo, '+n.split(' ')[0]+'! Envía el mensaje en WhatsApp y quedará activa tu alerta. 🔔';OK.hidden=false});
+})();
+// buscador superior (celular) + hoja de filtros
+(function(){var T=document.getElementById('btop-in'),B=document.getElementById('btop-f'),H=document.querySelector('.hh-izq'),F=H&&H.querySelector('.filtros');if(!T||!F)return;var Q=F.q;H.id='filtros-hoja';
+ T.addEventListener('input',function(){Q.value=T.value;Q.dispatchEvent(new Event('input',{bubbles:true}))});
+ Q.addEventListener('input',function(){if(T.value!=Q.value)T.value=Q.value});
+ document.getElementById('btop').addEventListener('submit',function(ev){ev.preventDefault();T.blur();Q.value=T.value;if(F.requestSubmit)F.requestSubmit();else F.dispatchEvent(new Event('submit',{cancelable:true}))});
+ var bk=document.createElement('div');bk.className='fh-bk';document.body.appendChild(bk);
+ var t=document.createElement('p');t.className='fh-t';t.textContent='Filtros';var x=document.createElement('button');x.type='button';x.className='fh-x';x.setAttribute('aria-label','Cerrar filtros');x.textContent='×';H.insertBefore(x,H.firstChild);H.insertBefore(t,H.firstChild);
+ function abrir(o){document.body.classList.toggle('fhoja',o);B.setAttribute('aria-expanded',o)}
+ B.addEventListener('click',function(){abrir(!document.body.classList.contains('fhoja'))});bk.addEventListener('click',function(){abrir(false)});x.addEventListener('click',function(){abrir(false)});
+ F.addEventListener('submit',function(){abrir(false)});document.addEventListener('keydown',function(e){if(e.key=='Escape')abrir(false)});
 })();
 // búsquedas recientes
 var RS=document.getElementById('recientes'),RD=RS?JSON.parse(RS.dataset.cj):{},RT=false;
