@@ -2398,7 +2398,7 @@ main>section{padding:72px 0}
 .btop{display:none}
 .hh-izq .fh-x,.hh-izq .fh-t{display:none}
 .bwrap,.fr-sheet,.pin .pk{display:none}
-@media (min-width:1080px){.hh-izq .bmapa{position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;border:0!important}}
+.hh-izq .bmapa{position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;border:0!important}
 @media (max-width:1079px){
 .bwrap{display:block;background:#fff;border-radius:22px 22px 0 0;margin-top:2px;padding:14px 16px 10px;color:var(--ink)}
 .bwrap .btop{margin:0;background:#F1F3F2;box-shadow:none;padding:3px 16px;border-radius:999px}
@@ -3322,6 +3322,7 @@ var UR={},NN={},df=document.getElementById('der-ficha');eds.forEach(function(r){
 window.petraVolver=function(){if(cj||zsel){zsel='';cj='';go()}};
 segs.forEach(function(b){b.addEventListener('click',function(){op=op==b.dataset.op?'':b.dataset.op;go()})});
 f.addEventListener('submit',function(ev){ev.preventDefault();cj='';var qq=n(f.q.value);if(qq&&window.petraBarrio&&!eds.some(function(r){return qq.split(' ').every(function(w){return r.dataset.nom.indexOf(w)>-1})})){petraBarrio(f.q.value);return}go();window.petraEncuadrar&&petraEncuadrar();if(window.innerWidth<1080){var w=document.querySelector('.mapa-wrap');w&&w.scrollIntoView({behavior:'smooth',block:'start'})}});
+var tB;f.q.addEventListener('input',function(){clearTimeout(tB);var v=n(f.q.value);if(v.length<3)return;tB=setTimeout(function(){if(n(f.q.value)!=v||!window.petraBarrio)return;if(!eds.some(function(r){return !r.hidden}))petraBarrio(f.q.value)},1200)});
 f.addEventListener('input',function(){cj='';window.petraQIgn=false;var c=document.getElementById('cerca');if(c)c.hidden=true;go()});f.addEventListener('change',function(){cj='';go()});
 document.getElementById('mi-ubicacion').addEventListener('click',function(){var b=this;if(!navigator.geolocation){b.querySelector('span').textContent='Tu navegador no permite ubicarte';return}
  navigator.geolocation.getCurrentPosition(function(p){window.petraYo&&petraYo(p.coords.latitude,p.coords.longitude)},function(){b.querySelector('span').textContent='No pudimos ubicarte'})});
