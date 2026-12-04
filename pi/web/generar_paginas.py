@@ -2072,7 +2072,7 @@ def landing():
 <div class="vp-i">
 <span class="vp-sello">{icono('escudo')}<b>Verificado<br>PETRA</b></span>
 <h2 id="vp-h">Verificación <em>PETRA</em></h2>
-<p>Cada inmueble pasa por nuestra revisión antes de mostrártelo. Busca este sello: es nuestra garantía de que lo que ves es real.</p>
+<p>Algunos inmuebles pasan por nuestra revisión. Busca este sello: es nuestra garantía de que lo que ves es real.</p>
 </div>
 <ul class="vp-l">{''.join(f'<li>{icono(ic)}<b>{t}</b><span>{d}</span></li>' for k, ic, t, d in SELLOS)}</ul>
 </div></div>
