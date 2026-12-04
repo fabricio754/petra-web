@@ -2345,6 +2345,7 @@ main>section{padding:72px 0}
 .zc{color:var(--ink);margin:2px 0 8px;font-size:15px}
 .mis{flex:1 1 auto;min-height:0;overflow:auto;scrollbar-width:thin;padding-right:4px}
 @media (max-width:1079px){.mis{max-height:560px}
+.hh-box>.mapa-wrap{order:1}.hh-box>.hh-der{order:2}.hh-box>.hh-izq{order:3;border-top:1px solid var(--line)}
 .mis:has(#invz:not([hidden])){max-height:none;overflow:visible}
 #invz:not([hidden]){display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:4px 18px 16px;scroll-padding-left:18px;scrollbar-width:thin;scrollbar-color:#1E8F5F transparent;-webkit-overflow-scrolling:touch}
 #invz .mi:not([hidden]){flex:0 0 min(78%,300px);scroll-snap-align:start;display:flex;flex-direction:column;margin:0;padding:10px;gap:6px}
