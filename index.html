@@ -726,7 +726,7 @@ main.wrap{padding-bottom:48px}
 <h2 id="vp-h">Verificación <em>PETRA</em></h2>
 <p>Algunos inmuebles pasan por nuestra revisión. Busca este sello: es nuestra garantía de que lo que ves es real.</p>
 </div>
-<ul class="vp-l"><li><svg class="ico " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><b>Inmueble verificado</b><span>Una Agente PETRA revisó el inmueble y sus datos.</span></li><li><svg class="ico " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5M9 15l2 2 4-4"/></svg><b>Disponibilidad confirmada</b><span>Confirmamos con el propietario que sigue disponible.</span></li><li><svg class="ico " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><b>Fotografías reales</b><span>Fotos tomadas en el inmueble, sin montajes.</span></li><li><svg class="ico " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.2a5 5 0 0 1 5.5 5.8"/></svg><b>Agente responsable</b><span>Una Agente PETRA del conjunto te acompaña en la visita.</span></li></ul>
+<ul class="vp-l"><li><svg class="ico " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5M9 15l2 2 4-4"/></svg><b>Disponibilidad confirmada</b><span>Confirmamos con el propietario que sigue disponible.</span></li></ul>
 </div></div>
 </section>
 
@@ -1262,6 +1262,7 @@ a.burbuja:hover b{color:#1E8F5F}
 .vp-l .ico{width:42px;height:42px;color:#0F5C45;background:#fff;border-radius:12px;padding:8px;box-sizing:content-box;margin-bottom:6px}
 .vp-l b{font-size:18px}
 .vp-l span{font-size:15px;color:var(--muted)}
+.vp-l li:only-child{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:20px;row-gap:4px;align-items:center;padding:26px 28px}.vp-l li:only-child .ico{grid-row:span 2;margin:0;width:48px;height:48px}.vp-l li:only-child b{font-size:22px;align-self:end}.vp-l li:only-child span{font-size:17px;align-self:start}
 /* alertas */
 .al{background:var(--bg);padding:30px 0 20px!important}
 .al .wrap{max-width:1600px}

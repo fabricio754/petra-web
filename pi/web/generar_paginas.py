@@ -2090,7 +2090,7 @@ def landing():
 <h2 id="vp-h">Verificación <em>PETRA</em></h2>
 <p>Algunos inmuebles pasan por nuestra revisión. Busca este sello: es nuestra garantía de que lo que ves es real.</p>
 </div>
-<ul class="vp-l">{''.join(f'<li>{icono(ic)}<b>{t}</b><span>{d}</span></li>' for k, ic, t, d in SELLOS)}</ul>
+<ul class="vp-l">{''.join(f'<li>{icono(ic)}<b>{t}</b><span>{d}</span></li>' for k, ic, t, d in SELLOS if k == "disponible")}</ul>
 </div></div>
 </section>
 
@@ -2636,6 +2636,7 @@ a.burbuja:hover b{color:#1E8F5F}
 .vp-l .ico{width:42px;height:42px;color:#0F5C45;background:#fff;border-radius:12px;padding:8px;box-sizing:content-box;margin-bottom:6px}
 .vp-l b{font-size:18px}
 .vp-l span{font-size:15px;color:var(--muted)}
+.vp-l li:only-child{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:20px;row-gap:4px;align-items:center;padding:26px 28px}.vp-l li:only-child .ico{grid-row:span 2;margin:0;width:48px;height:48px}.vp-l li:only-child b{font-size:22px;align-self:end}.vp-l li:only-child span{font-size:17px;align-self:start}
 /* alertas */
 .al{background:var(--bg);padding:30px 0 20px!important}
 .al .wrap{max-width:1600px}
