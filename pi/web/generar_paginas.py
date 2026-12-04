@@ -2065,7 +2065,7 @@ def landing():
 </div>
 <div class="hh-der" id="resultados">
 <button type="button" class="volver" id="volver" hidden>{icono('flecha')}Volver a edificios</button>
-<h2 id="der-t">Edificios de la zona</h2>
+<div class="der-tt"><h2 id="der-t">Edificios de la zona</h2><button type="button" class="pfav dfav" id="der-fav" data-s="" aria-pressed="false" aria-label="Guardar en favoritos" title="Favorito" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.6 0 5.8 3.6 4.5 7.1-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg></button></div>
 <a class="der-ficha" id="der-ficha" href="#" hidden>Ver ficha del edificio{icono('flecha')}</a>
 <p class="zc" id="zc" aria-live="polite">Selecciona el edificio y mira toda la oferta</p>
 <div class="alz" id="alz" data-num="{NUM_PETRA}" hidden><button type="button" class="alz-b" id="alz-b" aria-expanded="false" aria-controls="alz-f"><span class="alz-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span><span><b>Crear alerta</b><small id="alz-s">Te avisamos cuando llegue algo nuevo</small></span>{icono('flecha', 'alz-fl')}</button>
@@ -2297,6 +2297,10 @@ main>section{padding:72px 0}
 .pfav:hover{transform:scale(1.15);color:var(--naranja)}
 .pfav[aria-pressed=true]{color:var(--naranja)}.pfav[aria-pressed=true] svg{fill:var(--naranja)}
 .pfav.pop{animation:petra-latido .5s ease}
+.der-tt{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.der-tt h2{min-width:0}
+.pfav.dfav{position:static;flex:none;margin-top:2px;width:42px;height:42px;border:1.5px solid var(--line);box-shadow:0 4px 12px rgba(0,21,16,.1)}
+.pfav.dfav[hidden]{display:none}
 .pop .ph .ico{width:54px;height:54px;opacity:.6}
 .pop .pc{padding:12px 8px 6px}
 .pop h3{margin:0 0 6px;font-size:22px;line-height:1.15}
@@ -3174,7 +3178,7 @@ function go(){var q=window.petraQIgn?'':n(f.q.value),ti=f.tipo.value,h=0,k=0,a1=
  zc.textContent=ne?'Selecciona el edificio y mira toda la oferta':'No hay edificios con esos filtros';
  sin.hidden=ne>0;ver.hidden=!k;ver.querySelector('span').textContent=k==1?'Ver el inmueble':'Ver los '+k+' inmuebles';
  var inv=!!(zsel||cj||auto);invz.hidden=!inv;edsw.hidden=inv;vb.hidden=!(zsel||cj);sinz.hidden=!inv||kz>0;
- if(inv){if(cj&&UR[cj]){dt.innerHTML='<a href="'+UR[cj]+'">'+(NN[cj]||N[cj]).replace(/[<>&"]/g,'')+'</a>';df.href=UR[cj];df.hidden=false}else{dt.textContent=zsel?'Inventario en '+zname:'Inmuebles en la zona';df.hidden=true}zc.textContent=kz+(kz==1?' inmueble disponible':' inmuebles disponibles')+(auto?' en '+nv+(nv==1?' edificio':' edificios'):'');sin.hidden=true;ver.hidden=!auto||!kz;window.petraAlz&&petraAlz(cj?(NN[cj]||N[cj]):(zsel?zname:'esta zona'),op)}else{dt.textContent='Edificios de la zona';df.hidden=true;window.petraAlz&&petraAlz('')}}
+ if(inv){if(cj&&UR[cj]){dt.innerHTML='<a href="'+UR[cj]+'">'+(NN[cj]||N[cj]).replace(/[<>&"]/g,'')+'</a>';df.href=UR[cj];df.hidden=false;var dv=document.getElementById('der-fav');if(dv){var fv=window.petraFavC&&petraFavC().indexOf(cj)>-1;dv.dataset.s=cj;dv.setAttribute('aria-pressed',!!fv);dv.setAttribute('aria-label',(fv?'Quitar de':'Guardar en')+' favoritos');dv.hidden=false}}else{var dv2=document.getElementById('der-fav');if(dv2)dv2.hidden=true;dt.textContent=zsel?'Inventario en '+zname:'Inmuebles en la zona';df.hidden=true}zc.textContent=kz+(kz==1?' inmueble disponible':' inmuebles disponibles')+(auto?' en '+nv+(nv==1?' edificio':' edificios'):'');sin.hidden=true;ver.hidden=!auto||!kz;window.petraAlz&&petraAlz(cj?(NN[cj]||N[cj]):(zsel?zname:'esta zona'),op)}else{dt.textContent='Edificios de la zona';df.hidden=true;window.petraAlz&&petraAlz('')}}
 window.petraInventario=function(zs,zn,sl){zsel=zs;zname=zn;cj=sl||'';var w=document.getElementById('wa-z');w.setAttribute('data-wa','Hola, vi {origen} la zona '+zn+'. ¿Qué tienen disponible?');w.removeAttribute('data-listo');window.petraWA&&petraWA(sinz);go();document.querySelector('.mis').scrollTop=0;invz.scrollLeft=0;
  if(window.innerWidth<1080)document.getElementById('resultados').scrollIntoView({behavior:'smooth',block:'start'})};
 vb.addEventListener('click',function(){zsel='';cj='';go();window.petraM&&petraM.closePopup()});
