@@ -2426,7 +2426,7 @@ body.vlista .hh-box>.mapa-wrap{display:none}
 .leaflet-right .leaflet-control-zoom{border:0!important;border-radius:14px;overflow:hidden;box-shadow:0 6px 16px rgba(0,21,16,.22);margin:10px 12px 0 0}
 .loc-b{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--bosque);box-shadow:0 6px 16px rgba(0,21,16,.22);cursor:pointer;margin:12px 10px 0 0!important}
 .loc-b svg{width:22px;height:22px}
-.fr-sheet:not([hidden]){display:block;position:absolute;left:0;right:0;bottom:0;z-index:1000;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);border-top:1px solid rgba(255,255,255,.6);border-radius:22px 22px 0 0;box-shadow:0 -10px 30px rgba(0,21,16,.25);padding:8px 0 calc(12px + env(safe-area-inset-bottom));animation:fh-sube .28s cubic-bezier(.2,.8,.2,1)}
+.fr-sheet:not([hidden]){display:block;position:absolute;left:0;right:0;bottom:0;z-index:1000;background:rgba(255,255,255,.42)!important;-webkit-backdrop-filter:blur(6px) saturate(1.3);backdrop-filter:blur(6px) saturate(1.3);border-top:1px solid rgba(255,255,255,.6);border-radius:22px 22px 0 0;box-shadow:0 -10px 30px rgba(0,21,16,.25);padding:8px 0 calc(12px + env(safe-area-inset-bottom));animation:fh-sube .28s cubic-bezier(.2,.8,.2,1)}
 .fs-hd{width:44px;height:5px;border-radius:3px;background:#D5DDD9;margin:0 auto 4px}
 .fs-h{display:flex;align-items:center;justify-content:space-between;padding:2px 16px 8px}
 .fs-n{font-weight:800;font-size:15px;color:var(--ink)}
@@ -2459,6 +2459,8 @@ body.vlista .hh-box>.mapa-wrap{display:none}
 .fs-ac .fs-ic svg{width:20px;height:20px}
 .fs-ac .fs-ic.wa svg{fill:#1E8F5F}
 .fs-c{background:transparent!important}
+.fr-sheet .fs-i{text-shadow:0 0 6px rgba(255,255,255,.9)}
+.fr-sheet .fs-ac{text-shadow:none}
 .fs-x{background:rgba(255,255,255,.6)!important;border-radius:50%}
 .fs-en{margin:0;font-size:16px;line-height:1.2;font-weight:800;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .fs-en a{color:var(--ink);text-decoration:none}
