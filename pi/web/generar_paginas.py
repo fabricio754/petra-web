@@ -2326,7 +2326,9 @@ main>section{padding:72px 0}
 .pop .btn.ver:hover{background:#0F5C45;transform:translateY(-2px);box-shadow:0 10px 22px rgba(0,21,16,.25)}.pop .btn.ver:hover svg{transform:translateX(4px)}
 .pop .btn.wa.al{justify-content:flex-start;gap:12px;min-height:54px;padding:8px 14px;border-radius:14px;background:#FFF4EC;border:1.5px solid #FBD5BF;color:var(--ink)!important;font-size:13.5px;font-weight:600;transition:background .2s,border-color .2s,transform .2s}
 .pop .btn.wa.al:hover{background:#FFE9DA;border-color:var(--naranja);transform:translateY(-2px)}
-.pop .btn.wa.al i{flex:none;width:34px;height:34px;border-radius:50%;background:var(--naranja);display:grid;place-items:center}
+.pop .btn.wa.al i{flex:none;width:36px;height:36px;border-radius:11px;background:var(--naranja);display:grid;place-items:center;box-shadow:0 4px 10px rgba(232,124,72,.35)}
+.leaflet-popup.pop .btn.wa.al{padding:9px 14px 9px 10px!important;margin:0;box-sizing:border-box;width:100%;overflow:hidden}
+.leaflet-popup.pop .btn.wa.al span{flex:1;min-width:0}
 .pop .btn.wa.al i svg{width:18px;height:18px;stroke:#fff;fill:none}
 .leaflet-container a.leaflet-popup-close-button{top:18px!important;right:18px!important;width:36px!important;height:36px!important;background:var(--bosque)!important;border:2px solid #fff;border-radius:50%;font:700 24px/31px Inter,sans-serif!important;color:#fff!important;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,.35);z-index:5}
 .leaflet-container a.leaflet-popup-close-button:hover{background:var(--naranja)!important;color:#fff!important}
