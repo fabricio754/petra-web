@@ -710,8 +710,7 @@ main.wrap{padding-bottom:48px}
 <section id="recientes" class="rec" aria-labelledby="rec-t" hidden data-cj="{&quot;torres-de-sevilla-ii-bogota&quot;: {&quot;n&quot;: &quot;Torres de Sevilla II&quot;, &quot;l&quot;: &quot;Colina Campestre, Bogotá&quot;, &quot;u&quot;: &quot;/conjuntos/torres-de-sevilla-ii-bogota/&quot;, &quot;f&quot;: &quot;/img/conjuntos/torres-de-sevilla-ii-bogota/1-1200.webp&quot;}, &quot;ciudad-tintal-sm3-sl1-bogota&quot;: {&quot;n&quot;: &quot;Ciudad Tintal SM3 SL1&quot;, &quot;l&quot;: &quot;Nueva Castilla, Bogotá&quot;, &quot;u&quot;: &quot;/conjuntos/ciudad-tintal-sm3-sl1-bogota/&quot;, &quot;f&quot;: &quot;/img/conjuntos/ciudad-tintal-sm3-sl1-bogota/1-1200.webp&quot;}, &quot;alameda-del-parque-bogota&quot;: {&quot;n&quot;: &quot;Alameda del Parque&quot;, &quot;l&quot;: &quot;Alameda del Parque, Bogotá&quot;, &quot;u&quot;: &quot;/conjuntos/alameda-del-parque-bogota/&quot;, &quot;f&quot;: &quot;/img/conjuntos/alameda-del-parque-bogota/1-1200.webp&quot;}, &quot;anillo-1-santa-cecilia-bogota&quot;: {&quot;n&quot;: &quot;Anillo 1 Santa Cecilia&quot;, &quot;l&quot;: &quot;Santa Cecilia, Bogotá&quot;, &quot;u&quot;: &quot;/conjuntos/anillo-1-santa-cecilia-bogota/&quot;, &quot;f&quot;: &quot;&quot;}, &quot;xmall-colina-bogota&quot;: {&quot;n&quot;: &quot;Xmall Colina&quot;, &quot;l&quot;: &quot;Colina Campestre, Bogotá&quot;, &quot;u&quot;: &quot;/conjuntos/xmall-colina-bogota/&quot;, &quot;f&quot;: &quot;&quot;}, &quot;parque-residencial-sabana-grande-1d-bogota&quot;: {&quot;n&quot;: &quot;Parque Residencial Sabana Grande 1D&quot;, &quot;l&quot;: &quot;Bogotá&quot;, &quot;u&quot;: &quot;/conjuntos/parque-residencial-sabana-grande-1d-bogota/&quot;, &quot;f&quot;: &quot;&quot;}, &quot;los-sauces-zipaquira&quot;: {&quot;n&quot;: &quot;Los Sauces&quot;, &quot;l&quot;: &quot;Zipaquirá&quot;, &quot;u&quot;: &quot;/conjuntos/los-sauces-zipaquira/&quot;, &quot;f&quot;: &quot;&quot;}, &quot;ciudad-tintal-sm5-sl3-bogota&quot;: {&quot;n&quot;: &quot;Ciudad Tintal SM5 SL3&quot;, &quot;l&quot;: &quot;Ciudad Tintal, Bogotá&quot;, &quot;u&quot;: &quot;/conjuntos/ciudad-tintal-sm5-sl3-bogota/&quot;, &quot;f&quot;: &quot;&quot;}}">
 <div class="wrap">
 <div class="rec-h"><span class="rec-ib"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7"/><path d="M21 21l-5.5-5.5M10.5 7v3.5l2.5 1.5"/></svg></span><div><h2 id="rec-t">Búsquedas <em>recientes</em><i class="rayos" aria-hidden="true"></i></h2><p>Retoma fácilmente los conjuntos e inmuebles que estuviste explorando.</p></div></div>
-<div class="rec-l"></div>
-<p class="rec-m"><button type="button" class="btn rec-b" hidden><svg class="ico " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5M12 7v5l3 2"/></svg><span>Ver todas mis búsquedas</span><svg class="ico " viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></p>
+<div class="rec-cin"><button type="button" class="rec-fl izq" aria-label="Anteriores" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><div class="rec-l"></div><button type="button" class="rec-fl der" aria-label="Siguientes" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
 </div>
 </section>
 
@@ -1486,8 +1485,18 @@ a.burbuja:hover b{color:#1E8F5F}
 .rec-h h2 em{font-style:normal;color:#1E8F5F}
 .rec-h .rayos{right:0;top:-24px}
 .rec-h p{margin:0;font-size:clamp(17px,1.6vw,24px)}
-.rec-l{display:grid;gap:22px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
-@media (min-width:1000px){.rec-l{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.rec-cin{position:relative}
+.rec-l{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:6px 4px 22px;margin:0 -4px;scrollbar-width:thin;scrollbar-color:#1E8F5F transparent;-webkit-overflow-scrolling:touch}
+.rec-l::-webkit-scrollbar{height:8px}.rec-l::-webkit-scrollbar-thumb{background:#1E8F5F;border-radius:8px}
+.rec-l>.rc{flex:0 0 calc((100% - 44px)/3);scroll-snap-align:start}
+@media (max-width:999px){.rec-l>.rc{flex-basis:calc((100% - 22px)/2)}}
+@media (max-width:640px){.rec-l>.rc{flex-basis:85%}}
+.rec-fl{position:absolute;top:calc(50% - 36px);z-index:5;width:54px;height:54px;border-radius:50%;border:0;background:#fff;color:var(--bosque);display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 22px rgba(0,21,16,.25);transition:transform .2s,background .2s,color .2s}
+.rec-fl svg{width:26px;height:26px}.rec-fl:hover{transform:scale(1.1);background:var(--naranja);color:#fff}
+.rec-fl.izq{left:-18px}.rec-fl.der{right:-18px}.rec-fl[hidden]{display:none}
+@media (max-width:640px){.rec-fl{display:none}}
+@media (max-width:640px){#recientes .rec-h{gap:14px}#recientes .rec-ib{width:60px;height:60px;border-radius:18px}#recientes .rec-h>div{padding-left:14px}#recientes .rec-h h2{font-size:24px;padding-right:0;white-space:nowrap}#recientes .rec-h .rayos{display:none}#recientes .rec-h p{font-size:15px}
+#recientes .rc-b{gap:10px;padding:14px}#recientes .rc-i{padding-right:10px}#recientes .rc-i svg{width:32px;height:32px}#recientes .rc-t small{font-size:14px}#recientes .rc-t small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}#recientes .rc-t small svg{vertical-align:-3px;margin-right:4px}#recientes .rc-a{width:42px;height:42px}#recientes .rc-v{font-size:13px;padding:5px 11px}}
 .rc{position:relative;background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 10px 30px rgba(0,21,16,.10)}
 .rc-f{display:block;position:relative;height:clamp(180px,15vw,240px);background:linear-gradient(135deg,var(--bosque2),#14523F)}
 .rc-f img{width:100%;height:100%;object-fit:cover}
@@ -1624,13 +1633,16 @@ function pintarRec(){if(!RS)return;var V=[];try{V=JSON.parse(localStorage.getIte
      hist='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5M12 7v5l3 2"/></svg>',
      cor='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg>',
      pin='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
- RS.querySelector('.rec-l').innerHTML=V.slice(0,RT?12:3).map(function(sl){var x=RD[sl];
+ RS.querySelector('.rec-l').innerHTML=V.slice(0,12).map(function(sl){var x=RD[sl];
   return '<article class="rc"><a class="rc-f" href="'+x.u+'">'+(x.f?'<img src="'+x.f+'" alt="" loading="lazy">':'<span class="rc-ph">'+ed+'</span>')+'<span class="rc-v">'+hist+'Visto recientemente</span></a>'+
   '<button type="button" class="fav rc-fav" data-s="'+sl+'" aria-pressed="'+(FV.indexOf(sl)>-1)+'" aria-label="Guardar '+petraE(x.n)+'">'+cor+'</button>'+
   '<a class="rc-b" href="'+x.u+'"><span class="rc-i">'+ed+'</span><span class="rc-t"><b>'+petraE(x.n)+'</b><small>'+pin+petraE(x.l)+'</small></span><span class="rc-a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></article>'}).join('');
  RS.querySelectorAll('.rc-fav').forEach(function(b){b.addEventListener('click',function(){var i=FV.indexOf(b.dataset.s);i>-1?FV.splice(i,1):FV.push(b.dataset.s);b.setAttribute('aria-pressed',i<0);try{localStorage.setItem('petra_favs_conj',JSON.stringify(FV))}catch(e){}})});
- var mb=RS.querySelector('.rec-b');mb.hidden=V.length<=3;mb.querySelector('span').textContent=RT?'Ver menos':'Ver todas mis búsquedas'}
-if(RS){RS.querySelector('.rec-b').addEventListener('click',function(){RT=!RT;pintarRec()});pintarRec()}
+ RL.scrollLeft=0;recFl()}
+var RL=RS&&RS.querySelector('.rec-l');
+function recFl(){if(!RL)return;var a=RS.querySelector('.rec-fl.izq'),b=RS.querySelector('.rec-fl.der'),mx=RL.scrollWidth-RL.clientWidth;a.hidden=RL.scrollLeft<8;b.hidden=RL.scrollLeft>mx-8}
+if(RS){RL.addEventListener('scroll',recFl,{passive:true});window.addEventListener('resize',recFl);
+ RS.querySelectorAll('.rec-fl').forEach(function(b){b.addEventListener('click',function(){var c=RL.querySelector('.rc'),w=c?c.getBoundingClientRect().width+22:RL.clientWidth;RL.scrollBy({left:b.classList.contains('izq')?-w:w,behavior:'smooth'})})});pintarRec()}
 // ofertas
 var ofb=[].slice.call(document.querySelectorAll('.of-f')),ofc=[].slice.call(document.querySelectorAll('.ofc')),oop='';
 ofb.forEach(function(b){b.addEventListener('click',function(){oop=oop==b.dataset.op?'':b.dataset.op;ofb.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.op==oop)});ofc.forEach(function(c){c.hidden=oop&&c.dataset.op!=oop})})});
