@@ -2055,7 +2055,7 @@ def landing():
 <li>{icono('calendario')}<span><b>Agenda tu visita</b><span>En el chat, fácil y rápido.</span></span></li>
 <li>{icono('personas')}<span><b>Te acompaña una Agente PETRA</b><span>Mamás del conjunto o cerca que te muestran el inmueble.</span></span></li>
 <li>{icono('casa')}<span><b>También para propietarios</b><span>Arrienda, vende o administra tu inmueble con PETRA.</span></span></li>
-<li class="fb">{boton_wa("Hola, soy mamá y quiero saber más sobre ser Agente PETRA", "Quiero ser Agente PETRA", clase="btn nar", num=NUM_AGENTES)}</li>
+<li class="fb">{boton_wa("Hola PETRA, quiero publicar mi inmueble gratis (los encontré {origen}).", "Publica tu inmueble gratis en PETRA", clase="btn nar", num=NUM_PETRA)}</li>
 </ul>
 </div>
 </section>
