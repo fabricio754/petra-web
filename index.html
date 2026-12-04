@@ -893,8 +893,10 @@ main>section{padding:72px 0}
 .pin.favr::after{animation-delay:.9s}
 .pin.favr{z-index:900!important}
 @keyframes petra-radar{0%{transform:scale(.9);opacity:.9}100%{transform:scale(2.8);opacity:0}}
-.pin.favg .pn{background:#8A9490!important;animation:none!important;border-color:#fff!important}
+.pin.favg:not(.sel) .pn{background:#8A9490!important;animation:none!important;border-color:#fff!important}
 .pin.favg .pn svg{color:#fff!important}
+.pin.visto:not(.sel):not(.favr) .pn{background:#8A9490;animation:none}
+.pin.visto:not(.sel):not(.favr):hover .pn{background:#6E7874}
 @media (prefers-reduced-motion:reduce){.pin.favr::before,.pin.favr::after{animation:none;opacity:.5}}
 .yo{width:18px;height:18px;border-radius:50%;background:#2E7CF6;border:3px solid #fff;box-shadow:0 0 0 6px rgba(46,124,246,.25)}
 .pop .leaflet-popup-content-wrapper{border-radius:22px;padding:8px;overflow:hidden}
@@ -1692,14 +1694,15 @@ function petraIcono(x,k,clase){var et=k?'<small>'+k+(k==1?' inmueble':' inmueble
  return L.divIcon({className:'pin'+(clase||'')+petraFC(x.slug),html:'<span class="pn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-5h4v5"/></svg></span><span class="pl"><b>'+petraEsc(x.n)+'</b>'+et+'</span>',iconSize:[44,44],iconAnchor:[22,62],popupAnchor:[0,-60]})}
 function petraFavC(){try{return JSON.parse(localStorage.getItem('petra_favs_conj')||'[]')}catch(e){return[]}}
 function petraFavV(){try{return JSON.parse(localStorage.getItem('petra_favs_vistos')||'[]')}catch(e){return[]}}
-function petraFC(sl){return petraFavC().indexOf(sl)<0?'':(petraFavV().indexOf(sl)<0?' favr':' favg')}
+var petraVM=[];try{petraVM=JSON.parse(sessionStorage.getItem('petra_mapa_vistos')||'[]')}catch(e){}
+function petraFC(sl){var f=petraFavC().indexOf(sl)>-1;if(f&&petraFavV().indexOf(sl)<0)return ' favr';return (f?' favg':'')+(petraVM.indexOf(sl)>-1?' visto':'')}
 function petraFavMarca(sl,visto){var V=petraFavV().filter(function(z){return z!=sl});if(visto)V.push(sl);try{localStorage.setItem('petra_favs_vistos',JSON.stringify(V))}catch(e){}
  var m=window.petraMk&&petraMk[sl],x=m&&petraP.filter(function(p){return p.slug==sl})[0];if(!x)return;var E=window.petraEstado||{};m.setIcon(petraIcono(x,m._k==null?x.k:m._k,(m._v?' vacio':'')+(E.cj==sl?' sel':'')))}
 document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('.pfav');if(!b)return;ev.preventDefault();ev.stopPropagation();var F=petraFavC(),i=F.indexOf(b.dataset.s);i>-1?F.splice(i,1):F.push(b.dataset.s);b.setAttribute('aria-pressed',i<0);b.setAttribute('aria-label',(i<0?'Quitar de':'Guardar en')+' favoritos');b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');try{localStorage.setItem('petra_favs_conj',JSON.stringify(F))}catch(e){}petraFavMarca(b.dataset.s,false);if(i<0&&window.gtag)gtag('event','favorito_conjunto',{conjunto:b.dataset.s})},true);
 function petraPop(x,k){var fv=petraFavC().indexOf(x.slug)>-1,foto=x.f?'<img src="'+x.f+'" alt="" loading="lazy">':'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 21V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v16M14 9h5a1 1 0 0 1 1 1v11M3 21h18M8 8h2M8 12h2M8 16h2"/></svg>';
  var iv=x.u+(k?'#inventario':'');return '<button type="button" class="pfav" data-s="'+x.slug+'" aria-pressed="'+fv+'" aria-label="'+(fv?'Quitar de':'Guardar en')+' favoritos" title="Favorito"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.6 0 5.8 3.6 4.5 7.1-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg></button><a class="ph" href="'+iv+'" aria-hidden="true" tabindex="-1">'+foto+'</a><div class="pc"><h3><a href="'+iv+'">'+petraEsc(x.nm)+'</a></h3><p><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>'+petraEsc(x.b)+'</p><p><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 21V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v16M14 9h5a1 1 0 0 1 1 1v11M3 21h18"/></svg>'+(k?k+(k==1?' inmueble disponible':' inmuebles disponibles'):'Pregunta por la oferta disponible')+'</p>'+
  '<div class="bts"><button type="button" class="btn ver" data-s="'+x.slug+'">Ver inventario</button><a class="btn wa al" target="_blank" rel="noopener" data-wa="'+petraEsc('Hola PETRA, vi '+x.nm+' {origen}. Quiero que me avisen por WhatsApp cuando haya algo nuevo en este conjunto.')+'" data-conjunto="'+petraEsc(x.nm)+'" data-inmueble="" data-op=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>¿Quieres que te avisemos cuando haya algo nuevo?</a></div></div>'}
-function petraPintar(){if(!petraM)return;var E=window.petraEstado||{cm:{},activo:false};
+function petraPintar(){if(!petraM)return;var E=window.petraEstado||{cm:{},activo:false};if(E.cj&&petraVM.indexOf(E.cj)<0){petraVM.push(E.cj);try{sessionStorage.setItem('petra_mapa_vistos',JSON.stringify(petraVM))}catch(e){}}
  petraP.forEach(function(x){var k=E.activo?(E.cm[x.slug]||0):x.k,nombre=E.q&&(x.n+' '+x.b).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').indexOf(E.q)>-1;
   var vacio=E.activo&&!k&&!nombre&&!(E.ci&&E.ci==x.c&&!E.q),m=petraMk[x.slug];m._k=k;m._v=vacio;m.setIcon(petraIcono(x,k,(vacio?' vacio':'')+(E.cj==x.slug?' sel':'')));m.setPopupContent(petraPop(x,k))})}
 function petraEncuadrar(){if(!petraM)return;var b=petraP.filter(function(x){return !petraMk[x.slug]._v}).map(function(x){return[x.lat,x.lng]});if(!b.length)b=petraP.map(function(x){return[x.lat,x.lng]});
