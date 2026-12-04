@@ -2468,6 +2468,26 @@ body.vlista .hh-box>.mapa-wrap{display:none}
 .fs-e .fs-f>svg,.fs-e .fs-f>.ico{position:absolute;inset:0;margin:auto;width:42px;height:42px;opacity:.6;color:var(--menta)}
 .fs-ac button.fs-ct{border:0;font:inherit;font-weight:700;font-size:13.5px;cursor:pointer}
 .fs-n{font-weight:500!important}
+.fr-sheet:not([hidden]){padding:4px 0 calc(8px + env(safe-area-inset-bottom))!important}
+.fs-hd{margin:2px auto 2px!important;cursor:pointer}
+.fs-h{padding:0 14px 6px!important;cursor:pointer}
+.fs-n{font-size:14px!important}
+.fs-x{width:30px!important;height:30px!important;font-size:22px!important}
+.fs-tr{padding:0 14px 2px!important}
+.fs-c{grid-template-columns:34% minmax(0,1fr)!important;gap:10px!important}
+.fs-f{min-height:112px!important;max-height:124px;border-radius:12px!important}
+.fs-fav{left:calc(34% - 38px)!important;width:30px!important;height:30px!important;top:6px!important}
+.fs-b{font-size:11.5px!important;padding:2px 8px!important;top:6px!important;left:6px!important}
+.fs-i{gap:2px!important;padding:0!important}
+.fs-p{font-size:16.5px!important}
+.fs-t,.fs-en{font-size:14px!important;-webkit-line-clamp:1!important}
+.fs-el,.fs-ek{font-size:12.5px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fs-d{font-size:12px!important;gap:2px 10px!important}
+.fs-ac{padding-top:5px!important}
+.fs-ac .fs-ct,.fs-ac .fs-ic{height:34px!important}
+.fs-ac .fs-ic{width:34px!important}
+.fr-sheet.min .fs-tr{display:none}
+.fr-sheet.min .fs-hd{background:#9AA5A1}
 .fs-n b{font-weight:800}
 .fs-x{background:none!important;font-size:26px!important}
 .fs-v{flex:1;padding:4px 0 6px;font-size:14.5px;line-height:1.4}
@@ -3379,6 +3399,11 @@ document.querySelectorAll('.rec-h h2').forEach(function(h){var i=0;h.setAttribut
  function hd(){document.documentElement.style.setProperty('--hdr',TP.offsetHeight+'px')}hd();addEventListener('resize',hd);
  var sh=document.createElement('div');sh.className='fr-sheet';sh.hidden=true;sh.innerHTML='<div class="fs-hd"></div><div class="fs-h"><b class="fs-n" aria-live="polite"></b><button type="button" class="fs-x" aria-label="Cerrar">×</button></div><div class="fs-tr"></div>';W.appendChild(sh);
  var tr=sh.querySelector('.fs-tr'),nn=sh.querySelector('.fs-n'),tot=0,firma='',ult='',uni=' inmueble',unis=' inmuebles';
+ var y0=null;function plegar(o){sh.classList.toggle('min',o)}
+ sh.querySelector('.fs-hd').addEventListener('click',function(){plegar(!sh.classList.contains('min'))});
+ sh.querySelector('.fs-h').addEventListener('click',function(ev){if(!ev.target.closest('.fs-x'))plegar(!sh.classList.contains('min'))});
+ sh.addEventListener('touchstart',function(ev){if(!ev.target.closest('.fs-tr'))y0=ev.touches[0].clientY},{passive:true});
+ sh.addEventListener('touchend',function(ev){if(y0==null)return;var d=ev.changedTouches[0].clientY-y0;y0=null;if(d>25)plegar(true);else if(d<-25)plegar(false)},{passive:true});
  sh.querySelector('.fs-x').addEventListener('click',function(){if(sh.classList.contains('ed'))sh.hidden=true;else vb.click()});A.addEventListener('click',function(){vb.click()});
  function cuenta(){if(!tot)return;var c=tr.firstElementChild,w=(c?c.offsetWidth:1)+12,i=Math.min(tot,Math.round(tr.scrollLeft/w)+1);nn.innerHTML=i+' de <b>'+tot+'</b>'+(tot==1?uni:unis)}
  tr.addEventListener('scroll',cuenta,{passive:true});
@@ -3409,7 +3434,7 @@ document.querySelectorAll('.rec-h h2').forEach(function(h){var i=0;h.setAttribut
   var n=(st.op?1:0)+(st.ti?1:0)+(st.a?1:0)+(st.p?1:0);CN.textContent=n;CN.hidden=!n;
   if(!on){ult='';edif();return}
   var ms=[].slice.call(document.querySelectorAll('#invz .mi')).filter(function(m){return !m.hidden}),fi=(st.cj||st.zsel)+'|'+ms.map(function(m){var f=m.querySelector('.fav');return f?f.dataset.cod:''}).join(',');
-  sh.hidden=false;sh.classList.remove('ed');uni=' inmueble';unis=' inmuebles';if(fi==firma)return;firma=fi;tot=ms.length;tr.innerHTML='';
+  sh.hidden=false;if(fi!=firma)sh.classList.remove('min');sh.classList.remove('ed');uni=' inmueble';unis=' inmuebles';if(fi==firma)return;firma=fi;tot=ms.length;tr.innerHTML='';
   if(!tot){nn.textContent='0 inmuebles disponibles';var e=document.createElement('div');e.className='fs-v';e.innerHTML='<p>Aún no hay inmuebles publicados aquí. Escríbenos y te avisamos apenas haya uno.</p>';var wz=document.getElementById('wa-z').cloneNode(true);wz.removeAttribute('id');wz.removeAttribute('data-listo');e.appendChild(wz);tr.appendChild(e)}
   else{ms.forEach(function(m){tr.appendChild(tarjeta(m,st.nom))});tr.scrollLeft=0;cuenta()}
   window.petraWA&&petraWA(tr);
