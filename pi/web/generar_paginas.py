@@ -2157,12 +2157,6 @@ def landing():
 </div>
 </section>
 
-<section id="destinos" class="dst" aria-labelledby="dst-t">
-<div class="wrap">
-<div class="rec-h"><span class="rec-ib">{icono('pin')}</span><div><h2 id="dst-t">Destinos de <em>moda</em><i class="rayos" aria-hidden="true"></i></h2><p>Las ciudades donde ya hay conjuntos conectados con PETRA.</p></div></div>
-<div class="dst-l n{len(destinos)}">{''.join(destinos)}</div>
-</div>
-</section>
 
 
 <section id="como-funciona" class="k-sec" aria-labelledby="cf-t">
