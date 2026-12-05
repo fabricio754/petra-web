@@ -2365,3 +2365,25 @@ Generado el 2026-12-05 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - PCV-36870: falta m²
 - PCV-36870: falta habitaciones
 - PCV-36870: falta baños
+
+## Santa Fe el Tintal Etapa 3
+- conjunto: falta localidad
+- conjunto: falta enlace de Google Maps
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- SFT-36874: falta precio
+- SFT-36874: falta m²
+- SFT-36874: falta habitaciones
+- SFT-36874: falta baños
+- SFT-36875: falta precio
+- SFT-36875: falta m²
+- SFT-36875: falta baños
+- SFT-36876: falta precio
+- SFT-36876: falta m²
+- SFT-36876: falta habitaciones
+- SFT-36876: falta baños
+- SFT-36877: falta precio
+- SFT-36877: falta m²
+- SFT-36877: falta habitaciones
+- SFT-36877: falta baños

@@ -400,10 +400,7 @@
       "videos": [],
       "texto": [],
       "inmuebles": [],
-      "abreviatura": "A2",
-      "lat": 4.7728757,
-      "lng": -74.0605601,
-      "geo_fuente": "openstreetmap"
+      "abreviatura": "A2"
     },
     {
       "codigo": "1030",
@@ -419,10 +416,7 @@
       "videos": [],
       "texto": [],
       "inmuebles": [],
-      "abreviatura": "A3",
-      "lat": 4.6334929,
-      "lng": -74.0847123,
-      "geo_fuente": "openstreetmap"
+      "abreviatura": "A3"
     },
     {
       "codigo": "1026",
@@ -438,10 +432,7 @@
       "videos": [],
       "texto": [],
       "inmuebles": [],
-      "abreviatura": "A4",
-      "lat": 4.6334929,
-      "lng": -74.0847123,
-      "geo_fuente": "openstreetmap"
+      "abreviatura": "A4"
     },
     {
       "codigo": "1008",
@@ -1112,7 +1103,7 @@
       "ciudad": "Zipaquirá",
       "lat": 5.0118715,
       "lng": -74.003321,
-      "geo_fuente": "openstreetmap"
+      "geo_fuente": "openstreetmap-nombre"
     },
     {
       "codigo": "1033",
@@ -1274,10 +1265,7 @@
       "ciudad": "Bogotá",
       "barrio": "Kennedy",
       "direccion": "Carrera 98 #2-32",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=Tierra+Buena+Reservado+2&query_place_id=ChIJUTnf3kqcP44RkMQ08EaTT8s",
-      "lat": 4.6482788,
-      "lng": -74.1742845,
-      "geo_fuente": "openstreetmap"
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Tierra+Buena+Reservado+2&query_place_id=ChIJUTnf3kqcP44RkMQ08EaTT8s"
     },
     {
       "codigo": "1052",
@@ -1517,10 +1505,7 @@
       "abreviatura": "TA",
       "ciudad": "Madrid (Cundinamarca)",
       "barrio": "Vía variante Madrid–Facatativá",
-      "direccion": "Calle 23 # 14-05",
-      "lat": 4.7429916,
-      "lng": -74.2681495,
-      "geo_fuente": "openstreetmap"
+      "direccion": "Calle 23 # 14-05"
     },
     {
       "codigo": "1053",
@@ -1694,10 +1679,7 @@
       "abreviatura": "TAP",
       "ciudad": "Madrid (Cundinamarca)",
       "barrio": "Vía variante Madrid–Facatativá",
-      "direccion": "Calle 23 # 12-129",
-      "lat": 4.7429916,
-      "lng": -74.2681495,
-      "geo_fuente": "openstreetmap"
+      "direccion": "Calle 23 # 12-129"
     },
     {
       "codigo": "1054",
@@ -1792,9 +1774,9 @@
       "ciudad": "Bogotá",
       "barrio": "Barrios Unidos (Salitre)",
       "direccion": "Carrera 54 # 64A-45",
-      "lat": 4.7326872,
-      "lng": -74.0561628,
-      "geo_fuente": "openstreetmap"
+      "lat": 4.6622511,
+      "lng": -74.0823818,
+      "geo_fuente": "openstreetmap-nombre"
     },
     {
       "codigo": "1055",
@@ -2023,10 +2005,7 @@
       "ciudad": "Bogotá",
       "barrio": "Hacienda El Bosque – Guaymaral (Suba)",
       "direccion": "Carrera 55 #235-22",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=Conjunto+Residencial+Guayacan&query_place_id=ChIJI7eRTwCHP44RguGsShxyQ-w",
-      "lat": 4.6187285,
-      "lng": -74.1198466,
-      "geo_fuente": "openstreetmap"
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Conjunto+Residencial+Guayacan&query_place_id=ChIJI7eRTwCHP44RguGsShxyQ-w"
     },
     {
       "codigo": "1057",
@@ -2085,10 +2064,7 @@
       "ciudad": "Bogotá",
       "barrio": "Hacienda El Bosque – Guaymaral (Suba)",
       "direccion": "Calle 235 #52-11",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=Conjunto+Residencial+Almendro&query_place_id=ChIJUegYEwCHP44RSgrqMlmOF6s",
-      "lat": 4.8119028,
-      "lng": -74.0372607,
-      "geo_fuente": "openstreetmap"
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Conjunto+Residencial+Almendro&query_place_id=ChIJUegYEwCHP44RSgrqMlmOF6s"
     },
     {
       "codigo": "1058",
@@ -2205,10 +2181,7 @@
       "ciudad": "Bogotá",
       "barrio": "Hacienda El Bosque – Guaymaral (Suba)",
       "direccion": "Carrera 55 #232",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=Conjunto+Residencial+Roble+Hacienda+El+Bosque&query_place_id=ChIJz7DsBwCHP44RT4pI5mN3xDk",
-      "lat": 4.6482777,
-      "lng": -74.0896703,
-      "geo_fuente": "openstreetmap"
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Conjunto+Residencial+Roble+Hacienda+El+Bosque&query_place_id=ChIJz7DsBwCHP44RT4pI5mN3xDk"
     },
     {
       "codigo": "1059",
@@ -2667,10 +2640,7 @@
       "ciudad": "Bogotá",
       "barrio": "Usaquén",
       "direccion": "Carrera 13B #161-50",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=Caminos+de+Ibiza&query_place_id=ChIJ8ye9OHyFP44R-9ogurutWj0",
-      "lat": 4.6149579,
-      "lng": -74.0718585,
-      "geo_fuente": "openstreetmap"
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Caminos+de+Ibiza&query_place_id=ChIJ8ye9OHyFP44R-9ogurutWj0"
     },
     {
       "codigo": "1062",
@@ -2862,10 +2832,7 @@
       "ciudad": "Bogotá",
       "barrio": "Kennedy",
       "direccion": "Carrera 98 #2-20",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=Tierra+Buena+Reservado+1&query_place_id=ChIJz4xkEa2dP44R6lL6X7IadPE",
-      "lat": 4.6863306,
-      "lng": -74.1286934,
-      "geo_fuente": "openstreetmap"
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Tierra+Buena+Reservado+1&query_place_id=ChIJz4xkEa2dP44R6lL6X7IadPE"
     },
     {
       "codigo": "1064",
@@ -3071,10 +3038,7 @@
       "ciudad": "Bogotá",
       "barrio": "Kennedy",
       "direccion": "Carrera 98 #2-44",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=Parque+Central+Tintal+Etapa+1&query_place_id=ChIJYSM1fqudP44RETQsmpgEbsA",
-      "lat": 4.6863306,
-      "lng": -74.1286934,
-      "geo_fuente": "openstreetmap"
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Parque+Central+Tintal+Etapa+1&query_place_id=ChIJYSM1fqudP44RETQsmpgEbsA"
     },
     {
       "codigo": "1065",
@@ -3107,9 +3071,9 @@
       "barrio": "Kennedy",
       "direccion": "Carrera 95A #26-38 Sur",
       "mapa": "https://www.google.com/maps/search/?api=1&query=Conjunto+Residencial+Gerona+Del+Porvenir&query_place_id=ChIJTwdZZDWcP44RK1URSGxDcEc",
-      "lat": 4.6304032,
-      "lng": -74.2045186,
-      "geo_fuente": "openstreetmap"
+      "lat": 4.6482445,
+      "lng": -74.1687119,
+      "geo_fuente": "openstreetmap-nombre"
     },
     {
       "codigo": "1034",
@@ -3176,10 +3140,7 @@
       "ciudad": "Bogotá",
       "barrio": "Kennedy",
       "direccion": "Carrera 95A #26-86 Sur",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=Ciudadela+Tierra+Buena+2&query_place_id=ChIJuQ-3vbWdP44RxAlwS92W9YI",
-      "lat": 4.6304032,
-      "lng": -74.2045186,
-      "geo_fuente": "openstreetmap"
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Ciudadela+Tierra+Buena+2&query_place_id=ChIJuQ-3vbWdP44RxAlwS92W9YI"
     },
     {
       "codigo": "1066",
@@ -3256,10 +3217,7 @@
       "ciudad": "Zipaquirá",
       "barrio": "Alameda",
       "direccion": "Calle 6 #20-33",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=Botanika+Alameda+Conjunto+Residencial&query_place_id=ChIJNeitXgBxQI4RHYFp_Xpi4mw",
-      "lat": 5.0151619,
-      "lng": -73.9921892,
-      "geo_fuente": "openstreetmap"
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Botanika+Alameda+Conjunto+Residencial&query_place_id=ChIJNeitXgBxQI4RHYFp_Xpi4mw"
     },
     {
       "codigo": "1067",
@@ -3373,10 +3331,7 @@
       "ciudad": "Zipaquirá",
       "barrio": "Alameda",
       "direccion": "Calle 6 #22-53",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=Conjunto+Residencial+Arborea+Alameda&query_place_id=ChIJrTHtygZxQI4RLDaTr5ywbbg",
-      "lat": 5.0182148,
-      "lng": -73.9951769,
-      "geo_fuente": "openstreetmap"
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Conjunto+Residencial+Arborea+Alameda&query_place_id=ChIJrTHtygZxQI4RLDaTr5ywbbg"
     },
     {
       "codigo": "1068",
@@ -3543,7 +3498,7 @@
       "mapa": "https://www.google.com/maps/search/?api=1&query=Prados+de+Ipanema&query_place_id=ChIJY3jfXUqcP44RpDgSUhaPrqA",
       "lat": 4.6495466,
       "lng": -74.1679561,
-      "geo_fuente": "openstreetmap"
+      "geo_fuente": "openstreetmap-nombre"
     },
     {
       "codigo": "1070",
@@ -3632,10 +3587,7 @@
       "ciudad": "Bogotá",
       "barrio": "Tierra Buena, Kennedy",
       "direccion": "Carrera 98 #0-41",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=Parque+Central+Tintal+Etapa+2&query_place_id=ChIJ-7uy2EqcP44RhSAm3eVLp6o",
-      "lat": 4.6863306,
-      "lng": -74.1286934,
-      "geo_fuente": "openstreetmap"
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Parque+Central+Tintal+Etapa+2&query_place_id=ChIJ-7uy2EqcP44RhSAm3eVLp6o"
     },
     {
       "codigo": "1071",
@@ -3730,10 +3682,7 @@
       "ciudad": "Bogotá",
       "barrio": "Tierra Buena, Kennedy",
       "direccion": "Carrera 95A #34-75 Sur",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=Los+Condominios+de+Tierra+Buena+II&query_place_id=ChIJjwgSwBOdP44RB5UvXgWhNvs",
-      "lat": 4.6304032,
-      "lng": -74.2045186,
-      "geo_fuente": "openstreetmap"
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Los+Condominios+de+Tierra+Buena+II&query_place_id=ChIJjwgSwBOdP44RB5UvXgWhNvs"
     },
     {
       "codigo": "1072",
@@ -3803,10 +3752,7 @@
       "ciudad": "Bogotá",
       "barrio": "Tintal, Kennedy",
       "direccion": "Carrera 93D #0-40",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=Reserva+De+Ipanema&query_place_id=ChIJG2rlijWcP44R9jeCUnC2cLQ",
-      "lat": 4.6421826,
-      "lng": -74.1757207,
-      "geo_fuente": "openstreetmap"
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Reserva+De+Ipanema&query_place_id=ChIJG2rlijWcP44R9jeCUnC2cLQ"
     },
     {
       "codigo": "1002",
@@ -3820,10 +3766,7 @@
       "inmuebles": [],
       "origen": "massi-db",
       "abreviatura": "PAL",
-      "ciudad": "Medellín",
-      "lat": 6.1769886,
-      "lng": -75.5357229,
-      "geo_fuente": "openstreetmap"
+      "ciudad": "Medellín"
     },
     {
       "codigo": "1003",
@@ -3854,7 +3797,7 @@
       "ciudad": "Bogotá",
       "lat": 4.6441303,
       "lng": -74.1403145,
-      "geo_fuente": "openstreetmap"
+      "geo_fuente": "openstreetmap-nombre"
     },
     {
       "codigo": "1005",
@@ -3885,7 +3828,7 @@
       "ciudad": "Bogotá",
       "lat": 4.7335,
       "lng": -74.0762632,
-      "geo_fuente": "openstreetmap"
+      "geo_fuente": "openstreetmap-nombre"
     },
     {
       "codigo": "1010",
@@ -3899,10 +3842,7 @@
       "inmuebles": [],
       "origen": "massi-db",
       "abreviatura": "RSF",
-      "ciudad": "Bogotá",
-      "lat": 4.6191706,
-      "lng": -74.1300081,
-      "geo_fuente": "openstreetmap"
+      "ciudad": "Bogotá"
     },
     {
       "codigo": "1012",
@@ -3919,7 +3859,7 @@
       "ciudad": "Bogotá",
       "lat": 4.7573232,
       "lng": -74.111815,
-      "geo_fuente": "openstreetmap"
+      "geo_fuente": "openstreetmap-nombre"
     },
     {
       "codigo": "1013",
@@ -4017,10 +3957,7 @@
       "inmuebles": [],
       "origen": "massi-db",
       "abreviatura": "CAS",
-      "ciudad": "Medellín",
-      "lat": 6.2189457,
-      "lng": -75.5677819,
-      "geo_fuente": "openstreetmap"
+      "ciudad": "Medellín"
     },
     {
       "codigo": "1019",
@@ -4049,9 +3986,9 @@
       "origen": "massi-db",
       "abreviatura": "TES",
       "ciudad": "Medellín",
-      "lat": 6.2029128,
-      "lng": -75.5562535,
-      "geo_fuente": "openstreetmap"
+      "lat": 6.1970205,
+      "lng": -75.5591826,
+      "geo_fuente": "openstreetmap-nombre"
     },
     {
       "codigo": "1021",
@@ -4065,10 +4002,7 @@
       "inmuebles": [],
       "origen": "massi-db",
       "abreviatura": "MOT",
-      "ciudad": "Medellín",
-      "lat": 6.2115184,
-      "lng": -75.5984771,
-      "geo_fuente": "openstreetmap"
+      "ciudad": "Medellín"
     },
     {
       "codigo": "1022",
@@ -4082,10 +4016,7 @@
       "inmuebles": [],
       "origen": "massi-db",
       "abreviatura": "A5",
-      "ciudad": "Bogotá",
-      "lat": 4.6395678,
-      "lng": -74.0821936,
-      "geo_fuente": "openstreetmap"
+      "ciudad": "Bogotá"
     },
     {
       "codigo": "1031",
@@ -4102,7 +4033,7 @@
       "ciudad": "Cali",
       "lat": 3.3875763,
       "lng": -76.5448935,
-      "geo_fuente": "openstreetmap"
+      "geo_fuente": "openstreetmap-nombre"
     },
     {
       "codigo": "1035",
@@ -4144,10 +4075,7 @@
       "inmuebles": [],
       "origen": "massi-db",
       "abreviatura": "PAR",
-      "ciudad": "Barranquilla",
-      "lat": 11.0159351,
-      "lng": -74.8055415,
-      "geo_fuente": "openstreetmap"
+      "ciudad": "Barranquilla"
     },
     {
       "codigo": "1038",
@@ -4161,10 +4089,7 @@
       "inmuebles": [],
       "origen": "massi-db",
       "abreviatura": "CAS2",
-      "ciudad": "Cartagena",
-      "lat": 10.3944905,
-      "lng": -75.5526913,
-      "geo_fuente": "openstreetmap"
+      "ciudad": "Cartagena"
     },
     {
       "codigo": "1039",
@@ -4178,10 +4103,7 @@
       "inmuebles": [],
       "origen": "massi-db",
       "abreviatura": "BP",
-      "ciudad": "Cartagena",
-      "lat": 10.4047912,
-      "lng": -75.5557804,
-      "geo_fuente": "openstreetmap"
+      "ciudad": "Cartagena"
     },
     {
       "codigo": "1040",
@@ -4254,7 +4176,7 @@
       "ciudad": "Zipaquirá",
       "lat": 5.0269433,
       "lng": -73.9888623,
-      "geo_fuente": "openstreetmap"
+      "geo_fuente": "openstreetmap-nombre"
     },
     {
       "codigo": "1045",
@@ -4268,10 +4190,7 @@
       "inmuebles": [],
       "origen": "massi-db",
       "abreviatura": "HC",
-      "ciudad": "Chía",
-      "lat": 4.8402755,
-      "lng": -74.072537,
-      "geo_fuente": "openstreetmap"
+      "ciudad": "Chía"
     },
     {
       "codigo": "1046",
@@ -4288,7 +4207,7 @@
       "ciudad": "Chía",
       "lat": 4.8834263,
       "lng": -74.0327474,
-      "geo_fuente": "openstreetmap"
+      "geo_fuente": "openstreetmap-nombre"
     },
     {
       "codigo": "1047",
@@ -4316,10 +4235,7 @@
       "inmuebles": [],
       "origen": "massi-db",
       "abreviatura": "M45",
-      "ciudad": "Bogotá",
-      "lat": 4.6191077,
-      "lng": -74.0842112,
-      "geo_fuente": "openstreetmap"
+      "ciudad": "Bogotá"
     },
     {
       "codigo": "1049",
@@ -4361,10 +4277,7 @@
       "inmuebles": [],
       "origen": "massi-db",
       "abreviatura": "MM",
-      "ciudad": "Manizales",
-      "lat": 5.0651211,
-      "lng": -75.5269842,
-      "geo_fuente": "openstreetmap"
+      "ciudad": "Manizales"
     },
     {
       "codigo": "1073",
@@ -4563,10 +4476,7 @@
       "ciudad": "Zipaquirá",
       "barrio": "La Toscana",
       "direccion": "Diagonal 4B #31-20",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=Sienna+La+Toscana&query_place_id=ChIJY52jNJ1xQI4RmG42UfAoLms",
-      "lat": 5.0142367,
-      "lng": -73.9930965,
-      "geo_fuente": "openstreetmap"
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Sienna+La+Toscana&query_place_id=ChIJY52jNJ1xQI4RmG42UfAoLms"
     },
     {
       "codigo": "1074",
@@ -5051,10 +4961,7 @@
       "ciudad": "Zipaquirá",
       "barrio": "La Toscana",
       "direccion": "Diagonal 4B #31-20",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=Conjunto+Arezzo+Zipaquira&query_place_id=ChIJV7Fc-2RxQI4Rgy7haip8GlQ",
-      "lat": 5.0142367,
-      "lng": -73.9930965,
-      "geo_fuente": "openstreetmap"
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Conjunto+Arezzo+Zipaquira&query_place_id=ChIJV7Fc-2RxQI4Rgy7haip8GlQ"
     },
     {
       "codigo": "1075",
@@ -5118,10 +5025,7 @@
       "ciudad": "Zipaquirá",
       "barrio": "La Toscana",
       "direccion": "Diagonal 4B Bis #29-23",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=Conjunto+Residencial+Firenze+La+Toscana&query_place_id=ChIJ6z-WhGNxQI4RvwxNpdsR6Vw",
-      "lat": 5.0133643,
-      "lng": -73.9917957,
-      "geo_fuente": "openstreetmap"
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Conjunto+Residencial+Firenze+La+Toscana&query_place_id=ChIJ6z-WhGNxQI4RvwxNpdsR6Vw"
     },
     {
       "codigo": "1076",
@@ -5352,10 +5256,7 @@
       "ciudad": "Zipaquirá",
       "barrio": "La Toscana",
       "direccion": "Diagonal 4B Bis #30-26",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=Conjunto+Residencial+Lucca+Zipaquira&query_place_id=ChIJoZX9sTFwQI4R4oufVexG9lU",
-      "lat": 5.0133643,
-      "lng": -73.9917957,
-      "geo_fuente": "openstreetmap"
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Conjunto+Residencial+Lucca+Zipaquira&query_place_id=ChIJoZX9sTFwQI4R4oufVexG9lU"
     },
     {
       "codigo": "1077",
@@ -6282,10 +6183,7 @@
       "ciudad": "Bogotá",
       "barrio": "Bosa",
       "direccion": "Calle 68 Sur #70D-71",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=Parque+Central+Bonavista+2&query_place_id=ChIJCRC7iQKfP44RMIRvg2ZrwDo",
-      "lat": 4.5580643,
-      "lng": -74.1486284,
-      "geo_fuente": "openstreetmap"
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Parque+Central+Bonavista+2&query_place_id=ChIJCRC7iQKfP44RMIRvg2ZrwDo"
     },
     {
       "codigo": "1080",
@@ -6357,10 +6255,7 @@
       "ciudad": "Bogotá",
       "barrio": "Tintal",
       "direccion": "Carrera 94A #6-40",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=Ciudad+Tintal+2+Etapa+3&query_place_id=ChIJfSwDcEmcP44RAE8IdroGuQU",
-      "lat": 4.7016015,
-      "lng": -74.1117177,
-      "geo_fuente": "openstreetmap"
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Ciudad+Tintal+2+Etapa+3&query_place_id=ChIJfSwDcEmcP44RAE8IdroGuQU"
     },
     {
       "codigo": "1081",
@@ -6503,7 +6398,66 @@
       "barrio": "Prados de Castilla (Kennedy)",
       "lat": 4.6508217,
       "lng": -74.1588817,
-      "geo_fuente": "openstreetmap"
+      "geo_fuente": "openstreetmap-nombre"
+    },
+    {
+      "codigo": "1083",
+      "publicar": true,
+      "nombre": "Santa Fe el Tintal Etapa 3",
+      "tipo_conjunto": "apartamentos",
+      "zonas_comunes": [],
+      "fotos": [
+        {
+          "origen": "https://petra-inmuebles.onrender.com/inm-media/conjuntos/1028/cc3959a7c50542e1a7319a472842debe.jpg",
+          "alt": "Maricel 4-dic · fachada Cra 90 #6A-98"
+        }
+      ],
+      "videos": [],
+      "texto": [],
+      "inmuebles": [
+        {
+          "ref": "SFT-36874",
+          "codigo": "SFT-36874",
+          "id_db": 36874,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-05",
+          "wa_anunciante": "573164384958"
+        },
+        {
+          "ref": "SFT-36875",
+          "codigo": "SFT-36875",
+          "id_db": 36875,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "habitaciones": 3,
+          "publicado": "2026-12-05",
+          "wa_anunciante": "573106967446"
+        },
+        {
+          "ref": "SFT-36876",
+          "codigo": "SFT-36876",
+          "id_db": 36876,
+          "tipo": "parqueadero",
+          "operacion": "venta",
+          "publicado": "2026-12-05",
+          "wa_anunciante": "573107528536"
+        },
+        {
+          "ref": "SFT-36877",
+          "codigo": "SFT-36877",
+          "id_db": 36877,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-05",
+          "wa_anunciante": "573105615594"
+        }
+      ],
+      "origen": "massi-db",
+      "abreviatura": "SFT",
+      "ciudad": "Bogotá",
+      "barrio": "Tintal (Kennedy)",
+      "direccion": "Carrera 90 #6A-98"
     }
   ],
   "redirecciones": {
