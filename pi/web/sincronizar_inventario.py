@@ -13,8 +13,12 @@ Reglas:
   de la ficha le escriba directo. Ningún otro dato del propietario se publica.
 - Los inmuebles de un conjunto se reemplazan por los de la base. Lo editorial del conjunto
   (texto, fotos, zonas comunes, videos, publicar) se conserva tal cual está en el JSON.
-- Un conjunto nuevo en la base se agrega con publicar = qr_instalado. Para publicar uno sin QR
-  instalado, pon "publicar": true a mano; la sincronización respeta lo que haya en el JSON.
+- Todo conjunto activo de la base se publica solo (nuevo o existente). Para esconder uno a mano,
+  pon "ocultar": true en el JSON; la sincronización lo respeta.
+- Coordenadas: si un conjunto no tiene lat/lng se buscan solas, en este orden y sin inventar:
+  1) el enlace de Google Maps del conjunto (si trae @lat,lng o !3d…!4d…),
+  2) OpenStreetMap/Nominatim con la dirección + ciudad (o el nombre), solo si cae a menos de
+     35 km del centro de la ciudad. Si nada da un punto confiable, queda sin pin (página sí).
 - Precios absurdos (arriendo > $50 M, venta < $20 M), 0 habitaciones o áreas < 15 m²
   se tratan como dato faltante («Consultar»).
 - Código corto de cada inmueble: <abreviatura del conjunto>-<id en massi-db>, ej. TS2-119.
@@ -126,6 +130,64 @@ def inmueble(fila, abrev):
     return {k: v for k, v in i.items() if v is not None}
 
 
+CENTROS = {"bogota": (4.6533, -74.0836), "zipaquira": (5.0221, -74.0048), "medellin": (6.2442, -75.5812),
+           "chia": (4.8617, -74.0325), "soacha": (4.5794, -74.2168), "madrid (cundinamarca)": (4.7325, -74.2642),
+           "madrid": (4.7325, -74.2642), "cali": (3.4516, -76.532), "cartagena": (10.391, -75.4794),
+           "barranquilla": (10.9685, -74.7813), "pereira": (4.8133, -75.6961), "manizales": (5.0703, -75.5138)}
+UA = "soypetra-web-sync/1.0 (+https://soypetra.com)"
+
+
+def _get(url, timeout=20):
+    import urllib.request
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "es"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.geturl(), r.read(400000).decode("utf-8", "ignore")
+
+
+def _km(a, b):
+    import math
+    la1, lo1, la2, lo2 = map(math.radians, (a[0], a[1], b[0], b[1]))
+    h = math.sin((la2 - la1) / 2) ** 2 + math.cos(la1) * math.cos(la2) * math.sin((lo2 - lo1) / 2) ** 2
+    return 6371 * 2 * math.asin(math.sqrt(h))
+
+
+def coordenadas(c):
+    """Devuelve (lat, lng, fuente) o None. Nunca inventa: si no hay un punto confiable, None."""
+    import time
+    centro = CENTROS.get(sin_tildes(c.get("ciudad")))
+    def ok(lat, lng):
+        return -5 < lat < 14 and -82 < lng < -66 and (not centro or _km(centro, (lat, lng)) <= 35)
+    mapa = (c.get("mapa") or "").strip()
+    if mapa.startswith("http"):
+        try:
+            final, html = _get(mapa)
+            for texto in (final, mapa):
+                m = re.search(r"!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)", texto) or re.search(r"@(-?\d+\.\d+),(-?\d+\.\d+)", texto)
+                if m and ok(float(m.group(1)), float(m.group(2))):
+                    return float(m.group(1)), float(m.group(2)), "google-maps"
+        except Exception as ex:
+            print(f"  mapa sin coordenadas ({c['nombre']}): {ex}")
+    import urllib.parse
+    ciudad_t = re.sub(r"\s*\(.*\)", "", c.get("ciudad") or "")
+    consultas = []
+    if c.get("direccion"):
+        dir_ = re.sub(r"\(.*?\)", "", c["direccion"]).replace("#", " ").strip()
+        consultas.append(f"{dir_}, {ciudad_t}, Colombia")
+    consultas.append(f"{c['nombre']}, {ciudad_t}, Colombia")
+    for q in consultas:
+        try:
+            time.sleep(1.1)  # política de uso de Nominatim: 1 consulta por segundo
+            _, txt = _get("https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=co&q=" + urllib.parse.quote(q))
+            res = json.loads(txt)
+            if res:
+                lat, lng = float(res[0]["lat"]), float(res[0]["lon"])
+                if ok(lat, lng) and res[0].get("addresstype") not in ("city", "town", "state", "county", "municipality", "country"):
+                    return lat, lng, "openstreetmap"
+        except Exception as ex:
+            print(f"  nominatim falló ({c['nombre']}): {ex}")
+    return None
+
+
 def sincronizar(dump):
     with open(DATOS, encoding="utf-8") as f:
         D = json.load(f)
@@ -146,10 +208,8 @@ def sincronizar(dump):
         filas = inm_por_conj.get(cod, [])
         c = por_codigo.get(cod)
         if c is None:
-            if not filas:
-                continue  # conjunto sin inventario y sin página: nada que mostrar
-            c = {"codigo": cod, "publicar": bool(base.get("qr_instalado")), "nombre": base["nombre"].strip(),
-                 "tipo_conjunto": "casas" if all(sin_tildes(f["tipo"]) == "casa" for f in filas) else
+            c = {"codigo": cod, "publicar": True, "nombre": base["nombre"].strip(),
+                 "tipo_conjunto": "apartamentos" if not filas else "casas" if all(sin_tildes(f["tipo"]) == "casa" for f in filas) else
                  "locales" if all(sin_tildes(f["tipo"]) == "local" for f in filas) else "apartamentos",
                  "zonas_comunes": [], "fotos": [], "videos": [], "texto": [], "inmuebles": [], "origen": "massi-db"}
             D["conjuntos"].append(c)
@@ -165,6 +225,14 @@ def sincronizar(dump):
                 c[campo] = valor
         if not c.get("fotos"):
             c["fotos"] = [{"origen": m["url"], "alt": (m.get("nota") or f"Foto de {c['nombre']}").strip()} for m in media_por_conj.get(cod, [])[:3]]
+        c["publicar"] = not c.get("ocultar") and bool(c.get("ciudad"))
+        if not (c.get("lat") and c.get("lng")) and "--sin-geo" not in sys.argv:
+            r = coordenadas(c)
+            if r:
+                c["lat"], c["lng"], c["geo_fuente"] = round(r[0], 7), round(r[1], 7), r[2]
+                print(f"  ubicado: {c['nombre']} ({r[2]})")
+            else:
+                print(f"  sin ubicación confiable: {c['nombre']}")
         nuevos_inm = [x for x in (inmueble(f, c["abreviatura"]) for f in filas) if x]
         if nuevos_inm != c.get("inmuebles"):
             cambios += 1
