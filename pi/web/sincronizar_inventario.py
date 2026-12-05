@@ -235,6 +235,15 @@ def sincronizar(dump):
                              ("direccion", (base.get("direccion") or "").strip()), ("mapa", (base.get("ubicacion_maps") or "").strip())):
             if valor and not c.get(campo):
                 c[campo] = valor
+        # enlace «Compartir» de Google Maps (maps.app.goo.gl / goo.gl / con @lat,lng) cargado en la base:
+        # reemplaza al enlace anterior y manda sobre ubicaciones de OSM (es el punto exacto que dio el agente)
+        mapa_db = (base.get("ubicacion_maps") or "").strip()
+        fuente = c.get("geo_fuente") or ""
+        sin_punto_bueno = not c.get("lat") or fuente.startswith("openstreetmap")
+        if mapa_db and mapa_db != c.get("mapa") and sin_punto_bueno and re.search(r"goo\.gl/|@-?\d+\.\d+,|!3d-?\d", mapa_db):
+            c["mapa"] = mapa_db
+            for k in ("lat", "lng", "geo_fuente"):
+                c.pop(k, None)
         if not c.get("fotos"):
             c["fotos"] = [{"origen": m["url"], "alt": (m.get("nota") or f"Foto de {c['nombre']}").strip()} for m in media_por_conj.get(cod, [])[:3]]
         c["publicar"] = not c.get("ocultar") and bool(c.get("ciudad"))
