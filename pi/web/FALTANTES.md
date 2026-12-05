@@ -121,19 +121,60 @@ Generado el 2026-12-05 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - conjunto: verificar: La base dice: verificar dirección (¿52B-34 como el Anillo 2?).
 
 ## Anillo 2
-- conjunto sin publicar: falta barrio
+- conjunto: falta barrio
+- conjunto: falta localidad
+- conjunto: falta enlace de Google Maps
+- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- conjunto: no hay inventario cargado
 
 ## Anillo 3
-- conjunto sin publicar: falta barrio, direccion
+- conjunto: falta barrio
+- conjunto: falta localidad
+- conjunto: falta enlace de Google Maps
+- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- conjunto: no hay inventario cargado
 
 ## Anillo 4
-- conjunto sin publicar: falta barrio, direccion
+- conjunto: falta barrio
+- conjunto: falta localidad
+- conjunto: falta enlace de Google Maps
+- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- conjunto: no hay inventario cargado
 
 ## Parque Residencial Sabana Grande
-- conjunto sin publicar: falta barrio, direccion
+- conjunto: falta barrio
+- conjunto: falta localidad
+- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- SG-136: falta precio
+- SG-136: falta m²
+- SG-136: falta habitaciones
+- SG-136: falta baños
 
 ## Conjunto Arrayanes
-- conjunto sin publicar: falta barrio, direccion
+- conjunto: falta barrio
+- conjunto: falta localidad
+- conjunto: falta enlace de Google Maps
+- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- ARR-46: falta habitaciones
+- ARR-47: falta habitaciones
+- ARR-48: falta precio
+- ARR-48: falta habitaciones
+- ARR-48: falta baños
 
 ## Xmall Colina
 - conjunto: falta enlace de Google Maps
@@ -218,7 +259,103 @@ Generado el 2026-12-05 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - SAU-214: falta baños
 
 ## Mitika
-- conjunto sin publicar: falta barrio, direccion
+- conjunto: falta barrio
+- conjunto: falta localidad
+- conjunto: falta enlace de Google Maps
+- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- MIT-70: falta precio
+- MIT-70: falta m²
+- MIT-70: falta habitaciones
+- MIT-70: falta baños
+- MIT-71: falta habitaciones
+- MIT-71: falta baños
+- MIT-76: falta habitaciones
+- MIT-76: falta baños
+- MIT-78: falta habitaciones
+- MIT-78: falta baños
+- MIT-79: falta habitaciones
+- MIT-79: falta baños
+- MIT-80: falta habitaciones
+- MIT-80: falta baños
+- MIT-81: falta precio
+- MIT-81: falta m²
+- MIT-81: falta habitaciones
+- MIT-81: falta baños
+- MIT-82: falta habitaciones
+- MIT-82: falta baños
+- MIT-84: falta precio
+- MIT-84: falta m²
+- MIT-84: falta habitaciones
+- MIT-84: falta baños
+- MIT-85: falta precio
+- MIT-85: falta m²
+- MIT-85: falta habitaciones
+- MIT-85: falta baños
+- MIT-87: falta habitaciones
+- MIT-87: falta baños
+- MIT-88: falta habitaciones
+- MIT-88: falta baños
+- MIT-90: falta habitaciones
+- MIT-90: falta baños
+- MIT-91: falta habitaciones
+- MIT-91: falta baños
+- MIT-92: falta habitaciones
+- MIT-92: falta baños
+- MIT-93: falta habitaciones
+- MIT-93: falta baños
+- MIT-94: falta habitaciones
+- MIT-94: falta baños
+- MIT-98: falta habitaciones
+- MIT-98: falta baños
+- MIT-99: falta precio
+- MIT-99: falta habitaciones
+- MIT-99: falta baños
+- MIT-100: falta habitaciones
+- MIT-100: falta baños
+- MIT-105: falta habitaciones
+- MIT-105: falta baños
+- MIT-108: falta precio
+- MIT-108: falta m²
+- MIT-108: falta habitaciones
+- MIT-108: falta baños
+- MIT-111: falta habitaciones
+- MIT-111: falta baños
+- MIT-114: falta precio
+- MIT-114: falta habitaciones
+- MIT-114: falta baños
+- MIT-115: falta precio
+- MIT-115: falta m²
+- MIT-115: falta habitaciones
+- MIT-115: falta baños
+- MIT-117: falta precio
+- MIT-117: falta m²
+- MIT-117: falta habitaciones
+- MIT-117: falta baños
+- MIT-118: falta habitaciones
+- MIT-118: falta baños
+- MIT-121: falta precio
+- MIT-121: falta m²
+- MIT-121: falta habitaciones
+- MIT-121: falta baños
+- MIT-122: falta precio
+- MIT-122: falta m²
+- MIT-122: falta habitaciones
+- MIT-122: falta baños
+- MIT-126: falta precio
+- MIT-126: falta m²
+- MIT-126: falta habitaciones
+- MIT-126: falta baños
+- MIT-129: falta precio
+- MIT-129: falta m²
+- MIT-129: falta habitaciones
+- MIT-129: falta baños
+- MIT-130: falta precio
+- MIT-130: falta m²
+- MIT-130: falta habitaciones
+- MIT-130: falta baños
 
 ## Ciudad Tintal SM5 SL3
 - conjunto: falta enlace de Google Maps
@@ -230,73 +367,2001 @@ Generado el 2026-12-05 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - CTSM5-221: falta baños
 
 ## Prados 1
-- conjunto sin publicar: falta barrio, direccion
+- conjunto: falta barrio
+- conjunto: falta localidad
+- conjunto: falta enlace de Google Maps
+- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
 
 ## Conjunto Residencial Tierra Buena Reservado 2
-- conjunto sin publicar: marcado publicar=false
+- conjunto: falta localidad
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- TBR-36532: falta precio
+- TBR-36532: falta m²
+- TBR-36532: falta habitaciones
+- TBR-36532: falta baños
+- TBR-36533: falta precio
+- TBR-36533: falta m²
+- TBR-36535: falta precio
+- TBR-36535: falta m²
+- TBR-36535: falta habitaciones
+- TBR-36535: falta baños
+- TBR-36536: falta precio
+- TBR-36536: falta m²
+- TBR-36536: falta habitaciones
+- TBR-36536: falta baños
+- TBR-36537: falta m²
+- TBR-36537: falta habitaciones
+- TBR-36537: falta baños
 
 ## Tarento Apartamentos
-- conjunto sin publicar: marcado publicar=false
+- conjunto: falta localidad
+- conjunto: falta enlace de Google Maps
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- TA-36404: falta precio
+- TA-36404: falta m²
+- TA-36404: falta habitaciones
+- TA-36404: falta baños
+- TA-36405: falta precio
+- TA-36405: falta m²
+- TA-36405: falta habitaciones
+- TA-36405: falta baños
+- TA-36406: falta precio
+- TA-36406: falta m²
+- TA-36406: falta habitaciones
+- TA-36406: falta baños
+- TA-36407: falta precio
+- TA-36407: falta m²
+- TA-36408: falta precio
+- TA-36408: falta m²
+- TA-36408: falta habitaciones
+- TA-36408: falta baños
+- TA-36409: falta precio
+- TA-36409: falta m²
+- TA-36409: falta habitaciones
+- TA-36409: falta baños
+- TA-36410: falta precio
+- TA-36410: falta m²
+- TA-36410: falta habitaciones
+- TA-36410: falta baños
+- TA-36411: falta precio
+- TA-36411: falta m²
+- TA-36411: falta habitaciones
+- TA-36411: falta baños
+- TA-36412: falta precio
+- TA-36412: falta m²
+- TA-36413: falta precio
+- TA-36413: falta m²
+- TA-36414: falta precio
+- TA-36414: falta m²
+- TA-36414: falta habitaciones
+- TA-36414: falta baños
+- TA-36415: falta precio
+- TA-36415: falta m²
+- TA-36415: falta habitaciones
+- TA-36415: falta baños
+- TA-36416: falta precio
+- TA-36416: falta habitaciones
+- TA-36416: falta baños
+- TA-36417: falta precio
+- TA-36417: falta m²
+- TA-36417: falta habitaciones
+- TA-36417: falta baños
+- TA-36418: falta precio
+- TA-36418: falta m²
+- TA-36418: falta habitaciones
+- TA-36418: falta baños
+- TA-36419: falta precio
+- TA-36419: falta m²
+- TA-36419: falta habitaciones
+- TA-36419: falta baños
+- TA-36420: falta precio
+- TA-36420: falta m²
+- TA-36420: falta habitaciones
+- TA-36420: falta baños
+- TA-36421: falta precio
+- TA-36421: falta m²
+- TA-36422: falta precio
+- TA-36422: falta m²
+- TA-36423: falta precio
+- TA-36423: falta m²
+- TA-36423: falta habitaciones
+- TA-36423: falta baños
+- TA-36424: falta precio
+- TA-36424: falta m²
+- TA-36424: falta habitaciones
+- TA-36424: falta baños
+- TA-36440: falta precio
+- TA-36440: falta m²
+- TA-36440: falta habitaciones
+- TA-36440: falta baños
+- TA-36441: falta precio
+- TA-36441: falta m²
+- TA-36441: falta habitaciones
+- TA-36441: falta baños
 
 ## Conjunto Residencial Toscana Apartamentos P.H.
-- conjunto sin publicar: marcado publicar=false
+- conjunto: falta localidad
+- conjunto: falta enlace de Google Maps
+- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- TAP-36425: falta precio
+- TAP-36425: falta m²
+- TAP-36425: falta habitaciones
+- TAP-36425: falta baños
+- TAP-36426: falta precio
+- TAP-36426: falta m²
+- TAP-36426: falta habitaciones
+- TAP-36426: falta baños
+- TAP-36427: falta precio
+- TAP-36427: falta m²
+- TAP-36427: falta habitaciones
+- TAP-36427: falta baños
+- TAP-36428: falta precio
+- TAP-36428: falta m²
+- TAP-36428: falta habitaciones
+- TAP-36428: falta baños
+- TAP-36429: falta precio
+- TAP-36429: falta m²
+- TAP-36429: falta habitaciones
+- TAP-36429: falta baños
+- TAP-36430: falta precio
+- TAP-36430: falta m²
+- TAP-36431: falta precio
+- TAP-36431: falta m²
+- TAP-36432: falta precio
+- TAP-36432: falta m²
+- TAP-36432: falta habitaciones
+- TAP-36432: falta baños
+- TAP-36433: falta precio
+- TAP-36433: falta m²
+- TAP-36433: falta habitaciones
+- TAP-36433: falta baños
+- TAP-36434: falta precio
+- TAP-36434: falta m²
+- TAP-36434: falta habitaciones
+- TAP-36434: falta baños
+- TAP-36435: falta precio
+- TAP-36435: falta m²
+- TAP-36435: falta habitaciones
+- TAP-36435: falta baños
+- TAP-36436: falta precio
+- TAP-36436: falta m²
+- TAP-36436: falta habitaciones
+- TAP-36436: falta baños
+- TAP-36437: falta precio
+- TAP-36437: falta m²
+- TAP-36437: falta habitaciones
+- TAP-36437: falta baños
+- TAP-36438: falta precio
+- TAP-36438: falta m²
+- TAP-36438: falta habitaciones
+- TAP-36438: falta baños
+- TAP-36439: falta precio
+- TAP-36439: falta m²
+- TAP-36439: falta habitaciones
+- TAP-36439: falta baños
+- TAP-36442: falta precio
+- TAP-36442: falta m²
+- TAP-36442: falta habitaciones
+- TAP-36442: falta baños
+- TAP-36443: falta precio
+- TAP-36443: falta m²
+- TAP-36443: falta habitaciones
+- TAP-36443: falta baños
 
 ## Parque Central Salitre Etapa II
-- conjunto sin publicar: marcado publicar=false
+- conjunto: falta localidad
+- conjunto: falta enlace de Google Maps
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- CSE-36444: falta precio
+- CSE-36444: falta m²
+- CSE-36444: falta habitaciones
+- CSE-36444: falta baños
+- CSE-36445: falta precio
+- CSE-36445: falta m²
+- CSE-36445: falta habitaciones
+- CSE-36445: falta baños
+- CSE-36446: falta precio
+- CSE-36446: falta m²
+- CSE-36446: falta habitaciones
+- CSE-36446: falta baños
+- CSE-36447: falta precio
+- CSE-36447: falta m²
+- CSE-36447: falta habitaciones
+- CSE-36447: falta baños
+- CSE-36448: falta precio
+- CSE-36448: falta m²
+- CSE-36448: falta habitaciones
+- CSE-36448: falta baños
+- CSE-36449: falta precio
+- CSE-36449: falta m²
+- CSE-36449: falta habitaciones
+- CSE-36449: falta baños
+- CSE-36450: falta precio
+- CSE-36450: falta m²
+- CSE-36450: falta habitaciones
+- CSE-36450: falta baños
+- CSE-36451: falta precio
+- CSE-36451: falta m²
+- CSE-36451: falta habitaciones
+- CSE-36451: falta baños
 
 ## Conjunto Pimiento
-- conjunto sin publicar: falta direccion
+- conjunto: falta localidad
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- PIM-36452: falta precio
+- PIM-36452: falta m²
+- PIM-36452: falta habitaciones
+- PIM-36452: falta baños
+- PIM-36453: falta precio
+- PIM-36453: falta m²
+- PIM-36453: falta habitaciones
+- PIM-36453: falta baños
+- PIM-36454: falta precio
+- PIM-36454: falta m²
+- PIM-36454: falta habitaciones
+- PIM-36454: falta baños
+- PIM-36455: falta precio
+- PIM-36455: falta m²
+- PIM-36455: falta habitaciones
+- PIM-36455: falta baños
+- PIM-36458: falta precio
+- PIM-36458: falta m²
+- PIM-36458: falta habitaciones
+- PIM-36458: falta baños
+- PIM-36459: falta precio
+- PIM-36459: falta m²
+- PIM-36459: falta habitaciones
+- PIM-36459: falta baños
+- PIM-36460: falta precio
+- PIM-36460: falta m²
+- PIM-36460: falta habitaciones
+- PIM-36460: falta baños
+- PIM-36461: falta precio
+- PIM-36461: falta m²
+- PIM-36461: falta habitaciones
+- PIM-36461: falta baños
+- PIM-36482: falta precio
+- PIM-36482: falta m²
+- PIM-36482: falta habitaciones
+- PIM-36482: falta baños
+- PIM-36483: falta precio
+- PIM-36483: falta m²
+- PIM-36483: falta habitaciones
+- PIM-36483: falta baños
+- PIM-36484: falta precio
+- PIM-36484: falta m²
+- PIM-36484: falta habitaciones
+- PIM-36484: falta baños
 
 ## Conjunto Guayacán
-- conjunto sin publicar: marcado publicar=false
+- conjunto: falta localidad
+- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- GUA-36462: falta precio
+- GUA-36462: falta m²
+- GUA-36462: falta habitaciones
+- GUA-36462: falta baños
+- GUA-36463: falta precio
+- GUA-36463: falta m²
+- GUA-36463: falta habitaciones
+- GUA-36463: falta baños
+- GUA-36464: falta precio
+- GUA-36464: falta m²
+- GUA-36464: falta habitaciones
+- GUA-36464: falta baños
+- GUA-36465: falta precio
+- GUA-36465: falta m²
+- GUA-36465: falta habitaciones
+- GUA-36465: falta baños
+- GUA-36478: falta precio
+- GUA-36478: falta m²
+- GUA-36478: falta habitaciones
+- GUA-36478: falta baños
+- GUA-36485: falta precio
+- GUA-36485: falta m²
+- GUA-36485: falta habitaciones
+- GUA-36485: falta baños
+- GUA-36490: falta precio
+- GUA-36490: falta m²
+- GUA-36490: falta habitaciones
+- GUA-36490: falta baños
+- GUA-36491: falta precio
+- GUA-36491: falta m²
+- GUA-36491: falta habitaciones
+- GUA-36491: falta baños
+- GUA-36492: falta precio
+- GUA-36492: falta m²
+- GUA-36492: falta habitaciones
+- GUA-36492: falta baños
+- GUA-36493: falta precio
+- GUA-36493: falta m²
+- GUA-36493: falta habitaciones
+- GUA-36493: falta baños
 
 ## Conjunto Almendro
-- conjunto sin publicar: marcado publicar=false
+- conjunto: falta localidad
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- ALM-36466: falta precio
+- ALM-36466: falta m²
+- ALM-36466: falta habitaciones
+- ALM-36466: falta baños
+- ALM-36467: falta precio
+- ALM-36467: falta m²
+- ALM-36467: falta habitaciones
+- ALM-36467: falta baños
+- ALM-36479: falta precio
+- ALM-36479: falta m²
+- ALM-36479: falta habitaciones
+- ALM-36479: falta baños
+- ALM-36494: falta precio
+- ALM-36494: falta m²
+- ALM-36494: falta habitaciones
+- ALM-36494: falta baños
 
 ## Conjunto Roble
-- conjunto sin publicar: marcado publicar=false
+- conjunto: falta localidad
+- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- ROB-36468: falta precio
+- ROB-36468: falta m²
+- ROB-36468: falta habitaciones
+- ROB-36468: falta baños
+- ROB-36469: falta precio
+- ROB-36469: falta m²
+- ROB-36469: falta habitaciones
+- ROB-36469: falta baños
+- ROB-36470: falta precio
+- ROB-36470: falta m²
+- ROB-36470: falta habitaciones
+- ROB-36470: falta baños
+- ROB-36471: falta precio
+- ROB-36471: falta m²
+- ROB-36471: falta habitaciones
+- ROB-36471: falta baños
+- ROB-36472: falta precio
+- ROB-36472: falta m²
+- ROB-36472: falta habitaciones
+- ROB-36472: falta baños
+- ROB-36473: falta precio
+- ROB-36473: falta m²
+- ROB-36473: falta habitaciones
+- ROB-36473: falta baños
+- ROB-36474: falta precio
+- ROB-36474: falta m²
+- ROB-36474: falta habitaciones
+- ROB-36474: falta baños
+- ROB-36475: falta precio
+- ROB-36475: falta m²
+- ROB-36475: falta habitaciones
+- ROB-36475: falta baños
+- ROB-36476: falta precio
+- ROB-36476: falta m²
+- ROB-36476: falta habitaciones
+- ROB-36476: falta baños
+- ROB-36477: falta precio
+- ROB-36477: falta m²
+- ROB-36477: falta habitaciones
+- ROB-36477: falta baños
+- ROB-36480: falta precio
+- ROB-36480: falta m²
+- ROB-36480: falta habitaciones
+- ROB-36480: falta baños
 
 ## Bonavista 1 Central Park
-- conjunto sin publicar: marcado publicar=false
+- conjunto: falta localidad
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- B1C-36495: falta precio
+- B1C-36495: falta m²
+- B1C-36496: falta m²
+- B1C-36497: falta precio
+- B1C-36497: falta m²
+- B1C-36497: falta habitaciones
+- B1C-36497: falta baños
+- B1C-36498: falta precio
+- B1C-36498: falta m²
+- B1C-36498: falta habitaciones
+- B1C-36498: falta baños
+- B1C-36499: falta precio
+- B1C-36499: falta m²
+- B1C-36500: falta precio
+- B1C-36500: falta m²
+- B1C-36501: falta m²
+- B1C-36501: falta habitaciones
+- B1C-36501: falta baños
+- B1C-36502: falta precio
+- B1C-36503: falta precio
+- B1C-36504: falta precio
+- B1C-36504: falta baños
+- B1C-36505: falta precio
+- B1C-36505: falta m²
+- B1C-36506: falta precio
+- B1C-36506: falta m²
+- B1C-36507: falta precio
+- B1C-36508: falta precio
+- B1C-36508: falta m²
+- B1C-36509: falta precio
+- B1C-36511: falta precio
+- B1C-36512: falta precio
+- B1C-36513: falta precio
+- B1C-36513: falta m²
+- B1C-36513: falta habitaciones
+- B1C-36513: falta baños
+- B1C-36514: falta precio
+- B1C-36514: falta m²
+- B1C-36514: falta habitaciones
+- B1C-36514: falta baños
+- B1C-36515: falta precio
+- B1C-36515: falta m²
+- B1C-36516: falta precio
+- B1C-36516: falta m²
+- B1C-36517: falta precio
+- B1C-36517: falta m²
 
 ## Estancia 70 Club Residencial
-- conjunto sin publicar: marcado publicar=false
+- conjunto: falta localidad
+- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- E70C-36518: falta precio
+- E70C-36519: falta m²
+- E70C-36520: falta precio
+- E70C-36520: falta m²
+- E70C-36520: falta habitaciones
+- E70C-36520: falta baños
+- E70C-36521: falta precio
+- E70C-36521: falta m²
+- E70C-36521: falta habitaciones
+- E70C-36521: falta baños
+- E70C-36522: falta precio
+- E70C-36522: falta m²
+- E70C-36522: falta habitaciones
+- E70C-36522: falta baños
+- E70C-36523: falta precio
+- E70C-36523: falta m²
+- E70C-36523: falta habitaciones
+- E70C-36523: falta baños
+- E70C-36524: falta precio
+- E70C-36524: falta m²
+- E70C-36525: falta precio
+- E70C-36525: falta m²
 
 ## Conjunto Residencial Caminos de Ibiza
-- conjunto sin publicar: marcado publicar=false
+- conjunto: falta localidad
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- CI-36526: falta precio
+- CI-36526: falta m²
+- CI-36526: falta habitaciones
+- CI-36526: falta baños
+- CI-36527: falta precio
+- CI-36527: falta m²
+- CI-36527: falta baños
+- CI-36528: falta precio
+- CI-36528: falta m²
+- CI-36528: falta habitaciones
+- CI-36528: falta baños
+- CI-36529: falta m²
+- CI-36529: falta habitaciones
+- CI-36529: falta baños
+- CI-36531: falta precio
+- CI-36531: falta m²
+- CI-36531: falta habitaciones
+- CI-36531: falta baños
 
 ## Parque Central Tintal 3
-- conjunto sin publicar: marcado publicar=false
+- conjunto: falta localidad
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- CT3-36538: falta precio
+- CT3-36538: falta m²
+- CT3-36539: falta precio
+- CT3-36539: falta m²
+- CT3-36540: falta precio
+- CT3-36540: falta m²
+- CT3-36541: falta m²
+- CT3-36542: falta m²
+- CT3-36543: falta precio
+- CT3-36543: falta m²
+- CT3-36544: falta m²
+- CT3-36545: falta m²
+- CT3-36546: falta m²
+- CT3-36547: falta precio
+- CT3-36548: falta precio
+- CT3-36548: falta m²
+- CT3-36548: falta habitaciones
+- CT3-36548: falta baños
 
 ## Conjunto Residencial Tierra Buena Reservado 1
-- conjunto sin publicar: marcado publicar=false
+- conjunto: falta localidad
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- TBR2-36552: falta m²
+- TBR2-36552: falta habitaciones
+- TBR2-36552: falta baños
+- TBR2-36553: falta precio
+- TBR2-36553: falta m²
 
 ## Parque Central Tintal Etapa 1
-- conjunto sin publicar: marcado publicar=false
+- conjunto: falta localidad
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- CTE-36555: falta precio
+- CTE-36555: falta m²
+- CTE-36555: falta habitaciones
+- CTE-36555: falta baños
+- CTE-36556: falta precio
+- CTE-36556: falta m²
+- CTE-36556: falta habitaciones
+- CTE-36556: falta baños
+- CTE-36557: falta precio
+- CTE-36557: falta m²
+- CTE-36557: falta baños
+- CTE-36558: falta precio
+- CTE-36559: falta precio
+- CTE-36559: falta m²
+- CTE-36559: falta baños
+- CTE-36560: falta precio
+- CTE-36560: falta m²
+- CTE-36561: falta precio
+- CTE-36562: falta precio
+- CTE-36562: falta m²
+- CTE-36562: falta habitaciones
+- CTE-36562: falta baños
+- CTE-36564: falta precio
+- CTE-36564: falta habitaciones
+- CTE-36564: falta baños
+- CTE-36565: falta precio
+- CTE-36565: falta habitaciones
+- CTE-36565: falta baños
+- CTE-36568: falta precio
+- CTE-36568: falta m²
+- CTE-36568: falta habitaciones
+- CTE-36568: falta baños
+- CTE-36569: falta precio
+- CTE-36569: falta m²
+- CTE-36572: falta precio
+- CTE-36572: falta m²
+- CTE-36572: falta habitaciones
+- CTE-36572: falta baños
+- CTE-36573: falta precio
+- CTE-36573: falta m²
+- CTE-36573: falta habitaciones
+- CTE-36573: falta baños
+- CTE-36574: falta precio
+- CTE-36574: falta m²
+- CTE-36574: falta habitaciones
+- CTE-36574: falta baños
+- CTE-36575: falta precio
+- CTE-36575: falta m²
+- CTE-36575: falta habitaciones
+- CTE-36575: falta baños
+- CTE-36577: falta precio
+- CTE-36577: falta m²
+- CTE-36578: falta precio
+- CTE-36578: falta m²
+- CTE-36578: falta baños
 
 ## Gerona del Porvenir
-- conjunto sin publicar: marcado publicar=false
+- conjunto: falta localidad
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- GP-36580: falta precio
+- GP-36580: falta m²
+- GP-36580: falta habitaciones
+- GP-36580: falta baños
 
 ## Ciudadela Tierra Buena 2
-- conjunto sin publicar: marcado publicar=false
+- conjunto: falta localidad
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- CTB-36596: falta precio
+- CTB-36596: falta m²
+- CTB-36596: falta habitaciones
+- CTB-36596: falta baños
+- CTB-36597: falta precio
+- CTB-36597: falta m²
+- CTB-36597: falta habitaciones
+- CTB-36597: falta baños
+- CTB-36598: falta precio
+- CTB-36598: falta m²
+- CTB-36598: falta habitaciones
+- CTB-36598: falta baños
+- CTB-36599: falta precio
+- CTB-36599: falta m²
+- CTB-36599: falta habitaciones
+- CTB-36599: falta baños
 
 ## Botanika Alameda
-- conjunto sin publicar: marcado publicar=false
+- conjunto: falta localidad
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- BA-36582: falta precio
+- BA-36582: falta m²
+- BA-36582: falta habitaciones
+- BA-36582: falta baños
+- BA-36583: falta precio
+- BA-36583: falta m²
+- BA-36583: falta habitaciones
+- BA-36583: falta baños
+- BA-36584: falta precio
+- BA-36584: falta m²
+- BA-36584: falta habitaciones
+- BA-36584: falta baños
+- BA-36585: falta precio
+- BA-36585: falta m²
+- BA-36585: falta habitaciones
+- BA-36585: falta baños
+- BA-36586: falta precio
+- BA-36586: falta m²
+- BA-36586: falta habitaciones
+- BA-36586: falta baños
+- BA-36587: falta precio
+- BA-36587: falta m²
+- BA-36587: falta habitaciones
+- BA-36587: falta baños
 
 ## Arbórea Alameda
-- conjunto sin publicar: marcado publicar=false
+- conjunto: falta localidad
+- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- AA-36589: falta precio
+- AA-36590: falta precio
+- AA-36591: falta baños
+- AA-36592: falta precio
+- AA-36593: falta habitaciones
+- AA-36593: falta baños
+- AA-36594: falta m²
+- AA-36595: falta m²
 
 ## Conjunto Residencial Sauce 3
-- conjunto sin publicar: falta direccion
+- conjunto: falta localidad
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- S3-36601: falta precio
+- S3-36601: falta m²
+- S3-36601: falta habitaciones
+- S3-36601: falta baños
+- S3-36602: falta precio
+- S3-36602: falta m²
+- S3-36602: falta habitaciones
+- S3-36602: falta baños
+- S3-36604: falta precio
+- S3-36604: falta m²
+- S3-36604: falta habitaciones
+- S3-36604: falta baños
+- S3-36605: falta precio
+- S3-36605: falta m²
+- S3-36605: falta habitaciones
+- S3-36605: falta baños
+- S3-36606: falta precio
+- S3-36606: falta m²
+- S3-36607: falta precio
+- S3-36607: falta m²
+- S3-36607: falta habitaciones
+- S3-36607: falta baños
+- S3-36608: falta precio
+- S3-36608: falta m²
+- S3-36608: falta habitaciones
+- S3-36608: falta baños
 
 ## Prados de Ipanema
-- conjunto sin publicar: marcado publicar=false
+- conjunto: falta localidad
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- PI-36609: falta precio
+- PI-36609: falta m²
+- PI-36609: falta habitaciones
+- PI-36609: falta baños
+- PI-36610: falta precio
+- PI-36610: falta m²
+- PI-36610: falta habitaciones
+- PI-36610: falta baños
+- PI-36611: falta precio
+- PI-36611: falta m²
+- PI-36611: falta habitaciones
+- PI-36611: falta baños
+- PI-36612: falta precio
+- PI-36612: falta m²
+- PI-36612: falta habitaciones
+- PI-36612: falta baños
+- PI-36613: falta precio
+- PI-36613: falta m²
+- PI-36613: falta habitaciones
+- PI-36613: falta baños
+- PI-36614: falta precio
+- PI-36614: falta m²
+- PI-36614: falta habitaciones
+- PI-36614: falta baños
 
 ## Parque Central Tintal Etapa 2
-- conjunto sin publicar: marcado publicar=false
+- conjunto: falta localidad
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- CTE2-36618: falta precio
+- CTE2-36618: falta m²
+- CTE2-36618: falta habitaciones
+- CTE2-36618: falta baños
+- CTE2-36619: falta precio
+- CTE2-36619: falta m²
+- CTE2-36620: falta precio
+- CTE2-36620: falta m²
+- CTE2-36620: falta habitaciones
+- CTE2-36620: falta baños
+- CTE2-36621: falta precio
+- CTE2-36621: falta m²
+- CTE2-36621: falta habitaciones
+- CTE2-36621: falta baños
+- CTE2-36624: falta precio
+- CTE2-36624: falta m²
+- CTE2-36624: falta habitaciones
+- CTE2-36624: falta baños
+- CTE2-36626: falta precio
+- CTE2-36626: falta m²
 
 ## Los Condominios Tierra Buena II
-- conjunto sin publicar: marcado publicar=false
+- conjunto: falta localidad
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- CTB2-36627: falta precio
+- CTB2-36627: falta m²
+- CTB2-36627: falta habitaciones
+- CTB2-36627: falta baños
+- CTB2-36628: falta precio
+- CTB2-36628: falta m²
+- CTB2-36628: falta habitaciones
+- CTB2-36628: falta baños
+- CTB2-36629: falta precio
+- CTB2-36629: falta m²
+- CTB2-36629: falta habitaciones
+- CTB2-36629: falta baños
+- CTB2-36630: falta precio
+- CTB2-36630: falta m²
+- CTB2-36630: falta habitaciones
+- CTB2-36630: falta baños
+- CTB2-36631: falta precio
+- CTB2-36631: falta m²
+- CTB2-36631: falta habitaciones
+- CTB2-36631: falta baños
+- CTB2-36632: falta precio
+- CTB2-36632: falta m²
+- CTB2-36632: falta habitaciones
+- CTB2-36632: falta baños
+- CTB2-36633: falta precio
+- CTB2-36633: falta m²
+- CTB2-36633: falta habitaciones
+- CTB2-36633: falta baños
+- CTB2-36634: falta precio
+- CTB2-36634: falta m²
+- CTB2-36634: falta habitaciones
+- CTB2-36634: falta baños
 
 ## Reserva de Ipanema
-- conjunto sin publicar: marcado publicar=false
+- conjunto: falta localidad
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- RI-36635: falta precio
+- RI-36635: falta m²
+- RI-36635: falta habitaciones
+- RI-36635: falta baños
+- RI-36636: falta precio
+- RI-36636: falta m²
+- RI-36636: falta habitaciones
+- RI-36636: falta baños
+- RI-36637: falta precio
+- RI-36637: falta m²
+- RI-36637: falta habitaciones
+- RI-36637: falta baños
+- RI-36638: falta precio
+- RI-36638: falta m²
+- RI-36638: falta habitaciones
+- RI-36638: falta baños
+- RI-36639: falta precio
+- RI-36639: falta m²
+
+## Las palmas
+- conjunto: falta barrio
+- conjunto: falta localidad
+- conjunto: falta enlace de Google Maps
+- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- conjunto: no hay inventario cargado
+
+## Portón del Chicó
+- conjunto: falta barrio
+- conjunto: falta localidad
+- conjunto: falta enlace de Google Maps
+- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- conjunto: no hay inventario cargado
+
+## Castilla Real
+- conjunto: falta barrio
+- conjunto: falta localidad
+- conjunto: falta enlace de Google Maps
+- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- conjunto: no hay inventario cargado
+
+## Cedro Dorado
+- conjunto: falta barrio
+- conjunto: falta localidad
+- conjunto: falta enlace de Google Maps
+- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- conjunto: no hay inventario cargado
+
+## Altos de Suba
+- conjunto: falta barrio
+- conjunto: falta localidad
+- conjunto: falta enlace de Google Maps
+- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- conjunto: no hay inventario cargado
+
+## Recodo San Felipe 1
+- conjunto: falta barrio
+- conjunto: falta localidad
+- conjunto: falta enlace de Google Maps
+- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- conjunto: no hay inventario cargado
+
+## Fontanar del Río
+- conjunto: falta barrio
+- conjunto: falta localidad
+- conjunto: falta enlace de Google Maps
+- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- conjunto: no hay inventario cargado
+
+## Parque Residencial Sabana Grande 1B
+- conjunto: falta barrio
+- conjunto: falta localidad
+- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- conjunto: no hay inventario cargado
+
+## Parque Residencial Sabana Grande 1C
+- conjunto: falta barrio
+- conjunto: falta localidad
+- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- conjunto: no hay inventario cargado
+
+## Agrupación Cataluña
+- conjunto: falta localidad
+- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- conjunto: no hay inventario cargado
+
+## Laureles Village
+- conjunto: falta barrio
+- conjunto: falta localidad
+- conjunto: falta enlace de Google Maps
+- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- conjunto: no hay inventario cargado
+
+## Envigado Hills
+- conjunto: falta barrio
+- conjunto: falta localidad
+- conjunto: falta enlace de Google Maps
+- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- conjunto: no hay inventario cargado
+
+## Castropol
+- conjunto: falta barrio
+- conjunto: falta localidad
+- conjunto: falta enlace de Google Maps
+- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- conjunto: no hay inventario cargado
+
+## Las Palmas Residencial
+- conjunto: falta barrio
+- conjunto: falta localidad
+- conjunto: falta enlace de Google Maps
+- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- conjunto: no hay inventario cargado
+
+## El Tesoro
+- conjunto: falta barrio
+- conjunto: falta localidad
+- conjunto: falta enlace de Google Maps
+- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- conjunto: no hay inventario cargado
+
+## La Mota
+- conjunto: falta barrio
+- conjunto: falta localidad
+- conjunto: falta enlace de Google Maps
+- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- conjunto: no hay inventario cargado
+
+## Anillo 5
+- conjunto: falta barrio
+- conjunto: falta localidad
+- conjunto: falta enlace de Google Maps
+- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- conjunto: no hay inventario cargado
+
+## Capri
+- conjunto: falta barrio
+- conjunto: falta localidad
+- conjunto: falta enlace de Google Maps
+- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- conjunto: no hay inventario cargado
+
+## Riomar Reservado
+- conjunto: falta barrio
+- conjunto: falta localidad
+- conjunto: falta enlace de Google Maps
+- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- conjunto: no hay inventario cargado
+
+## Buenavista Alto
+- conjunto: falta barrio
+- conjunto: falta localidad
+- conjunto: falta enlace de Google Maps
+- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- conjunto: no hay inventario cargado
+
+## Paraíso
+- conjunto: falta barrio
+- conjunto: falta localidad
+- conjunto: falta enlace de Google Maps
+- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- conjunto: no hay inventario cargado
+
+## Castillogrande
+- conjunto: falta barrio
+- conjunto: falta localidad
+- conjunto: falta enlace de Google Maps
+- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- conjunto: no hay inventario cargado
+
+## Bocagrande Playa
+- conjunto: falta barrio
+- conjunto: falta localidad
+- conjunto: falta enlace de Google Maps
+- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- conjunto: no hay inventario cargado
+
+## Manga Reservado
+- conjunto: falta barrio
+- conjunto: falta localidad
+- conjunto: falta enlace de Google Maps
+- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- conjunto: no hay inventario cargado
+
+## Crespo Marino
+- conjunto: falta barrio
+- conjunto: falta localidad
+- conjunto: falta enlace de Google Maps
+- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- conjunto: no hay inventario cargado
+
+## Prados 2
+- conjunto: falta barrio
+- conjunto: falta localidad
+- conjunto: falta enlace de Google Maps
+- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- conjunto: no hay inventario cargado
+
+## Prados 3
+- conjunto: falta barrio
+- conjunto: falta localidad
+- conjunto: falta enlace de Google Maps
+- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- conjunto: no hay inventario cargado
+
+## Los cedros
+- conjunto: falta barrio
+- conjunto: falta localidad
+- conjunto: falta enlace de Google Maps
+- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- conjunto: no hay inventario cargado
+
+## Hacienda Chía
+- conjunto: falta barrio
+- conjunto: falta localidad
+- conjunto: falta enlace de Google Maps
+- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- conjunto: no hay inventario cargado
+
+## Fontanar
+- conjunto: falta barrio
+- conjunto: falta localidad
+- conjunto: falta enlace de Google Maps
+- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- conjunto: no hay inventario cargado
+
+## Villa Alejandría
+- conjunto: falta barrio
+- conjunto: falta localidad
+- conjunto: falta enlace de Google Maps
+- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- conjunto: no hay inventario cargado
+
+## Manzana 45
+- conjunto: falta barrio
+- conjunto: falta localidad
+- conjunto: falta enlace de Google Maps
+- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- conjunto: no hay inventario cargado
+
+## Centro Comercial Zaggaz
+- conjunto: falta barrio
+- conjunto: falta localidad
+- conjunto: falta enlace de Google Maps
+- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- conjunto: no hay inventario cargado
+
+## Álamos del Río
+- conjunto: falta barrio
+- conjunto: falta localidad
+- conjunto: falta enlace de Google Maps
+- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- conjunto: no hay inventario cargado
+
+## Mirador Manizales
+- conjunto: falta barrio
+- conjunto: falta localidad
+- conjunto: falta enlace de Google Maps
+- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- conjunto: no hay inventario cargado
+
+## Sienna La Toscana
+- conjunto: falta localidad
+- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- ST-36642: falta precio
+- ST-36642: falta habitaciones
+- ST-36642: falta baños
+- ST-36643: falta precio
+- ST-36643: falta habitaciones
+- ST-36643: falta baños
+- ST-36644: falta precio
+- ST-36644: falta habitaciones
+- ST-36644: falta baños
+- ST-36645: falta precio
+- ST-36645: falta m²
+- ST-36645: falta habitaciones
+- ST-36645: falta baños
+- ST-36646: falta precio
+- ST-36646: falta m²
+- ST-36646: falta habitaciones
+- ST-36646: falta baños
+- ST-36647: falta precio
+- ST-36647: falta habitaciones
+- ST-36647: falta baños
+- ST-36648: falta precio
+- ST-36648: falta habitaciones
+- ST-36648: falta baños
+- ST-36649: falta precio
+- ST-36649: falta habitaciones
+- ST-36649: falta baños
+- ST-36650: falta precio
+- ST-36650: falta habitaciones
+- ST-36650: falta baños
+- ST-36651: falta precio
+- ST-36651: falta habitaciones
+- ST-36651: falta baños
+- ST-36652: falta precio
+- ST-36652: falta m²
+- ST-36652: falta habitaciones
+- ST-36652: falta baños
+- ST-36653: falta precio
+- ST-36653: falta m²
+- ST-36653: falta habitaciones
+- ST-36653: falta baños
+- ST-36654: falta precio
+- ST-36654: falta m²
+- ST-36654: falta habitaciones
+- ST-36654: falta baños
+- ST-36655: falta precio
+- ST-36655: falta habitaciones
+- ST-36655: falta baños
+- ST-36656: falta precio
+- ST-36656: falta m²
+- ST-36656: falta habitaciones
+- ST-36656: falta baños
+- ST-36657: falta precio
+- ST-36657: falta habitaciones
+- ST-36657: falta baños
+- ST-36658: falta precio
+- ST-36658: falta m²
+- ST-36658: falta habitaciones
+- ST-36658: falta baños
+- ST-36659: falta precio
+- ST-36659: falta m²
+- ST-36659: falta habitaciones
+- ST-36659: falta baños
+- ST-36660: falta precio
+- ST-36660: falta m²
+- ST-36660: falta habitaciones
+- ST-36660: falta baños
+
+## Arezzo La Toscana (Conjunto Uso Mixto Arezzo P.H.)
+- conjunto: falta localidad
+- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- ATU-36662: falta precio
+- ATU-36662: falta m²
+- ATU-36662: falta habitaciones
+- ATU-36662: falta baños
+- ATU-36663: falta precio
+- ATU-36663: falta m²
+- ATU-36663: falta habitaciones
+- ATU-36663: falta baños
+- ATU-36664: falta precio
+- ATU-36664: falta m²
+- ATU-36664: falta habitaciones
+- ATU-36664: falta baños
+- ATU-36665: falta precio
+- ATU-36665: falta m²
+- ATU-36665: falta habitaciones
+- ATU-36665: falta baños
+- ATU-36666: falta precio
+- ATU-36666: falta m²
+- ATU-36666: falta habitaciones
+- ATU-36666: falta baños
+- ATU-36667: falta precio
+- ATU-36667: falta m²
+- ATU-36667: falta habitaciones
+- ATU-36667: falta baños
+- ATU-36668: falta precio
+- ATU-36668: falta m²
+- ATU-36668: falta habitaciones
+- ATU-36668: falta baños
+- ATU-36669: falta precio
+- ATU-36669: falta m²
+- ATU-36669: falta habitaciones
+- ATU-36669: falta baños
+- ATU-36670: falta precio
+- ATU-36670: falta m²
+- ATU-36670: falta habitaciones
+- ATU-36670: falta baños
+- ATU-36671: falta precio
+- ATU-36671: falta m²
+- ATU-36671: falta habitaciones
+- ATU-36671: falta baños
+- ATU-36672: falta m²
+- ATU-36672: falta baños
+- ATU-36673: falta m²
+- ATU-36674: falta precio
+- ATU-36674: falta m²
+- ATU-36675: falta precio
+- ATU-36675: falta m²
+- ATU-36675: falta habitaciones
+- ATU-36675: falta baños
+- ATU-36676: falta m²
+- ATU-36677: falta m²
+- ATU-36678: falta precio
+- ATU-36678: falta m²
+- ATU-36678: falta habitaciones
+- ATU-36678: falta baños
+- ATU-36679: falta m²
+- ATU-36680: falta precio
+- ATU-36680: falta m²
+- ATU-36680: falta habitaciones
+- ATU-36680: falta baños
+- ATU-36681: falta m²
+- ATU-36681: falta habitaciones
+- ATU-36681: falta baños
+- ATU-36682: falta precio
+- ATU-36682: falta m²
+- ATU-36682: falta habitaciones
+- ATU-36682: falta baños
+- ATU-36683: falta precio
+- ATU-36683: falta m²
+- ATU-36683: falta habitaciones
+- ATU-36683: falta baños
+- ATU-36684: falta precio
+- ATU-36684: falta m²
+- ATU-36684: falta habitaciones
+- ATU-36684: falta baños
+- ATU-36685: falta precio
+- ATU-36685: falta m²
+- ATU-36685: falta habitaciones
+- ATU-36685: falta baños
+- ATU-36686: falta precio
+- ATU-36686: falta m²
+- ATU-36686: falta habitaciones
+- ATU-36686: falta baños
+- ATU-36687: falta precio
+- ATU-36687: falta m²
+- ATU-36688: falta precio
+- ATU-36688: falta m²
+- ATU-36688: falta habitaciones
+- ATU-36688: falta baños
+- ATU-36689: falta precio
+- ATU-36689: falta m²
+- ATU-36689: falta habitaciones
+- ATU-36689: falta baños
+- ATU-36690: falta precio
+- ATU-36690: falta m²
+- ATU-36690: falta habitaciones
+- ATU-36690: falta baños
+- ATU-36691: falta precio
+- ATU-36691: falta m²
+- ATU-36692: falta precio
+- ATU-36692: falta m²
+- ATU-36692: falta habitaciones
+- ATU-36692: falta baños
+- ATU-36693: falta precio
+- ATU-36693: falta m²
+- ATU-36693: falta habitaciones
+- ATU-36693: falta baños
+- ATU-36694: falta precio
+- ATU-36694: falta m²
+- ATU-36694: falta habitaciones
+- ATU-36694: falta baños
+- ATU-36695: falta precio
+- ATU-36695: falta m²
+- ATU-36695: falta habitaciones
+- ATU-36695: falta baños
+- ATU-36696: falta precio
+- ATU-36696: falta m²
+- ATU-36696: falta habitaciones
+- ATU-36696: falta baños
+- ATU-36697: falta m²
+- ATU-36697: falta habitaciones
+- ATU-36697: falta baños
+- ATU-36698: falta precio
+- ATU-36698: falta m²
+- ATU-36698: falta habitaciones
+- ATU-36698: falta baños
+- ATU-36699: falta precio
+- ATU-36699: falta m²
+- ATU-36699: falta habitaciones
+- ATU-36699: falta baños
+- ATU-36700: falta precio
+- ATU-36700: falta m²
+- ATU-36700: falta habitaciones
+- ATU-36700: falta baños
+- ATU-36701: falta precio
+- ATU-36701: falta m²
+- ATU-36701: falta habitaciones
+- ATU-36701: falta baños
+- ATU-36702: falta precio
+- ATU-36702: falta m²
+- ATU-36702: falta habitaciones
+- ATU-36702: falta baños
+- ATU-36703: falta precio
+- ATU-36703: falta m²
+- ATU-36703: falta habitaciones
+- ATU-36703: falta baños
+- ATU-36704: falta precio
+- ATU-36704: falta habitaciones
+- ATU-36704: falta baños
+- ATU-36705: falta precio
+- ATU-36705: falta m²
+- ATU-36705: falta habitaciones
+- ATU-36705: falta baños
+- ATU-36706: falta m²
+- ATU-36707: falta precio
+- ATU-36707: falta m²
+- ATU-36707: falta habitaciones
+- ATU-36707: falta baños
+- ATU-36718: falta precio
+- ATU-36718: falta m²
+- ATU-36718: falta habitaciones
+- ATU-36718: falta baños
+- ATU-36719: falta precio
+- ATU-36719: falta m²
+- ATU-36719: falta habitaciones
+- ATU-36719: falta baños
+- ATU-36720: falta precio
+- ATU-36720: falta m²
+- ATU-36720: falta habitaciones
+- ATU-36720: falta baños
+
+## Firenze La Toscana
+- conjunto: falta localidad
+- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- FT-36723: falta m²
+- FT-36724: falta m²
+- FT-36725: falta precio
+- FT-36725: falta m²
+- FT-36726: falta precio
+- FT-36726: falta m²
+
+## Lucca La Toscana
+- conjunto: falta localidad
+- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- LT-36729: falta precio
+- LT-36729: falta m²
+- LT-36729: falta habitaciones
+- LT-36729: falta baños
+- LT-36731: falta precio
+- LT-36731: falta m²
+- LT-36731: falta habitaciones
+- LT-36731: falta baños
+- LT-36732: falta precio
+- LT-36732: falta m²
+- LT-36732: falta habitaciones
+- LT-36732: falta baños
+- LT-36733: falta precio
+- LT-36733: falta m²
+- LT-36733: falta habitaciones
+- LT-36733: falta baños
+- LT-36734: falta precio
+- LT-36734: falta habitaciones
+- LT-36734: falta baños
+- LT-36735: falta precio
+- LT-36737: falta precio
+- LT-36737: falta m²
+- LT-36738: falta precio
+- LT-36738: falta m²
+- LT-36738: falta habitaciones
+- LT-36738: falta baños
+- LT-36739: falta precio
+- LT-36739: falta m²
+- LT-36739: falta habitaciones
+- LT-36739: falta baños
+- LT-36740: falta precio
+- LT-36740: falta m²
+- LT-36740: falta habitaciones
+- LT-36740: falta baños
+- LT-36741: falta precio
+- LT-36741: falta m²
+- LT-36741: falta habitaciones
+- LT-36741: falta baños
+- LT-36742: falta precio
+- LT-36742: falta m²
+- LT-36742: falta habitaciones
+- LT-36742: falta baños
+- LT-36743: falta precio
+- LT-36743: falta m²
+- LT-36743: falta habitaciones
+- LT-36743: falta baños
+- LT-36744: falta precio
+- LT-36744: falta m²
+- LT-36744: falta baños
+- LT-36745: falta precio
+- LT-36745: falta m²
+- LT-36745: falta habitaciones
+- LT-36745: falta baños
+- LT-36746: falta precio
+- LT-36747: falta m²
+- LT-36747: falta habitaciones
+- LT-36747: falta baños
+- LT-36748: falta precio
+- LT-36748: falta m²
+- LT-36748: falta habitaciones
+- LT-36748: falta baños
+- LT-36749: falta precio
+- LT-36749: falta m²
+- LT-36749: falta habitaciones
+- LT-36749: falta baños
+- LT-36750: falta precio
+- LT-36750: falta m²
+- LT-36750: falta habitaciones
+- LT-36750: falta baños
+- LT-36752: falta precio
+- LT-36752: falta m²
+- LT-36752: falta habitaciones
+- LT-36752: falta baños
+
+## Conjunto Residencial Bellavista 2
+- conjunto: falta localidad
+- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- B2-36753: falta precio
+- B2-36753: falta m²
+- B2-36753: falta habitaciones
+- B2-36753: falta baños
+- B2-36754: falta precio
+- B2-36754: falta m²
+- B2-36754: falta habitaciones
+- B2-36754: falta baños
+- B2-36755: falta precio
+- B2-36755: falta m²
+- B2-36755: falta habitaciones
+- B2-36755: falta baños
+- B2-36756: falta precio
+- B2-36756: falta m²
+- B2-36756: falta habitaciones
+- B2-36756: falta baños
+- B2-36757: falta precio
+- B2-36757: falta m²
+- B2-36757: falta habitaciones
+- B2-36757: falta baños
+
+## Torres de Bellavista (Etapa I)
+- conjunto: falta localidad
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- TBE-36758: falta precio
+- TBE-36758: falta m²
+- TBE-36758: falta habitaciones
+- TBE-36758: falta baños
+- TBE-36759: falta precio
+- TBE-36759: falta m²
+- TBE-36759: falta habitaciones
+- TBE-36759: falta baños
+- TBE-36761: falta precio
+- TBE-36761: falta m²
+- TBE-36761: falta habitaciones
+- TBE-36761: falta baños
+- TBE-36762: falta precio
+- TBE-36762: falta m²
+- TBE-36762: falta habitaciones
+- TBE-36762: falta baños
+- TBE-36763: falta precio
+- TBE-36763: falta m²
+- TBE-36763: falta habitaciones
+- TBE-36763: falta baños
+- TBE-36764: falta precio
+- TBE-36764: falta m²
+- TBE-36764: falta habitaciones
+- TBE-36764: falta baños
+- TBE-36765: falta precio
+- TBE-36765: falta m²
+- TBE-36765: falta habitaciones
+- TBE-36765: falta baños
+- TBE-36766: falta precio
+- TBE-36766: falta m²
+- TBE-36766: falta habitaciones
+- TBE-36766: falta baños
+- TBE-36767: falta precio
+- TBE-36767: falta m²
+- TBE-36767: falta habitaciones
+- TBE-36767: falta baños
+- TBE-36768: falta precio
+- TBE-36768: falta m²
+- TBE-36768: falta habitaciones
+- TBE-36768: falta baños
+- TBE-36769: falta precio
+- TBE-36769: falta m²
+- TBE-36769: falta habitaciones
+- TBE-36769: falta baños
+- TBE-36770: falta precio
+- TBE-36770: falta m²
+- TBE-36770: falta habitaciones
+- TBE-36770: falta baños
+- TBE-36771: falta precio
+- TBE-36771: falta m²
+- TBE-36771: falta habitaciones
+- TBE-36771: falta baños
+- TBE-36772: falta precio
+- TBE-36772: falta m²
+- TBE-36772: falta habitaciones
+- TBE-36772: falta baños
+- TBE-36773: falta precio
+- TBE-36773: falta m²
+- TBE-36773: falta habitaciones
+- TBE-36773: falta baños
+- TBE-36774: falta precio
+- TBE-36774: falta m²
+- TBE-36774: falta habitaciones
+- TBE-36774: falta baños
+- TBE-36777: falta precio
+- TBE-36777: falta m²
+- TBE-36777: falta habitaciones
+- TBE-36777: falta baños
+- TBE-36778: falta precio
+- TBE-36778: falta m²
+- TBE-36778: falta habitaciones
+- TBE-36778: falta baños
+- TBE-36779: falta precio
+- TBE-36779: falta m²
+- TBE-36779: falta habitaciones
+- TBE-36779: falta baños
+- TBE-36780: falta precio
+- TBE-36780: falta m²
+- TBE-36780: falta habitaciones
+- TBE-36780: falta baños
+- TBE-36781: falta precio
+- TBE-36781: falta m²
+- TBE-36781: falta habitaciones
+- TBE-36781: falta baños
+- TBE-36782: falta precio
+- TBE-36782: falta m²
+- TBE-36782: falta habitaciones
+- TBE-36782: falta baños
+- TBE-36783: falta precio
+- TBE-36783: falta m²
+- TBE-36783: falta habitaciones
+- TBE-36783: falta baños
+- TBE-36784: falta precio
+- TBE-36784: falta m²
+- TBE-36784: falta habitaciones
+- TBE-36784: falta baños
+- TBE-36785: falta precio
+- TBE-36785: falta m²
+- TBE-36785: falta habitaciones
+- TBE-36785: falta baños
+- TBE-36786: falta precio
+- TBE-36786: falta m²
+- TBE-36786: falta habitaciones
+- TBE-36786: falta baños
+- TBE-36787: falta precio
+- TBE-36787: falta m²
+- TBE-36787: falta habitaciones
+- TBE-36787: falta baños
+- TBE-36788: falta precio
+- TBE-36788: falta m²
+- TBE-36788: falta habitaciones
+- TBE-36788: falta baños
+- TBE-36789: falta precio
+- TBE-36789: falta m²
+- TBE-36789: falta habitaciones
+- TBE-36789: falta baños
+- TBE-36790: falta precio
+- TBE-36790: falta m²
+- TBE-36790: falta habitaciones
+- TBE-36790: falta baños
+- TBE-36792: falta precio
+- TBE-36792: falta m²
+- TBE-36792: falta habitaciones
+- TBE-36792: falta baños
+- TBE-36793: falta precio
+- TBE-36793: falta m²
+- TBE-36793: falta habitaciones
+- TBE-36793: falta baños
+- TBE-36794: falta precio
+- TBE-36794: falta m²
+- TBE-36794: falta habitaciones
+- TBE-36794: falta baños
+- TBE-36795: falta precio
+- TBE-36795: falta m²
+- TBE-36795: falta habitaciones
+- TBE-36795: falta baños
+- TBE-36796: falta precio
+- TBE-36796: falta m²
+- TBE-36796: falta habitaciones
+- TBE-36796: falta baños
+- TBE-36797: falta precio
+- TBE-36797: falta m²
+- TBE-36797: falta habitaciones
+- TBE-36797: falta baños
+- TBE-36798: falta precio
+- TBE-36798: falta m²
+- TBE-36798: falta habitaciones
+- TBE-36798: falta baños
+- TBE-36799: falta precio
+- TBE-36799: falta m²
+- TBE-36799: falta habitaciones
+- TBE-36799: falta baños
+- TBE-36800: falta precio
+- TBE-36800: falta m²
+- TBE-36800: falta habitaciones
+- TBE-36800: falta baños
+- TBE-36801: falta precio
+- TBE-36801: falta m²
+- TBE-36801: falta habitaciones
+- TBE-36801: falta baños
+- TBE-36802: falta precio
+- TBE-36802: falta m²
+- TBE-36802: falta habitaciones
+- TBE-36802: falta baños
+- TBE-36803: falta precio
+- TBE-36803: falta m²
+- TBE-36803: falta habitaciones
+- TBE-36803: falta baños
+- TBE-36804: falta precio
+- TBE-36804: falta m²
+- TBE-36804: falta habitaciones
+- TBE-36804: falta baños
+- TBE-36805: falta precio
+- TBE-36805: falta m²
+- TBE-36805: falta habitaciones
+- TBE-36805: falta baños
+- TBE-36806: falta precio
+- TBE-36806: falta m²
+- TBE-36806: falta habitaciones
+- TBE-36806: falta baños
+- TBE-36807: falta precio
+- TBE-36807: falta m²
+- TBE-36807: falta habitaciones
+- TBE-36807: falta baños
+- TBE-36808: falta precio
+- TBE-36808: falta m²
+- TBE-36808: falta habitaciones
+- TBE-36808: falta baños
+- TBE-36810: falta precio
+- TBE-36810: falta m²
+- TBE-36810: falta habitaciones
+- TBE-36810: falta baños
+- TBE-36811: falta precio
+- TBE-36811: falta m²
+- TBE-36811: falta habitaciones
+- TBE-36811: falta baños
+- TBE-36812: falta precio
+- TBE-36812: falta m²
+- TBE-36812: falta habitaciones
+- TBE-36812: falta baños
+- TBE-36813: falta precio
+- TBE-36813: falta m²
+- TBE-36813: falta habitaciones
+- TBE-36813: falta baños
+- TBE-36814: falta precio
+- TBE-36814: falta m²
+- TBE-36814: falta habitaciones
+- TBE-36814: falta baños
+- TBE-36815: falta precio
+- TBE-36815: falta m²
+- TBE-36815: falta habitaciones
+- TBE-36815: falta baños
+- TBE-36816: falta precio
+- TBE-36816: falta m²
+- TBE-36816: falta habitaciones
+- TBE-36816: falta baños
+
+## Parque Central Bonavista 2
+- conjunto: falta localidad
+- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- CB2-36818: falta precio
+- CB2-36818: falta m²
+- CB2-36818: falta baños
+- CB2-36819: falta precio
+- CB2-36819: falta m²
+- CB2-36820: falta precio
+- CB2-36820: falta m²
+- CB2-36820: falta habitaciones
+- CB2-36820: falta baños
+- CB2-36821: falta precio
+- CB2-36821: falta m²
+- CB2-36821: falta habitaciones
+- CB2-36821: falta baños
+- CB2-36822: falta precio
+- CB2-36822: falta m²
+- CB2-36822: falta habitaciones
+- CB2-36822: falta baños
+- CB2-36823: falta precio
+- CB2-36823: falta m²
+- CB2-36823: falta habitaciones
+- CB2-36823: falta baños
+- CB2-36824: falta precio
+- CB2-36824: falta m²
+- CB2-36824: falta habitaciones
+- CB2-36824: falta baños
+- CB2-36825: falta precio
+- CB2-36825: falta m²
+- CB2-36825: falta habitaciones
+- CB2-36825: falta baños
+- CB2-36826: falta precio
+- CB2-36826: falta m²
+- CB2-36826: falta habitaciones
+- CB2-36826: falta baños
+- CB2-36828: falta precio
+- CB2-36828: falta m²
+- CB2-36829: falta precio
+- CB2-36829: falta m²
+- CB2-36829: falta habitaciones
+- CB2-36829: falta baños
+- CB2-36830: falta precio
+- CB2-36830: falta m²
+- CB2-36830: falta habitaciones
+- CB2-36830: falta baños
+- CB2-36831: falta precio
+- CB2-36831: falta m²
+- CB2-36831: falta habitaciones
+- CB2-36831: falta baños
+- CB2-36832: falta precio
+- CB2-36832: falta m²
+- CB2-36832: falta habitaciones
+- CB2-36832: falta baños
+- CB2-36833: falta precio
+- CB2-36833: falta m²
+- CB2-36833: falta habitaciones
+- CB2-36833: falta baños
+- CB2-36834: falta precio
+- CB2-36834: falta m²
+- CB2-36835: falta precio
+- CB2-36835: falta m²
+- CB2-36835: falta habitaciones
+- CB2-36835: falta baños
+- CB2-36836: falta precio
+- CB2-36836: falta m²
+- CB2-36836: falta habitaciones
+- CB2-36836: falta baños
+- CB2-36837: falta precio
+- CB2-36837: falta m²
+- CB2-36837: falta habitaciones
+- CB2-36837: falta baños
+- CB2-36838: falta precio
+- CB2-36838: falta m²
+- CB2-36839: falta precio
+- CB2-36839: falta m²
+- CB2-36840: falta precio
+- CB2-36840: falta m²
+- CB2-36840: falta habitaciones
+- CB2-36840: falta baños
+- CB2-36841: falta precio
+- CB2-36841: falta m²
+- CB2-36841: falta habitaciones
+- CB2-36841: falta baños
+- CB2-36842: falta precio
+- CB2-36842: falta m²
+- CB2-36842: falta habitaciones
+- CB2-36842: falta baños
+- CB2-36843: falta precio
+- CB2-36843: falta m²
+- CB2-36843: falta habitaciones
+- CB2-36843: falta baños
+- CB2-36844: falta precio
+- CB2-36844: falta m²
+- CB2-36845: falta precio
+- CB2-36845: falta m²
+- CB2-36845: falta habitaciones
+- CB2-36845: falta baños
+- CB2-36846: falta precio
+- CB2-36846: falta m²
+- CB2-36846: falta habitaciones
+- CB2-36846: falta baños
+- CB2-36847: falta precio
+- CB2-36847: falta m²
+- CB2-36847: falta habitaciones
+- CB2-36847: falta baños
+- CB2-36848: falta precio
+- CB2-36848: falta m²
+- CB2-36848: falta habitaciones
+- CB2-36848: falta baños
+- CB2-36849: falta precio
+- CB2-36849: falta m²
+- CB2-36849: falta habitaciones
+- CB2-36849: falta baños
+- CB2-36850: falta precio
+- CB2-36850: falta m²
+- CB2-36850: falta habitaciones
+- CB2-36850: falta baños
+- CB2-36851: falta precio
+- CB2-36851: falta m²
+- CB2-36851: falta habitaciones
+- CB2-36851: falta baños
+- CB2-36852: falta precio
+- CB2-36852: falta m²
+- CB2-36852: falta habitaciones
+- CB2-36852: falta baños
+- CB2-36853: falta precio
+- CB2-36853: falta m²
+- CB2-36853: falta habitaciones
+- CB2-36853: falta baños
+- CB2-36854: falta precio
+- CB2-36854: falta m²
+- CB2-36854: falta habitaciones
+- CB2-36854: falta baños
+
+## Ciudad Tintal 2 Etapa 3 MZ 1
+- conjunto: falta localidad
+- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- CT2-36855: falta precio
+- CT2-36855: falta m²
+- CT2-36855: falta habitaciones
+- CT2-36855: falta baños
+- CT2-36856: falta precio
+- CT2-36856: falta m²
+- CT2-36856: falta habitaciones
+- CT2-36856: falta baños
+- CT2-36857: falta precio
+- CT2-36857: falta m²
+- CT2-36857: falta habitaciones
+- CT2-36857: falta baños
+- CT2-36858: falta precio
+- CT2-36858: falta m²
+- CT2-36858: falta habitaciones
+- CT2-36858: falta baños
+- CT2-36859: falta precio
+- CT2-36859: falta m²
+- CT2-36859: falta habitaciones
+- CT2-36859: falta baños
+- CT2-36860: falta precio
+- CT2-36860: falta m²
+- CT2-36860: falta habitaciones
+- CT2-36860: falta baños
+
+## Prados de Castilla 7 Fase C
+- conjunto: falta localidad
+- conjunto: falta enlace de Google Maps
+- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- PC7-36861: falta precio
+- PC7-36861: falta m²
+- PC7-36861: falta habitaciones
+- PC7-36861: falta baños
+- PC7-36862: falta precio
+- PC7-36862: falta m²
+- PC7-36862: falta habitaciones
+- PC7-36862: falta baños
+- PC7-36864: falta precio
+- PC7-36864: falta m²
+- PC7-36864: falta habitaciones
+- PC7-36864: falta baños
+- PC7-36865: falta precio
+- PC7-36865: falta m²
+- PC7-36865: falta habitaciones
+- PC7-36865: falta baños
+- PC7-36866: falta precio
+- PC7-36866: falta m²
+- PC7-36866: falta habitaciones
+- PC7-36866: falta baños
+- PC7-36871: falta precio
+- PC7-36871: falta m²
+- PC7-36871: falta habitaciones
+- PC7-36871: falta baños
+- PC7-36872: falta precio
+- PC7-36872: falta m²
+- PC7-36872: falta habitaciones
+- PC7-36872: falta baños
+- PC7-36873: falta precio
+- PC7-36873: falta m²
+- PC7-36873: falta habitaciones
+- PC7-36873: falta baños
+
+## Prados de Castilla VI
+- conjunto: falta localidad
+- conjunto: falta enlace de Google Maps
+- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- PCV-36867: falta precio
+- PCV-36867: falta m²
+- PCV-36867: falta habitaciones
+- PCV-36867: falta baños
+- PCV-36868: falta precio
+- PCV-36868: falta m²
+- PCV-36868: falta habitaciones
+- PCV-36868: falta baños
+- PCV-36869: falta precio
+- PCV-36869: falta m²
+- PCV-36869: falta habitaciones
+- PCV-36869: falta baños
+- PCV-36870: falta precio
+- PCV-36870: falta m²
+- PCV-36870: falta habitaciones
+- PCV-36870: falta baños

@@ -388,7 +388,7 @@
     },
     {
       "codigo": "1029",
-      "publicar": false,
+      "publicar": true,
       "nombre": "Anillo 2",
       "tipo_conjunto": "apartamentos",
       "ciudad": "Bogotá",
@@ -400,11 +400,14 @@
       "videos": [],
       "texto": [],
       "inmuebles": [],
-      "abreviatura": "A2"
+      "abreviatura": "A2",
+      "lat": 4.7728757,
+      "lng": -74.0605601,
+      "geo_fuente": "openstreetmap"
     },
     {
       "codigo": "1030",
-      "publicar": false,
+      "publicar": true,
       "nombre": "Anillo 3",
       "tipo_conjunto": "apartamentos",
       "ciudad": "Bogotá",
@@ -416,11 +419,14 @@
       "videos": [],
       "texto": [],
       "inmuebles": [],
-      "abreviatura": "A3"
+      "abreviatura": "A3",
+      "lat": 4.6334929,
+      "lng": -74.0847123,
+      "geo_fuente": "openstreetmap"
     },
     {
       "codigo": "1026",
-      "publicar": false,
+      "publicar": true,
       "nombre": "Anillo 4",
       "tipo_conjunto": "apartamentos",
       "ciudad": "Bogotá",
@@ -432,11 +438,14 @@
       "videos": [],
       "texto": [],
       "inmuebles": [],
-      "abreviatura": "A4"
+      "abreviatura": "A4",
+      "lat": 4.6334929,
+      "lng": -74.0847123,
+      "geo_fuente": "openstreetmap"
     },
     {
       "codigo": "1008",
-      "publicar": false,
+      "publicar": true,
       "nombre": "Parque Residencial Sabana Grande",
       "nota": "Etapas 1A (1008), 1B (1013), 1C (1014) y 1D (1009).",
       "tipo_conjunto": "casas",
@@ -459,11 +468,14 @@
           "wa_anunciante": "573204510067"
         }
       ],
-      "abreviatura": "SG"
+      "abreviatura": "SG",
+      "lat": 4.6688386,
+      "lng": -74.1584763,
+      "geo_fuente": "google-maps"
     },
     {
       "codigo": "1001",
-      "publicar": false,
+      "publicar": true,
       "nombre": "Conjunto Arrayanes",
       "tipo_conjunto": "apartamentos",
       "zonas_comunes": [],
@@ -760,7 +772,7 @@
     },
     {
       "codigo": "1028",
-      "publicar": false,
+      "publicar": true,
       "nombre": "Mitika",
       "tipo_conjunto": "apartamentos",
       "zonas_comunes": [],
@@ -1097,7 +1109,10 @@
       ],
       "origen": "massi-db",
       "abreviatura": "MIT",
-      "ciudad": "Zipaquirá"
+      "ciudad": "Zipaquirá",
+      "lat": 5.0118715,
+      "lng": -74.003321,
+      "geo_fuente": "openstreetmap"
     },
     {
       "codigo": "1033",
@@ -1134,7 +1149,7 @@
     },
     {
       "codigo": "2530",
-      "publicar": false,
+      "publicar": true,
       "nombre": "Prados 1",
       "tipo_conjunto": "apartamentos",
       "zonas_comunes": [],
@@ -1188,7 +1203,7 @@
     },
     {
       "codigo": "1032",
-      "publicar": false,
+      "publicar": true,
       "nombre": "Conjunto Residencial Tierra Buena Reservado 2",
       "tipo_conjunto": "apartamentos",
       "zonas_comunes": [],
@@ -1259,11 +1274,14 @@
       "ciudad": "Bogotá",
       "barrio": "Kennedy",
       "direccion": "Carrera 98 #2-32",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=Tierra+Buena+Reservado+2&query_place_id=ChIJUTnf3kqcP44RkMQ08EaTT8s"
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Tierra+Buena+Reservado+2&query_place_id=ChIJUTnf3kqcP44RkMQ08EaTT8s",
+      "lat": 4.6482788,
+      "lng": -74.1742845,
+      "geo_fuente": "openstreetmap"
     },
     {
       "codigo": "1052",
-      "publicar": false,
+      "publicar": true,
       "nombre": "Tarento Apartamentos",
       "tipo_conjunto": "apartamentos",
       "zonas_comunes": [],
@@ -1499,11 +1517,14 @@
       "abreviatura": "TA",
       "ciudad": "Madrid (Cundinamarca)",
       "barrio": "Vía variante Madrid–Facatativá",
-      "direccion": "Calle 23 # 14-05"
+      "direccion": "Calle 23 # 14-05",
+      "lat": 4.7429916,
+      "lng": -74.2681495,
+      "geo_fuente": "openstreetmap"
     },
     {
       "codigo": "1053",
-      "publicar": false,
+      "publicar": true,
       "nombre": "Conjunto Residencial Toscana Apartamentos P.H.",
       "tipo_conjunto": "apartamentos",
       "zonas_comunes": [],
@@ -1673,11 +1694,14 @@
       "abreviatura": "TAP",
       "ciudad": "Madrid (Cundinamarca)",
       "barrio": "Vía variante Madrid–Facatativá",
-      "direccion": "Calle 23 # 12-129"
+      "direccion": "Calle 23 # 12-129",
+      "lat": 4.7429916,
+      "lng": -74.2681495,
+      "geo_fuente": "openstreetmap"
     },
     {
       "codigo": "1054",
-      "publicar": false,
+      "publicar": true,
       "nombre": "Parque Central Salitre Etapa II",
       "tipo_conjunto": "apartamentos",
       "zonas_comunes": [],
@@ -1767,11 +1791,14 @@
       "abreviatura": "CSE",
       "ciudad": "Bogotá",
       "barrio": "Barrios Unidos (Salitre)",
-      "direccion": "Carrera 54 # 64A-45"
+      "direccion": "Carrera 54 # 64A-45",
+      "lat": 4.7326872,
+      "lng": -74.0561628,
+      "geo_fuente": "openstreetmap"
     },
     {
       "codigo": "1055",
-      "publicar": false,
+      "publicar": true,
       "nombre": "Conjunto Pimiento",
       "tipo_conjunto": "apartamentos",
       "zonas_comunes": [],
@@ -1892,7 +1919,7 @@
     },
     {
       "codigo": "1056",
-      "publicar": false,
+      "publicar": true,
       "nombre": "Conjunto Guayacán",
       "tipo_conjunto": "apartamentos",
       "zonas_comunes": [],
@@ -1996,11 +2023,14 @@
       "ciudad": "Bogotá",
       "barrio": "Hacienda El Bosque – Guaymaral (Suba)",
       "direccion": "Carrera 55 #235-22",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=Conjunto+Residencial+Guayacan&query_place_id=ChIJI7eRTwCHP44RguGsShxyQ-w"
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Conjunto+Residencial+Guayacan&query_place_id=ChIJI7eRTwCHP44RguGsShxyQ-w",
+      "lat": 4.6187285,
+      "lng": -74.1198466,
+      "geo_fuente": "openstreetmap"
     },
     {
       "codigo": "1057",
-      "publicar": false,
+      "publicar": true,
       "nombre": "Conjunto Almendro",
       "tipo_conjunto": "apartamentos",
       "zonas_comunes": [],
@@ -2055,11 +2085,14 @@
       "ciudad": "Bogotá",
       "barrio": "Hacienda El Bosque – Guaymaral (Suba)",
       "direccion": "Calle 235 #52-11",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=Conjunto+Residencial+Almendro&query_place_id=ChIJUegYEwCHP44RSgrqMlmOF6s"
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Conjunto+Residencial+Almendro&query_place_id=ChIJUegYEwCHP44RSgrqMlmOF6s",
+      "lat": 4.8119028,
+      "lng": -74.0372607,
+      "geo_fuente": "openstreetmap"
     },
     {
       "codigo": "1058",
-      "publicar": false,
+      "publicar": true,
       "nombre": "Conjunto Roble",
       "tipo_conjunto": "apartamentos",
       "zonas_comunes": [],
@@ -2172,11 +2205,14 @@
       "ciudad": "Bogotá",
       "barrio": "Hacienda El Bosque – Guaymaral (Suba)",
       "direccion": "Carrera 55 #232",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=Conjunto+Residencial+Roble+Hacienda+El+Bosque&query_place_id=ChIJz7DsBwCHP44RT4pI5mN3xDk"
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Conjunto+Residencial+Roble+Hacienda+El+Bosque&query_place_id=ChIJz7DsBwCHP44RT4pI5mN3xDk",
+      "lat": 4.6482777,
+      "lng": -74.0896703,
+      "geo_fuente": "openstreetmap"
     },
     {
       "codigo": "1059",
-      "publicar": false,
+      "publicar": true,
       "nombre": "Bonavista 1 Central Park",
       "tipo_conjunto": "apartamentos",
       "zonas_comunes": [],
@@ -2452,7 +2488,7 @@
     },
     {
       "codigo": "1060",
-      "publicar": false,
+      "publicar": true,
       "nombre": "Estancia 70 Club Residencial",
       "tipo_conjunto": "apartamentos",
       "zonas_comunes": [],
@@ -2552,7 +2588,7 @@
     },
     {
       "codigo": "1061",
-      "publicar": false,
+      "publicar": true,
       "nombre": "Conjunto Residencial Caminos de Ibiza",
       "tipo_conjunto": "apartamentos",
       "zonas_comunes": [],
@@ -2631,11 +2667,14 @@
       "ciudad": "Bogotá",
       "barrio": "Usaquén",
       "direccion": "Carrera 13B #161-50",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=Caminos+de+Ibiza&query_place_id=ChIJ8ye9OHyFP44R-9ogurutWj0"
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Caminos+de+Ibiza&query_place_id=ChIJ8ye9OHyFP44R-9ogurutWj0",
+      "lat": 4.6149579,
+      "lng": -74.0718585,
+      "geo_fuente": "openstreetmap"
     },
     {
       "codigo": "1062",
-      "publicar": false,
+      "publicar": true,
       "nombre": "Parque Central Tintal 3",
       "tipo_conjunto": "apartamentos",
       "zonas_comunes": [],
@@ -2783,7 +2822,7 @@
     },
     {
       "codigo": "1063",
-      "publicar": false,
+      "publicar": true,
       "nombre": "Conjunto Residencial Tierra Buena Reservado 1",
       "tipo_conjunto": "apartamentos",
       "zonas_comunes": [],
@@ -2823,11 +2862,14 @@
       "ciudad": "Bogotá",
       "barrio": "Kennedy",
       "direccion": "Carrera 98 #2-20",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=Tierra+Buena+Reservado+1&query_place_id=ChIJz4xkEa2dP44R6lL6X7IadPE"
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Tierra+Buena+Reservado+1&query_place_id=ChIJz4xkEa2dP44R6lL6X7IadPE",
+      "lat": 4.6863306,
+      "lng": -74.1286934,
+      "geo_fuente": "openstreetmap"
     },
     {
       "codigo": "1064",
-      "publicar": false,
+      "publicar": true,
       "nombre": "Parque Central Tintal Etapa 1",
       "tipo_conjunto": "apartamentos",
       "zonas_comunes": [],
@@ -3029,11 +3071,14 @@
       "ciudad": "Bogotá",
       "barrio": "Kennedy",
       "direccion": "Carrera 98 #2-44",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=Parque+Central+Tintal+Etapa+1&query_place_id=ChIJYSM1fqudP44RETQsmpgEbsA"
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Parque+Central+Tintal+Etapa+1&query_place_id=ChIJYSM1fqudP44RETQsmpgEbsA",
+      "lat": 4.6863306,
+      "lng": -74.1286934,
+      "geo_fuente": "openstreetmap"
     },
     {
       "codigo": "1065",
-      "publicar": false,
+      "publicar": true,
       "nombre": "Gerona del Porvenir",
       "tipo_conjunto": "apartamentos",
       "zonas_comunes": [],
@@ -3061,11 +3106,14 @@
       "ciudad": "Bogotá",
       "barrio": "Kennedy",
       "direccion": "Carrera 95A #26-38 Sur",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=Conjunto+Residencial+Gerona+Del+Porvenir&query_place_id=ChIJTwdZZDWcP44RK1URSGxDcEc"
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Conjunto+Residencial+Gerona+Del+Porvenir&query_place_id=ChIJTwdZZDWcP44RK1URSGxDcEc",
+      "lat": 4.6304032,
+      "lng": -74.2045186,
+      "geo_fuente": "openstreetmap"
     },
     {
       "codigo": "1034",
-      "publicar": false,
+      "publicar": true,
       "nombre": "Ciudadela Tierra Buena 2",
       "tipo_conjunto": "apartamentos",
       "zonas_comunes": [],
@@ -3128,11 +3176,14 @@
       "ciudad": "Bogotá",
       "barrio": "Kennedy",
       "direccion": "Carrera 95A #26-86 Sur",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=Ciudadela+Tierra+Buena+2&query_place_id=ChIJuQ-3vbWdP44RxAlwS92W9YI"
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Ciudadela+Tierra+Buena+2&query_place_id=ChIJuQ-3vbWdP44RxAlwS92W9YI",
+      "lat": 4.6304032,
+      "lng": -74.2045186,
+      "geo_fuente": "openstreetmap"
     },
     {
       "codigo": "1066",
-      "publicar": false,
+      "publicar": true,
       "nombre": "Botanika Alameda",
       "tipo_conjunto": "apartamentos",
       "zonas_comunes": [],
@@ -3205,11 +3256,14 @@
       "ciudad": "Zipaquirá",
       "barrio": "Alameda",
       "direccion": "Calle 6 #20-33",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=Botanika+Alameda+Conjunto+Residencial&query_place_id=ChIJNeitXgBxQI4RHYFp_Xpi4mw"
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Botanika+Alameda+Conjunto+Residencial&query_place_id=ChIJNeitXgBxQI4RHYFp_Xpi4mw",
+      "lat": 5.0151619,
+      "lng": -73.9921892,
+      "geo_fuente": "openstreetmap"
     },
     {
       "codigo": "1067",
-      "publicar": false,
+      "publicar": true,
       "nombre": "Arbórea Alameda",
       "tipo_conjunto": "apartamentos",
       "zonas_comunes": [],
@@ -3319,11 +3373,14 @@
       "ciudad": "Zipaquirá",
       "barrio": "Alameda",
       "direccion": "Calle 6 #22-53",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=Conjunto+Residencial+Arborea+Alameda&query_place_id=ChIJrTHtygZxQI4RLDaTr5ywbbg"
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Conjunto+Residencial+Arborea+Alameda&query_place_id=ChIJrTHtygZxQI4RLDaTr5ywbbg",
+      "lat": 5.0182148,
+      "lng": -73.9951769,
+      "geo_fuente": "openstreetmap"
     },
     {
       "codigo": "1068",
-      "publicar": false,
+      "publicar": true,
       "nombre": "Conjunto Residencial Sauce 3",
       "tipo_conjunto": "apartamentos",
       "zonas_comunes": [],
@@ -3410,7 +3467,7 @@
     },
     {
       "codigo": "1069",
-      "publicar": false,
+      "publicar": true,
       "nombre": "Prados de Ipanema",
       "tipo_conjunto": "apartamentos",
       "zonas_comunes": [],
@@ -3483,11 +3540,14 @@
       "ciudad": "Bogotá",
       "barrio": "Tintal, Kennedy",
       "direccion": "Calle 2 #93D-45",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=Prados+de+Ipanema&query_place_id=ChIJY3jfXUqcP44RpDgSUhaPrqA"
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Prados+de+Ipanema&query_place_id=ChIJY3jfXUqcP44RpDgSUhaPrqA",
+      "lat": 4.6495466,
+      "lng": -74.1679561,
+      "geo_fuente": "openstreetmap"
     },
     {
       "codigo": "1070",
-      "publicar": false,
+      "publicar": true,
       "nombre": "Parque Central Tintal Etapa 2",
       "tipo_conjunto": "apartamentos",
       "zonas_comunes": [],
@@ -3572,11 +3632,14 @@
       "ciudad": "Bogotá",
       "barrio": "Tierra Buena, Kennedy",
       "direccion": "Carrera 98 #0-41",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=Parque+Central+Tintal+Etapa+2&query_place_id=ChIJ-7uy2EqcP44RhSAm3eVLp6o"
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Parque+Central+Tintal+Etapa+2&query_place_id=ChIJ-7uy2EqcP44RhSAm3eVLp6o",
+      "lat": 4.6863306,
+      "lng": -74.1286934,
+      "geo_fuente": "openstreetmap"
     },
     {
       "codigo": "1071",
-      "publicar": false,
+      "publicar": true,
       "nombre": "Los Condominios Tierra Buena II",
       "tipo_conjunto": "apartamentos",
       "zonas_comunes": [],
@@ -3667,11 +3730,14 @@
       "ciudad": "Bogotá",
       "barrio": "Tierra Buena, Kennedy",
       "direccion": "Carrera 95A #34-75 Sur",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=Los+Condominios+de+Tierra+Buena+II&query_place_id=ChIJjwgSwBOdP44RB5UvXgWhNvs"
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Los+Condominios+de+Tierra+Buena+II&query_place_id=ChIJjwgSwBOdP44RB5UvXgWhNvs",
+      "lat": 4.6304032,
+      "lng": -74.2045186,
+      "geo_fuente": "openstreetmap"
     },
     {
       "codigo": "1072",
-      "publicar": false,
+      "publicar": true,
       "nombre": "Reserva de Ipanema",
       "tipo_conjunto": "apartamentos",
       "zonas_comunes": [],
@@ -3737,7 +3803,2707 @@
       "ciudad": "Bogotá",
       "barrio": "Tintal, Kennedy",
       "direccion": "Carrera 93D #0-40",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=Reserva+De+Ipanema&query_place_id=ChIJG2rlijWcP44R9jeCUnC2cLQ"
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Reserva+De+Ipanema&query_place_id=ChIJG2rlijWcP44R9jeCUnC2cLQ",
+      "lat": 4.6421826,
+      "lng": -74.1757207,
+      "geo_fuente": "openstreetmap"
+    },
+    {
+      "codigo": "1002",
+      "publicar": true,
+      "nombre": "Las palmas",
+      "tipo_conjunto": "apartamentos",
+      "zonas_comunes": [],
+      "fotos": [],
+      "videos": [],
+      "texto": [],
+      "inmuebles": [],
+      "origen": "massi-db",
+      "abreviatura": "PAL",
+      "ciudad": "Medellín",
+      "lat": 6.1769886,
+      "lng": -75.5357229,
+      "geo_fuente": "openstreetmap"
+    },
+    {
+      "codigo": "1003",
+      "publicar": true,
+      "nombre": "Portón del Chicó",
+      "tipo_conjunto": "apartamentos",
+      "zonas_comunes": [],
+      "fotos": [],
+      "videos": [],
+      "texto": [],
+      "inmuebles": [],
+      "origen": "massi-db",
+      "abreviatura": "PC",
+      "ciudad": "Bogotá"
+    },
+    {
+      "codigo": "1004",
+      "publicar": true,
+      "nombre": "Castilla Real",
+      "tipo_conjunto": "apartamentos",
+      "zonas_comunes": [],
+      "fotos": [],
+      "videos": [],
+      "texto": [],
+      "inmuebles": [],
+      "origen": "massi-db",
+      "abreviatura": "CR",
+      "ciudad": "Bogotá",
+      "lat": 4.6441303,
+      "lng": -74.1403145,
+      "geo_fuente": "openstreetmap"
+    },
+    {
+      "codigo": "1005",
+      "publicar": true,
+      "nombre": "Cedro Dorado",
+      "tipo_conjunto": "apartamentos",
+      "zonas_comunes": [],
+      "fotos": [],
+      "videos": [],
+      "texto": [],
+      "inmuebles": [],
+      "origen": "massi-db",
+      "abreviatura": "CD",
+      "ciudad": "Bogotá"
+    },
+    {
+      "codigo": "1007",
+      "publicar": true,
+      "nombre": "Altos de Suba",
+      "tipo_conjunto": "apartamentos",
+      "zonas_comunes": [],
+      "fotos": [],
+      "videos": [],
+      "texto": [],
+      "inmuebles": [],
+      "origen": "massi-db",
+      "abreviatura": "AS",
+      "ciudad": "Bogotá",
+      "lat": 4.7335,
+      "lng": -74.0762632,
+      "geo_fuente": "openstreetmap"
+    },
+    {
+      "codigo": "1010",
+      "publicar": true,
+      "nombre": "Recodo San Felipe 1",
+      "tipo_conjunto": "apartamentos",
+      "zonas_comunes": [],
+      "fotos": [],
+      "videos": [],
+      "texto": [],
+      "inmuebles": [],
+      "origen": "massi-db",
+      "abreviatura": "RSF",
+      "ciudad": "Bogotá",
+      "lat": 4.6191706,
+      "lng": -74.1300081,
+      "geo_fuente": "openstreetmap"
+    },
+    {
+      "codigo": "1012",
+      "publicar": true,
+      "nombre": "Fontanar del Río",
+      "tipo_conjunto": "apartamentos",
+      "zonas_comunes": [],
+      "fotos": [],
+      "videos": [],
+      "texto": [],
+      "inmuebles": [],
+      "origen": "massi-db",
+      "abreviatura": "FR",
+      "ciudad": "Bogotá",
+      "lat": 4.7573232,
+      "lng": -74.111815,
+      "geo_fuente": "openstreetmap"
+    },
+    {
+      "codigo": "1013",
+      "publicar": true,
+      "nombre": "Parque Residencial Sabana Grande 1B",
+      "tipo_conjunto": "apartamentos",
+      "zonas_comunes": [],
+      "fotos": [],
+      "videos": [],
+      "texto": [],
+      "inmuebles": [],
+      "origen": "massi-db",
+      "abreviatura": "SG1B",
+      "ciudad": "Bogotá",
+      "mapa": "https://maps.app.goo.gl/cRfW9zbJqCQLXoVb6",
+      "lat": 4.6703851,
+      "lng": -74.1603206,
+      "geo_fuente": "google-maps"
+    },
+    {
+      "codigo": "1014",
+      "publicar": true,
+      "nombre": "Parque Residencial Sabana Grande 1C",
+      "tipo_conjunto": "apartamentos",
+      "zonas_comunes": [],
+      "fotos": [],
+      "videos": [],
+      "texto": [],
+      "inmuebles": [],
+      "origen": "massi-db",
+      "abreviatura": "SG1C",
+      "ciudad": "Bogotá",
+      "mapa": "https://maps.app.goo.gl/RapssqHPuuZHTVMy9",
+      "lat": 4.6702542,
+      "lng": -74.1593569,
+      "geo_fuente": "google-maps"
+    },
+    {
+      "codigo": "1015",
+      "publicar": true,
+      "nombre": "Agrupación Cataluña",
+      "tipo_conjunto": "apartamentos",
+      "zonas_comunes": [],
+      "fotos": [],
+      "videos": [],
+      "texto": [],
+      "inmuebles": [],
+      "origen": "massi-db",
+      "abreviatura": "AC",
+      "ciudad": "Bogotá",
+      "barrio": "San José de Bavaria",
+      "direccion": "Calle 179 # 76-15",
+      "mapa": "https://maps.app.goo.gl/ysotBdTwezzvPH8v9",
+      "lat": 4.7666316,
+      "lng": -74.0635196,
+      "geo_fuente": "google-maps"
+    },
+    {
+      "codigo": "1016",
+      "publicar": true,
+      "nombre": "Laureles Village",
+      "tipo_conjunto": "apartamentos",
+      "zonas_comunes": [],
+      "fotos": [],
+      "videos": [],
+      "texto": [],
+      "inmuebles": [],
+      "origen": "massi-db",
+      "abreviatura": "LV",
+      "ciudad": "Medellín"
+    },
+    {
+      "codigo": "1017",
+      "publicar": true,
+      "nombre": "Envigado Hills",
+      "tipo_conjunto": "apartamentos",
+      "zonas_comunes": [],
+      "fotos": [],
+      "videos": [],
+      "texto": [],
+      "inmuebles": [],
+      "origen": "massi-db",
+      "abreviatura": "EH",
+      "ciudad": "Medellín"
+    },
+    {
+      "codigo": "1018",
+      "publicar": true,
+      "nombre": "Castropol",
+      "tipo_conjunto": "apartamentos",
+      "zonas_comunes": [],
+      "fotos": [],
+      "videos": [],
+      "texto": [],
+      "inmuebles": [],
+      "origen": "massi-db",
+      "abreviatura": "CAS",
+      "ciudad": "Medellín",
+      "lat": 6.2189457,
+      "lng": -75.5677819,
+      "geo_fuente": "openstreetmap"
+    },
+    {
+      "codigo": "1019",
+      "publicar": true,
+      "nombre": "Las Palmas Residencial",
+      "tipo_conjunto": "apartamentos",
+      "zonas_comunes": [],
+      "fotos": [],
+      "videos": [],
+      "texto": [],
+      "inmuebles": [],
+      "origen": "massi-db",
+      "abreviatura": "PAL2",
+      "ciudad": "Medellín"
+    },
+    {
+      "codigo": "1020",
+      "publicar": true,
+      "nombre": "El Tesoro",
+      "tipo_conjunto": "apartamentos",
+      "zonas_comunes": [],
+      "fotos": [],
+      "videos": [],
+      "texto": [],
+      "inmuebles": [],
+      "origen": "massi-db",
+      "abreviatura": "TES",
+      "ciudad": "Medellín",
+      "lat": 6.2029128,
+      "lng": -75.5562535,
+      "geo_fuente": "openstreetmap"
+    },
+    {
+      "codigo": "1021",
+      "publicar": true,
+      "nombre": "La Mota",
+      "tipo_conjunto": "apartamentos",
+      "zonas_comunes": [],
+      "fotos": [],
+      "videos": [],
+      "texto": [],
+      "inmuebles": [],
+      "origen": "massi-db",
+      "abreviatura": "MOT",
+      "ciudad": "Medellín",
+      "lat": 6.2115184,
+      "lng": -75.5984771,
+      "geo_fuente": "openstreetmap"
+    },
+    {
+      "codigo": "1022",
+      "publicar": true,
+      "nombre": "Anillo 5",
+      "tipo_conjunto": "apartamentos",
+      "zonas_comunes": [],
+      "fotos": [],
+      "videos": [],
+      "texto": [],
+      "inmuebles": [],
+      "origen": "massi-db",
+      "abreviatura": "A5",
+      "ciudad": "Bogotá",
+      "lat": 4.6395678,
+      "lng": -74.0821936,
+      "geo_fuente": "openstreetmap"
+    },
+    {
+      "codigo": "1031",
+      "publicar": true,
+      "nombre": "Capri",
+      "tipo_conjunto": "apartamentos",
+      "zonas_comunes": [],
+      "fotos": [],
+      "videos": [],
+      "texto": [],
+      "inmuebles": [],
+      "origen": "massi-db",
+      "abreviatura": "CAP",
+      "ciudad": "Cali",
+      "lat": 3.3875763,
+      "lng": -76.5448935,
+      "geo_fuente": "openstreetmap"
+    },
+    {
+      "codigo": "1035",
+      "publicar": true,
+      "nombre": "Riomar Reservado",
+      "tipo_conjunto": "apartamentos",
+      "zonas_comunes": [],
+      "fotos": [],
+      "videos": [],
+      "texto": [],
+      "inmuebles": [],
+      "origen": "massi-db",
+      "abreviatura": "RR",
+      "ciudad": "Barranquilla"
+    },
+    {
+      "codigo": "1036",
+      "publicar": true,
+      "nombre": "Buenavista Alto",
+      "tipo_conjunto": "apartamentos",
+      "zonas_comunes": [],
+      "fotos": [],
+      "videos": [],
+      "texto": [],
+      "inmuebles": [],
+      "origen": "massi-db",
+      "abreviatura": "BA2",
+      "ciudad": "Barranquilla"
+    },
+    {
+      "codigo": "1037",
+      "publicar": true,
+      "nombre": "Paraíso",
+      "tipo_conjunto": "apartamentos",
+      "zonas_comunes": [],
+      "fotos": [],
+      "videos": [],
+      "texto": [],
+      "inmuebles": [],
+      "origen": "massi-db",
+      "abreviatura": "PAR",
+      "ciudad": "Barranquilla",
+      "lat": 11.0159351,
+      "lng": -74.8055415,
+      "geo_fuente": "openstreetmap"
+    },
+    {
+      "codigo": "1038",
+      "publicar": true,
+      "nombre": "Castillogrande",
+      "tipo_conjunto": "apartamentos",
+      "zonas_comunes": [],
+      "fotos": [],
+      "videos": [],
+      "texto": [],
+      "inmuebles": [],
+      "origen": "massi-db",
+      "abreviatura": "CAS2",
+      "ciudad": "Cartagena",
+      "lat": 10.3944905,
+      "lng": -75.5526913,
+      "geo_fuente": "openstreetmap"
+    },
+    {
+      "codigo": "1039",
+      "publicar": true,
+      "nombre": "Bocagrande Playa",
+      "tipo_conjunto": "apartamentos",
+      "zonas_comunes": [],
+      "fotos": [],
+      "videos": [],
+      "texto": [],
+      "inmuebles": [],
+      "origen": "massi-db",
+      "abreviatura": "BP",
+      "ciudad": "Cartagena",
+      "lat": 10.4047912,
+      "lng": -75.5557804,
+      "geo_fuente": "openstreetmap"
+    },
+    {
+      "codigo": "1040",
+      "publicar": true,
+      "nombre": "Manga Reservado",
+      "tipo_conjunto": "apartamentos",
+      "zonas_comunes": [],
+      "fotos": [],
+      "videos": [],
+      "texto": [],
+      "inmuebles": [],
+      "origen": "massi-db",
+      "abreviatura": "MR",
+      "ciudad": "Cartagena"
+    },
+    {
+      "codigo": "1041",
+      "publicar": true,
+      "nombre": "Crespo Marino",
+      "tipo_conjunto": "apartamentos",
+      "zonas_comunes": [],
+      "fotos": [],
+      "videos": [],
+      "texto": [],
+      "inmuebles": [],
+      "origen": "massi-db",
+      "abreviatura": "CM",
+      "ciudad": "Cartagena"
+    },
+    {
+      "codigo": "1042",
+      "publicar": true,
+      "nombre": "Prados 2",
+      "tipo_conjunto": "apartamentos",
+      "zonas_comunes": [],
+      "fotos": [],
+      "videos": [],
+      "texto": [],
+      "inmuebles": [],
+      "origen": "massi-db",
+      "abreviatura": "P2",
+      "ciudad": "Zipaquirá"
+    },
+    {
+      "codigo": "1043",
+      "publicar": true,
+      "nombre": "Prados 3",
+      "tipo_conjunto": "apartamentos",
+      "zonas_comunes": [],
+      "fotos": [],
+      "videos": [],
+      "texto": [],
+      "inmuebles": [],
+      "origen": "massi-db",
+      "abreviatura": "P3",
+      "ciudad": "Zipaquirá"
+    },
+    {
+      "codigo": "1044",
+      "publicar": true,
+      "nombre": "Los cedros",
+      "tipo_conjunto": "apartamentos",
+      "zonas_comunes": [],
+      "fotos": [],
+      "videos": [],
+      "texto": [],
+      "inmuebles": [],
+      "origen": "massi-db",
+      "abreviatura": "CED",
+      "ciudad": "Zipaquirá",
+      "lat": 5.0269433,
+      "lng": -73.9888623,
+      "geo_fuente": "openstreetmap"
+    },
+    {
+      "codigo": "1045",
+      "publicar": true,
+      "nombre": "Hacienda Chía",
+      "tipo_conjunto": "apartamentos",
+      "zonas_comunes": [],
+      "fotos": [],
+      "videos": [],
+      "texto": [],
+      "inmuebles": [],
+      "origen": "massi-db",
+      "abreviatura": "HC",
+      "ciudad": "Chía",
+      "lat": 4.8402755,
+      "lng": -74.072537,
+      "geo_fuente": "openstreetmap"
+    },
+    {
+      "codigo": "1046",
+      "publicar": true,
+      "nombre": "Fontanar",
+      "tipo_conjunto": "apartamentos",
+      "zonas_comunes": [],
+      "fotos": [],
+      "videos": [],
+      "texto": [],
+      "inmuebles": [],
+      "origen": "massi-db",
+      "abreviatura": "FON",
+      "ciudad": "Chía",
+      "lat": 4.8834263,
+      "lng": -74.0327474,
+      "geo_fuente": "openstreetmap"
+    },
+    {
+      "codigo": "1047",
+      "publicar": true,
+      "nombre": "Villa Alejandría",
+      "tipo_conjunto": "apartamentos",
+      "zonas_comunes": [],
+      "fotos": [],
+      "videos": [],
+      "texto": [],
+      "inmuebles": [],
+      "origen": "massi-db",
+      "abreviatura": "VA",
+      "ciudad": "Chía"
+    },
+    {
+      "codigo": "1048",
+      "publicar": true,
+      "nombre": "Manzana 45",
+      "tipo_conjunto": "apartamentos",
+      "zonas_comunes": [],
+      "fotos": [],
+      "videos": [],
+      "texto": [],
+      "inmuebles": [],
+      "origen": "massi-db",
+      "abreviatura": "M45",
+      "ciudad": "Bogotá",
+      "lat": 4.6191077,
+      "lng": -74.0842112,
+      "geo_fuente": "openstreetmap"
+    },
+    {
+      "codigo": "1049",
+      "publicar": true,
+      "nombre": "Centro Comercial Zaggaz",
+      "tipo_conjunto": "apartamentos",
+      "zonas_comunes": [],
+      "fotos": [],
+      "videos": [],
+      "texto": [],
+      "inmuebles": [],
+      "origen": "massi-db",
+      "abreviatura": "CCZ",
+      "ciudad": "Bogotá"
+    },
+    {
+      "codigo": "1050",
+      "publicar": true,
+      "nombre": "Álamos del Río",
+      "tipo_conjunto": "apartamentos",
+      "zonas_comunes": [],
+      "fotos": [],
+      "videos": [],
+      "texto": [],
+      "inmuebles": [],
+      "origen": "massi-db",
+      "abreviatura": "AR",
+      "ciudad": "Pereira"
+    },
+    {
+      "codigo": "1051",
+      "publicar": true,
+      "nombre": "Mirador Manizales",
+      "tipo_conjunto": "apartamentos",
+      "zonas_comunes": [],
+      "fotos": [],
+      "videos": [],
+      "texto": [],
+      "inmuebles": [],
+      "origen": "massi-db",
+      "abreviatura": "MM",
+      "ciudad": "Manizales",
+      "lat": 5.0651211,
+      "lng": -75.5269842,
+      "geo_fuente": "openstreetmap"
+    },
+    {
+      "codigo": "1073",
+      "publicar": true,
+      "nombre": "Sienna La Toscana",
+      "tipo_conjunto": "apartamentos",
+      "zonas_comunes": [],
+      "fotos": [],
+      "videos": [],
+      "texto": [],
+      "inmuebles": [
+        {
+          "ref": "ST-36642",
+          "codigo": "ST-36642",
+          "id_db": 36642,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "m2": 95,
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573112154193"
+        },
+        {
+          "ref": "ST-36643",
+          "codigo": "ST-36643",
+          "id_db": 36643,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "m2": 72,
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573208539022"
+        },
+        {
+          "ref": "ST-36644",
+          "codigo": "ST-36644",
+          "id_db": 36644,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "m2": 73,
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573023242876"
+        },
+        {
+          "ref": "ST-36645",
+          "codigo": "ST-36645",
+          "id_db": 36645,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573164610735"
+        },
+        {
+          "ref": "ST-36646",
+          "codigo": "ST-36646",
+          "id_db": 36646,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573508463133"
+        },
+        {
+          "ref": "ST-36647",
+          "codigo": "ST-36647",
+          "id_db": 36647,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "m2": 86,
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573164599533"
+        },
+        {
+          "ref": "ST-36648",
+          "codigo": "ST-36648",
+          "id_db": 36648,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "m2": 78,
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573186748976"
+        },
+        {
+          "ref": "ST-36649",
+          "codigo": "ST-36649",
+          "id_db": 36649,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "m2": 74,
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573003416857"
+        },
+        {
+          "ref": "ST-36650",
+          "codigo": "ST-36650",
+          "id_db": 36650,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "m2": 74,
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573212331142"
+        },
+        {
+          "ref": "ST-36651",
+          "codigo": "ST-36651",
+          "id_db": 36651,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "m2": 74,
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573103006475"
+        },
+        {
+          "ref": "ST-36652",
+          "codigo": "ST-36652",
+          "id_db": 36652,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573219089071"
+        },
+        {
+          "ref": "ST-36653",
+          "codigo": "ST-36653",
+          "id_db": 36653,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573164599533"
+        },
+        {
+          "ref": "ST-36654",
+          "codigo": "ST-36654",
+          "id_db": 36654,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573153052502"
+        },
+        {
+          "ref": "ST-36655",
+          "codigo": "ST-36655",
+          "id_db": 36655,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "m2": 72,
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573008290020"
+        },
+        {
+          "ref": "ST-36656",
+          "codigo": "ST-36656",
+          "id_db": 36656,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573143787321"
+        },
+        {
+          "ref": "ST-36657",
+          "codigo": "ST-36657",
+          "id_db": 36657,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "m2": 79,
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573126713454"
+        },
+        {
+          "ref": "ST-36658",
+          "codigo": "ST-36658",
+          "id_db": 36658,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573005705595"
+        },
+        {
+          "ref": "ST-36659",
+          "codigo": "ST-36659",
+          "id_db": 36659,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573112291577"
+        },
+        {
+          "ref": "ST-36660",
+          "codigo": "ST-36660",
+          "id_db": 36660,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573115387300"
+        }
+      ],
+      "origen": "massi-db",
+      "abreviatura": "ST",
+      "ciudad": "Zipaquirá",
+      "barrio": "La Toscana",
+      "direccion": "Diagonal 4B #31-20",
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Sienna+La+Toscana&query_place_id=ChIJY52jNJ1xQI4RmG42UfAoLms",
+      "lat": 5.0142367,
+      "lng": -73.9930965,
+      "geo_fuente": "openstreetmap"
+    },
+    {
+      "codigo": "1074",
+      "publicar": true,
+      "nombre": "Arezzo La Toscana (Conjunto Uso Mixto Arezzo P.H.)",
+      "tipo_conjunto": "apartamentos",
+      "zonas_comunes": [],
+      "fotos": [],
+      "videos": [],
+      "texto": [],
+      "inmuebles": [
+        {
+          "ref": "ATU-36662",
+          "codigo": "ATU-36662",
+          "id_db": 36662,
+          "tipo": "parqueadero",
+          "operacion": "arriendo",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573204856842"
+        },
+        {
+          "ref": "ATU-36663",
+          "codigo": "ATU-36663",
+          "id_db": 36663,
+          "tipo": "parqueadero",
+          "operacion": "arriendo",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573103339314"
+        },
+        {
+          "ref": "ATU-36664",
+          "codigo": "ATU-36664",
+          "id_db": 36664,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573124801961"
+        },
+        {
+          "ref": "ATU-36665",
+          "codigo": "ATU-36665",
+          "id_db": 36665,
+          "tipo": "parqueadero",
+          "operacion": "arriendo",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573193213606"
+        },
+        {
+          "ref": "ATU-36666",
+          "codigo": "ATU-36666",
+          "id_db": 36666,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573152800999"
+        },
+        {
+          "ref": "ATU-36667",
+          "codigo": "ATU-36667",
+          "id_db": 36667,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573213729281"
+        },
+        {
+          "ref": "ATU-36668",
+          "codigo": "ATU-36668",
+          "id_db": 36668,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573174336468"
+        },
+        {
+          "ref": "ATU-36669",
+          "codigo": "ATU-36669",
+          "id_db": 36669,
+          "tipo": "parqueadero",
+          "operacion": "arriendo",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573103343853"
+        },
+        {
+          "ref": "ATU-36670",
+          "codigo": "ATU-36670",
+          "id_db": 36670,
+          "tipo": "parqueadero",
+          "operacion": "arriendo",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573008735630"
+        },
+        {
+          "ref": "ATU-36671",
+          "codigo": "ATU-36671",
+          "id_db": 36671,
+          "tipo": "parqueadero",
+          "operacion": "arriendo",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573219351719"
+        },
+        {
+          "ref": "ATU-36672",
+          "codigo": "ATU-36672",
+          "id_db": 36672,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "precio": 1400000,
+          "habitaciones": 3,
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573053548339"
+        },
+        {
+          "ref": "ATU-36673",
+          "codigo": "ATU-36673",
+          "id_db": 36673,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "precio": 235000000,
+          "habitaciones": 3,
+          "banos": 2,
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573503758062"
+        },
+        {
+          "ref": "ATU-36674",
+          "codigo": "ATU-36674",
+          "id_db": 36674,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "habitaciones": 3,
+          "banos": 2,
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573138372241"
+        },
+        {
+          "ref": "ATU-36675",
+          "codigo": "ATU-36675",
+          "id_db": 36675,
+          "tipo": "parqueadero",
+          "operacion": "arriendo",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573049971371"
+        },
+        {
+          "ref": "ATU-36676",
+          "codigo": "ATU-36676",
+          "id_db": 36676,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "precio": 1400000,
+          "habitaciones": 3,
+          "banos": 2,
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573102619791"
+        },
+        {
+          "ref": "ATU-36677",
+          "codigo": "ATU-36677",
+          "id_db": 36677,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "precio": 1300000,
+          "habitaciones": 3,
+          "banos": 2,
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573024121981"
+        },
+        {
+          "ref": "ATU-36678",
+          "codigo": "ATU-36678",
+          "id_db": 36678,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573138416775"
+        },
+        {
+          "ref": "ATU-36679",
+          "codigo": "ATU-36679",
+          "id_db": 36679,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "precio": 1200000,
+          "habitaciones": 3,
+          "banos": 2,
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573208584435"
+        },
+        {
+          "ref": "ATU-36680",
+          "codigo": "ATU-36680",
+          "id_db": 36680,
+          "tipo": "parqueadero",
+          "operacion": "arriendo",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573103144430"
+        },
+        {
+          "ref": "ATU-36681",
+          "codigo": "ATU-36681",
+          "id_db": 36681,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "precio": 1000000,
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573167279377"
+        },
+        {
+          "ref": "ATU-36682",
+          "codigo": "ATU-36682",
+          "id_db": 36682,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573133071580"
+        },
+        {
+          "ref": "ATU-36683",
+          "codigo": "ATU-36683",
+          "id_db": 36683,
+          "tipo": "parqueadero",
+          "operacion": "arriendo",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573152716860"
+        },
+        {
+          "ref": "ATU-36684",
+          "codigo": "ATU-36684",
+          "id_db": 36684,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573015118096"
+        },
+        {
+          "ref": "ATU-36685",
+          "codigo": "ATU-36685",
+          "id_db": 36685,
+          "tipo": "parqueadero",
+          "operacion": "arriendo",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573132531827"
+        },
+        {
+          "ref": "ATU-36686",
+          "codigo": "ATU-36686",
+          "id_db": 36686,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573102067744"
+        },
+        {
+          "ref": "ATU-36687",
+          "codigo": "ATU-36687",
+          "id_db": 36687,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "habitaciones": 3,
+          "banos": 2,
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573106616024"
+        },
+        {
+          "ref": "ATU-36688",
+          "codigo": "ATU-36688",
+          "id_db": 36688,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573145434199"
+        },
+        {
+          "ref": "ATU-36689",
+          "codigo": "ATU-36689",
+          "id_db": 36689,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573112841598"
+        },
+        {
+          "ref": "ATU-36690",
+          "codigo": "ATU-36690",
+          "id_db": 36690,
+          "tipo": "habitacion",
+          "operacion": "arriendo",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573103085732"
+        },
+        {
+          "ref": "ATU-36691",
+          "codigo": "ATU-36691",
+          "id_db": 36691,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "habitaciones": 3,
+          "banos": 2,
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573206155657"
+        },
+        {
+          "ref": "ATU-36692",
+          "codigo": "ATU-36692",
+          "id_db": 36692,
+          "tipo": "parqueadero",
+          "operacion": "arriendo",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573143111328"
+        },
+        {
+          "ref": "ATU-36693",
+          "codigo": "ATU-36693",
+          "id_db": 36693,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573112453959"
+        },
+        {
+          "ref": "ATU-36694",
+          "codigo": "ATU-36694",
+          "id_db": 36694,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573003482260"
+        },
+        {
+          "ref": "ATU-36695",
+          "codigo": "ATU-36695",
+          "id_db": 36695,
+          "tipo": "parqueadero",
+          "operacion": "arriendo",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573214002095"
+        },
+        {
+          "ref": "ATU-36696",
+          "codigo": "ATU-36696",
+          "id_db": 36696,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573203755788"
+        },
+        {
+          "ref": "ATU-36697",
+          "codigo": "ATU-36697",
+          "id_db": 36697,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "precio": 1390000,
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573202690923"
+        },
+        {
+          "ref": "ATU-36698",
+          "codigo": "ATU-36698",
+          "id_db": 36698,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573001994555"
+        },
+        {
+          "ref": "ATU-36699",
+          "codigo": "ATU-36699",
+          "id_db": 36699,
+          "tipo": "parqueadero",
+          "operacion": "arriendo",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573133243777"
+        },
+        {
+          "ref": "ATU-36700",
+          "codigo": "ATU-36700",
+          "id_db": 36700,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573133929006"
+        },
+        {
+          "ref": "ATU-36701",
+          "codigo": "ATU-36701",
+          "id_db": 36701,
+          "tipo": "parqueadero",
+          "operacion": "arriendo",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573152632245"
+        },
+        {
+          "ref": "ATU-36702",
+          "codigo": "ATU-36702",
+          "id_db": 36702,
+          "tipo": "parqueadero",
+          "operacion": "arriendo",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573126713454"
+        },
+        {
+          "ref": "ATU-36703",
+          "codigo": "ATU-36703",
+          "id_db": 36703,
+          "tipo": "parqueadero",
+          "operacion": "arriendo",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573173920367"
+        },
+        {
+          "ref": "ATU-36704",
+          "codigo": "ATU-36704",
+          "id_db": 36704,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "m2": 50,
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573504384313"
+        },
+        {
+          "ref": "ATU-36705",
+          "codigo": "ATU-36705",
+          "id_db": 36705,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573152216181"
+        },
+        {
+          "ref": "ATU-36706",
+          "codigo": "ATU-36706",
+          "id_db": 36706,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "precio": 1200000,
+          "habitaciones": 3,
+          "banos": 2,
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573167743374"
+        },
+        {
+          "ref": "ATU-36707",
+          "codigo": "ATU-36707",
+          "id_db": 36707,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573222710326"
+        },
+        {
+          "ref": "ATU-36718",
+          "codigo": "ATU-36718",
+          "id_db": 36718,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573123437040"
+        },
+        {
+          "ref": "ATU-36719",
+          "codigo": "ATU-36719",
+          "id_db": 36719,
+          "tipo": "parqueadero",
+          "operacion": "arriendo",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573103553092"
+        },
+        {
+          "ref": "ATU-36720",
+          "codigo": "ATU-36720",
+          "id_db": 36720,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573144460001"
+        }
+      ],
+      "origen": "massi-db",
+      "abreviatura": "ATU",
+      "ciudad": "Zipaquirá",
+      "barrio": "La Toscana",
+      "direccion": "Diagonal 4B #31-20",
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Conjunto+Arezzo+Zipaquira&query_place_id=ChIJV7Fc-2RxQI4Rgy7haip8GlQ",
+      "lat": 5.0142367,
+      "lng": -73.9930965,
+      "geo_fuente": "openstreetmap"
+    },
+    {
+      "codigo": "1075",
+      "publicar": true,
+      "nombre": "Firenze La Toscana",
+      "tipo_conjunto": "apartamentos",
+      "zonas_comunes": [],
+      "fotos": [],
+      "videos": [],
+      "texto": [],
+      "inmuebles": [
+        {
+          "ref": "FT-36723",
+          "codigo": "FT-36723",
+          "id_db": 36723,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "precio": 1600000,
+          "habitaciones": 3,
+          "banos": 2,
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573112422455"
+        },
+        {
+          "ref": "FT-36724",
+          "codigo": "FT-36724",
+          "id_db": 36724,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "precio": 1600000,
+          "habitaciones": 3,
+          "banos": 2,
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573104042757"
+        },
+        {
+          "ref": "FT-36725",
+          "codigo": "FT-36725",
+          "id_db": 36725,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "habitaciones": 3,
+          "banos": 2,
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573208425656"
+        },
+        {
+          "ref": "FT-36726",
+          "codigo": "FT-36726",
+          "id_db": 36726,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "habitaciones": 3,
+          "banos": 2,
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573142833473"
+        }
+      ],
+      "origen": "massi-db",
+      "abreviatura": "FT",
+      "ciudad": "Zipaquirá",
+      "barrio": "La Toscana",
+      "direccion": "Diagonal 4B Bis #29-23",
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Conjunto+Residencial+Firenze+La+Toscana&query_place_id=ChIJ6z-WhGNxQI4RvwxNpdsR6Vw",
+      "lat": 5.0133643,
+      "lng": -73.9917957,
+      "geo_fuente": "openstreetmap"
+    },
+    {
+      "codigo": "1076",
+      "publicar": true,
+      "nombre": "Lucca La Toscana",
+      "tipo_conjunto": "apartamentos",
+      "zonas_comunes": [],
+      "fotos": [],
+      "videos": [],
+      "texto": [],
+      "inmuebles": [
+        {
+          "ref": "LT-36729",
+          "codigo": "LT-36729",
+          "id_db": 36729,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573102863581"
+        },
+        {
+          "ref": "LT-36730",
+          "codigo": "LT-36730",
+          "id_db": 36730,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "precio": 248000000,
+          "m2": 62,
+          "habitaciones": 3,
+          "banos": 2,
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573002686355"
+        },
+        {
+          "ref": "LT-36731",
+          "codigo": "LT-36731",
+          "id_db": 36731,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573114684843"
+        },
+        {
+          "ref": "LT-36732",
+          "codigo": "LT-36732",
+          "id_db": 36732,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573103099713"
+        },
+        {
+          "ref": "LT-36733",
+          "codigo": "LT-36733",
+          "id_db": 36733,
+          "tipo": "parqueadero",
+          "operacion": "arriendo",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573009792396"
+        },
+        {
+          "ref": "LT-36734",
+          "codigo": "LT-36734",
+          "id_db": 36734,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "m2": 62,
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573002241981"
+        },
+        {
+          "ref": "LT-36735",
+          "codigo": "LT-36735",
+          "id_db": 36735,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "m2": 62,
+          "habitaciones": 3,
+          "banos": 2,
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573114190747"
+        },
+        {
+          "ref": "LT-36737",
+          "codigo": "LT-36737",
+          "id_db": 36737,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "habitaciones": 3,
+          "banos": 2,
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573160182884"
+        },
+        {
+          "ref": "LT-36738",
+          "codigo": "LT-36738",
+          "id_db": 36738,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573214354735"
+        },
+        {
+          "ref": "LT-36739",
+          "codigo": "LT-36739",
+          "id_db": 36739,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573028020667"
+        },
+        {
+          "ref": "LT-36740",
+          "codigo": "LT-36740",
+          "id_db": 36740,
+          "tipo": "parqueadero",
+          "operacion": "arriendo",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573027052760"
+        },
+        {
+          "ref": "LT-36741",
+          "codigo": "LT-36741",
+          "id_db": 36741,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573113247100"
+        },
+        {
+          "ref": "LT-36742",
+          "codigo": "LT-36742",
+          "id_db": 36742,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573113247100"
+        },
+        {
+          "ref": "LT-36743",
+          "codigo": "LT-36743",
+          "id_db": 36743,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573114570737"
+        },
+        {
+          "ref": "LT-36744",
+          "codigo": "LT-36744",
+          "id_db": 36744,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "habitaciones": 3,
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573134590647"
+        },
+        {
+          "ref": "LT-36745",
+          "codigo": "LT-36745",
+          "id_db": 36745,
+          "tipo": "parqueadero",
+          "operacion": "arriendo",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573134590647"
+        },
+        {
+          "ref": "LT-36746",
+          "codigo": "LT-36746",
+          "id_db": 36746,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "m2": 63,
+          "habitaciones": 3,
+          "banos": 2,
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573151817073"
+        },
+        {
+          "ref": "LT-36747",
+          "codigo": "LT-36747",
+          "id_db": 36747,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "precio": 260000000,
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573144070203"
+        },
+        {
+          "ref": "LT-36748",
+          "codigo": "LT-36748",
+          "id_db": 36748,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573505087150"
+        },
+        {
+          "ref": "LT-36749",
+          "codigo": "LT-36749",
+          "id_db": 36749,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573103385221"
+        },
+        {
+          "ref": "LT-36750",
+          "codigo": "LT-36750",
+          "id_db": 36750,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573124950822"
+        },
+        {
+          "ref": "LT-36752",
+          "codigo": "LT-36752",
+          "id_db": 36752,
+          "tipo": "parqueadero",
+          "operacion": "arriendo",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573164599533"
+        }
+      ],
+      "origen": "massi-db",
+      "abreviatura": "LT",
+      "ciudad": "Zipaquirá",
+      "barrio": "La Toscana",
+      "direccion": "Diagonal 4B Bis #30-26",
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Conjunto+Residencial+Lucca+Zipaquira&query_place_id=ChIJoZX9sTFwQI4R4oufVexG9lU",
+      "lat": 5.0133643,
+      "lng": -73.9917957,
+      "geo_fuente": "openstreetmap"
+    },
+    {
+      "codigo": "1077",
+      "publicar": true,
+      "nombre": "Conjunto Residencial Bellavista 2",
+      "tipo_conjunto": "apartamentos",
+      "zonas_comunes": [],
+      "fotos": [],
+      "videos": [],
+      "texto": [],
+      "inmuebles": [
+        {
+          "ref": "B2-36753",
+          "codigo": "B2-36753",
+          "id_db": 36753,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573123522655"
+        },
+        {
+          "ref": "B2-36754",
+          "codigo": "B2-36754",
+          "id_db": 36754,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573024689972"
+        },
+        {
+          "ref": "B2-36755",
+          "codigo": "B2-36755",
+          "id_db": 36755,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573115205520"
+        },
+        {
+          "ref": "B2-36756",
+          "codigo": "B2-36756",
+          "id_db": 36756,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573001563001"
+        },
+        {
+          "ref": "B2-36757",
+          "codigo": "B2-36757",
+          "id_db": 36757,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573202216487"
+        }
+      ],
+      "origen": "massi-db",
+      "abreviatura": "B2",
+      "ciudad": "Bogotá",
+      "barrio": "Bosa",
+      "direccion": "Transversal 70D Bis A #68 Sur",
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Conjunto+Residencial+Bellavista+2&query_place_id=ChIJeZqT_DWfP44Rxn_pucmue2o"
+    },
+    {
+      "codigo": "1078",
+      "publicar": true,
+      "nombre": "Torres de Bellavista (Etapa I)",
+      "tipo_conjunto": "apartamentos",
+      "zonas_comunes": [],
+      "fotos": [
+        {
+          "origen": "https://petra-inmuebles.onrender.com/inm-media/conjuntos/1028/73e406d73de144cc84d5de7b3b505fb8.jpg",
+          "alt": "Jana 4-dic · fachada Torres de Bellavista"
+        }
+      ],
+      "videos": [],
+      "texto": [],
+      "inmuebles": [
+        {
+          "ref": "TBE-36758",
+          "codigo": "TBE-36758",
+          "id_db": 36758,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573197064446"
+        },
+        {
+          "ref": "TBE-36759",
+          "codigo": "TBE-36759",
+          "id_db": 36759,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573144824286"
+        },
+        {
+          "ref": "TBE-36761",
+          "codigo": "TBE-36761",
+          "id_db": 36761,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573246822561"
+        },
+        {
+          "ref": "TBE-36762",
+          "codigo": "TBE-36762",
+          "id_db": 36762,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573123045062"
+        },
+        {
+          "ref": "TBE-36763",
+          "codigo": "TBE-36763",
+          "id_db": 36763,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573246822561"
+        },
+        {
+          "ref": "TBE-36764",
+          "codigo": "TBE-36764",
+          "id_db": 36764,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573213387511"
+        },
+        {
+          "ref": "TBE-36765",
+          "codigo": "TBE-36765",
+          "id_db": 36765,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573102961292"
+        },
+        {
+          "ref": "TBE-36766",
+          "codigo": "TBE-36766",
+          "id_db": 36766,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573203803382"
+        },
+        {
+          "ref": "TBE-36767",
+          "codigo": "TBE-36767",
+          "id_db": 36767,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573184347035"
+        },
+        {
+          "ref": "TBE-36768",
+          "codigo": "TBE-36768",
+          "id_db": 36768,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573132625178"
+        },
+        {
+          "ref": "TBE-36769",
+          "codigo": "TBE-36769",
+          "id_db": 36769,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573202057665"
+        },
+        {
+          "ref": "TBE-36770",
+          "codigo": "TBE-36770",
+          "id_db": 36770,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573204468462"
+        },
+        {
+          "ref": "TBE-36771",
+          "codigo": "TBE-36771",
+          "id_db": 36771,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573102555737"
+        },
+        {
+          "ref": "TBE-36772",
+          "codigo": "TBE-36772",
+          "id_db": 36772,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573112030031"
+        },
+        {
+          "ref": "TBE-36773",
+          "codigo": "TBE-36773",
+          "id_db": 36773,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573123532347"
+        },
+        {
+          "ref": "TBE-36774",
+          "codigo": "TBE-36774",
+          "id_db": 36774,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573102129445"
+        },
+        {
+          "ref": "TBE-36777",
+          "codigo": "TBE-36777",
+          "id_db": 36777,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573202057665"
+        },
+        {
+          "ref": "TBE-36778",
+          "codigo": "TBE-36778",
+          "id_db": 36778,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573102112708"
+        },
+        {
+          "ref": "TBE-36779",
+          "codigo": "TBE-36779",
+          "id_db": 36779,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573044612034"
+        },
+        {
+          "ref": "TBE-36780",
+          "codigo": "TBE-36780",
+          "id_db": 36780,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573108573889"
+        },
+        {
+          "ref": "TBE-36781",
+          "codigo": "TBE-36781",
+          "id_db": 36781,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573022796228"
+        },
+        {
+          "ref": "TBE-36782",
+          "codigo": "TBE-36782",
+          "id_db": 36782,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573115237064"
+        },
+        {
+          "ref": "TBE-36783",
+          "codigo": "TBE-36783",
+          "id_db": 36783,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573184347035"
+        },
+        {
+          "ref": "TBE-36784",
+          "codigo": "TBE-36784",
+          "id_db": 36784,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573203963119"
+        },
+        {
+          "ref": "TBE-36785",
+          "codigo": "TBE-36785",
+          "id_db": 36785,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573186271466"
+        },
+        {
+          "ref": "TBE-36786",
+          "codigo": "TBE-36786",
+          "id_db": 36786,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573106285784"
+        },
+        {
+          "ref": "TBE-36787",
+          "codigo": "TBE-36787",
+          "id_db": 36787,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573138553155"
+        },
+        {
+          "ref": "TBE-36788",
+          "codigo": "TBE-36788",
+          "id_db": 36788,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573229117788"
+        },
+        {
+          "ref": "TBE-36789",
+          "codigo": "TBE-36789",
+          "id_db": 36789,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573143110051"
+        },
+        {
+          "ref": "TBE-36790",
+          "codigo": "TBE-36790",
+          "id_db": 36790,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573118812874"
+        },
+        {
+          "ref": "TBE-36792",
+          "codigo": "TBE-36792",
+          "id_db": 36792,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573102101617"
+        },
+        {
+          "ref": "TBE-36793",
+          "codigo": "TBE-36793",
+          "id_db": 36793,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573002916290"
+        },
+        {
+          "ref": "TBE-36794",
+          "codigo": "TBE-36794",
+          "id_db": 36794,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573123584325"
+        },
+        {
+          "ref": "TBE-36795",
+          "codigo": "TBE-36795",
+          "id_db": 36795,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573025616681"
+        },
+        {
+          "ref": "TBE-36796",
+          "codigo": "TBE-36796",
+          "id_db": 36796,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573175126382"
+        },
+        {
+          "ref": "TBE-36797",
+          "codigo": "TBE-36797",
+          "id_db": 36797,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573123846149"
+        },
+        {
+          "ref": "TBE-36798",
+          "codigo": "TBE-36798",
+          "id_db": 36798,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573118488436"
+        },
+        {
+          "ref": "TBE-36799",
+          "codigo": "TBE-36799",
+          "id_db": 36799,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573003444223"
+        },
+        {
+          "ref": "TBE-36800",
+          "codigo": "TBE-36800",
+          "id_db": 36800,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573102024039"
+        },
+        {
+          "ref": "TBE-36801",
+          "codigo": "TBE-36801",
+          "id_db": 36801,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573124947815"
+        },
+        {
+          "ref": "TBE-36802",
+          "codigo": "TBE-36802",
+          "id_db": 36802,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573134107349"
+        },
+        {
+          "ref": "TBE-36803",
+          "codigo": "TBE-36803",
+          "id_db": 36803,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573132480266"
+        },
+        {
+          "ref": "TBE-36804",
+          "codigo": "TBE-36804",
+          "id_db": 36804,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573132830930"
+        },
+        {
+          "ref": "TBE-36805",
+          "codigo": "TBE-36805",
+          "id_db": 36805,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573005636412"
+        },
+        {
+          "ref": "TBE-36806",
+          "codigo": "TBE-36806",
+          "id_db": 36806,
+          "tipo": "habitacion",
+          "operacion": "arriendo",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573044612034"
+        },
+        {
+          "ref": "TBE-36807",
+          "codigo": "TBE-36807",
+          "id_db": 36807,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573143573628"
+        },
+        {
+          "ref": "TBE-36808",
+          "codigo": "TBE-36808",
+          "id_db": 36808,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573118343591"
+        },
+        {
+          "ref": "TBE-36810",
+          "codigo": "TBE-36810",
+          "id_db": 36810,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573132830930"
+        },
+        {
+          "ref": "TBE-36811",
+          "codigo": "TBE-36811",
+          "id_db": 36811,
+          "tipo": "parqueadero",
+          "operacion": "arriendo",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573058304862"
+        },
+        {
+          "ref": "TBE-36812",
+          "codigo": "TBE-36812",
+          "id_db": 36812,
+          "tipo": "parqueadero",
+          "operacion": "arriendo",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573112585272"
+        },
+        {
+          "ref": "TBE-36813",
+          "codigo": "TBE-36813",
+          "id_db": 36813,
+          "tipo": "parqueadero",
+          "operacion": "arriendo",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573023432813"
+        },
+        {
+          "ref": "TBE-36814",
+          "codigo": "TBE-36814",
+          "id_db": 36814,
+          "tipo": "parqueadero",
+          "operacion": "arriendo",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573134566561"
+        },
+        {
+          "ref": "TBE-36815",
+          "codigo": "TBE-36815",
+          "id_db": 36815,
+          "tipo": "parqueadero",
+          "operacion": "arriendo",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573133553927"
+        },
+        {
+          "ref": "TBE-36816",
+          "codigo": "TBE-36816",
+          "id_db": 36816,
+          "tipo": "parqueadero",
+          "operacion": "arriendo",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573135354314"
+        }
+      ],
+      "origen": "massi-db",
+      "abreviatura": "TBE",
+      "ciudad": "Bogotá",
+      "barrio": "Bosa",
+      "direccion": "Transversal 70D Bis A #68-75 Sur",
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Torres+de+Bellavista&query_place_id=ChIJI_DIHgOfP44RWbgMjFXL69I"
+    },
+    {
+      "codigo": "1079",
+      "publicar": true,
+      "nombre": "Parque Central Bonavista 2",
+      "tipo_conjunto": "apartamentos",
+      "zonas_comunes": [],
+      "fotos": [],
+      "videos": [],
+      "texto": [],
+      "inmuebles": [
+        {
+          "ref": "CB2-36818",
+          "codigo": "CB2-36818",
+          "id_db": 36818,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "habitaciones": 3,
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573189407942"
+        },
+        {
+          "ref": "CB2-36819",
+          "codigo": "CB2-36819",
+          "id_db": 36819,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "habitaciones": 3,
+          "banos": 2,
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573204644076"
+        },
+        {
+          "ref": "CB2-36820",
+          "codigo": "CB2-36820",
+          "id_db": 36820,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573045665821"
+        },
+        {
+          "ref": "CB2-36821",
+          "codigo": "CB2-36821",
+          "id_db": 36821,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573123236800"
+        },
+        {
+          "ref": "CB2-36822",
+          "codigo": "CB2-36822",
+          "id_db": 36822,
+          "tipo": "parqueadero",
+          "operacion": "arriendo",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573144453845"
+        },
+        {
+          "ref": "CB2-36823",
+          "codigo": "CB2-36823",
+          "id_db": 36823,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573115073759"
+        },
+        {
+          "ref": "CB2-36824",
+          "codigo": "CB2-36824",
+          "id_db": 36824,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573144809751"
+        },
+        {
+          "ref": "CB2-36825",
+          "codigo": "CB2-36825",
+          "id_db": 36825,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573103117762"
+        },
+        {
+          "ref": "CB2-36826",
+          "codigo": "CB2-36826",
+          "id_db": 36826,
+          "tipo": "parqueadero",
+          "operacion": "arriendo",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573115196937"
+        },
+        {
+          "ref": "CB2-36828",
+          "codigo": "CB2-36828",
+          "id_db": 36828,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "habitaciones": 3,
+          "banos": 2,
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573508306805"
+        },
+        {
+          "ref": "CB2-36829",
+          "codigo": "CB2-36829",
+          "id_db": 36829,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573163939311"
+        },
+        {
+          "ref": "CB2-36830",
+          "codigo": "CB2-36830",
+          "id_db": 36830,
+          "tipo": "habitacion",
+          "operacion": "arriendo",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573163939311"
+        },
+        {
+          "ref": "CB2-36831",
+          "codigo": "CB2-36831",
+          "id_db": 36831,
+          "tipo": "parqueadero",
+          "operacion": "arriendo",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573166458610"
+        },
+        {
+          "ref": "CB2-36832",
+          "codigo": "CB2-36832",
+          "id_db": 36832,
+          "tipo": "habitacion",
+          "operacion": "arriendo",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573232976835"
+        },
+        {
+          "ref": "CB2-36833",
+          "codigo": "CB2-36833",
+          "id_db": 36833,
+          "tipo": "parqueadero",
+          "operacion": "arriendo",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573102306681"
+        },
+        {
+          "ref": "CB2-36834",
+          "codigo": "CB2-36834",
+          "id_db": 36834,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "habitaciones": 3,
+          "banos": 1,
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573145018270"
+        },
+        {
+          "ref": "CB2-36835",
+          "codigo": "CB2-36835",
+          "id_db": 36835,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573243432262"
+        },
+        {
+          "ref": "CB2-36836",
+          "codigo": "CB2-36836",
+          "id_db": 36836,
+          "tipo": "parqueadero",
+          "operacion": "arriendo",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573192909015"
+        },
+        {
+          "ref": "CB2-36837",
+          "codigo": "CB2-36837",
+          "id_db": 36837,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573192861891"
+        },
+        {
+          "ref": "CB2-36838",
+          "codigo": "CB2-36838",
+          "id_db": 36838,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "habitaciones": 3,
+          "banos": 2,
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573178958937"
+        },
+        {
+          "ref": "CB2-36839",
+          "codigo": "CB2-36839",
+          "id_db": 36839,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "habitaciones": 3,
+          "banos": 2,
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573334308788"
+        },
+        {
+          "ref": "CB2-36840",
+          "codigo": "CB2-36840",
+          "id_db": 36840,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573134200932"
+        },
+        {
+          "ref": "CB2-36841",
+          "codigo": "CB2-36841",
+          "id_db": 36841,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573153618369"
+        },
+        {
+          "ref": "CB2-36842",
+          "codigo": "CB2-36842",
+          "id_db": 36842,
+          "tipo": "habitacion",
+          "operacion": "arriendo",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573123022954"
+        },
+        {
+          "ref": "CB2-36843",
+          "codigo": "CB2-36843",
+          "id_db": 36843,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573163414644"
+        },
+        {
+          "ref": "CB2-36844",
+          "codigo": "CB2-36844",
+          "id_db": 36844,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "habitaciones": 3,
+          "banos": 2,
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573157476923"
+        },
+        {
+          "ref": "CB2-36845",
+          "codigo": "CB2-36845",
+          "id_db": 36845,
+          "tipo": "parqueadero",
+          "operacion": "arriendo",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573118672563"
+        },
+        {
+          "ref": "CB2-36846",
+          "codigo": "CB2-36846",
+          "id_db": 36846,
+          "tipo": "parqueadero",
+          "operacion": "arriendo",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573212778044"
+        },
+        {
+          "ref": "CB2-36847",
+          "codigo": "CB2-36847",
+          "id_db": 36847,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573193340406"
+        },
+        {
+          "ref": "CB2-36848",
+          "codigo": "CB2-36848",
+          "id_db": 36848,
+          "tipo": "parqueadero",
+          "operacion": "arriendo",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573208610451"
+        },
+        {
+          "ref": "CB2-36849",
+          "codigo": "CB2-36849",
+          "id_db": 36849,
+          "tipo": "parqueadero",
+          "operacion": "arriendo",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573132864068"
+        },
+        {
+          "ref": "CB2-36850",
+          "codigo": "CB2-36850",
+          "id_db": 36850,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573103206796"
+        },
+        {
+          "ref": "CB2-36851",
+          "codigo": "CB2-36851",
+          "id_db": 36851,
+          "tipo": "parqueadero",
+          "operacion": "arriendo",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573214553023"
+        },
+        {
+          "ref": "CB2-36852",
+          "codigo": "CB2-36852",
+          "id_db": 36852,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573142114885"
+        },
+        {
+          "ref": "CB2-36853",
+          "codigo": "CB2-36853",
+          "id_db": 36853,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573142114885"
+        },
+        {
+          "ref": "CB2-36854",
+          "codigo": "CB2-36854",
+          "id_db": 36854,
+          "tipo": "parqueadero",
+          "operacion": "arriendo",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573102838316"
+        }
+      ],
+      "origen": "massi-db",
+      "abreviatura": "CB2",
+      "ciudad": "Bogotá",
+      "barrio": "Bosa",
+      "direccion": "Calle 68 Sur #70D-71",
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Parque+Central+Bonavista+2&query_place_id=ChIJCRC7iQKfP44RMIRvg2ZrwDo",
+      "lat": 4.5580643,
+      "lng": -74.1486284,
+      "geo_fuente": "openstreetmap"
+    },
+    {
+      "codigo": "1080",
+      "publicar": true,
+      "nombre": "Ciudad Tintal 2 Etapa 3 MZ 1",
+      "tipo_conjunto": "apartamentos",
+      "zonas_comunes": [],
+      "fotos": [],
+      "videos": [],
+      "texto": [],
+      "inmuebles": [
+        {
+          "ref": "CT2-36855",
+          "codigo": "CT2-36855",
+          "id_db": 36855,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573176487396"
+        },
+        {
+          "ref": "CT2-36856",
+          "codigo": "CT2-36856",
+          "id_db": 36856,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573127615254"
+        },
+        {
+          "ref": "CT2-36857",
+          "codigo": "CT2-36857",
+          "id_db": 36857,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573002137052"
+        },
+        {
+          "ref": "CT2-36858",
+          "codigo": "CT2-36858",
+          "id_db": 36858,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573154931328"
+        },
+        {
+          "ref": "CT2-36859",
+          "codigo": "CT2-36859",
+          "id_db": 36859,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573204762034"
+        },
+        {
+          "ref": "CT2-36860",
+          "codigo": "CT2-36860",
+          "id_db": 36860,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573158574336"
+        }
+      ],
+      "origen": "massi-db",
+      "abreviatura": "CT2",
+      "ciudad": "Bogotá",
+      "barrio": "Tintal",
+      "direccion": "Carrera 94A #6-40",
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Ciudad+Tintal+2+Etapa+3&query_place_id=ChIJfSwDcEmcP44RAE8IdroGuQU",
+      "lat": 4.7016015,
+      "lng": -74.1117177,
+      "geo_fuente": "openstreetmap"
+    },
+    {
+      "codigo": "1081",
+      "publicar": true,
+      "nombre": "Prados de Castilla 7 Fase C",
+      "tipo_conjunto": "casas",
+      "zonas_comunes": [],
+      "fotos": [],
+      "videos": [],
+      "texto": [],
+      "inmuebles": [
+        {
+          "ref": "PC7-36861",
+          "codigo": "PC7-36861",
+          "id_db": 36861,
+          "tipo": "casa",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573114746476"
+        },
+        {
+          "ref": "PC7-36862",
+          "codigo": "PC7-36862",
+          "id_db": 36862,
+          "tipo": "casa",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573046605006"
+        },
+        {
+          "ref": "PC7-36864",
+          "codigo": "PC7-36864",
+          "id_db": 36864,
+          "tipo": "casa",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573138899724"
+        },
+        {
+          "ref": "PC7-36865",
+          "codigo": "PC7-36865",
+          "id_db": 36865,
+          "tipo": "casa",
+          "operacion": "arriendo",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573138899724"
+        },
+        {
+          "ref": "PC7-36866",
+          "codigo": "PC7-36866",
+          "id_db": 36866,
+          "tipo": "casa",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573244641915"
+        },
+        {
+          "ref": "PC7-36871",
+          "codigo": "PC7-36871",
+          "id_db": 36871,
+          "tipo": "casa",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573194469694"
+        },
+        {
+          "ref": "PC7-36872",
+          "codigo": "PC7-36872",
+          "id_db": 36872,
+          "tipo": "casa",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573026468474"
+        },
+        {
+          "ref": "PC7-36873",
+          "codigo": "PC7-36873",
+          "id_db": 36873,
+          "tipo": "casa",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573204762034"
+        }
+      ],
+      "origen": "massi-db",
+      "abreviatura": "PC7",
+      "ciudad": "Bogotá",
+      "barrio": "Prados de Castilla (Kennedy)"
+    },
+    {
+      "codigo": "1082",
+      "publicar": true,
+      "nombre": "Prados de Castilla VI",
+      "tipo_conjunto": "casas",
+      "zonas_comunes": [],
+      "fotos": [],
+      "videos": [],
+      "texto": [],
+      "inmuebles": [
+        {
+          "ref": "PCV-36867",
+          "codigo": "PCV-36867",
+          "id_db": 36867,
+          "tipo": "casa",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573162252011"
+        },
+        {
+          "ref": "PCV-36868",
+          "codigo": "PCV-36868",
+          "id_db": 36868,
+          "tipo": "casa",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573219906267"
+        },
+        {
+          "ref": "PCV-36869",
+          "codigo": "PCV-36869",
+          "id_db": 36869,
+          "tipo": "casa",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573135570193"
+        },
+        {
+          "ref": "PCV-36870",
+          "codigo": "PCV-36870",
+          "id_db": 36870,
+          "tipo": "casa",
+          "operacion": "venta",
+          "publicado": "2026-12-04",
+          "wa_anunciante": "573228540328"
+        }
+      ],
+      "origen": "massi-db",
+      "abreviatura": "PCV",
+      "ciudad": "Bogotá",
+      "barrio": "Prados de Castilla (Kennedy)",
+      "lat": 4.6508217,
+      "lng": -74.1588817,
+      "geo_fuente": "openstreetmap"
     }
   ],
   "redirecciones": {
