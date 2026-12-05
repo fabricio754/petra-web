@@ -1170,6 +1170,9 @@ body.vlista .hh-box>.mapa-wrap{display:none}
 .fs-h{padding:0 14px 6px!important}
 .fs-ac .fs-ct{font-size:13px!important;gap:5px!important;padding:0 8px!important;justify-content:center}
 .fs-ac .fs-ct span{overflow:hidden;text-overflow:ellipsis}
+.fs-ac .fs-vf{background:linear-gradient(135deg,#0F5C45,#0B3D2E)!important;box-shadow:0 6px 14px rgba(15,92,69,.35);font-size:14px!important;letter-spacing:.1px;gap:7px!important}
+.fs-ac .fs-vf svg{display:block!important;width:17px!important;height:17px!important;color:var(--menta);transition:transform .2s}
+.fs-ac .fs-vf:active svg{transform:translateX(3px)}
 @media (max-width:380px){.fs-c{grid-template-columns:78px minmax(0,1fr)!important;gap:9px!important}.fs-f{height:88px!important}.fs-fav{left:56px!important;top:64px!important;width:26px!important;height:26px!important}.fs-ac{gap:5px!important}.fs-ac .fs-ct svg{display:none}.fs-ac .fs-ct{font-size:12.5px!important}.fs-p{font-size:15.5px!important}}
 .fs-v{flex:1;padding:4px 0 6px;font-size:14.5px;line-height:1.4}
 .fs-v p{margin:0 0 10px}
@@ -1978,8 +1981,7 @@ document.querySelectorAll('.rec-h h2').forEach(function(h){var i=0;h.setAttribut
   c.innerHTML='<a class="fs-f" href="'+hr+'" tabindex="-1" aria-hidden="true">'+(img?'<img src="'+img.getAttribute('src')+'" alt="" loading="lazy">':m.querySelector('.mi-f').innerHTML)+(bd?'<span class="fs-b '+D.op+'">'+petraE(bd.textContent)+'</span>':'')+'</a>'+
    (fv?'<button type="button" class="fs-fav" data-cod="'+petraE(cod)+'" aria-pressed="'+fv.getAttribute('aria-pressed')+'" aria-label="'+petraE(fv.getAttribute('aria-label'))+'">'+fv.innerHTML+'</button>':'')+
    '<div class="fs-i"><p class="fs-p'+(p&&p.classList.contains('sin')?' sin':'')+'">'+(p?petraE(p.textContent):'')+'</p><h3 class="fs-t"><a href="'+hr+'">'+petraE(a.firstChild.textContent+(nom?' en '+nom:''))+'</a></h3>'+(dt?'<p class="fs-d">'+dt+'</p>':'')+'<div class="fs-ac"></div></div>';
-  var ac=c.querySelector('.fs-ac');if(w){var k1=w.cloneNode(false);k1.className='fs-ct';k1.removeAttribute('data-listo');k1.innerHTML=IM+'<span>Contactar</span>';ac.appendChild(k1)}
-  if(num){var t=document.createElement('a');t.className='fs-ic';t.href='tel:+'+num;t.setAttribute('aria-label','Llamar');t.innerHTML=TEL;ac.appendChild(t)}
+  var ac=c.querySelector('.fs-ac'),k1=document.createElement('a');k1.className='fs-ct fs-vf';k1.href=hr;k1.innerHTML='<span>Ver ficha</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';ac.appendChild(k1);
   if(w){var k2=w.cloneNode(true);k2.className='fs-ic wa';k2.removeAttribute('data-listo');k2.setAttribute('aria-label','WhatsApp');[].slice.call(k2.childNodes).forEach(function(n){if(n.nodeType==3)n.remove()});ac.appendChild(k2)}
   return c}
  function edif(){var es=[].slice.call(document.querySelectorAll('.eds .ed3')).filter(function(r){return !r.hidden}),fi='E|'+es.map(function(r){var kb=r.querySelector('.ed3-k');return r.dataset.conj+(kb?kb.textContent:'')}).join(',');
