@@ -3756,7 +3756,7 @@
     },
     {
       "codigo": "1002",
-      "publicar": true,
+      "publicar": false,
       "nombre": "Las palmas",
       "tipo_conjunto": "apartamentos",
       "zonas_comunes": [],
@@ -3770,7 +3770,7 @@
     },
     {
       "codigo": "1003",
-      "publicar": true,
+      "publicar": false,
       "nombre": "Portón del Chicó",
       "tipo_conjunto": "apartamentos",
       "zonas_comunes": [],
@@ -3784,7 +3784,7 @@
     },
     {
       "codigo": "1004",
-      "publicar": true,
+      "publicar": false,
       "nombre": "Castilla Real",
       "tipo_conjunto": "apartamentos",
       "zonas_comunes": [],
@@ -3801,7 +3801,7 @@
     },
     {
       "codigo": "1005",
-      "publicar": true,
+      "publicar": false,
       "nombre": "Cedro Dorado",
       "tipo_conjunto": "apartamentos",
       "zonas_comunes": [],
@@ -3815,7 +3815,7 @@
     },
     {
       "codigo": "1007",
-      "publicar": true,
+      "publicar": false,
       "nombre": "Altos de Suba",
       "tipo_conjunto": "apartamentos",
       "zonas_comunes": [],
@@ -3832,7 +3832,7 @@
     },
     {
       "codigo": "1010",
-      "publicar": true,
+      "publicar": false,
       "nombre": "Recodo San Felipe 1",
       "tipo_conjunto": "apartamentos",
       "zonas_comunes": [],
@@ -3846,7 +3846,7 @@
     },
     {
       "codigo": "1012",
-      "publicar": true,
+      "publicar": false,
       "nombre": "Fontanar del Río",
       "tipo_conjunto": "apartamentos",
       "zonas_comunes": [],
@@ -3899,7 +3899,7 @@
     },
     {
       "codigo": "1015",
-      "publicar": true,
+      "publicar": false,
       "nombre": "Agrupación Cataluña",
       "tipo_conjunto": "apartamentos",
       "zonas_comunes": [],
@@ -3919,7 +3919,7 @@
     },
     {
       "codigo": "1016",
-      "publicar": true,
+      "publicar": false,
       "nombre": "Laureles Village",
       "tipo_conjunto": "apartamentos",
       "zonas_comunes": [],
@@ -3933,7 +3933,7 @@
     },
     {
       "codigo": "1017",
-      "publicar": true,
+      "publicar": false,
       "nombre": "Envigado Hills",
       "tipo_conjunto": "apartamentos",
       "zonas_comunes": [],
@@ -3947,7 +3947,7 @@
     },
     {
       "codigo": "1018",
-      "publicar": true,
+      "publicar": false,
       "nombre": "Castropol",
       "tipo_conjunto": "apartamentos",
       "zonas_comunes": [],
@@ -3961,7 +3961,7 @@
     },
     {
       "codigo": "1019",
-      "publicar": true,
+      "publicar": false,
       "nombre": "Las Palmas Residencial",
       "tipo_conjunto": "apartamentos",
       "zonas_comunes": [],
@@ -3975,7 +3975,7 @@
     },
     {
       "codigo": "1020",
-      "publicar": true,
+      "publicar": false,
       "nombre": "El Tesoro",
       "tipo_conjunto": "apartamentos",
       "zonas_comunes": [],
@@ -3992,7 +3992,7 @@
     },
     {
       "codigo": "1021",
-      "publicar": true,
+      "publicar": false,
       "nombre": "La Mota",
       "tipo_conjunto": "apartamentos",
       "zonas_comunes": [],
@@ -4006,7 +4006,7 @@
     },
     {
       "codigo": "1022",
-      "publicar": true,
+      "publicar": false,
       "nombre": "Anillo 5",
       "tipo_conjunto": "apartamentos",
       "zonas_comunes": [],
@@ -4020,7 +4020,7 @@
     },
     {
       "codigo": "1031",
-      "publicar": true,
+      "publicar": false,
       "nombre": "Capri",
       "tipo_conjunto": "apartamentos",
       "zonas_comunes": [],
@@ -4037,7 +4037,7 @@
     },
     {
       "codigo": "1035",
-      "publicar": true,
+      "publicar": false,
       "nombre": "Riomar Reservado",
       "tipo_conjunto": "apartamentos",
       "zonas_comunes": [],
@@ -4051,7 +4051,7 @@
     },
     {
       "codigo": "1036",
-      "publicar": true,
+      "publicar": false,
       "nombre": "Buenavista Alto",
       "tipo_conjunto": "apartamentos",
       "zonas_comunes": [],
@@ -4065,7 +4065,7 @@
     },
     {
       "codigo": "1037",
-      "publicar": true,
+      "publicar": false,
       "nombre": "Paraíso",
       "tipo_conjunto": "apartamentos",
       "zonas_comunes": [],
@@ -4079,7 +4079,7 @@
     },
     {
       "codigo": "1038",
-      "publicar": true,
+      "publicar": false,
       "nombre": "Castillogrande",
       "tipo_conjunto": "apartamentos",
       "zonas_comunes": [],
@@ -4093,7 +4093,7 @@
     },
     {
       "codigo": "1039",
-      "publicar": true,
+      "publicar": false,
       "nombre": "Bocagrande Playa",
       "tipo_conjunto": "apartamentos",
       "zonas_comunes": [],
@@ -4107,7 +4107,7 @@
     },
     {
       "codigo": "1040",
-      "publicar": true,
+      "publicar": false,
       "nombre": "Manga Reservado",
       "tipo_conjunto": "apartamentos",
       "zonas_comunes": [],
@@ -4121,7 +4121,7 @@
     },
     {
       "codigo": "1041",
-      "publicar": true,
+      "publicar": false,
       "nombre": "Crespo Marino",
       "tipo_conjunto": "apartamentos",
       "zonas_comunes": [],
@@ -4135,7 +4135,7 @@
     },
     {
       "codigo": "1042",
-      "publicar": true,
+      "publicar": false,
       "nombre": "Prados 2",
       "tipo_conjunto": "apartamentos",
       "zonas_comunes": [],
@@ -4149,7 +4149,7 @@
     },
     {
       "codigo": "1043",
-      "publicar": true,
+      "publicar": false,
       "nombre": "Prados 3",
       "tipo_conjunto": "apartamentos",
       "zonas_comunes": [],
@@ -4163,7 +4163,7 @@
     },
     {
       "codigo": "1044",
-      "publicar": true,
+      "publicar": false,
       "nombre": "Los cedros",
       "tipo_conjunto": "apartamentos",
       "zonas_comunes": [],
@@ -4180,7 +4180,7 @@
     },
     {
       "codigo": "1045",
-      "publicar": true,
+      "publicar": false,
       "nombre": "Hacienda Chía",
       "tipo_conjunto": "apartamentos",
       "zonas_comunes": [],
@@ -4194,7 +4194,7 @@
     },
     {
       "codigo": "1046",
-      "publicar": true,
+      "publicar": false,
       "nombre": "Fontanar",
       "tipo_conjunto": "apartamentos",
       "zonas_comunes": [],
@@ -4211,7 +4211,7 @@
     },
     {
       "codigo": "1047",
-      "publicar": true,
+      "publicar": false,
       "nombre": "Villa Alejandría",
       "tipo_conjunto": "apartamentos",
       "zonas_comunes": [],
@@ -4253,7 +4253,7 @@
     },
     {
       "codigo": "1050",
-      "publicar": true,
+      "publicar": false,
       "nombre": "Álamos del Río",
       "tipo_conjunto": "apartamentos",
       "zonas_comunes": [],
@@ -4267,7 +4267,7 @@
     },
     {
       "codigo": "1051",
-      "publicar": true,
+      "publicar": false,
       "nombre": "Mirador Manizales",
       "tipo_conjunto": "apartamentos",
       "zonas_comunes": [],
@@ -6390,6 +6390,15 @@
           "operacion": "venta",
           "publicado": "2026-12-04",
           "wa_anunciante": "573228540328"
+        },
+        {
+          "ref": "PCV-36878",
+          "codigo": "PCV-36878",
+          "id_db": 36878,
+          "tipo": "casa",
+          "operacion": "venta",
+          "publicado": "2026-12-05",
+          "wa_anunciante": "573005668162"
         }
       ],
       "origen": "massi-db",

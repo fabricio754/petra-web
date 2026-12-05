@@ -1196,74 +1196,25 @@ Generado el 2026-12-05 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - RI-36639: falta m²
 
 ## Las palmas
-- conjunto: falta barrio
-- conjunto: falta localidad
-- conjunto: falta enlace de Google Maps
-- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
-- conjunto: faltan videos (YouTube)
-- conjunto: faltan zonas comunes
-- conjunto: falta texto propio (~300 palabras; hoy 0)
-- conjunto: no hay inventario cargado
+- conjunto sin publicar: falta barrio, direccion
 
 ## Portón del Chicó
-- conjunto: falta barrio
-- conjunto: falta localidad
-- conjunto: falta enlace de Google Maps
-- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
-- conjunto: faltan videos (YouTube)
-- conjunto: faltan zonas comunes
-- conjunto: falta texto propio (~300 palabras; hoy 0)
-- conjunto: no hay inventario cargado
+- conjunto sin publicar: falta barrio, direccion
 
 ## Castilla Real
-- conjunto: falta barrio
-- conjunto: falta localidad
-- conjunto: falta enlace de Google Maps
-- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
-- conjunto: faltan videos (YouTube)
-- conjunto: faltan zonas comunes
-- conjunto: falta texto propio (~300 palabras; hoy 0)
-- conjunto: no hay inventario cargado
+- conjunto sin publicar: falta barrio, direccion
 
 ## Cedro Dorado
-- conjunto: falta barrio
-- conjunto: falta localidad
-- conjunto: falta enlace de Google Maps
-- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
-- conjunto: faltan videos (YouTube)
-- conjunto: faltan zonas comunes
-- conjunto: falta texto propio (~300 palabras; hoy 0)
-- conjunto: no hay inventario cargado
+- conjunto sin publicar: falta barrio, direccion
 
 ## Altos de Suba
-- conjunto: falta barrio
-- conjunto: falta localidad
-- conjunto: falta enlace de Google Maps
-- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
-- conjunto: faltan videos (YouTube)
-- conjunto: faltan zonas comunes
-- conjunto: falta texto propio (~300 palabras; hoy 0)
-- conjunto: no hay inventario cargado
+- conjunto sin publicar: falta barrio, direccion
 
 ## Recodo San Felipe 1
-- conjunto: falta barrio
-- conjunto: falta localidad
-- conjunto: falta enlace de Google Maps
-- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
-- conjunto: faltan videos (YouTube)
-- conjunto: faltan zonas comunes
-- conjunto: falta texto propio (~300 palabras; hoy 0)
-- conjunto: no hay inventario cargado
+- conjunto sin publicar: falta barrio, direccion
 
 ## Fontanar del Río
-- conjunto: falta barrio
-- conjunto: falta localidad
-- conjunto: falta enlace de Google Maps
-- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
-- conjunto: faltan videos (YouTube)
-- conjunto: faltan zonas comunes
-- conjunto: falta texto propio (~300 palabras; hoy 0)
-- conjunto: no hay inventario cargado
+- conjunto sin publicar: falta barrio, direccion
 
 ## Parque Residencial Sabana Grande 1B
 - conjunto: falta barrio
@@ -1284,222 +1235,70 @@ Generado el 2026-12-05 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - conjunto: no hay inventario cargado
 
 ## Agrupación Cataluña
-- conjunto: falta localidad
-- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
-- conjunto: faltan videos (YouTube)
-- conjunto: faltan zonas comunes
-- conjunto: falta texto propio (~300 palabras; hoy 0)
-- conjunto: no hay inventario cargado
+- conjunto sin publicar: marcado publicar=false
 
 ## Laureles Village
-- conjunto: falta barrio
-- conjunto: falta localidad
-- conjunto: falta enlace de Google Maps
-- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
-- conjunto: faltan videos (YouTube)
-- conjunto: faltan zonas comunes
-- conjunto: falta texto propio (~300 palabras; hoy 0)
-- conjunto: no hay inventario cargado
+- conjunto sin publicar: falta barrio, direccion
 
 ## Envigado Hills
-- conjunto: falta barrio
-- conjunto: falta localidad
-- conjunto: falta enlace de Google Maps
-- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
-- conjunto: faltan videos (YouTube)
-- conjunto: faltan zonas comunes
-- conjunto: falta texto propio (~300 palabras; hoy 0)
-- conjunto: no hay inventario cargado
+- conjunto sin publicar: falta barrio, direccion
 
 ## Castropol
-- conjunto: falta barrio
-- conjunto: falta localidad
-- conjunto: falta enlace de Google Maps
-- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
-- conjunto: faltan videos (YouTube)
-- conjunto: faltan zonas comunes
-- conjunto: falta texto propio (~300 palabras; hoy 0)
-- conjunto: no hay inventario cargado
+- conjunto sin publicar: falta barrio, direccion
 
 ## Las Palmas Residencial
-- conjunto: falta barrio
-- conjunto: falta localidad
-- conjunto: falta enlace de Google Maps
-- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
-- conjunto: faltan videos (YouTube)
-- conjunto: faltan zonas comunes
-- conjunto: falta texto propio (~300 palabras; hoy 0)
-- conjunto: no hay inventario cargado
+- conjunto sin publicar: falta barrio, direccion
 
 ## El Tesoro
-- conjunto: falta barrio
-- conjunto: falta localidad
-- conjunto: falta enlace de Google Maps
-- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
-- conjunto: faltan videos (YouTube)
-- conjunto: faltan zonas comunes
-- conjunto: falta texto propio (~300 palabras; hoy 0)
-- conjunto: no hay inventario cargado
+- conjunto sin publicar: falta barrio, direccion
 
 ## La Mota
-- conjunto: falta barrio
-- conjunto: falta localidad
-- conjunto: falta enlace de Google Maps
-- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
-- conjunto: faltan videos (YouTube)
-- conjunto: faltan zonas comunes
-- conjunto: falta texto propio (~300 palabras; hoy 0)
-- conjunto: no hay inventario cargado
+- conjunto sin publicar: falta barrio, direccion
 
 ## Anillo 5
-- conjunto: falta barrio
-- conjunto: falta localidad
-- conjunto: falta enlace de Google Maps
-- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
-- conjunto: faltan videos (YouTube)
-- conjunto: faltan zonas comunes
-- conjunto: falta texto propio (~300 palabras; hoy 0)
-- conjunto: no hay inventario cargado
+- conjunto sin publicar: falta barrio, direccion
 
 ## Capri
-- conjunto: falta barrio
-- conjunto: falta localidad
-- conjunto: falta enlace de Google Maps
-- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
-- conjunto: faltan videos (YouTube)
-- conjunto: faltan zonas comunes
-- conjunto: falta texto propio (~300 palabras; hoy 0)
-- conjunto: no hay inventario cargado
+- conjunto sin publicar: falta barrio, direccion
 
 ## Riomar Reservado
-- conjunto: falta barrio
-- conjunto: falta localidad
-- conjunto: falta enlace de Google Maps
-- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
-- conjunto: faltan videos (YouTube)
-- conjunto: faltan zonas comunes
-- conjunto: falta texto propio (~300 palabras; hoy 0)
-- conjunto: no hay inventario cargado
+- conjunto sin publicar: falta barrio, direccion
 
 ## Buenavista Alto
-- conjunto: falta barrio
-- conjunto: falta localidad
-- conjunto: falta enlace de Google Maps
-- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
-- conjunto: faltan videos (YouTube)
-- conjunto: faltan zonas comunes
-- conjunto: falta texto propio (~300 palabras; hoy 0)
-- conjunto: no hay inventario cargado
+- conjunto sin publicar: falta barrio, direccion
 
 ## Paraíso
-- conjunto: falta barrio
-- conjunto: falta localidad
-- conjunto: falta enlace de Google Maps
-- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
-- conjunto: faltan videos (YouTube)
-- conjunto: faltan zonas comunes
-- conjunto: falta texto propio (~300 palabras; hoy 0)
-- conjunto: no hay inventario cargado
+- conjunto sin publicar: falta barrio, direccion
 
 ## Castillogrande
-- conjunto: falta barrio
-- conjunto: falta localidad
-- conjunto: falta enlace de Google Maps
-- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
-- conjunto: faltan videos (YouTube)
-- conjunto: faltan zonas comunes
-- conjunto: falta texto propio (~300 palabras; hoy 0)
-- conjunto: no hay inventario cargado
+- conjunto sin publicar: falta barrio, direccion
 
 ## Bocagrande Playa
-- conjunto: falta barrio
-- conjunto: falta localidad
-- conjunto: falta enlace de Google Maps
-- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
-- conjunto: faltan videos (YouTube)
-- conjunto: faltan zonas comunes
-- conjunto: falta texto propio (~300 palabras; hoy 0)
-- conjunto: no hay inventario cargado
+- conjunto sin publicar: falta barrio, direccion
 
 ## Manga Reservado
-- conjunto: falta barrio
-- conjunto: falta localidad
-- conjunto: falta enlace de Google Maps
-- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
-- conjunto: faltan videos (YouTube)
-- conjunto: faltan zonas comunes
-- conjunto: falta texto propio (~300 palabras; hoy 0)
-- conjunto: no hay inventario cargado
+- conjunto sin publicar: falta barrio, direccion
 
 ## Crespo Marino
-- conjunto: falta barrio
-- conjunto: falta localidad
-- conjunto: falta enlace de Google Maps
-- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
-- conjunto: faltan videos (YouTube)
-- conjunto: faltan zonas comunes
-- conjunto: falta texto propio (~300 palabras; hoy 0)
-- conjunto: no hay inventario cargado
+- conjunto sin publicar: falta barrio, direccion
 
 ## Prados 2
-- conjunto: falta barrio
-- conjunto: falta localidad
-- conjunto: falta enlace de Google Maps
-- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
-- conjunto: faltan videos (YouTube)
-- conjunto: faltan zonas comunes
-- conjunto: falta texto propio (~300 palabras; hoy 0)
-- conjunto: no hay inventario cargado
+- conjunto sin publicar: falta barrio, direccion
 
 ## Prados 3
-- conjunto: falta barrio
-- conjunto: falta localidad
-- conjunto: falta enlace de Google Maps
-- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
-- conjunto: faltan videos (YouTube)
-- conjunto: faltan zonas comunes
-- conjunto: falta texto propio (~300 palabras; hoy 0)
-- conjunto: no hay inventario cargado
+- conjunto sin publicar: falta barrio, direccion
 
 ## Los cedros
-- conjunto: falta barrio
-- conjunto: falta localidad
-- conjunto: falta enlace de Google Maps
-- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
-- conjunto: faltan videos (YouTube)
-- conjunto: faltan zonas comunes
-- conjunto: falta texto propio (~300 palabras; hoy 0)
-- conjunto: no hay inventario cargado
+- conjunto sin publicar: falta barrio, direccion
 
 ## Hacienda Chía
-- conjunto: falta barrio
-- conjunto: falta localidad
-- conjunto: falta enlace de Google Maps
-- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
-- conjunto: faltan videos (YouTube)
-- conjunto: faltan zonas comunes
-- conjunto: falta texto propio (~300 palabras; hoy 0)
-- conjunto: no hay inventario cargado
+- conjunto sin publicar: falta barrio, direccion
 
 ## Fontanar
-- conjunto: falta barrio
-- conjunto: falta localidad
-- conjunto: falta enlace de Google Maps
-- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
-- conjunto: faltan videos (YouTube)
-- conjunto: faltan zonas comunes
-- conjunto: falta texto propio (~300 palabras; hoy 0)
-- conjunto: no hay inventario cargado
+- conjunto sin publicar: falta barrio, direccion
 
 ## Villa Alejandría
-- conjunto: falta barrio
-- conjunto: falta localidad
-- conjunto: falta enlace de Google Maps
-- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
-- conjunto: faltan videos (YouTube)
-- conjunto: faltan zonas comunes
-- conjunto: falta texto propio (~300 palabras; hoy 0)
-- conjunto: no hay inventario cargado
+- conjunto sin publicar: falta barrio, direccion
 
 ## Manzana 45
 - conjunto: falta barrio
@@ -1522,24 +1321,10 @@ Generado el 2026-12-05 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - conjunto: no hay inventario cargado
 
 ## Álamos del Río
-- conjunto: falta barrio
-- conjunto: falta localidad
-- conjunto: falta enlace de Google Maps
-- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
-- conjunto: faltan videos (YouTube)
-- conjunto: faltan zonas comunes
-- conjunto: falta texto propio (~300 palabras; hoy 0)
-- conjunto: no hay inventario cargado
+- conjunto sin publicar: falta barrio, direccion
 
 ## Mirador Manizales
-- conjunto: falta barrio
-- conjunto: falta localidad
-- conjunto: falta enlace de Google Maps
-- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
-- conjunto: faltan videos (YouTube)
-- conjunto: faltan zonas comunes
-- conjunto: falta texto propio (~300 palabras; hoy 0)
-- conjunto: no hay inventario cargado
+- conjunto sin publicar: falta barrio, direccion
 
 ## Sienna La Toscana
 - conjunto: falta localidad
@@ -2365,6 +2150,10 @@ Generado el 2026-12-05 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - PCV-36870: falta m²
 - PCV-36870: falta habitaciones
 - PCV-36870: falta baños
+- PCV-36878: falta precio
+- PCV-36878: falta m²
+- PCV-36878: falta habitaciones
+- PCV-36878: falta baños
 
 ## Santa Fe el Tintal Etapa 3
 - conjunto: falta localidad
