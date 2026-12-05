@@ -2014,7 +2014,9 @@ def landing():
         foto = f'<img src="{f["src_s"]}" alt="" loading="lazy" width="300" height="300">' if f else icono("casa" if c.get("tipo_conjunto") == "casas" else "edificio")
         lugar = ", ".join(x for x in [c.get("barrio"), c["ciudad"]] if x)
         det = " | ".join(x for x in [f"{a} Arriendo" if a else "", f"{v} Venta" if v else ""] if x)
-        return (f'<article class="ed3" data-conj="{c["slug"]}" data-k="{k}" data-nom="{e(slug(" ".join([c["nombre"], c.get("barrio") or "", c.get("localidad") or "", c["ciudad"], c.get("direccion") or ""])).replace("-", " "))}">'
+        from collections import Counter as _Cn
+        tipos_ed = ", ".join(TIPOS.get(t, (t.title(),))[0] for t, _ in _Cn(i.get("tipo") for i in c["inmuebles"] if i.get("tipo")).most_common())
+        return (f'<article class="ed3" data-conj="{c["slug"]}" data-k="{k}" data-tipos="{e(tipos_ed)}" data-nom="{e(slug(" ".join([c["nombre"], c.get("barrio") or "", c.get("localidad") or "", c["ciudad"], c.get("direccion") or ""])).replace("-", " "))}">'
                 f'<a class="mi-f" href="{c["url"]}{"#inventario" if k else ""}" tabindex="-1" aria-hidden="true">{foto}' + (sello_esq("vsel-ed") if conj_verificado(c) else "") + '</a><div class="mi-b">'
                 f'<h3><a href="{c["url"]}{"#inventario" if k else ""}">{e(c["nombre"])}</a></h3><p class="ed3-l">{icono("pin")}{e(lugar)}</p>'
                 + (f'<p class="ed3-n ed3-d">{icono("casa")}<span>{det}</span></p>' if k and det else f'<p class="ed3-n">{icono("casa")}<b>0 inmuebles</b></p>' if not k else "") + f'{rangos_html(c, "rg ed3-r")}'
@@ -2547,6 +2549,15 @@ body.vlista .hh-box>.mapa-wrap{display:none}
 .fr-sheet.min .fs-hd{background:#9AA5A1}
 .fs-n b{font-weight:800}
 .fs-x{background:none!important;font-size:26px!important}
+.fs-rn,.fs-rr{display:none}
+.fr-sheet.min .fs-rn{display:block;font-weight:800;font-size:16px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fr-sheet.min .fs-rr{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:13px;font-weight:600;line-height:1.35;color:#0F5C45;overflow:hidden;margin-top:2px}
+.fr-sheet.min .fs-rc{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.fr-sheet.min .fs-n{min-width:0;flex:1;padding-right:8px}
+.fs-er{margin:0;font-size:13px;font-weight:600;color:#0F5C45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fs-pr{margin:1px 0 0;display:flex;flex-wrap:wrap;gap:0 10px;font-size:12.5px;color:var(--ink)}
+.fs-pr span{white-space:nowrap}
+.fs-e .fs-ac .fs-ct{width:100%}
 .fr-sheet:not([hidden]){left:10px;right:10px;bottom:14px;border-radius:22px;border:1px solid rgba(255,255,255,.7);padding:4px 0 12px!important;box-shadow:0 12px 32px rgba(0,21,16,.28)}
 .fs-h{padding:2px 16px 8px!important}
 .fs-n{font-size:14.5px!important;color:var(--ink)}
@@ -3495,7 +3506,7 @@ document.querySelectorAll('.rec-h h2').forEach(function(h){var i=0;h.setAttribut
  sh.addEventListener('touchstart',function(ev){if(!ev.target.closest('.fs-tr'))y0=ev.touches[0].clientY},{passive:true});
  sh.addEventListener('touchend',function(ev){if(y0==null)return;var d=ev.changedTouches[0].clientY-y0;y0=null;if(d>25)plegar(true);else if(d<-25)plegar(false)},{passive:true});
  var cerrado=false;sh.querySelector('.fs-x').addEventListener('click',function(){cerrado=true;sh.hidden=true;if(!sh.classList.contains('ed'))vb.click()});A.addEventListener('click',function(){vb.click()});
- function cuenta(){if(!tot)return;var c=tr.firstElementChild,w=(c?c.offsetWidth:1)+12,i=Math.min(tot,Math.round(tr.scrollLeft/w)+1);nn.innerHTML=i+' de <b>'+tot+'</b>'+(tot==1?uni:unis)}
+ function cuenta(){if(!tot)return;var c=tr.firstElementChild,w=(c?c.offsetWidth:1)+12,i=Math.min(tot,Math.round(tr.scrollLeft/w)+1),ci=tr.children[i-1],nm=ci&&ci.dataset.nm;nn.innerHTML=(nm?'<span class="fs-rn">'+petraE(nm)+'</span>'+(ci.dataset.res?'<span class="fs-rr">'+petraE(ci.dataset.res)+'</span>':''):'')+'<span class="fs-rc">'+i+' de <b>'+tot+'</b>'+(tot==1?uni:unis)+'</span>'}
  tr.addEventListener('scroll',cuenta,{passive:true});
  var TEL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>';
  var IH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v7M3 15h18M3 18v2M21 18v2M6 9V6h12v3"/></svg>',IB='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM6 12V5a2 2 0 0 1 4 0M7 19l-1 2M17 19l1 2"/></svg>',IA='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M9 15l6-6M12 9h3v3"/></svg>',IM='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>';
@@ -3511,8 +3522,10 @@ document.querySelectorAll('.rec-h h2').forEach(function(h){var i=0;h.setAttribut
  function edif(){var es=[].slice.call(document.querySelectorAll('.eds .ed3')).filter(function(r){return !r.hidden}),fi='E|'+es.map(function(r){var kb=r.querySelector('.ed3-k');return r.dataset.conj+(kb?kb.textContent:'')}).join(',');
   uni=' edificio';unis=' edificios';sh.classList.add('ed');if(cerrado){sh.hidden=true;firma='';return}if(!es.length){sh.hidden=true;firma='';return}sh.hidden=false;if(fi==firma)return;firma=fi;tot=es.length;tr.innerHTML='';
   es.forEach(function(r){var a=r.querySelector('h3 a'),l=r.querySelector('.ed3-l'),d=r.querySelector('.ed3-d span'),kb=r.querySelector('.ed3-k'),k=kb?+kb.textContent:0,f=r.querySelector('.mi-f'),w=r.querySelector('a[data-wa]'),c=document.createElement('article');c.className='fs-c fs-e';c.dataset.conj=r.dataset.conj;
-   c.innerHTML='<a class="fs-f" href="'+a.getAttribute('href')+'" tabindex="-1" aria-hidden="true">'+f.innerHTML+'</a><div class="fs-i"><h3 class="fs-en"><a href="'+a.getAttribute('href')+'">'+petraE(a.textContent)+'</a></h3>'+(l?'<p class="fs-el">'+petraE(l.textContent)+'</p>':'')+'<p class="fs-ek">'+(k?'<b>'+k+'</b>'+(k==1?' inmueble':' inmuebles')+(d?' · '+petraE(d.textContent.replace(/ \\| /g,', ')):''):'<b>0</b> inmuebles')+'</p><div class="fs-ac"></div></div>';
-   var ac=c.querySelector('.fs-ac');if(k){var b=document.createElement('button');b.type='button';b.className='fs-ct fs-vi';b.innerHTML='<span>Ver inmuebles</span>';b.addEventListener('click',function(){r.click()});ac.appendChild(b)}
+   var rs=[].slice.call(r.querySelectorAll('.ed3-r span')).map(function(x){return x.textContent.trim()}),m2=rs.filter(function(x){return /m²/.test(x)})[0]||'',pr=rs.filter(function(x){return /[$]/.test(x)}).map(function(x){return x.replace(/^(Venta|Arriendo): /,function(_,o){return o+' '})}),tp=(r.dataset.tipos||'').split(', ').filter(Boolean).slice(0,2).join(' · '),res=[tp,m2].filter(Boolean).join(' · ');
+   c.dataset.nm=a.textContent;c.dataset.res=[res,pr.join(' · ')].filter(Boolean).join(' · ')||(k?'':'0 inmuebles');
+   c.innerHTML='<a class="fs-f" href="'+a.getAttribute('href')+'" tabindex="-1" aria-hidden="true">'+f.innerHTML+'</a><div class="fs-i"><h3 class="fs-en"><a href="'+a.getAttribute('href')+'">'+petraE(a.textContent)+'</a></h3>'+(res?'<p class="fs-er">'+petraE(res)+'</p>':(l?'<p class="fs-el">'+petraE(l.textContent)+'</p>':''))+(pr.length?'<p class="fs-pr">'+pr.map(function(x){return '<span>'+petraE(x)+'</span>'}).join('')+'</p>':'<p class="fs-ek">'+(k?'<b>'+k+'</b>'+(k==1?' inmueble':' inmuebles'):'<b>0</b> inmuebles')+'</p>')+'<div class="fs-ac"></div></div>';
+   var ac=c.querySelector('.fs-ac');if(k){var b=document.createElement('button');b.type='button';b.className='fs-ct fs-vi';b.innerHTML='<span>Ver '+k+(k==1?' inmueble':' inmuebles')+'</span>';b.addEventListener('click',function(){r.click()});ac.appendChild(b)}
    if(!k){var ve=document.createElement('a');ve.className='fs-ct fs-vf';ve.href=a.getAttribute('href');ve.innerHTML='<span>Ver edificio</span>';ac.appendChild(ve)}
    c.addEventListener('click',function(ev){if(ev.target.closest('a,button'))return;r.click()});tr.appendChild(c)});
   window.petraWA&&petraWA(tr);tr.scrollLeft=0;cuenta()}
