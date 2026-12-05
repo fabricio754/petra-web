@@ -1,10 +1,11 @@
 name: Inventario diario en soypetra.com
 
-# Cada día a las 5:50 a. m. (Bogotá) trae el inventario de massi-db, regenera las páginas
-# y, si cambió el inventario, lo publica en main (Render despliega solo).
+# Cada hora (6 a. m. a 10 p. m., Bogotá) trae edificios e inventario de massi-db, ubica los
+# edificios nuevos en el mapa, regenera las páginas y, si algo cambió, lo publica en main
+# (Render despliega solo). Así los edificios nuevos aparecen sin intervención.
 on:
   schedule:
-    - cron: "50 10 * * *"
+    - cron: "50 11-23,0-3 * * *"
   workflow_dispatch:
 
 permissions:
