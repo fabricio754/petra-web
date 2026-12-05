@@ -246,7 +246,10 @@ def sincronizar(dump):
                 c.pop(k, None)
         if not c.get("fotos"):
             c["fotos"] = [{"origen": m["url"], "alt": (m.get("nota") or f"Foto de {c['nombre']}").strip()} for m in media_por_conj.get(cod, [])[:3]]
-        c["publicar"] = not c.get("ocultar") and bool(c.get("ciudad"))
+        # solo donde PETRA está de verdad: edificios con inventario activo o con QR instalado
+        c["publicar"] = not c.get("ocultar") and bool(c.get("ciudad")) and (bool(filas) or bool(base.get("qr_instalado")))
+        if not c["publicar"]:
+            continue
         if c.get("geo_fuente") == "openstreetmap":  # ubicaciones por dirección: poco confiables, se rehacen
             for k in ("lat", "lng", "geo_fuente"):
                 c.pop(k, None)
