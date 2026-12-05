@@ -2553,7 +2553,7 @@ body.vlista .hh-box>.mapa-wrap{display:none}
 .fs-tr{gap:10px!important;padding:0 12px 4px!important;scroll-padding-left:12px}
 .fs-c{flex:0 0 calc(100% - 34px)!important;grid-template-columns:92px minmax(0,1fr)!important;gap:10px!important;padding:8px!important;background:#fff!important;border-radius:18px;box-shadow:0 4px 14px rgba(0,21,16,.12)}
 .fs-f{min-height:0!important;height:96px!important;max-height:none;border-radius:13px!important}
-.fs-fav{left:68px!important;top:12px!important;width:28px!important;height:28px!important}
+.fs-fav{left:68px!important;top:70px!important;width:28px!important;height:28px!important}
 .fs-b{top:6px!important;left:6px!important}
 .fs-i{justify-content:flex-start;padding:2px 2px 0 0!important;text-shadow:none!important}
 .fs-p{font-size:17px!important;letter-spacing:-.2px}
@@ -2562,7 +2562,7 @@ body.vlista .hh-box>.mapa-wrap{display:none}
 .fs-h{padding:0 14px 6px!important}
 .fs-ac .fs-ct{font-size:13px!important;gap:5px!important;padding:0 8px!important;justify-content:center}
 .fs-ac .fs-ct span{overflow:hidden;text-overflow:ellipsis}
-@media (max-width:380px){.fs-c{grid-template-columns:78px minmax(0,1fr)!important;gap:9px!important}.fs-f{height:88px!important}.fs-fav{left:56px!important;width:26px!important;height:26px!important}.fs-ac{gap:5px!important}.fs-ac .fs-ct svg{display:none}.fs-ac .fs-ct{font-size:12.5px!important}.fs-p{font-size:15.5px!important}}
+@media (max-width:380px){.fs-c{grid-template-columns:78px minmax(0,1fr)!important;gap:9px!important}.fs-f{height:88px!important}.fs-fav{left:56px!important;top:64px!important;width:26px!important;height:26px!important}.fs-ac{gap:5px!important}.fs-ac .fs-ct svg{display:none}.fs-ac .fs-ct{font-size:12.5px!important}.fs-p{font-size:15.5px!important}}
 .fs-v{flex:1;padding:4px 0 6px;font-size:14.5px;line-height:1.4}
 .fs-v p{margin:0 0 10px}
 .fs-p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;overflow-wrap:normal}
@@ -3595,10 +3595,10 @@ function petraEncuadrar(){if(!petraM)return;var b=petraP.filter(function(x){retu
  b.length>1?petraM.flyToBounds(b,{padding:[70,70],maxZoom:15,duration:.8}):petraM.flyTo(b[0],15,{duration:.8})}
 function petraAbrir(s){var m=petraMk[s];if(m)m.openPopup()}
 function petraYo(lat,lng){if(!petraM)return;var yo=L.latLng(lat,lng);if(window.petraYoMk)petraYoMk.setLatLng(yo);else window.petraYoMk=L.marker(yo,{icon:L.divIcon({className:'',html:'<div class="yo"></div>',iconSize:[18,18]}),title:'Tu ubicación',zIndexOffset:-100}).addTo(petraM);
- var d=Object.keys(petraMk||{}).map(function(k){var ll=petraMk[k].getLatLng();return {ll:ll,m:yo.distanceTo(ll)}}).sort(function(a,b){return a.m-b.m});
+ var d=Object.keys(petraMk||{}).map(function(k){var ll=petraMk[k].getLatLng(),r=document.querySelector('.eds .ed3[data-conj="'+k+'"] .ed3-k');return {k:k,ll:ll,m:yo.distanceTo(ll),n:r?+r.textContent||0:0}}).sort(function(a,b){return a.m-b.m});
  if(!d.length||d[0].m>40000){petraM.flyTo(yo,13,{duration:.8});window.petraAviso&&petraAviso('Aún no hay edificios PETRA cerca de ti');return}
  var cerca=d.filter(function(x){return x.m<=Math.max(3000,d[0].m*1.6)}).slice(0,4),bb=L.latLngBounds([yo]);cerca.forEach(function(x){bb.extend(x.ll)});
- petraM.flyToBounds(bb.pad(.25),{maxZoom:15,duration:.8,paddingTopLeft:[20,petraMovil?70:20],paddingBottomRight:[60,petraMovil?210:20]});var km=d[0].m<1000?Math.round(d[0].m)+' m':(d[0].m/1000).toFixed(1).replace('.',',')+' km';window.petraAviso&&petraAviso('Edificio PETRA más cercano a '+km)}
+ var con=d.filter(function(x){return x.n>0&&x.m<=40000})[0];if(con){cerca=[con];bb=L.latLngBounds([yo,con.ll])}petraM.flyToBounds(bb.pad(.25),{maxZoom:15,duration:.8,paddingTopLeft:[20,petraMovil?70:20],paddingBottomRight:[60,petraMovil?210:20]});var x0=con||d[0],km=x0.m<1000?Math.round(x0.m)+' m':(x0.m/1000).toFixed(1).replace('.',',')+' km';if(con){petraM.once('moveend',function(){var mk=petraMk[con.k];mk&&mk.fire('click')});window.petraAviso&&petraAviso(con.n+(con.n==1?' inmueble disponible':' inmuebles disponibles')+' a '+km+' de ti')}else window.petraAviso&&petraAviso('Edificio PETRA más cercano a '+km)}
 window.petraAviso=function(t){var w=document.querySelector('.mapa-wrap');if(!w)return;var a=w.querySelector('.aviso-m');if(!a){a=document.createElement('div');a.className='aviso-m';a.setAttribute('role','status');w.appendChild(a)}a.textContent=t;a.classList.add('on');clearTimeout(a._t);a._t=setTimeout(function(){a.classList.remove('on')},3800)};
 function petraMapa(){var el=document.getElementById('mapa');if(!el||!window.L)return;petraP=JSON.parse(el.dataset.puntos);
  petraM=L.map(el,{scrollWheelZoom:false,zoomControl:false,doubleClickZoom:false});petraM.on('click',function(){window.petraVolver&&petraVolver()});petraM.on('dblclick',function(ev){petraM.flyTo(ev.latlng,Math.min(petraM.getZoom()+2,petraM.getMaxZoom()||18),{duration:.6})});if(petraMovil){var LC=L.control({position:'topright'});LC.onAdd=function(){var b=L.DomUtil.create('button','loc-b');b.type='button';b.setAttribute('aria-label','Usar mi ubicación');b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>';L.DomEvent.disableClickPropagation(b);b.addEventListener('click',function(){document.getElementById('mi-ubicacion').click()});return b};LC.addTo(petraM)}
