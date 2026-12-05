@@ -34,6 +34,7 @@ jobs:
       - name: Traer inventario de massi-db
         env:
           MASSI_DB_URL: ${{ secrets.MASSI_DB_URL }}
+          GOOGLE_MAPS_KEY: ${{ secrets.GOOGLE_MAPS_KEY }}
         run: python3 pi/web/sincronizar_inventario.py
 
       - name: Regenerar páginas

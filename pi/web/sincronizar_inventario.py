@@ -17,8 +17,9 @@ Reglas:
   pon "ocultar": true en el JSON; la sincronización lo respeta.
 - Coordenadas: si un conjunto no tiene lat/lng se buscan solas, en este orden y sin inventar:
   1) el enlace de Google Maps del conjunto (si trae @lat,lng o !3d…!4d…),
-  2) OpenStreetMap/Nominatim con la dirección + ciudad (o el nombre), solo si cae a menos de
-     35 km del centro de la ciudad. Si nada da un punto confiable, queda sin pin (página sí).
+  2) Google (Geocoding por place_id del enlace), si existe el secreto GOOGLE_MAPS_KEY,
+  3) OpenStreetMap, solo si hay un lugar con el mismo nombre del conjunto.
+  Todo a menos de 35 km del centro de su ciudad. Si nada da un punto confiable, queda sin pin.
 - Precios absurdos (arriendo > $50 M, venta < $20 M), 0 habitaciones o áreas < 15 m²
   se tratan como dato faltante («Consultar»).
 - Código corto de cada inmueble: <abreviatura del conjunto>-<id en massi-db>, ej. TS2-119.
@@ -168,23 +169,34 @@ def coordenadas(c):
         except Exception as ex:
             print(f"  mapa sin coordenadas ({c['nombre']}): {ex}")
     import urllib.parse
-    ciudad_t = re.sub(r"\s*\(.*\)", "", c.get("ciudad") or "")
-    consultas = []
-    if c.get("direccion"):
-        dir_ = re.sub(r"\(.*?\)", "", c["direccion"]).replace("#", " ").strip()
-        consultas.append(f"{dir_}, {ciudad_t}, Colombia")
-    consultas.append(f"{c['nombre']}, {ciudad_t}, Colombia")
-    for q in consultas:
+    pid = re.search(r"query_place_id=([A-Za-z0-9_-]+)", mapa)
+    clave = os.environ.get("GOOGLE_MAPS_KEY")
+    if pid and clave:
         try:
-            time.sleep(1.1)  # política de uso de Nominatim: 1 consulta por segundo
-            _, txt = _get("https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=co&q=" + urllib.parse.quote(q))
-            res = json.loads(txt)
+            _, txt = _get("https://maps.googleapis.com/maps/api/geocode/json?place_id=" + pid.group(1) + "&key=" + clave)
+            res = json.loads(txt).get("results") or []
             if res:
-                lat, lng = float(res[0]["lat"]), float(res[0]["lon"])
-                if ok(lat, lng) and res[0].get("addresstype") not in ("city", "town", "state", "county", "municipality", "country"):
-                    return lat, lng, "openstreetmap"
+                g = res[0]["geometry"]["location"]
+                if ok(g["lat"], g["lng"]):
+                    return g["lat"], g["lng"], "google-place"
         except Exception as ex:
-            print(f"  nominatim falló ({c['nombre']}): {ex}")
+            print(f"  google place falló ({c['nombre']}): {ex}")
+    # OpenStreetMap: solo si encuentra un lugar con el MISMO nombre del conjunto (no por dirección:
+    # las direcciones colombianas en OSM caen en sitios equivocados).
+    ciudad_t = re.sub(r"\s*\(.*\)", "", c.get("ciudad") or "")
+    vacias = {"conjunto", "residencial", "de", "del", "la", "el", "los", "las", "y", "ph", "p.h.", "apartamentos", "agrupacion", "club", "etapa"}
+    claves = [w for w in re.findall(r"[a-z0-9]+", sin_tildes(c["nombre"])) if w not in vacias]
+    try:
+        time.sleep(1.1)  # política de uso de Nominatim: 1 consulta por segundo
+        _, txt = _get("https://nominatim.openstreetmap.org/search?format=json&limit=3&countrycodes=co&q=" + urllib.parse.quote(f"{c['nombre']}, {ciudad_t}, Colombia"))
+        for r in json.loads(txt):
+            nom = sin_tildes(r.get("name") or "")
+            if claves and all(w in nom for w in claves) and r.get("class") not in ("highway", "boundary", "place"):
+                lat, lng = float(r["lat"]), float(r["lon"])
+                if ok(lat, lng):
+                    return lat, lng, "openstreetmap-nombre"
+    except Exception as ex:
+        print(f"  nominatim falló ({c['nombre']}): {ex}")
     return None
 
 
@@ -226,6 +238,9 @@ def sincronizar(dump):
         if not c.get("fotos"):
             c["fotos"] = [{"origen": m["url"], "alt": (m.get("nota") or f"Foto de {c['nombre']}").strip()} for m in media_por_conj.get(cod, [])[:3]]
         c["publicar"] = not c.get("ocultar") and bool(c.get("ciudad"))
+        if c.get("geo_fuente") == "openstreetmap":  # ubicaciones por dirección: poco confiables, se rehacen
+            for k in ("lat", "lng", "geo_fuente"):
+                c.pop(k, None)
         if not (c.get("lat") and c.get("lng")) and "--sin-geo" not in sys.argv:
             r = coordenadas(c)
             if r:
