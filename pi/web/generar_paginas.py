@@ -1417,7 +1417,7 @@ def tarjeta_conj(c):
     dentro = (f'<img src="{f["src_s"]}" alt="{e(f["alt"])}" loading="lazy" decoding="async" width="600" height="450">' if f
               else f'<span class="ph">{icono("casa" if c.get("tipo_conjunto") == "casas" else "edificio")}</span>')
     badge = f"{n} inmueble{'s' if n != 1 else ''}" if n else "Conectado"
-    ops = " | ".join(x for x in [f"{a} en arriendo" if a else "", f"{v} en venta" if v else ""] if x) or "Pregunta por la oferta"
+    ops = " | ".join(x for x in [f"{a} en arriendo" if a else "", f"{v} en venta" if v else ""] if x) or "0 inmuebles"
     return f"""<article class="card conj" data-ciudad="{c['ciudad_slug']}" data-tipo="{slug(c['tipo_plural'])}">
 <a class="foto{'' if f else ' osc'}" href="{c['url']}" tabindex="-1" aria-hidden="true">{dentro}<span class="badge{' venta' if n else ''}">{e(badge)}</span></a>
 <h3><a href="{c['url']}">{e(c['nombre'])}</a></h3>
@@ -1796,7 +1796,7 @@ def tarjeta_ed2(c, top=False):
     iv = c["url"] + ("#inventario" if n else "")
     return (f'<article class="ed2c"><a class="ed2-f" href="{iv}" tabindex="-1" aria-hidden="true">{foto}{mas}</a>'
             f'<h3><a href="{iv}">{e(c["nombre"])}</a></h3><p class="ed2-l">{icono("pin")}{e(lugar)}</p>'
-            f'{rangos_html(c, "rg ed2-r")}<a class="ed2-n" href="{iv}">{icono("casa")}<span><b>{num}</b><small>{e(det if n else "Pregunta por la oferta")}</small></span><i>{icono("derecha")}</i></a></article>')
+            f'{rangos_html(c, "rg ed2-r")}<a class="ed2-n" href="{iv}">{icono("casa")}<span><b>{num}</b><small>{e(det if n else "0 inmuebles")}</small></span><i>{icono("derecha")}</i></a></article>')
 
 
 def pagina_lista(ruta, h1, titulo, desc, conjs, migas_items, intro, tipo_pagina, extra="", zona=""):
@@ -2017,7 +2017,7 @@ def landing():
         return (f'<article class="ed3" data-conj="{c["slug"]}" data-k="{k}" data-nom="{e(slug(" ".join([c["nombre"], c.get("barrio") or "", c.get("localidad") or "", c["ciudad"], c.get("direccion") or ""])).replace("-", " "))}">'
                 f'<a class="mi-f" href="{c["url"]}{"#inventario" if k else ""}" tabindex="-1" aria-hidden="true">{foto}' + (sello_esq("vsel-ed") if conj_verificado(c) else "") + '</a><div class="mi-b">'
                 f'<h3><a href="{c["url"]}{"#inventario" if k else ""}">{e(c["nombre"])}</a></h3><p class="ed3-l">{icono("pin")}{e(lugar)}</p>'
-                + (f'<p class="ed3-n ed3-d">{icono("casa")}<span>{det}</span></p>' if k and det else f'<p class="ed3-n">{icono("casa")}<b>Pregunta por la oferta</b></p>' if not k else "") + f'{rangos_html(c, "rg ed3-r")}'
+                + (f'<p class="ed3-n ed3-d">{icono("casa")}<span>{det}</span></p>' if k and det else f'<p class="ed3-n">{icono("casa")}<b>0 inmuebles</b></p>' if not k else "") + f'{rangos_html(c, "rg ed3-r")}'
                 + (f'<button type="button" class="ed3-inv" aria-label="Ver inventario de {e(c["nombre"])}">{icono("edificio")}<span>Ver inventario</span><b class="ed3-k">{k}</b>{icono("flecha", "ed3-fl")}</button>' if k else
                  boton_wa("Hola, vi " + c["corto"] + " {origen}. ¿Qué tienen disponible?", "Preguntar por WhatsApp", c["nombre"], "", "")) + '</div></article>')
     rec_data = {c["slug"]: {"n": c["nombre"], "l": ", ".join(x for x in [c.get("barrio") or c.get("localidad"), c["ciudad"]] if x), "u": c["url"],
@@ -2106,7 +2106,7 @@ def landing():
         zona = c.get("barrio_slug") or c["ciudad_slug"]
         return (f'<li><button type="button" class="zr" data-conj="{c["slug"]}" data-zona="{zona}" data-zn="{e(c.get("barrio") or c["ciudad"])}" '
                 f'data-ciu="{e(c["ciudad"])}" data-nom="{e(slug(" ".join([c["nombre"], c.get("barrio") or "", c.get("localidad") or "", c["ciudad"], c.get("direccion") or ""])).replace("-", " "))}" data-k="{k}" aria-pressed="false">'
-                f'<span class="zr-f">{foto}</span><span class="zr-t"><b>{e(c["corto"])}</b><small>{icono("casa")}<i>{(str(k) + " disponible" + ("s" if k != 1 else "")) if k else "Pregunta por la oferta"}</i></small></span>'
+                f'<span class="zr-f">{foto}</span><span class="zr-t"><b>{e(c["corto"])}</b><small>{icono("casa")}<i>{(str(k) + " disponible" + ("s" if k != 1 else "")) if k else "0 disponibles"}</i></small></span>'
                 f'<span class="zr-a">{icono("derecha")}</span></button></li>')
     filas_zona = "".join(fila_zona(c) for c in sorted(conjuntos, key=lambda c: -len(c["inmuebles"])))
 
@@ -2123,7 +2123,7 @@ def landing():
         return (f'<article class="ed" data-ciudad="{c["ciudad_slug"]}" data-tipo="{slug(c["tipo_plural"])}" data-ar="{1 if a else 0}" data-ve="{1 if v else 0}">'
                 f'<a class="ed-f" href="{c["url"]}" tabindex="-1" aria-hidden="true">{foto}{mas}</a>'
                 f'<h3><a href="{c["url"]}">{e(c["nombre"])}</a></h3><p class="ed-l">{icono("pin")}{e(lugar)}</p>'
-                f'<a class="ed-n" href="{c["url"]}">{icono("casa")}<span><b>{num}</b><small>{e(det if n else "Pregunta por la oferta")}</small></span><i>{icono("derecha")}</i></a></article>')
+                f'<a class="ed-n" href="{c["url"]}">{icono("casa")}<span><b>{num}</b><small>{e(det if n else "0 inmuebles")}</small></span><i>{icono("derecha")}</i></a></article>')
     edif_html = "".join(tarjeta_edif(c) for c in sorted(conjuntos, key=lambda c: -len(c["inmuebles"])))
     chips_ciu = "".join(f'<button type="button" class="ec" data-f="ciudad" data-v="{s_}" aria-pressed="false">{icono("pin")}{e(n_)}</button>' for s_, n_ in cdes)
     tipos_ed = sorted({c["tipo_plural"] for c in conjuntos})
@@ -3398,7 +3398,7 @@ function go(){var q=window.petraQIgn?'':n(f.q.value),ti=f.tipo.value,h=0,k=0,a1=
  segs.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.op==op)});
  var nc=Object.keys(conjs).length;zc.textContent=k+(k==1?' inmueble':' inmuebles')+' en '+(cj?N[cj]:nc+(nc==1?' conjunto':' conjuntos'));
  var ne=0;eds.forEach(function(r){var d=r.dataset,kk=activo?(cm[d.conj]||0):+d.k,nom=q&&q.split(' ').every(function(w){return d.nom.indexOf(w)>-1}),v=(!cj||d.conj==cj)&&(cj||!V||V[d.conj])&&(!activo||kk>0||nom);r.hidden=!v;if(v)ne++;
-  var nb=r.querySelector('.ed3-n b');if(nb)nb.textContent=kk?kk+(kk==1?' inmueble':' inmuebles'):'Pregunta por la oferta';var kb=r.querySelector('.ed3-k');if(kb)kb.textContent=kk});
+  var nb=r.querySelector('.ed3-n b');if(nb)nb.textContent=kk+(kk==1?' inmueble':' inmuebles');var kb=r.querySelector('.ed3-k');if(kb)kb.textContent=kk});
  zc.textContent=ne?'Selecciona el edificio y mira toda la oferta':'No hay edificios con esos filtros';
  sin.hidden=ne>0;ver.hidden=!k;ver.querySelector('span').textContent=k==1?'Ver el inmueble':'Ver los '+k+' inmuebles';
  var inv=!!(zsel||cj||auto);invz.hidden=!inv;edsw.hidden=inv;vb.hidden=!(zsel||cj);sinz.hidden=!inv||kz>0;
@@ -3501,7 +3501,7 @@ document.querySelectorAll('.rec-h h2').forEach(function(h){var i=0;h.setAttribut
  function edif(){var es=[].slice.call(document.querySelectorAll('.eds .ed3')).filter(function(r){return !r.hidden}),fi='E|'+es.map(function(r){var kb=r.querySelector('.ed3-k');return r.dataset.conj+(kb?kb.textContent:'')}).join(',');
   uni=' edificio';unis=' edificios';sh.classList.add('ed');if(cerrado){sh.hidden=true;firma='';return}if(!es.length){sh.hidden=true;firma='';return}sh.hidden=false;if(fi==firma)return;firma=fi;tot=es.length;tr.innerHTML='';
   es.forEach(function(r){var a=r.querySelector('h3 a'),l=r.querySelector('.ed3-l'),d=r.querySelector('.ed3-d span'),kb=r.querySelector('.ed3-k'),k=kb?+kb.textContent:0,f=r.querySelector('.mi-f'),w=r.querySelector('a[data-wa]'),c=document.createElement('article');c.className='fs-c fs-e';c.dataset.conj=r.dataset.conj;
-   c.innerHTML='<a class="fs-f" href="'+a.getAttribute('href')+'" tabindex="-1" aria-hidden="true">'+f.innerHTML+'</a><div class="fs-i"><h3 class="fs-en"><a href="'+a.getAttribute('href')+'">'+petraE(a.textContent)+'</a></h3>'+(l?'<p class="fs-el">'+petraE(l.textContent)+'</p>':'')+'<p class="fs-ek">'+(k?'<b>'+k+'</b>'+(k==1?' inmueble':' inmuebles')+(d?' · '+petraE(d.textContent.replace(/ \\| /g,', ')):''):'Pregunta por la oferta')+'</p><div class="fs-ac"></div></div>';
+   c.innerHTML='<a class="fs-f" href="'+a.getAttribute('href')+'" tabindex="-1" aria-hidden="true">'+f.innerHTML+'</a><div class="fs-i"><h3 class="fs-en"><a href="'+a.getAttribute('href')+'">'+petraE(a.textContent)+'</a></h3>'+(l?'<p class="fs-el">'+petraE(l.textContent)+'</p>':'')+'<p class="fs-ek">'+(k?'<b>'+k+'</b>'+(k==1?' inmueble':' inmuebles')+(d?' · '+petraE(d.textContent.replace(/ \\| /g,', ')):''):'<b>0</b> inmuebles')+'</p><div class="fs-ac"></div></div>';
    var ac=c.querySelector('.fs-ac');if(k){var b=document.createElement('button');b.type='button';b.className='fs-ct fs-vi';b.innerHTML='<span>Ver inmuebles</span>';b.addEventListener('click',function(){r.click()});ac.appendChild(b)}
    if(w){var k2=w.cloneNode(true);k2.className=k?'fs-ic wa':'fs-ct';k2.removeAttribute('data-listo');if(k){[].slice.call(k2.childNodes).forEach(function(n){if(n.nodeType==3)n.remove()});k2.setAttribute('aria-label','WhatsApp')}else k2.innerHTML='<span>Preguntar por WhatsApp</span>';ac.appendChild(k2)}
    else{var k3=document.createElement('a');k3.className='fs-ic wa';k3.target='_blank';k3.rel='noopener';k3.setAttribute('aria-label','WhatsApp');k3.dataset.wa='Hola, vi '+a.textContent+' {origen}. ¿Qué tienen disponible?';k3.dataset.conjunto=a.textContent;k3.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>';ac.appendChild(k3)}
@@ -3583,7 +3583,7 @@ function petraPop(x,k){var fv=petraFavC().indexOf(x.slug)>-1,foto=x.f?'<img src=
  var iv=x.u+(k?'#inventario':''),pins='';
  if(k&&k!=x.k)pins='<span class="pp-c">'+k+(k==1?' inmueble':' inmuebles')+' con tus filtros</span>';
  else if(k){if(x.ar)pins+='<span class="pp-c ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3"/></svg>'+x.ar+' Arriendo</span>';if(x.ve)pins+='<span class="pp-c ve"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg>'+x.ve+' Venta</span>'}
- else pins='<span class="pp-c q">Pregunta por la oferta disponible</span>';
+ else pins='<span class="pp-c q">0 inmuebles disponibles</span>';
  return '<button type="button" class="pfav" data-s="'+x.slug+'" aria-pressed="'+fv+'" aria-label="'+(fv?'Quitar de':'Guardar en')+' favoritos" title="Favorito"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.6 0 5.8 3.6 4.5 7.1-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg></button>'+
  '<a class="ph" href="'+iv+'" aria-hidden="true" tabindex="-1">'+foto+(x.v?'<span class="pp-v"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Verificado PETRA</span>':'')+'</a>'+
  '<div class="pc"><h3><a href="'+iv+'">'+petraEsc(x.nm)+'</a></h3><p class="pp-l"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>'+petraEsc(x.b)+'</p><div class="pp-cs">'+pins+'</div>'+
