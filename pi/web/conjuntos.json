@@ -408,9 +408,9 @@
       "nombre": "Anillo 3",
       "tipo_conjunto": "apartamentos",
       "ciudad": "Bogotá",
-      "barrio": "",
-      "direccion": "",
-      "mapa": "",
+      "barrio": "Santa Cecilia (Engativá)",
+      "direccion": "Carrera 77 #52A-67",
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Anillo+3+Santa+Cecilia&query_place_id=ChIJWZqWZnCbP44RYcYoYsUMsT4",
       "zonas_comunes": [],
       "fotos": [],
       "videos": [],
@@ -424,9 +424,9 @@
       "nombre": "Anillo 4",
       "tipo_conjunto": "apartamentos",
       "ciudad": "Bogotá",
-      "barrio": "",
-      "direccion": "",
-      "mapa": "",
+      "barrio": "Santa Cecilia (Engativá)",
+      "direccion": "Calle 52A Bis #77D-45",
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Conjunto+Residencial+Anillo+4&query_place_id=ChIJl6MZMgCbP44RpYE4eqax8pE",
       "zonas_comunes": [],
       "fotos": [],
       "videos": [],
@@ -466,49 +466,14 @@
     },
     {
       "codigo": "1001",
-      "publicar": true,
+      "publicar": false,
       "nombre": "Conjunto Arrayanes",
       "tipo_conjunto": "apartamentos",
       "zonas_comunes": [],
       "fotos": [],
       "videos": [],
       "texto": [],
-      "inmuebles": [
-        {
-          "ref": "ARR-46",
-          "codigo": "ARR-46",
-          "id_db": 46,
-          "tipo": "casa",
-          "operacion": "arriendo",
-          "precio": 1500000,
-          "m2": 85,
-          "banos": 1,
-          "publicado": "2026-11-03",
-          "wa_anunciante": "573227057375"
-        },
-        {
-          "ref": "ARR-47",
-          "codigo": "ARR-47",
-          "id_db": 47,
-          "tipo": "apartamento",
-          "operacion": "venta",
-          "precio": 450000000,
-          "m2": 78,
-          "banos": 1,
-          "publicado": "2026-11-03",
-          "wa_anunciante": "573227057375"
-        },
-        {
-          "ref": "ARR-48",
-          "codigo": "ARR-48",
-          "id_db": 48,
-          "tipo": "parqueadero",
-          "operacion": "arriendo",
-          "m2": 8,
-          "publicado": "2026-11-03",
-          "wa_anunciante": "573227057375"
-        }
-      ],
+      "inmuebles": [],
       "origen": "massi-db",
       "abreviatura": "ARR",
       "ciudad": "Bogotá"
@@ -1096,6 +1061,15 @@
           "operacion": "arriendo",
           "publicado": "2026-11-10",
           "wa_anunciante": "573123261263"
+        },
+        {
+          "ref": "MIT-36879",
+          "codigo": "MIT-36879",
+          "id_db": 36879,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "publicado": "2026-12-06",
+          "wa_anunciante": "573133808841"
         }
       ],
       "origen": "massi-db",
@@ -3899,7 +3873,7 @@
     },
     {
       "codigo": "1015",
-      "publicar": false,
+      "publicar": true,
       "nombre": "Agrupación Cataluña",
       "tipo_conjunto": "apartamentos",
       "zonas_comunes": [],
@@ -4006,7 +3980,7 @@
     },
     {
       "codigo": "1022",
-      "publicar": false,
+      "publicar": true,
       "nombre": "Anillo 5",
       "tipo_conjunto": "apartamentos",
       "zonas_comunes": [],
@@ -4016,7 +3990,10 @@
       "inmuebles": [],
       "origen": "massi-db",
       "abreviatura": "A5",
-      "ciudad": "Bogotá"
+      "ciudad": "Bogotá",
+      "barrio": "Santa Cecilia (Engativá)",
+      "direccion": "Calle 52A Bis #76B-67",
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Conjunto+Residencial+Anillo+5+Santa+Cecilia&query_place_id=ChIJqWnZqESbP44RHlcigatkRNs"
     },
     {
       "codigo": "1031",

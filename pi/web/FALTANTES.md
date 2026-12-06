@@ -1,6 +1,6 @@
 # Datos que faltan
 
-Generado el 2026-12-05 por `pi/web/generar_paginas.py`. Mientras falten, la web muestra «Consultar».
+Generado el 2026-12-06 por `pi/web/generar_paginas.py`. Mientras falten, la web muestra «Consultar».
 
 
 ## Torres de Sevilla II
@@ -131,9 +131,7 @@ Generado el 2026-12-05 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - conjunto: no hay inventario cargado
 
 ## Anillo 3
-- conjunto: falta barrio
 - conjunto: falta localidad
-- conjunto: falta enlace de Google Maps
 - conjunto: faltan fotos del conjunto (fachada, zonas comunes)
 - conjunto: faltan videos (YouTube)
 - conjunto: faltan zonas comunes
@@ -141,9 +139,7 @@ Generado el 2026-12-05 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - conjunto: no hay inventario cargado
 
 ## Anillo 4
-- conjunto: falta barrio
 - conjunto: falta localidad
-- conjunto: falta enlace de Google Maps
 - conjunto: faltan fotos del conjunto (fachada, zonas comunes)
 - conjunto: faltan videos (YouTube)
 - conjunto: faltan zonas comunes
@@ -163,18 +159,7 @@ Generado el 2026-12-05 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - SG-136: falta baños
 
 ## Conjunto Arrayanes
-- conjunto: falta barrio
-- conjunto: falta localidad
-- conjunto: falta enlace de Google Maps
-- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
-- conjunto: faltan videos (YouTube)
-- conjunto: faltan zonas comunes
-- conjunto: falta texto propio (~300 palabras; hoy 0)
-- ARR-46: falta habitaciones
-- ARR-47: falta habitaciones
-- ARR-48: falta precio
-- ARR-48: falta habitaciones
-- ARR-48: falta baños
+- conjunto sin publicar: falta barrio, direccion
 
 ## Xmall Colina
 - conjunto: falta enlace de Google Maps
@@ -356,6 +341,10 @@ Generado el 2026-12-05 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - MIT-130: falta m²
 - MIT-130: falta habitaciones
 - MIT-130: falta baños
+- MIT-36879: falta precio
+- MIT-36879: falta m²
+- MIT-36879: falta habitaciones
+- MIT-36879: falta baños
 
 ## Ciudad Tintal SM5 SL3
 - conjunto: falta enlace de Google Maps
@@ -1235,7 +1224,12 @@ Generado el 2026-12-05 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - conjunto: no hay inventario cargado
 
 ## Agrupación Cataluña
-- conjunto sin publicar: marcado publicar=false
+- conjunto: falta localidad
+- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- conjunto: no hay inventario cargado
 
 ## Laureles Village
 - conjunto sin publicar: falta barrio, direccion
@@ -1256,7 +1250,12 @@ Generado el 2026-12-05 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - conjunto sin publicar: falta barrio, direccion
 
 ## Anillo 5
-- conjunto sin publicar: falta barrio, direccion
+- conjunto: falta localidad
+- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- conjunto: no hay inventario cargado
 
 ## Capri
 - conjunto sin publicar: falta barrio, direccion
