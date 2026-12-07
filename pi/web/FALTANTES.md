@@ -1,6 +1,6 @@
 # Datos que faltan
 
-Generado el 2026-12-06 por `pi/web/generar_paginas.py`. Mientras falten, la web muestra «Consultar».
+Generado el 2026-12-07 por `pi/web/generar_paginas.py`. Mientras falten, la web muestra «Consultar».
 
 
 ## Torres de Sevilla II
@@ -162,23 +162,7 @@ Generado el 2026-12-06 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - conjunto sin publicar: falta barrio, direccion
 
 ## Xmall Colina
-- conjunto: falta enlace de Google Maps
-- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
-- conjunto: faltan videos (YouTube)
-- conjunto: faltan zonas comunes
-- conjunto: falta texto propio (~300 palabras; hoy 0)
-- XC-217: falta precio
-- XC-217: falta m²
-- XC-217: falta habitaciones
-- XC-217: falta baños
-- XC-218: falta precio
-- XC-218: falta m²
-- XC-218: falta habitaciones
-- XC-218: falta baños
-- XC-219: falta habitaciones
-- XC-219: falta baños
-- XC-220: falta habitaciones
-- XC-220: falta baños
+- conjunto sin publicar: marcado publicar=false
 
 ## Parque Residencial Sabana Grande 1D
 - conjunto: falta barrio
@@ -347,7 +331,6 @@ Generado el 2026-12-06 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - MIT-36879: falta baños
 
 ## Ciudad Tintal SM5 SL3
-- conjunto: falta enlace de Google Maps
 - conjunto: faltan fotos del conjunto (fachada, zonas comunes)
 - conjunto: faltan videos (YouTube)
 - conjunto: faltan zonas comunes
@@ -1323,7 +1306,25 @@ Generado el 2026-12-06 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - conjunto sin publicar: falta barrio, direccion
 
 ## Mirador Manizales
-- conjunto sin publicar: falta barrio, direccion
+- conjunto: falta barrio
+- conjunto: falta localidad
+- conjunto: falta enlace de Google Maps
+- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- MM-217: falta precio
+- MM-217: falta m²
+- MM-217: falta habitaciones
+- MM-217: falta baños
+- MM-218: falta precio
+- MM-218: falta m²
+- MM-218: falta habitaciones
+- MM-218: falta baños
+- MM-219: falta habitaciones
+- MM-219: falta baños
+- MM-220: falta habitaciones
+- MM-220: falta baños
 
 ## Sienna La Toscana
 - conjunto: falta localidad
