@@ -8466,6 +8466,45 @@
           "banos": 2,
           "publicado": "2026-12-10",
           "wa_anunciante": "573166942904"
+        },
+        {
+          "ref": "MUR-37105",
+          "codigo": "MUR-37105",
+          "id_db": 37105,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "publicado": "2026-12-10",
+          "wa_anunciante": "573167507751"
+        },
+        {
+          "ref": "MUR-37106",
+          "codigo": "MUR-37106",
+          "id_db": 37106,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "precio": 1100000,
+          "publicado": "2026-12-10",
+          "wa_anunciante": "573011766380"
+        },
+        {
+          "ref": "MUR-37107",
+          "codigo": "MUR-37107",
+          "id_db": 37107,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "habitaciones": 3,
+          "banos": 2,
+          "publicado": "2026-12-10",
+          "wa_anunciante": "573196545349"
+        },
+        {
+          "ref": "MUR-37108",
+          "codigo": "MUR-37108",
+          "id_db": 37108,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "publicado": "2026-12-10",
+          "wa_anunciante": "573012750007"
         }
       ],
       "origen": "massi-db",
@@ -8473,6 +8512,104 @@
       "ciudad": "Madrid (Cundinamarca)",
       "barrio": "Ciudadela La Prosperidad",
       "direccion": "Carrera 24 # 3A-20"
+    },
+    {
+      "codigo": "1093",
+      "publicar": true,
+      "nombre": "Conjunto Residencial Ventura",
+      "tipo_conjunto": "apartamentos",
+      "zonas_comunes": [],
+      "fotos": [],
+      "videos": [],
+      "texto": [],
+      "inmuebles": [
+        {
+          "ref": "VEN-37109",
+          "codigo": "VEN-37109",
+          "id_db": 37109,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "habitaciones": 3,
+          "publicado": "2026-12-10",
+          "wa_anunciante": "573203415705"
+        },
+        {
+          "ref": "VEN-37110",
+          "codigo": "VEN-37110",
+          "id_db": 37110,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "publicado": "2026-12-10",
+          "wa_anunciante": "573132191312"
+        },
+        {
+          "ref": "VEN-37111",
+          "codigo": "VEN-37111",
+          "id_db": 37111,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-10",
+          "wa_anunciante": "573132191312"
+        },
+        {
+          "ref": "VEN-37112",
+          "codigo": "VEN-37112",
+          "id_db": 37112,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "publicado": "2026-12-10",
+          "wa_anunciante": "573023740020"
+        },
+        {
+          "ref": "VEN-37113",
+          "codigo": "VEN-37113",
+          "id_db": 37113,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "publicado": "2026-12-10",
+          "wa_anunciante": "573112063098"
+        },
+        {
+          "ref": "VEN-37114",
+          "codigo": "VEN-37114",
+          "id_db": 37114,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "publicado": "2026-12-10",
+          "wa_anunciante": "573163683638"
+        },
+        {
+          "ref": "VEN-37115",
+          "codigo": "VEN-37115",
+          "id_db": 37115,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-10",
+          "wa_anunciante": "573214795365"
+        },
+        {
+          "ref": "VEN-37116",
+          "codigo": "VEN-37116",
+          "id_db": 37116,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "publicado": "2026-12-10",
+          "wa_anunciante": "573214795365"
+        },
+        {
+          "ref": "VEN-37117",
+          "codigo": "VEN-37117",
+          "id_db": 37117,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "publicado": "2026-12-10",
+          "wa_anunciante": "573224448381"
+        }
+      ],
+      "origen": "massi-db",
+      "abreviatura": "VEN",
+      "ciudad": "Madrid (Cundinamarca)",
+      "direccion": "Calle 6 Sur # 24-57"
     }
   ],
   "redirecciones": {

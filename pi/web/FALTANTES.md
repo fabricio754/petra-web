@@ -2854,3 +2854,60 @@ Generado el 2026-12-10 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - MUR-37103: falta baños
 - MUR-37104: falta precio
 - MUR-37104: falta m²
+- MUR-37105: falta precio
+- MUR-37105: falta m²
+- MUR-37105: falta habitaciones
+- MUR-37105: falta baños
+- MUR-37106: falta m²
+- MUR-37106: falta habitaciones
+- MUR-37106: falta baños
+- MUR-37107: falta precio
+- MUR-37107: falta m²
+- MUR-37108: falta precio
+- MUR-37108: falta m²
+- MUR-37108: falta habitaciones
+- MUR-37108: falta baños
+
+## Conjunto Residencial Ventura
+- conjunto: falta barrio
+- conjunto: falta localidad
+- conjunto: falta enlace de Google Maps
+- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- VEN-37109: falta precio
+- VEN-37109: falta m²
+- VEN-37109: falta baños
+- VEN-37110: falta precio
+- VEN-37110: falta m²
+- VEN-37110: falta habitaciones
+- VEN-37110: falta baños
+- VEN-37111: falta precio
+- VEN-37111: falta m²
+- VEN-37111: falta habitaciones
+- VEN-37111: falta baños
+- VEN-37112: falta precio
+- VEN-37112: falta m²
+- VEN-37112: falta habitaciones
+- VEN-37112: falta baños
+- VEN-37113: falta precio
+- VEN-37113: falta m²
+- VEN-37113: falta habitaciones
+- VEN-37113: falta baños
+- VEN-37114: falta precio
+- VEN-37114: falta m²
+- VEN-37114: falta habitaciones
+- VEN-37114: falta baños
+- VEN-37115: falta precio
+- VEN-37115: falta m²
+- VEN-37115: falta habitaciones
+- VEN-37115: falta baños
+- VEN-37116: falta precio
+- VEN-37116: falta m²
+- VEN-37116: falta habitaciones
+- VEN-37116: falta baños
+- VEN-37117: falta precio
+- VEN-37117: falta m²
+- VEN-37117: falta habitaciones
+- VEN-37117: falta baños
