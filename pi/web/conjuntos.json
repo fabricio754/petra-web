@@ -8178,7 +8178,10 @@
       "ciudad": "Madrid (Cundinamarca)",
       "barrio": "Ciudadela La Prosperidad",
       "direccion": "Cra. 24 #2-297",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=Cra.+24+%232-297,+Ciudadela+La+Prosperidad,+Madrid,+Cundinamarca"
+      "mapa": "https://www.google.com/maps/search/?api=1&query=4.7300744,-74.2895706",
+      "lat": 4.7300744,
+      "lng": -74.2895706,
+      "geo_fuente": "google-maps"
     },
     {
       "codigo": "1090",
