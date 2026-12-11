@@ -8727,7 +8727,10 @@
       "ciudad": "Madrid (Cundinamarca)",
       "barrio": "Ciudadela La Prosperidad",
       "direccion": "Carrera 24 # 3A-20",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=Carrera+24+%233A-20+Madrid+Cundinamarca"
+      "mapa": "https://www.google.com/maps/search/?api=1&query=4.7359507,-74.2825328",
+      "lat": 4.7359507,
+      "lng": -74.2825328,
+      "geo_fuente": "google-maps"
     },
     {
       "codigo": "1093",
