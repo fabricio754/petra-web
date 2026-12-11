@@ -1963,7 +1963,10 @@
       "ciudad": "Bogotá",
       "barrio": "Hacienda El Bosque – Guaymaral (Suba)",
       "direccion": "Carrera 55 #235-22",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=Conjunto+Residencial+Guayacan&query_place_id=ChIJI7eRTwCHP44RguGsShxyQ-w"
+      "mapa": "https://www.google.com/maps/search/?api=1&query=4.811219,-74.04818",
+      "lat": 4.811219,
+      "lng": -74.04818,
+      "geo_fuente": "google-maps"
     },
     {
       "codigo": "1057",
@@ -2026,9 +2029,9 @@
       "ciudad": "Bogotá",
       "barrio": "Hacienda El Bosque – Guaymaral (Suba)",
       "direccion": "Calle 235 #52-11",
-      "mapa": "https://maps.app.goo.gl/Lpsyeq6U99vhaAoF6",
-      "lat": 4.811161,
-      "lng": -74.0462533,
+      "mapa": "https://www.google.com/maps/search/?api=1&query=4.811304,-74.048902",
+      "lat": 4.811304,
+      "lng": -74.048902,
       "geo_fuente": "google-maps"
     },
     {
@@ -2146,7 +2149,10 @@
       "ciudad": "Bogotá",
       "barrio": "Hacienda El Bosque – Guaymaral (Suba)",
       "direccion": "Carrera 55 #232",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=Conjunto+Residencial+Roble+Hacienda+El+Bosque&query_place_id=ChIJz7DsBwCHP44RT4pI5mN3xDk"
+      "mapa": "https://www.google.com/maps/search/?api=1&query=4.809925,-74.048369",
+      "lat": 4.809925,
+      "lng": -74.048369,
+      "geo_fuente": "google-maps"
     },
     {
       "codigo": "1059",
