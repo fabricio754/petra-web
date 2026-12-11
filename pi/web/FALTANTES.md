@@ -4,7 +4,6 @@ Generado el 2026-12-11 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 
 
 ## Torres de Sevilla II
-- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
 - conjunto: faltan videos (YouTube)
 - conjunto: faltan zonas comunes
 - TS2-56: falta precio

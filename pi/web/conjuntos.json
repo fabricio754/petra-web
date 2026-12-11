@@ -38,7 +38,20 @@
       "direccion": "Carrera 72 Bis # 152B-32",
       "mapa": "https://maps.app.goo.gl/R3fD9wNufktx2q8L8",
       "zonas_comunes": [],
-      "fotos": [],
+      "fotos": [
+        {
+          "origen": "pi/web/fotos/torres-de-sevilla-ii/1.jpg",
+          "alt": "Placa de Torres de Sevilla II, Cr. 72A #152B-32, Bogotá"
+        },
+        {
+          "origen": "pi/web/fotos/torres-de-sevilla-ii/2.jpg",
+          "alt": "Torres y jardines de Torres de Sevilla II"
+        },
+        {
+          "origen": "pi/web/fotos/torres-de-sevilla-ii/3.jpg",
+          "alt": "Piscina de Torres de Sevilla II"
+        }
+      ],
       "videos": [],
       "texto": [
         "Torres de Sevilla II es un conjunto residencial de apartamentos ubicado en la Carrera 72 Bis # 152B-32, en el sector de Colina Campestre, localidad de Suba, en el noroccidente de Bogotá. Es un conjunto grande, organizado por bloques, con apartamentos familiares que en su mayoría tienen tres alcobas, dos baños, balcón, parqueadero y depósito, además de penthouse en los pisos altos.",
