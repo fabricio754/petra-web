@@ -3270,7 +3270,10 @@
       "ciudad": "Zipaquirá",
       "barrio": "Alameda",
       "direccion": "Calle 6 #20-33",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=Botanika+Alameda+Conjunto+Residencial&query_place_id=ChIJNeitXgBxQI4RHYFp_Xpi4mw"
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Botanika+Alameda+Conjunto+Residencial&query_place_id=ChIJNeitXgBxQI4RHYFp_Xpi4mw",
+      "lat": 5.019218,
+      "lng": -73.99606,
+      "geo_fuente": "google-maps"
     },
     {
       "codigo": "1067",
