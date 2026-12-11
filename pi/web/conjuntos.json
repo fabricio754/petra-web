@@ -6353,7 +6353,12 @@
       "nombre": "Prados de Castilla 7 Fase C",
       "tipo_conjunto": "casas",
       "zonas_comunes": [],
-      "fotos": [],
+      "fotos": [
+        {
+          "origen": "pi/web/fotos/prados-de-castilla-7-fase-c/1.jpg",
+          "alt": "Entrada de Prados de Castilla 7 Fase C, Carrera 92 #6C-39, Bogotá"
+        }
+      ],
       "videos": [],
       "texto": [],
       "inmuebles": [
