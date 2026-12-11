@@ -1963,9 +1963,9 @@
       "ciudad": "Bogotá",
       "barrio": "Hacienda El Bosque – Guaymaral (Suba)",
       "direccion": "Carrera 55 #235-22",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=4.811219,-74.04818",
-      "lat": 4.811219,
-      "lng": -74.04818,
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Conjunto+Residencial+Guayacan&query_place_id=ChIJI7eRTwCHP44RguGsShxyQ-w",
+      "lat": 4.811075,
+      "lng": -74.045531,
       "geo_fuente": "google-maps"
     },
     {
@@ -2029,9 +2029,9 @@
       "ciudad": "Bogotá",
       "barrio": "Hacienda El Bosque – Guaymaral (Suba)",
       "direccion": "Calle 235 #52-11",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=4.811304,-74.048902",
-      "lat": 4.811304,
-      "lng": -74.048902,
+      "mapa": "https://maps.app.goo.gl/Lpsyeq6U99vhaAoF6",
+      "lat": 4.811161,
+      "lng": -74.0462533,
       "geo_fuente": "google-maps"
     },
     {
@@ -2149,9 +2149,9 @@
       "ciudad": "Bogotá",
       "barrio": "Hacienda El Bosque – Guaymaral (Suba)",
       "direccion": "Carrera 55 #232",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=4.809925,-74.048369",
-      "lat": 4.809925,
-      "lng": -74.048369,
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Conjunto+Residencial+Roble+Hacienda+El+Bosque&query_place_id=ChIJz7DsBwCHP44RT4pI5mN3xDk",
+      "lat": 4.809781,
+      "lng": -74.04572,
       "geo_fuente": "google-maps"
     },
     {
@@ -2774,10 +2774,7 @@
       "ciudad": "Bogotá",
       "barrio": "Kennedy",
       "direccion": "Calle 2 #93D-66 (Portería 2)",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=4.65061,-74.169645",
-      "lat": 4.65061,
-      "lng": -74.169645,
-      "geo_fuente": "google-maps"
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Parque+Central+Tintal+3&query_place_id=ChIJUTsKYgCdP44R4CQmeE23DY4"
     },
     {
       "codigo": "1063",
@@ -3375,7 +3372,10 @@
       "ciudad": "Zipaquirá",
       "barrio": "Alameda",
       "direccion": "Calle 6 #22-53",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=Conjunto+Residencial+Arborea+Alameda&query_place_id=ChIJrTHtygZxQI4RLDaTr5ywbbg"
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Conjunto+Residencial+Arborea+Alameda&query_place_id=ChIJrTHtygZxQI4RLDaTr5ywbbg",
+      "lat": 5.0175625,
+      "lng": -73.9945625,
+      "geo_fuente": "google-maps"
     },
     {
       "codigo": "1068",
@@ -6378,10 +6378,7 @@
       "ciudad": "Bogotá",
       "barrio": "Tintal",
       "direccion": "Carrera 94A #6-40",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=4.651964,-74.166945",
-      "lat": 4.651964,
-      "lng": -74.166945,
-      "geo_fuente": "google-maps"
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Ciudad+Tintal+2+Etapa+3&query_place_id=ChIJfSwDcEmcP44RAE8IdroGuQU"
     },
     {
       "codigo": "1081",
