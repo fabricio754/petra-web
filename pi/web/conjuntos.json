@@ -6451,7 +6451,12 @@
       "nombre": "Prados de Castilla VI",
       "tipo_conjunto": "casas",
       "zonas_comunes": [],
-      "fotos": [],
+      "fotos": [
+        {
+          "origen": "pi/web/fotos/prados-de-castilla-vi/1.jpg",
+          "alt": "Placa de Prados de Castilla VI, Cra. 90C #6A-67, Bogotá"
+        }
+      ],
       "videos": [],
       "texto": [],
       "inmuebles": [

@@ -2119,7 +2119,6 @@ Generado el 2026-12-11 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 
 ## Prados de Castilla VI
 - conjunto: falta localidad
-- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
 - conjunto: faltan videos (YouTube)
 - conjunto: faltan zonas comunes
 - conjunto: falta texto propio (~300 palabras; hoy 0)
