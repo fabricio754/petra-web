@@ -671,7 +671,20 @@
       "nombre": "Mitika",
       "tipo_conjunto": "apartamentos",
       "zonas_comunes": [],
-      "fotos": [],
+      "fotos": [
+        {
+          "origen": "pi/web/fotos/mitika/1.jpg",
+          "alt": "Mitika, Zipaquirá: fachada (imagen de referencia del proyecto)"
+        },
+        {
+          "origen": "pi/web/fotos/mitika/2.jpg",
+          "alt": "Mitika: torres y zonas verdes (imagen de referencia del proyecto)"
+        },
+        {
+          "origen": "pi/web/fotos/mitika/3.jpg",
+          "alt": "Mitika: piscina cubierta (imagen de referencia del proyecto)"
+        }
+      ],
       "videos": [],
       "texto": [],
       "inmuebles": [
