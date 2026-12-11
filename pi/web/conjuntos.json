@@ -7484,7 +7484,10 @@
       "abreviatura": "NAT",
       "ciudad": "Madrid (Cundinamarca)",
       "direccion": "Calle 1 #24-70",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=Calle+1+%2324-70+Madrid+Cundinamarca"
+      "mapa": "https://www.google.com/maps/search/?api=1&query=4.735204,-74.2846018",
+      "lat": 4.735204,
+      "lng": -74.2846018,
+      "geo_fuente": "google-maps"
     },
     {
       "codigo": "1088",
@@ -7922,9 +7925,9 @@
       "ciudad": "Madrid (Cundinamarca)",
       "barrio": "Ciudadela La Prosperidad",
       "direccion": "Carrera 24 #1-193 Sur",
-      "mapa": "https://maps.app.goo.gl/u61FHN54TqGQ5Ust6",
-      "lat": 4.7335721,
-      "lng": -74.2830152,
+      "mapa": "https://www.google.com/maps/search/?api=1&query=4.733729,-74.285591",
+      "lat": 4.733729,
+      "lng": -74.285591,
       "geo_fuente": "google-maps"
     },
     {
