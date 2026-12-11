@@ -2834,7 +2834,10 @@
       "ciudad": "Bogotá",
       "barrio": "Kennedy",
       "direccion": "Carrera 98 #2-20",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=Tierra+Buena+Reservado+1&query_place_id=ChIJz4xkEa2dP44R6lL6X7IadPE"
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Tierra+Buena+Reservado+1&query_place_id=ChIJz4xkEa2dP44R6lL6X7IadPE",
+      "lat": 4.651298,
+      "lng": -74.168834,
+      "geo_fuente": "google-maps"
     },
     {
       "codigo": "1064",
