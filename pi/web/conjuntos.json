@@ -2628,7 +2628,10 @@
       "ciudad": "Bogotá",
       "barrio": "Usaquén",
       "direccion": "Carrera 13B #161-50",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=Caminos+de+Ibiza&query_place_id=ChIJ8ye9OHyFP44R-9ogurutWj0"
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Caminos+de+Ibiza&query_place_id=ChIJ8ye9OHyFP44R-9ogurutWj0",
+      "lat": 4.73967,
+      "lng": -74.034316,
+      "geo_fuente": "google-maps"
     },
     {
       "codigo": "1062",
