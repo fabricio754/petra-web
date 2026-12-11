@@ -1258,7 +1258,10 @@
       "ciudad": "Bogotá",
       "barrio": "Kennedy",
       "direccion": "Carrera 98 #2-32",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=Tierra+Buena+Reservado+2&query_place_id=ChIJUTnf3kqcP44RkMQ08EaTT8s"
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Tierra+Buena+Reservado+2&query_place_id=ChIJUTnf3kqcP44RkMQ08EaTT8s",
+      "lat": 4.651627,
+      "lng": -74.169244,
+      "geo_fuente": "google-maps"
     },
     {
       "codigo": "1052",
@@ -1478,9 +1481,9 @@
       "ciudad": "Madrid (Cundinamarca)",
       "barrio": "Vía variante Madrid–Facatativá",
       "direccion": "Calle 23 # 14-05",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=4.7420998,-74.2722462",
+      "mapa": "https://www.google.com/maps/search/?api=1&query=4.7420998,-74.2697462",
       "lat": 4.7420998,
-      "lng": -74.2722462,
+      "lng": -74.2697462,
       "geo_fuente": "google-maps"
     },
     {
@@ -2427,9 +2430,9 @@
       "ciudad": "Bogotá",
       "barrio": "Bosa",
       "direccion": "Calle 63 Sur #70D-75",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=4.5888293,-74.1654837",
+      "mapa": "https://www.google.com/maps/search/?api=1&query=4.5888293,-74.1629837",
       "lat": 4.5888293,
-      "lng": -74.1654837,
+      "lng": -74.1629837,
       "geo_fuente": "google-maps"
     },
     {
@@ -4568,9 +4571,9 @@
       "ciudad": "Zipaquirá",
       "barrio": "La Toscana",
       "direccion": "Diagonal 4B #31-20",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=5.0118755,-73.9929843",
+      "mapa": "https://www.google.com/maps/search/?api=1&query=5.0118755,-73.9904843",
       "lat": 5.0118755,
-      "lng": -73.9929843,
+      "lng": -73.9904843,
       "geo_fuente": "google-maps"
     },
     {
@@ -5057,9 +5060,9 @@
       "ciudad": "Zipaquirá",
       "barrio": "La Toscana",
       "direccion": "Diagonal 4B #31-20",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=5.0113604,-73.9937041",
+      "mapa": "https://www.google.com/maps/search/?api=1&query=5.0113604,-73.9912041",
       "lat": 5.0113604,
-      "lng": -73.9937041,
+      "lng": -73.9912041,
       "geo_fuente": "google-maps"
     },
     {
@@ -5355,9 +5358,9 @@
       "ciudad": "Zipaquirá",
       "barrio": "La Toscana",
       "direccion": "Diagonal 4B Bis #30-26",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=5.0132815,-73.9940003",
+      "mapa": "https://www.google.com/maps/search/?api=1&query=5.0132815,-73.9915003",
       "lat": 5.0132815,
-      "lng": -73.9940003,
+      "lng": -73.9915003,
       "geo_fuente": "google-maps"
     },
     {
@@ -5930,9 +5933,9 @@
       "ciudad": "Bogotá",
       "barrio": "Bosa",
       "direccion": "Transversal 70D Bis A #68-75 Sur",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=4.5861693,-74.1638852",
+      "mapa": "https://www.google.com/maps/search/?api=1&query=4.5861693,-74.1613852",
       "lat": 4.5861693,
-      "lng": -74.1638852,
+      "lng": -74.1613852,
       "geo_fuente": "google-maps"
     },
     {
@@ -6315,9 +6318,9 @@
       "ciudad": "Bogotá",
       "barrio": "Bosa",
       "direccion": "Calle 68 Sur #70D-71",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=4.5880809,-74.1646581",
+      "mapa": "https://www.google.com/maps/search/?api=1&query=4.5880809,-74.1621581",
       "lat": 4.5880809,
-      "lng": -74.1646581,
+      "lng": -74.1621581,
       "geo_fuente": "google-maps"
     },
     {
@@ -6772,9 +6775,9 @@
       "ciudad": "Madrid (Cundinamarca)",
       "barrio": "La Prosperidad",
       "direccion": "Cl. 6 Sur #23-137",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=4.731163,-74.28501",
+      "mapa": "https://www.google.com/maps/search/?api=1&query=4.731163,-74.28251",
       "lat": 4.731163,
-      "lng": -74.28501,
+      "lng": -74.28251,
       "geo_fuente": "google-maps"
     },
     {
@@ -6973,9 +6976,9 @@
       "ciudad": "Madrid (Cundinamarca)",
       "barrio": "La Prosperidad",
       "direccion": "Cra. 24 #1-135 Sur",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=4.7340037,-74.2852893",
+      "mapa": "https://www.google.com/maps/search/?api=1&query=4.7340037,-74.2827893",
       "lat": 4.7340037,
-      "lng": -74.2852893,
+      "lng": -74.2827893,
       "geo_fuente": "google-maps"
     },
     {
@@ -7283,9 +7286,9 @@
       "ciudad": "Madrid (Cundinamarca)",
       "barrio": "La Prosperidad",
       "direccion": "Carrera 24 #5-55",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=4.7376975,-74.2819809",
+      "mapa": "https://www.google.com/maps/search/?api=1&query=4.7376975,-74.2794809",
       "lat": 4.7376975,
-      "lng": -74.2819809,
+      "lng": -74.2794809,
       "geo_fuente": "google-maps"
     },
     {
@@ -7520,9 +7523,9 @@
       "abreviatura": "NAT",
       "ciudad": "Madrid (Cundinamarca)",
       "direccion": "Calle 1 #24-70",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=4.735204,-74.2846018",
+      "mapa": "https://www.google.com/maps/search/?api=1&query=4.735204,-74.2821018",
       "lat": 4.735204,
-      "lng": -74.2846018,
+      "lng": -74.2821018,
       "geo_fuente": "google-maps"
     },
     {
@@ -7961,9 +7964,9 @@
       "ciudad": "Madrid (Cundinamarca)",
       "barrio": "Ciudadela La Prosperidad",
       "direccion": "Carrera 24 #1-193 Sur",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=4.733729,-74.285591",
-      "lat": 4.733729,
-      "lng": -74.285591,
+      "mapa": "https://maps.app.goo.gl/u61FHN54TqGQ5Ust6",
+      "lat": 4.7335721,
+      "lng": -74.2830152,
       "geo_fuente": "google-maps"
     },
     {
@@ -8226,9 +8229,9 @@
       "ciudad": "Madrid (Cundinamarca)",
       "barrio": "Ciudadela La Prosperidad",
       "direccion": "Cra. 24 #2-297",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=4.7300744,-74.2874466",
+      "mapa": "https://www.google.com/maps/search/?api=1&query=4.7300744,-74.2849466",
       "lat": 4.7300744,
-      "lng": -74.2874466,
+      "lng": -74.2849466,
       "geo_fuente": "google-maps"
     },
     {
@@ -8751,9 +8754,9 @@
       "ciudad": "Madrid (Cundinamarca)",
       "barrio": "Ciudadela La Prosperidad",
       "direccion": "Carrera 24 # 3A-20",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=4.7359507,-74.2825328",
+      "mapa": "https://www.google.com/maps/search/?api=1&query=4.7359507,-74.2800328",
       "lat": 4.7359507,
-      "lng": -74.2825328,
+      "lng": -74.2800328,
       "geo_fuente": "google-maps"
     },
     {
@@ -8907,9 +8910,9 @@
       "abreviatura": "VEN",
       "ciudad": "Madrid (Cundinamarca)",
       "direccion": "Calle 6 Sur # 24-57",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=4.7326531,-74.2865556",
+      "mapa": "https://www.google.com/maps/search/?api=1&query=4.7326531,-74.2840556",
       "lat": 4.7326531,
-      "lng": -74.2865556,
+      "lng": -74.2840556,
       "geo_fuente": "google-maps"
     },
     {
@@ -9035,9 +9038,9 @@
       "abreviatura": "PRO",
       "ciudad": "Madrid (Cundinamarca)",
       "lat": 4.731513,
-      "lng": -74.284793,
+      "lng": -74.282293,
       "geo_fuente": "google-maps",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=4.731513,-74.284793"
+      "mapa": "https://www.google.com/maps/search/?api=1&query=4.731513,-74.282293"
     }
   ],
   "redirecciones": {
