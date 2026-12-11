@@ -3067,9 +3067,9 @@
       "ciudad": "Bogotá",
       "barrio": "Kennedy",
       "direccion": "Carrera 98 #2-44",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=4.6514439,-74.174954",
+      "mapa": "https://www.google.com/maps/search/?api=1&query=4.6514439,-74.17268",
       "lat": 4.6514439,
-      "lng": -74.174954,
+      "lng": -74.17268,
       "geo_fuente": "google-maps"
     },
     {
@@ -5328,7 +5328,10 @@
       "ciudad": "Zipaquirá",
       "barrio": "La Toscana",
       "direccion": "Diagonal 4B Bis #30-26",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=Conjunto+Residencial+Lucca+Zipaquira&query_place_id=ChIJoZX9sTFwQI4R4oufVexG9lU"
+      "mapa": "https://www.google.com/maps/search/?api=1&query=5.0131,-73.99407",
+      "lat": 5.0131,
+      "lng": -73.99407,
+      "geo_fuente": "google-maps"
     },
     {
       "codigo": "1077",
@@ -8184,9 +8187,9 @@
       "ciudad": "Madrid (Cundinamarca)",
       "barrio": "Ciudadela La Prosperidad",
       "direccion": "Cra. 24 #2-297",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=4.7300744,-74.2895706",
+      "mapa": "https://www.google.com/maps/search/?api=1&query=4.7300744,-74.2874466",
       "lat": 4.7300744,
-      "lng": -74.2895706,
+      "lng": -74.2874466,
       "geo_fuente": "google-maps"
     },
     {
