@@ -5139,7 +5139,10 @@
       "ciudad": "Zipaquirá",
       "barrio": "La Toscana",
       "direccion": "Diagonal 4B Bis #29-23",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=Conjunto+Residencial+Firenze+La+Toscana&query_place_id=ChIJ6z-WhGNxQI4RvwxNpdsR6Vw"
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Conjunto+Residencial+Firenze+La+Toscana&query_place_id=ChIJ6z-WhGNxQI4RvwxNpdsR6Vw",
+      "lat": 5.012692,
+      "lng": -73.991629,
+      "geo_fuente": "google-maps"
     },
     {
       "codigo": "1076",
