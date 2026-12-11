@@ -7238,7 +7238,10 @@
       "ciudad": "Madrid (Cundinamarca)",
       "barrio": "La Prosperidad",
       "direccion": "Carrera 24 #5-55",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=Carrera+24+%235-55+La+Prosperidad+Madrid+Cundinamarca"
+      "mapa": "https://www.google.com/maps/search/?api=1&query=4.7376975,-74.2819809",
+      "lat": 4.7376975,
+      "lng": -74.2819809,
+      "geo_fuente": "google-maps"
     },
     {
       "codigo": "1087",
