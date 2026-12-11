@@ -1634,7 +1634,24 @@
       "nombre": "Parque Central Salitre Etapa II",
       "tipo_conjunto": "apartamentos",
       "zonas_comunes": [],
-      "fotos": [],
+      "fotos": [
+        {
+          "origen": "pi/web/fotos/parque-central-salitre-ii/1.jpg",
+          "alt": "Torres de Parque Central Salitre Etapa II, Bogotá"
+        },
+        {
+          "origen": "pi/web/fotos/parque-central-salitre-ii/2.jpg",
+          "alt": "Zonas verdes y parque infantil de Parque Central Salitre Etapa II"
+        },
+        {
+          "origen": "pi/web/fotos/parque-central-salitre-ii/3.jpg",
+          "alt": "Sendero cubierto de Parque Central Salitre Etapa II"
+        },
+        {
+          "origen": "pi/web/fotos/parque-central-salitre-ii/4.jpg",
+          "alt": "Vista nocturna del parque desde Parque Central Salitre Etapa II"
+        }
+      ],
       "videos": [],
       "texto": [],
       "inmuebles": [
