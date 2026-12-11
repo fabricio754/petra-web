@@ -2423,7 +2423,24 @@
       "nombre": "Estancia 70 Club Residencial",
       "tipo_conjunto": "apartamentos",
       "zonas_comunes": [],
-      "fotos": [],
+      "fotos": [
+        {
+          "origen": "pi/web/fotos/estancia-70/1.jpg",
+          "alt": "Torres de Estancia 70 Club Residencial, Bogotá"
+        },
+        {
+          "origen": "pi/web/fotos/estancia-70/2.jpg",
+          "alt": "Entrada de Estancia 70, Cra 70C #57R-73 Sur"
+        },
+        {
+          "origen": "pi/web/fotos/estancia-70/3.jpg",
+          "alt": "Torres y zona de juegos de Estancia 70"
+        },
+        {
+          "origen": "pi/web/fotos/estancia-70/4.jpg",
+          "alt": "Cancha múltiple de Estancia 70"
+        }
+      ],
       "videos": [],
       "texto": [],
       "inmuebles": [
