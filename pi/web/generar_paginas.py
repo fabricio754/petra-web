@@ -219,6 +219,7 @@ def procesar_fotos(c):
     """Crea <n>-600.webp, <n>-1200.webp y og.jpg (1200x630). Devuelve la lista de fotos listas."""
     salida = []
     c["fotos"] = fotos_validas(c)
+    vistas = set()
     if Image is None:
         print("AVISO: falta Pillow (pip install pillow); no se generan fotos.")
         return salida
@@ -255,6 +256,11 @@ def procesar_fotos(c):
             if n == 1 and os.path.exists(os.path.join(RAIZ, carpeta, "og.jpg")):
                 os.remove(os.path.join(RAIZ, carpeta, "og.jpg"))
         elif os.path.exists(os.path.join(RAIZ, rutas[1200])):
+            with Image.open(os.path.join(RAIZ, rutas[600])) as im2:  # la misma foto subida dos veces se muestra una sola vez
+                huella = hashlib.md5(im2.convert("L").resize((16, 16)).tobytes()).hexdigest()
+            if huella in vistas:
+                continue
+            vistas.add(huella)
             with Image.open(os.path.join(RAIZ, rutas[1200])) as im2:
                 ancho, alto = im2.size
             salida.append({"src": "/" + rutas[1200], "src_s": "/" + rutas[600], "alt": foto["alt"], "w": ancho, "h": alto})
