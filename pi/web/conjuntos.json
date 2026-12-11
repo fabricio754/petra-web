@@ -5891,7 +5891,10 @@
       "ciudad": "Bogotá",
       "barrio": "Bosa",
       "direccion": "Transversal 70D Bis A #68-75 Sur",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=Torres+de+Bellavista&query_place_id=ChIJI_DIHgOfP44RWbgMjFXL69I"
+      "mapa": "https://www.google.com/maps/search/?api=1&query=4.5861693,-74.1638852",
+      "lat": 4.5861693,
+      "lng": -74.1638852,
+      "geo_fuente": "google-maps"
     },
     {
       "codigo": "1079",
