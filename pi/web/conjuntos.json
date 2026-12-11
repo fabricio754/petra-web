@@ -77,16 +77,6 @@
           "wa_anunciante": "573105410784"
         },
         {
-          "ref": "TS2-60",
-          "codigo": "TS2-60",
-          "id_db": 60,
-          "tipo": "apartamento",
-          "operacion": "venta",
-          "m2": 106,
-          "publicado": "2026-11-04",
-          "wa_anunciante": "573105578020"
-        },
-        {
           "ref": "TS2-61",
           "codigo": "TS2-61",
           "id_db": 61,
@@ -112,6 +102,8 @@
           "id_db": 64,
           "tipo": "apartamento",
           "operacion": "arriendo",
+          "habitaciones": 3,
+          "banos": 2,
           "publicado": "2026-11-04",
           "wa_anunciante": "573016012063"
         },
@@ -122,6 +114,8 @@
           "tipo": "apartamento",
           "operacion": "arriendo",
           "m2": 160,
+          "habitaciones": 3,
+          "banos": 3,
           "publicado": "2026-11-04",
           "wa_anunciante": "573102303030"
         },
@@ -132,6 +126,8 @@
           "tipo": "apartamento",
           "operacion": "arriendo",
           "m2": 83,
+          "habitaciones": 3,
+          "banos": 2,
           "publicado": "2026-11-04",
           "wa_anunciante": "573107991782"
         },
@@ -237,7 +233,7 @@
           "ref": "CT1-148",
           "codigo": "CT1-148",
           "id_db": 148,
-          "tipo": "casa",
+          "tipo": "apartamento",
           "operacion": "venta",
           "publicado": "2026-11-24",
           "wa_anunciante": "573237906063"
@@ -293,6 +289,7 @@
           "id_db": 156,
           "tipo": "casa",
           "operacion": "venta",
+          "habitaciones": 4,
           "publicado": "2026-11-24",
           "wa_anunciante": "573174425556"
         },
@@ -302,6 +299,7 @@
           "id_db": 157,
           "tipo": "casa",
           "operacion": "venta",
+          "habitaciones": 4,
           "publicado": "2026-11-24",
           "wa_anunciante": "573112863544"
         },
@@ -375,7 +373,7 @@
       "barrio": "Santa Cecilia",
       "localidad": "",
       "direccion": "Carrera 77 # 52B-43",
-      "mapa": "",
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Carrera+77+%2352B-43+Bogot%C3%A1",
       "zonas_comunes": [],
       "fotos": [],
       "videos": [],
@@ -394,7 +392,7 @@
       "ciudad": "Bogotá",
       "barrio": "",
       "direccion": "Carrera 77 # 52B-34",
-      "mapa": "",
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Carrera+77+%2352B-34+Bogot%C3%A1",
       "zonas_comunes": [],
       "fotos": [],
       "videos": [],
@@ -480,11 +478,16 @@
     },
     {
       "codigo": "1006",
-      "publicar": false,
+      "publicar": true,
       "nombre": "Xmall Colina",
       "tipo_conjunto": "locales",
       "zonas_comunes": [],
-      "fotos": [],
+      "fotos": [
+        {
+          "origen": "https://petra-inmuebles.onrender.com/inm-media/conjuntos/1006/f0e01ecf297243238f99a279cd2c6b10.jpg",
+          "alt": "Cedral 3 · foto del QR Petra en mostrador de portería (adorno navideño) · reenviada por Del Mar 10 dic 3:15 p. m. (573181716257) · edificio confirmado por Del Mar (3:21 p. m.)"
+        }
+      ],
       "videos": [],
       "texto": [],
       "inmuebles": [],
@@ -495,7 +498,8 @@
       "lng": -74.0688839,
       "direccion": "Carrera 72 # 152-17",
       "localidad": "Suba",
-      "barrio": "Colina Campestre"
+      "barrio": "Colina Campestre",
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Calle+151+%2312B-46+Bogota"
     },
     {
       "codigo": "1009",
@@ -1056,8 +1060,10 @@
           "operacion": "venta",
           "precio": 250000000,
           "m2": 56,
+          "habitaciones": 3,
+          "banos": 1,
           "publicado": "2026-11-27",
-          "wa_anunciante": "573115020772"
+          "wa_anunciante": "573001215868"
         }
       ],
       "origen": "massi-db",
@@ -1166,6 +1172,15 @@
           "wa_anunciante": "573011279755"
         },
         {
+          "ref": "TBR-36534",
+          "codigo": "TBR-36534",
+          "id_db": 36534,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573118003384"
+        },
+        {
           "ref": "TBR-36535",
           "codigo": "TBR-36535",
           "id_db": 36535,
@@ -1260,6 +1275,8 @@
           "id_db": 36408,
           "tipo": "apartamento",
           "operacion": "venta",
+          "habitaciones": 3,
+          "banos": 2,
           "publicado": "2026-12-02",
           "wa_anunciante": "573174639543"
         },
@@ -1399,24 +1416,6 @@
           "wa_anunciante": "573202854344"
         },
         {
-          "ref": "TA-36423",
-          "codigo": "TA-36423",
-          "id_db": 36423,
-          "tipo": "apartamento",
-          "operacion": "venta",
-          "publicado": "2026-12-02",
-          "wa_anunciante": "573103932019"
-        },
-        {
-          "ref": "TA-36424",
-          "codigo": "TA-36424",
-          "id_db": 36424,
-          "tipo": "apartamento",
-          "operacion": "venta",
-          "publicado": "2026-12-02",
-          "wa_anunciante": "573103932019"
-        },
-        {
           "ref": "TA-36440",
           "codigo": "TA-36440",
           "id_db": 36440,
@@ -1439,7 +1438,8 @@
       "abreviatura": "TA",
       "ciudad": "Madrid (Cundinamarca)",
       "barrio": "Vía variante Madrid–Facatativá",
-      "direccion": "Calle 23 # 14-05"
+      "direccion": "Calle 23 # 14-05",
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Calle+23+%2314-05+Madrid+Cundinamarca"
     },
     {
       "codigo": "1053",
@@ -1451,24 +1451,6 @@
       "videos": [],
       "texto": [],
       "inmuebles": [
-        {
-          "ref": "TAP-36425",
-          "codigo": "TAP-36425",
-          "id_db": 36425,
-          "tipo": "apartamento",
-          "operacion": "arriendo",
-          "publicado": "2026-12-02",
-          "wa_anunciante": "573107853333"
-        },
-        {
-          "ref": "TAP-36426",
-          "codigo": "TAP-36426",
-          "id_db": 36426,
-          "tipo": "apartamento",
-          "operacion": "venta",
-          "publicado": "2026-12-02",
-          "wa_anunciante": "573107853333"
-        },
         {
           "ref": "TAP-36427",
           "codigo": "TAP-36427",
@@ -1591,15 +1573,6 @@
           "wa_anunciante": "573124349722"
         },
         {
-          "ref": "TAP-36442",
-          "codigo": "TAP-36442",
-          "id_db": 36442,
-          "tipo": "apartamento",
-          "operacion": "arriendo",
-          "publicado": "2026-12-02",
-          "wa_anunciante": "573173757670"
-        },
-        {
           "ref": "TAP-36443",
           "codigo": "TAP-36443",
           "id_db": 36443,
@@ -1613,7 +1586,8 @@
       "abreviatura": "TAP",
       "ciudad": "Madrid (Cundinamarca)",
       "barrio": "Vía variante Madrid–Facatativá",
-      "direccion": "Calle 23 # 12-129"
+      "direccion": "Calle 23 # 12-129",
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Calle+23+%2312-129+Madrid+Cundinamarca"
     },
     {
       "codigo": "1054",
@@ -1710,7 +1684,8 @@
       "direccion": "Carrera 54 # 64A-45",
       "lat": 4.6622511,
       "lng": -74.0823818,
-      "geo_fuente": "openstreetmap-nombre"
+      "geo_fuente": "openstreetmap-nombre",
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Carrera+54+%2364A-45+Bogot%C3%A1"
     },
     {
       "codigo": "1055",
@@ -1998,7 +1973,10 @@
       "ciudad": "Bogotá",
       "barrio": "Hacienda El Bosque – Guaymaral (Suba)",
       "direccion": "Calle 235 #52-11",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=Conjunto+Residencial+Almendro&query_place_id=ChIJUegYEwCHP44RSgrqMlmOF6s"
+      "mapa": "https://maps.app.goo.gl/Lpsyeq6U99vhaAoF6",
+      "lat": 4.811161,
+      "lng": -74.0462533,
+      "geo_fuente": "google-maps"
     },
     {
       "codigo": "1058",
@@ -2237,6 +2215,7 @@
           "operacion": "venta",
           "m2": 55,
           "habitaciones": 3,
+          "banos": 2,
           "publicado": "2026-12-03",
           "wa_anunciante": "573214239951"
         },
@@ -2433,6 +2412,10 @@
           "id_db": 36520,
           "tipo": "apartamento",
           "operacion": "arriendo",
+          "precio": 1200000,
+          "m2": 40,
+          "habitaciones": 2,
+          "banos": 1,
           "publicado": "2026-12-03",
           "wa_anunciante": "573225084881"
         },
@@ -2442,6 +2425,8 @@
           "id_db": 36521,
           "tipo": "apartamento",
           "operacion": "arriendo",
+          "habitaciones": 2,
+          "banos": 1,
           "publicado": "2026-12-03",
           "wa_anunciante": "573203233841"
         },
@@ -2451,6 +2436,8 @@
           "id_db": 36522,
           "tipo": "apartamento",
           "operacion": "venta",
+          "habitaciones": 2,
+          "banos": 1,
           "publicado": "2026-12-03",
           "wa_anunciante": "573203233841"
         },
@@ -2460,6 +2447,8 @@
           "id_db": 36523,
           "tipo": "apartamento",
           "operacion": "arriendo",
+          "habitaciones": 1,
+          "banos": 1,
           "publicado": "2026-12-03",
           "wa_anunciante": "573193127897"
         },
@@ -2491,7 +2480,10 @@
       "ciudad": "Bogotá",
       "barrio": "Ciudad Bolívar",
       "direccion": "Carrera 70C #57R-73 Sur",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=Estancia+70+club+Residencial&query_place_id=ChIJEQOMNwCfP44RJEZ5rTZ7eGg"
+      "mapa": "https://maps.app.goo.gl/RQXRBU5jZxEhHEvV9",
+      "lat": 4.5932912,
+      "lng": -74.1619601,
+      "geo_fuente": "google-maps"
     },
     {
       "codigo": "1061",
@@ -2547,19 +2539,6 @@
           "wa_anunciante": "573107675805"
         },
         {
-          "ref": "CI-36530",
-          "codigo": "CI-36530",
-          "id_db": 36530,
-          "tipo": "apartamento",
-          "operacion": "arriendo",
-          "precio": 1600000,
-          "m2": 59,
-          "habitaciones": 3,
-          "banos": 2,
-          "publicado": "2026-12-03",
-          "wa_anunciante": "573165315476"
-        },
-        {
           "ref": "CI-36531",
           "codigo": "CI-36531",
           "id_db": 36531,
@@ -2597,7 +2576,7 @@
           "id_db": 36538,
           "tipo": "apartamento",
           "operacion": "arriendo",
-          "habitaciones": 1,
+          "habitaciones": 2,
           "banos": 1,
           "publicado": "2026-12-03",
           "wa_anunciante": "573023525071"
@@ -2788,6 +2767,15 @@
       "texto": [],
       "inmuebles": [
         {
+          "ref": "CTE-36554",
+          "codigo": "CTE-36554",
+          "id_db": 36554,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573243236808"
+        },
+        {
           "ref": "CTE-36555",
           "codigo": "CTE-36555",
           "id_db": 36555,
@@ -2876,6 +2864,8 @@
           "tipo": "apartamento",
           "operacion": "venta",
           "m2": 47,
+          "habitaciones": 3,
+          "banos": 1,
           "publicado": "2026-12-03",
           "wa_anunciante": "573124669156"
         },
@@ -2888,6 +2878,15 @@
           "m2": 53,
           "publicado": "2026-12-03",
           "wa_anunciante": "573132254166"
+        },
+        {
+          "ref": "CTE-36567",
+          "codigo": "CTE-36567",
+          "id_db": 36567,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573118003384"
         },
         {
           "ref": "CTE-36568",
@@ -2908,6 +2907,26 @@
           "banos": 2,
           "publicado": "2026-12-03",
           "wa_anunciante": "573112699149"
+        },
+        {
+          "ref": "CTE-36570",
+          "codigo": "CTE-36570",
+          "id_db": 36570,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "habitaciones": 3,
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573106964488"
+        },
+        {
+          "ref": "CTE-36571",
+          "codigo": "CTE-36571",
+          "id_db": 36571,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "habitaciones": 2,
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573106964488"
         },
         {
           "ref": "CTE-36572",
@@ -3067,6 +3086,15 @@
           "operacion": "venta",
           "publicado": "2026-12-03",
           "wa_anunciante": "573134215653"
+        },
+        {
+          "ref": "CTB-36600",
+          "codigo": "CTB-36600",
+          "id_db": 36600,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-03",
+          "wa_anunciante": "573118003384"
         }
       ],
       "origen": "massi-db",
@@ -4100,11 +4128,16 @@
     },
     {
       "codigo": "1044",
-      "publicar": false,
+      "publicar": true,
       "nombre": "Los cedros",
       "tipo_conjunto": "apartamentos",
       "zonas_comunes": [],
-      "fotos": [],
+      "fotos": [
+        {
+          "origen": "https://petra-inmuebles.onrender.com/inm-media/conjuntos/1044/580800208cce4c60922adf359fffbd1d.jpg",
+          "alt": "Cedral 8 · foto del QR Petra en la cartelera «Edificio Cedral 8» · reenviada por Del Mar 10 dic 3:15 p. m. (573181716257)"
+        }
+      ],
       "videos": [],
       "texto": [],
       "inmuebles": [],
@@ -4113,7 +4146,10 @@
       "ciudad": "Zipaquirá",
       "lat": 5.0269433,
       "lng": -73.9888623,
-      "geo_fuente": "openstreetmap-nombre"
+      "geo_fuente": "openstreetmap-nombre",
+      "barrio": "Cedritos",
+      "direccion": "Carrera 12C #152-64",
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Carrera+12C+%23152-64+Bogota"
     },
     {
       "codigo": "1045",
@@ -4173,7 +4209,8 @@
       "origen": "massi-db",
       "abreviatura": "M45",
       "ciudad": "Bogotá",
-      "direccion": "Carrera 84 #24C-30"
+      "direccion": "Carrera 84 #24C-30",
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Carrera+84+%2324C-30+Bogot%C3%A1"
     },
     {
       "codigo": "1049",
@@ -4782,6 +4819,7 @@
           "id_db": 36694,
           "tipo": "apartamento",
           "operacion": "venta",
+          "habitaciones": 3,
           "publicado": "2026-12-04",
           "wa_anunciante": "573003482260"
         },
@@ -6349,7 +6387,12 @@
       "origen": "massi-db",
       "abreviatura": "PC7",
       "ciudad": "Bogotá",
-      "barrio": "Prados de Castilla (Kennedy)"
+      "barrio": "Prados de Castilla (Kennedy)",
+      "direccion": "Carrera 92 #6C-39",
+      "mapa": "https://maps.app.goo.gl/4CZGvG5h7Cr1szaS7",
+      "lat": 4.6514228,
+      "lng": -74.1594332,
+      "geo_fuente": "google-maps"
     },
     {
       "codigo": "1082",
@@ -6413,7 +6456,9 @@
       "barrio": "Prados de Castilla (Kennedy)",
       "lat": 4.6508217,
       "lng": -74.1588817,
-      "geo_fuente": "openstreetmap-nombre"
+      "geo_fuente": "openstreetmap-nombre",
+      "direccion": "Carrera 90C #6A-67",
+      "mapa": "https://maps.app.goo.gl/edmmixJbEjCuDYod7"
     },
     {
       "codigo": "1083",
@@ -6472,7 +6517,8 @@
       "abreviatura": "SFT",
       "ciudad": "Bogotá",
       "barrio": "Tintal (Kennedy)",
-      "direccion": "Carrera 90 #6A-98"
+      "direccion": "Carrera 90 #6A-98",
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Carrera+90+%236A-98+Bogot%C3%A1"
     },
     {
       "codigo": "1084",
@@ -6758,6 +6804,8 @@
           "id_db": 36917,
           "tipo": "apartamento",
           "operacion": "arriendo",
+          "habitaciones": 3,
+          "banos": 2,
           "publicado": "2026-12-09",
           "wa_anunciante": "573185216936"
         },
@@ -6767,6 +6815,8 @@
           "id_db": 36918,
           "tipo": "apartamento",
           "operacion": "venta",
+          "habitaciones": 3,
+          "banos": 2,
           "publicado": "2026-12-09",
           "wa_anunciante": "573185216936"
         },
@@ -7356,7 +7406,8 @@
       "origen": "massi-db",
       "abreviatura": "NAT",
       "ciudad": "Madrid (Cundinamarca)",
-      "direccion": "Calle 1 #24-70"
+      "direccion": "Calle 1 #24-70",
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Calle+1+%2324-70+Madrid+Cundinamarca"
     },
     {
       "codigo": "1088",
@@ -7767,7 +7818,12 @@
       "origen": "massi-db",
       "abreviatura": "ZAF",
       "ciudad": "Madrid (Cundinamarca)",
-      "barrio": "Ciudadela La Prosperidad"
+      "barrio": "Ciudadela La Prosperidad",
+      "direccion": "Carrera 24 #1-193 Sur",
+      "mapa": "https://maps.app.goo.gl/u61FHN54TqGQ5Ust6",
+      "lat": 4.7335721,
+      "lng": -74.2830152,
+      "geo_fuente": "google-maps"
     },
     {
       "codigo": "1089",
@@ -8254,7 +8310,12 @@
       "origen": "massi-db",
       "abreviatura": "SOL",
       "ciudad": "Madrid (Cundinamarca)",
-      "barrio": "Ciudadela La Prosperidad"
+      "barrio": "Ciudadela La Prosperidad",
+      "direccion": "Carrera 23A #1-140",
+      "mapa": "https://maps.app.goo.gl/JMfdYDZok9k4McKk6",
+      "lat": 4.7322205,
+      "lng": -74.2815851,
+      "geo_fuente": "google-maps"
     },
     {
       "codigo": "1091",
@@ -8359,7 +8420,12 @@
       ],
       "origen": "massi-db",
       "abreviatura": "F4",
-      "ciudad": "Madrid (Cundinamarca)"
+      "ciudad": "Madrid (Cundinamarca)",
+      "direccion": "Carrera 23A #01-60 Sur",
+      "mapa": "https://maps.app.goo.gl/Q5GquzitNtWnc2VCA",
+      "lat": 4.7329907,
+      "lng": -74.2811226,
+      "geo_fuente": "google-maps"
     },
     {
       "codigo": "1092",
@@ -8473,6 +8539,8 @@
           "id_db": 37105,
           "tipo": "apartamento",
           "operacion": "arriendo",
+          "habitaciones": 3,
+          "banos": 2,
           "publicado": "2026-12-10",
           "wa_anunciante": "573167507751"
         },
@@ -8503,6 +8571,8 @@
           "id_db": 37108,
           "tipo": "apartamento",
           "operacion": "arriendo",
+          "habitaciones": 3,
+          "banos": 2,
           "publicado": "2026-12-10",
           "wa_anunciante": "573012750007"
         }
@@ -8511,7 +8581,8 @@
       "abreviatura": "MUR",
       "ciudad": "Madrid (Cundinamarca)",
       "barrio": "Ciudadela La Prosperidad",
-      "direccion": "Carrera 24 # 3A-20"
+      "direccion": "Carrera 24 # 3A-20",
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Carrera+24+%233A-20+Madrid+Cundinamarca"
     },
     {
       "codigo": "1093",
@@ -8604,12 +8675,190 @@
           "operacion": "arriendo",
           "publicado": "2026-12-10",
           "wa_anunciante": "573224448381"
+        },
+        {
+          "ref": "VEN-37118",
+          "codigo": "VEN-37118",
+          "id_db": 37118,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "publicado": "2026-12-10",
+          "wa_anunciante": "573188700899"
+        },
+        {
+          "ref": "VEN-37119",
+          "codigo": "VEN-37119",
+          "id_db": 37119,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-10",
+          "wa_anunciante": "573188700899"
+        },
+        {
+          "ref": "VEN-37122",
+          "codigo": "VEN-37122",
+          "id_db": 37122,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-10",
+          "wa_anunciante": "573133781808"
+        },
+        {
+          "ref": "VEN-37124",
+          "codigo": "VEN-37124",
+          "id_db": 37124,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "publicado": "2026-12-10",
+          "wa_anunciante": "573188843649"
+        },
+        {
+          "ref": "VEN-37125",
+          "codigo": "VEN-37125",
+          "id_db": 37125,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "publicado": "2026-12-10",
+          "wa_anunciante": "573007376887"
+        },
+        {
+          "ref": "VEN-37126",
+          "codigo": "VEN-37126",
+          "id_db": 37126,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "publicado": "2026-12-10",
+          "wa_anunciante": "573133889283"
         }
       ],
       "origen": "massi-db",
       "abreviatura": "VEN",
       "ciudad": "Madrid (Cundinamarca)",
-      "direccion": "Calle 6 Sur # 24-57"
+      "direccion": "Calle 6 Sur # 24-57",
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Calle+6+Sur+%2324-57+Madrid+Cundinamarca"
+    },
+    {
+      "codigo": "1094",
+      "publicar": true,
+      "nombre": "Offices Center Chía Elite",
+      "tipo_conjunto": "apartamentos",
+      "zonas_comunes": [],
+      "fotos": [],
+      "videos": [],
+      "texto": [],
+      "inmuebles": [
+        {
+          "ref": "OCC-37127",
+          "codigo": "OCC-37127",
+          "id_db": 37127,
+          "tipo": "oficina",
+          "operacion": "venta",
+          "precio": 200000000,
+          "m2": 31,
+          "banos": 1,
+          "publicado": "2026-12-10",
+          "wa_anunciante": "573001215868"
+        }
+      ],
+      "origen": "massi-db",
+      "abreviatura": "OCC",
+      "ciudad": "Chía",
+      "barrio": "Tranquilandia",
+      "direccion": "Calle 11 # 6A-56",
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Calle+11+%236A-56+Ch%C3%ADa"
+    },
+    {
+      "codigo": "1095",
+      "publicar": true,
+      "nombre": "Conjunto Provenza",
+      "tipo_conjunto": "apartamentos",
+      "zonas_comunes": [],
+      "fotos": [],
+      "videos": [],
+      "texto": [],
+      "inmuebles": [
+        {
+          "ref": "PRO-37129",
+          "codigo": "PRO-37129",
+          "id_db": 37129,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "publicado": "2026-12-10",
+          "wa_anunciante": "573504944090"
+        },
+        {
+          "ref": "PRO-37130",
+          "codigo": "PRO-37130",
+          "id_db": 37130,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "publicado": "2026-12-10",
+          "wa_anunciante": "573108563626"
+        },
+        {
+          "ref": "PRO-37131",
+          "codigo": "PRO-37131",
+          "id_db": 37131,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "publicado": "2026-12-10",
+          "wa_anunciante": "573167420246"
+        },
+        {
+          "ref": "PRO-37132",
+          "codigo": "PRO-37132",
+          "id_db": 37132,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-10",
+          "wa_anunciante": "573182048393"
+        },
+        {
+          "ref": "PRO-37134",
+          "codigo": "PRO-37134",
+          "id_db": 37134,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "precio": 1100000,
+          "m2": 64,
+          "habitaciones": 3,
+          "banos": 2,
+          "publicado": "2026-12-10",
+          "wa_anunciante": "573024106899"
+        },
+        {
+          "ref": "PRO-37135",
+          "codigo": "PRO-37135",
+          "id_db": 37135,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-10",
+          "wa_anunciante": "573175306210"
+        },
+        {
+          "ref": "PRO-37136",
+          "codigo": "PRO-37136",
+          "id_db": 37136,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "publicado": "2026-12-10",
+          "wa_anunciante": "573102576467"
+        },
+        {
+          "ref": "PRO-37137",
+          "codigo": "PRO-37137",
+          "id_db": 37137,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "habitaciones": 3,
+          "banos": 2,
+          "publicado": "2026-12-10",
+          "wa_anunciante": "573203425041"
+        }
+      ],
+      "origen": "massi-db",
+      "abreviatura": "PRO",
+      "ciudad": "Madrid (Cundinamarca)"
     }
   ],
   "redirecciones": {

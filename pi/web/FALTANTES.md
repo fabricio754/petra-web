@@ -1,6 +1,6 @@
 # Datos que faltan
 
-Generado el 2026-12-10 por `pi/web/generar_paginas.py`. Mientras falten, la web muestra «Consultar».
+Generado el 2026-12-11 por `pi/web/generar_paginas.py`. Mientras falten, la web muestra «Consultar».
 
 
 ## Torres de Sevilla II
@@ -12,9 +12,6 @@ Generado el 2026-12-10 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - TS2-57: falta precio
 - TS2-57: falta habitaciones
 - TS2-57: falta baños
-- TS2-60: falta precio
-- TS2-60: falta habitaciones
-- TS2-60: falta baños
 - TS2-61: falta precio
 - TS2-61: falta habitaciones
 - TS2-61: falta baños
@@ -23,14 +20,8 @@ Generado el 2026-12-10 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - TS2-62: falta baños
 - TS2-64: falta precio
 - TS2-64: falta m²
-- TS2-64: falta habitaciones
-- TS2-64: falta baños
 - TS2-66: falta precio
-- TS2-66: falta habitaciones
-- TS2-66: falta baños
 - TS2-67: falta precio
-- TS2-67: falta habitaciones
-- TS2-67: falta baños
 - TS2-119: falta habitaciones
 - TS2-119: falta baños
 
@@ -86,11 +77,9 @@ Generado el 2026-12-10 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - CT1-155: falta baños
 - CT1-156: falta precio
 - CT1-156: falta m²
-- CT1-156: falta habitaciones
 - CT1-156: falta baños
 - CT1-157: falta precio
 - CT1-157: falta m²
-- CT1-157: falta habitaciones
 - CT1-157: falta baños
 - CT1-172: falta precio
 - CT1-172: falta m²
@@ -112,7 +101,6 @@ Generado el 2026-12-10 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 
 ## Anillo 1 Santa Cecilia
 - conjunto: falta localidad
-- conjunto: falta enlace de Google Maps
 - conjunto: faltan fotos del conjunto (fachada, zonas comunes)
 - conjunto: faltan videos (YouTube)
 - conjunto: faltan zonas comunes
@@ -123,7 +111,6 @@ Generado el 2026-12-10 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 ## Anillo 2
 - conjunto: falta barrio
 - conjunto: falta localidad
-- conjunto: falta enlace de Google Maps
 - conjunto: faltan fotos del conjunto (fachada, zonas comunes)
 - conjunto: faltan videos (YouTube)
 - conjunto: faltan zonas comunes
@@ -162,7 +149,10 @@ Generado el 2026-12-10 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - conjunto sin publicar: falta barrio, direccion
 
 ## Xmall Colina
-- conjunto sin publicar: marcado publicar=false
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- conjunto: no hay inventario cargado
 
 ## Parque Residencial Sabana Grande 1D
 - conjunto: falta barrio
@@ -335,8 +325,6 @@ Generado el 2026-12-10 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - conjunto: faltan videos (YouTube)
 - conjunto: faltan zonas comunes
 - conjunto: falta texto propio (~300 palabras; hoy 0)
-- CTSM5-221: falta habitaciones
-- CTSM5-221: falta baños
 
 ## Prados 1
 - conjunto: falta barrio
@@ -358,6 +346,10 @@ Generado el 2026-12-10 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - TBR-36532: falta baños
 - TBR-36533: falta precio
 - TBR-36533: falta m²
+- TBR-36534: falta precio
+- TBR-36534: falta m²
+- TBR-36534: falta habitaciones
+- TBR-36534: falta baños
 - TBR-36535: falta precio
 - TBR-36535: falta m²
 - TBR-36535: falta habitaciones
@@ -372,7 +364,6 @@ Generado el 2026-12-10 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 
 ## Tarento Apartamentos
 - conjunto: falta localidad
-- conjunto: falta enlace de Google Maps
 - conjunto: faltan videos (YouTube)
 - conjunto: faltan zonas comunes
 - conjunto: falta texto propio (~300 palabras; hoy 0)
@@ -392,8 +383,6 @@ Generado el 2026-12-10 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - TA-36407: falta m²
 - TA-36408: falta precio
 - TA-36408: falta m²
-- TA-36408: falta habitaciones
-- TA-36408: falta baños
 - TA-36409: falta precio
 - TA-36409: falta m²
 - TA-36409: falta habitaciones
@@ -441,14 +430,6 @@ Generado el 2026-12-10 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - TA-36421: falta m²
 - TA-36422: falta precio
 - TA-36422: falta m²
-- TA-36423: falta precio
-- TA-36423: falta m²
-- TA-36423: falta habitaciones
-- TA-36423: falta baños
-- TA-36424: falta precio
-- TA-36424: falta m²
-- TA-36424: falta habitaciones
-- TA-36424: falta baños
 - TA-36440: falta precio
 - TA-36440: falta m²
 - TA-36440: falta habitaciones
@@ -460,19 +441,10 @@ Generado el 2026-12-10 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 
 ## Conjunto Residencial Toscana Apartamentos P.H.
 - conjunto: falta localidad
-- conjunto: falta enlace de Google Maps
 - conjunto: faltan fotos del conjunto (fachada, zonas comunes)
 - conjunto: faltan videos (YouTube)
 - conjunto: faltan zonas comunes
 - conjunto: falta texto propio (~300 palabras; hoy 0)
-- TAP-36425: falta precio
-- TAP-36425: falta m²
-- TAP-36425: falta habitaciones
-- TAP-36425: falta baños
-- TAP-36426: falta precio
-- TAP-36426: falta m²
-- TAP-36426: falta habitaciones
-- TAP-36426: falta baños
 - TAP-36427: falta precio
 - TAP-36427: falta m²
 - TAP-36427: falta habitaciones
@@ -521,10 +493,6 @@ Generado el 2026-12-10 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - TAP-36439: falta m²
 - TAP-36439: falta habitaciones
 - TAP-36439: falta baños
-- TAP-36442: falta precio
-- TAP-36442: falta m²
-- TAP-36442: falta habitaciones
-- TAP-36442: falta baños
 - TAP-36443: falta precio
 - TAP-36443: falta m²
 - TAP-36443: falta habitaciones
@@ -532,7 +500,6 @@ Generado el 2026-12-10 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 
 ## Parque Central Salitre Etapa II
 - conjunto: falta localidad
-- conjunto: falta enlace de Google Maps
 - conjunto: faltan videos (YouTube)
 - conjunto: faltan zonas comunes
 - conjunto: falta texto propio (~300 palabras; hoy 0)
@@ -765,7 +732,6 @@ Generado el 2026-12-10 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - B1C-36502: falta precio
 - B1C-36503: falta precio
 - B1C-36504: falta precio
-- B1C-36504: falta baños
 - B1C-36505: falta precio
 - B1C-36505: falta m²
 - B1C-36506: falta precio
@@ -799,22 +765,12 @@ Generado el 2026-12-10 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - conjunto: falta texto propio (~300 palabras; hoy 0)
 - E70C-36518: falta precio
 - E70C-36519: falta m²
-- E70C-36520: falta precio
-- E70C-36520: falta m²
-- E70C-36520: falta habitaciones
-- E70C-36520: falta baños
 - E70C-36521: falta precio
 - E70C-36521: falta m²
-- E70C-36521: falta habitaciones
-- E70C-36521: falta baños
 - E70C-36522: falta precio
 - E70C-36522: falta m²
-- E70C-36522: falta habitaciones
-- E70C-36522: falta baños
 - E70C-36523: falta precio
 - E70C-36523: falta m²
-- E70C-36523: falta habitaciones
-- E70C-36523: falta baños
 - E70C-36524: falta precio
 - E70C-36524: falta m²
 - E70C-36525: falta precio
@@ -884,6 +840,10 @@ Generado el 2026-12-10 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - conjunto: faltan videos (YouTube)
 - conjunto: faltan zonas comunes
 - conjunto: falta texto propio (~300 palabras; hoy 0)
+- CTE-36554: falta precio
+- CTE-36554: falta m²
+- CTE-36554: falta habitaciones
+- CTE-36554: falta baños
 - CTE-36555: falta precio
 - CTE-36555: falta m²
 - CTE-36555: falta habitaciones
@@ -907,17 +867,25 @@ Generado el 2026-12-10 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - CTE-36562: falta habitaciones
 - CTE-36562: falta baños
 - CTE-36564: falta precio
-- CTE-36564: falta habitaciones
-- CTE-36564: falta baños
 - CTE-36565: falta precio
 - CTE-36565: falta habitaciones
 - CTE-36565: falta baños
+- CTE-36567: falta precio
+- CTE-36567: falta m²
+- CTE-36567: falta habitaciones
+- CTE-36567: falta baños
 - CTE-36568: falta precio
 - CTE-36568: falta m²
 - CTE-36568: falta habitaciones
 - CTE-36568: falta baños
 - CTE-36569: falta precio
 - CTE-36569: falta m²
+- CTE-36570: falta precio
+- CTE-36570: falta m²
+- CTE-36570: falta baños
+- CTE-36571: falta precio
+- CTE-36571: falta m²
+- CTE-36571: falta baños
 - CTE-36572: falta precio
 - CTE-36572: falta m²
 - CTE-36572: falta habitaciones
@@ -971,6 +939,10 @@ Generado el 2026-12-10 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - CTB-36599: falta m²
 - CTB-36599: falta habitaciones
 - CTB-36599: falta baños
+- CTB-36600: falta precio
+- CTB-36600: falta m²
+- CTB-36600: falta habitaciones
+- CTB-36600: falta baños
 
 ## Botanika Alameda
 - conjunto: falta localidad
@@ -1271,7 +1243,11 @@ Generado el 2026-12-10 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - conjunto sin publicar: falta barrio, direccion
 
 ## Los cedros
-- conjunto sin publicar: falta barrio, direccion
+- conjunto: falta localidad
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- conjunto: no hay inventario cargado
 
 ## Hacienda Chía
 - conjunto sin publicar: falta barrio, direccion
@@ -1285,7 +1261,6 @@ Generado el 2026-12-10 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 ## Manzana 45
 - conjunto: falta barrio
 - conjunto: falta localidad
-- conjunto: falta enlace de Google Maps
 - conjunto: faltan fotos del conjunto (fachada, zonas comunes)
 - conjunto: faltan videos (YouTube)
 - conjunto: faltan zonas comunes
@@ -1514,7 +1489,6 @@ Generado el 2026-12-10 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - ATU-36693: falta baños
 - ATU-36694: falta precio
 - ATU-36694: falta m²
-- ATU-36694: falta habitaciones
 - ATU-36694: falta baños
 - ATU-36695: falta precio
 - ATU-36695: falta m²
@@ -2101,7 +2075,6 @@ Generado el 2026-12-10 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 
 ## Prados de Castilla 7 Fase C
 - conjunto: falta localidad
-- conjunto: falta enlace de Google Maps
 - conjunto: faltan fotos del conjunto (fachada, zonas comunes)
 - conjunto: faltan videos (YouTube)
 - conjunto: faltan zonas comunes
@@ -2141,7 +2114,6 @@ Generado el 2026-12-10 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 
 ## Prados de Castilla VI
 - conjunto: falta localidad
-- conjunto: falta enlace de Google Maps
 - conjunto: faltan fotos del conjunto (fachada, zonas comunes)
 - conjunto: faltan videos (YouTube)
 - conjunto: faltan zonas comunes
@@ -2169,7 +2141,6 @@ Generado el 2026-12-10 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 
 ## Santa Fe el Tintal Etapa 3
 - conjunto: falta localidad
-- conjunto: falta enlace de Google Maps
 - conjunto: faltan videos (YouTube)
 - conjunto: faltan zonas comunes
 - conjunto: falta texto propio (~300 palabras; hoy 0)
@@ -2279,12 +2250,8 @@ Generado el 2026-12-10 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - AMB-36916: falta precio
 - AMB-36917: falta precio
 - AMB-36917: falta m²
-- AMB-36917: falta habitaciones
-- AMB-36917: falta baños
 - AMB-36918: falta precio
 - AMB-36918: falta m²
-- AMB-36918: falta habitaciones
-- AMB-36918: falta baños
 - AMB-36919: falta m²
 - AMB-36919: falta habitaciones
 - AMB-36919: falta baños
@@ -2435,7 +2402,6 @@ Generado el 2026-12-10 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 ## Conjunto Natura
 - conjunto: falta barrio
 - conjunto: falta localidad
-- conjunto: falta enlace de Google Maps
 - conjunto: faltan fotos del conjunto (fachada, zonas comunes)
 - conjunto: faltan videos (YouTube)
 - conjunto: faltan zonas comunes
@@ -2512,7 +2478,6 @@ Generado el 2026-12-10 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 
 ## Conjunto Zafiro
 - conjunto: falta localidad
-- conjunto: falta enlace de Google Maps
 - conjunto: faltan fotos del conjunto (fachada, zonas comunes)
 - conjunto: faltan videos (YouTube)
 - conjunto: faltan zonas comunes
@@ -2694,7 +2659,6 @@ Generado el 2026-12-10 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 
 ## Conjunto Solera
 - conjunto: falta localidad
-- conjunto: falta enlace de Google Maps
 - conjunto: faltan fotos del conjunto (fachada, zonas comunes)
 - conjunto: faltan videos (YouTube)
 - conjunto: faltan zonas comunes
@@ -2780,7 +2744,6 @@ Generado el 2026-12-10 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 ## Conjunto Fontana 4
 - conjunto: falta barrio
 - conjunto: falta localidad
-- conjunto: falta enlace de Google Maps
 - conjunto: faltan fotos del conjunto (fachada, zonas comunes)
 - conjunto: faltan videos (YouTube)
 - conjunto: faltan zonas comunes
@@ -2828,7 +2791,6 @@ Generado el 2026-12-10 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 
 ## Conjunto Residencial Murano
 - conjunto: falta localidad
-- conjunto: falta enlace de Google Maps
 - conjunto: faltan fotos del conjunto (fachada, zonas comunes)
 - conjunto: faltan videos (YouTube)
 - conjunto: faltan zonas comunes
@@ -2856,8 +2818,6 @@ Generado el 2026-12-10 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - MUR-37104: falta m²
 - MUR-37105: falta precio
 - MUR-37105: falta m²
-- MUR-37105: falta habitaciones
-- MUR-37105: falta baños
 - MUR-37106: falta m²
 - MUR-37106: falta habitaciones
 - MUR-37106: falta baños
@@ -2865,13 +2825,10 @@ Generado el 2026-12-10 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - MUR-37107: falta m²
 - MUR-37108: falta precio
 - MUR-37108: falta m²
-- MUR-37108: falta habitaciones
-- MUR-37108: falta baños
 
 ## Conjunto Residencial Ventura
 - conjunto: falta barrio
 - conjunto: falta localidad
-- conjunto: falta enlace de Google Maps
 - conjunto: faltan fotos del conjunto (fachada, zonas comunes)
 - conjunto: faltan videos (YouTube)
 - conjunto: faltan zonas comunes
@@ -2911,3 +2868,70 @@ Generado el 2026-12-10 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - VEN-37117: falta m²
 - VEN-37117: falta habitaciones
 - VEN-37117: falta baños
+- VEN-37118: falta precio
+- VEN-37118: falta m²
+- VEN-37118: falta habitaciones
+- VEN-37118: falta baños
+- VEN-37119: falta precio
+- VEN-37119: falta m²
+- VEN-37119: falta habitaciones
+- VEN-37119: falta baños
+- VEN-37122: falta precio
+- VEN-37122: falta m²
+- VEN-37122: falta habitaciones
+- VEN-37122: falta baños
+- VEN-37124: falta precio
+- VEN-37124: falta m²
+- VEN-37124: falta habitaciones
+- VEN-37124: falta baños
+- VEN-37125: falta precio
+- VEN-37125: falta m²
+- VEN-37125: falta habitaciones
+- VEN-37125: falta baños
+- VEN-37126: falta precio
+- VEN-37126: falta m²
+- VEN-37126: falta habitaciones
+- VEN-37126: falta baños
+
+## Offices Center Chía Elite
+- conjunto: falta localidad
+- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- OCC-37127: falta habitaciones
+
+## Conjunto Provenza
+- conjunto: falta barrio
+- conjunto: falta localidad
+- conjunto: falta enlace de Google Maps
+- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- PRO-37129: falta precio
+- PRO-37129: falta m²
+- PRO-37129: falta habitaciones
+- PRO-37129: falta baños
+- PRO-37130: falta precio
+- PRO-37130: falta m²
+- PRO-37130: falta habitaciones
+- PRO-37130: falta baños
+- PRO-37131: falta precio
+- PRO-37131: falta m²
+- PRO-37131: falta habitaciones
+- PRO-37131: falta baños
+- PRO-37132: falta precio
+- PRO-37132: falta m²
+- PRO-37132: falta habitaciones
+- PRO-37132: falta baños
+- PRO-37135: falta precio
+- PRO-37135: falta m²
+- PRO-37135: falta habitaciones
+- PRO-37135: falta baños
+- PRO-37136: falta precio
+- PRO-37136: falta m²
+- PRO-37136: falta habitaciones
+- PRO-37136: falta baños
+- PRO-37137: falta precio
+- PRO-37137: falta m²
