@@ -8877,9 +8877,9 @@
       "abreviatura": "VEN",
       "ciudad": "Madrid (Cundinamarca)",
       "direccion": "Calle 6 Sur # 24-57",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=4.732813,-74.286553",
-      "lat": 4.732813,
-      "lng": -74.286553,
+      "mapa": "https://www.google.com/maps/search/?api=1&query=4.7326531,-74.2865556",
+      "lat": 4.7326531,
+      "lng": -74.2865556,
       "geo_fuente": "google-maps"
     },
     {
@@ -9003,7 +9003,11 @@
       ],
       "origen": "massi-db",
       "abreviatura": "PRO",
-      "ciudad": "Madrid (Cundinamarca)"
+      "ciudad": "Madrid (Cundinamarca)",
+      "lat": 4.731513,
+      "lng": -74.284793,
+      "geo_fuente": "google-maps",
+      "mapa": "https://www.google.com/maps/search/?api=1&query=4.731513,-74.284793"
     }
   ],
   "redirecciones": {
