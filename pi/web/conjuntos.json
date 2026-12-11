@@ -7359,7 +7359,32 @@
       "nombre": "Conjunto Zafiro",
       "tipo_conjunto": "apartamentos",
       "zonas_comunes": [],
-      "fotos": [],
+      "fotos": [
+        {
+          "origen": "pi/web/fotos/conjunto-zafiro/1.jpg",
+          "alt": "Entrada del Conjunto Zafiro, La Prosperidad, Madrid"
+        },
+        {
+          "origen": "pi/web/fotos/conjunto-zafiro/2.jpg",
+          "alt": "Torres del Conjunto Zafiro"
+        },
+        {
+          "origen": "pi/web/fotos/conjunto-zafiro/3.jpg",
+          "alt": "Vista desde el Conjunto Zafiro"
+        },
+        {
+          "origen": "pi/web/fotos/conjunto-zafiro/4.jpg",
+          "alt": "Parque infantil y zonas verdes del Conjunto Zafiro"
+        },
+        {
+          "origen": "pi/web/fotos/conjunto-zafiro/5.jpg",
+          "alt": "Cancha múltiple del Conjunto Zafiro"
+        },
+        {
+          "origen": "pi/web/fotos/conjunto-zafiro/6.jpg",
+          "alt": "Piscina del Conjunto Zafiro"
+        }
+      ],
       "videos": [],
       "texto": [],
       "inmuebles": [
