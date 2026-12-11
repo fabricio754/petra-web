@@ -2415,7 +2415,10 @@
       "ciudad": "Bogotá",
       "barrio": "Bosa",
       "direccion": "Calle 63 Sur #70D-75",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=Bonavista+1+Central+Park&query_place_id=ChIJTRMeagKfP44RhWstHOArnnY"
+      "mapa": "https://www.google.com/maps/search/?api=1&query=4.5888293,-74.1654837",
+      "lat": 4.5888293,
+      "lng": -74.1654837,
+      "geo_fuente": "google-maps"
     },
     {
       "codigo": "1060",
