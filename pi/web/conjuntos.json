@@ -3067,7 +3067,10 @@
       "ciudad": "Bogotá",
       "barrio": "Kennedy",
       "direccion": "Carrera 98 #2-44",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=Parque+Central+Tintal+Etapa+1&query_place_id=ChIJYSM1fqudP44RETQsmpgEbsA"
+      "mapa": "https://www.google.com/maps/search/?api=1&query=4.6514439,-74.174954",
+      "lat": 4.6514439,
+      "lng": -74.174954,
+      "geo_fuente": "google-maps"
     },
     {
       "codigo": "1065",
