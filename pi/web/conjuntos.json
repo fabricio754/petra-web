@@ -6946,7 +6946,10 @@
       "ciudad": "Madrid (Cundinamarca)",
       "barrio": "La Prosperidad",
       "direccion": "Cra. 24 #1-135 Sur",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=Cra.+24+%231-135+Sur,+Madrid,+Cundinamarca"
+      "mapa": "https://www.google.com/maps/search/?api=1&query=4.7340037,-74.2852893",
+      "lat": 4.7340037,
+      "lng": -74.2852893,
+      "geo_fuente": "google-maps"
     },
     {
       "codigo": "1086",
@@ -8874,7 +8877,10 @@
       "abreviatura": "VEN",
       "ciudad": "Madrid (Cundinamarca)",
       "direccion": "Calle 6 Sur # 24-57",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=Calle+6+Sur+%2324-57+Madrid+Cundinamarca"
+      "mapa": "https://www.google.com/maps/search/?api=1&query=4.732813,-74.286553",
+      "lat": 4.732813,
+      "lng": -74.286553,
+      "geo_fuente": "google-maps"
     },
     {
       "codigo": "1094",
