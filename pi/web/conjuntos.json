@@ -38,16 +38,7 @@
       "direccion": "Carrera 72 Bis # 152B-32",
       "mapa": "https://maps.app.goo.gl/R3fD9wNufktx2q8L8",
       "zonas_comunes": [],
-      "fotos": [
-        {
-          "origen": "https://raw.githubusercontent.com/fabricio754/petra-videos/videos/conjuntos/1011/503c36432bb249179cab7ddedcfaa32f.jpg",
-          "alt": "Cartelera de la administración de Torres de Sevilla II con el afiche QR de PETRA para ver inmuebles en arriendo y venta"
-        },
-        {
-          "origen": "https://raw.githubusercontent.com/fabricio754/petra-videos/videos/conjuntos/1011/0eb449b5bc624523940cb494d350244f.jpg",
-          "alt": "QR de PETRA en el escritorio de la administración de Torres de Sevilla II, Colina Campestre, Suba"
-        }
-      ],
+      "fotos": [],
       "videos": [],
       "texto": [
         "Torres de Sevilla II es un conjunto residencial de apartamentos ubicado en la Carrera 72 Bis # 152B-32, en el sector de Colina Campestre, localidad de Suba, en el noroccidente de Bogotá. Es un conjunto grande, organizado por bloques, con apartamentos familiares que en su mayoría tienen tres alcobas, dos baños, balcón, parqueadero y depósito, además de penthouse en los pisos altos.",
@@ -160,12 +151,7 @@
       "direccion": "Calle 8A Bis # 94-23",
       "mapa": "https://maps.app.goo.gl/uvoTJJ1sjsT71oEr6",
       "zonas_comunes": [],
-      "fotos": [
-        {
-          "origen": "https://raw.githubusercontent.com/fabricio754/petra-videos/videos/conjuntos/1023/2cbcbb88d00647ac8e3a1891bf1e7553.png",
-          "alt": "Portería de Ciudad Tintal Supermanzana 3 Superlote 1 con el afiche QR de PETRA en la ventana"
-        }
-      ],
+      "fotos": [],
       "videos": [],
       "texto": [
         "Ciudad Tintal SM3 SL1 es un conjunto residencial de casas en la Calle 8A Bis # 94-23, en el barrio Nueva Castilla, dentro del sector de El Tintal, en la localidad de Kennedy, al occidente de Bogotá. Hace parte de la urbanización Ciudad Tintal, organizada en supermanzanas (SM) y superlotes (SL), con casas y portería propia.",
@@ -349,12 +335,7 @@
       "direccion": "Calle 74 Sur # 83A-45",
       "mapa": "https://maps.app.goo.gl/JxmUkAnkyUjaV1Wb9",
       "zonas_comunes": [],
-      "fotos": [
-        {
-          "origen": "https://raw.githubusercontent.com/fabricio754/petra-videos/videos/conjuntos/1024/7e6faeb567ba4fd1860baa70d4895ef0.jpg",
-          "alt": "QR de PETRA sobre el mostrador de la portería del conjunto Alameda del Parque, Bogotá"
-        }
-      ],
+      "fotos": [],
       "videos": [],
       "texto": [],
       "inmuebles": [],
@@ -482,12 +463,7 @@
       "nombre": "Xmall Colina",
       "tipo_conjunto": "locales",
       "zonas_comunes": [],
-      "fotos": [
-        {
-          "origen": "https://petra-inmuebles.onrender.com/inm-media/conjuntos/1006/f0e01ecf297243238f99a279cd2c6b10.jpg",
-          "alt": "Cedral 3 · foto del QR Petra en mostrador de portería (adorno navideño) · reenviada por Del Mar 10 dic 3:15 p. m. (573181716257) · edificio confirmado por Del Mar (3:21 p. m.)"
-        }
-      ],
+      "fotos": [],
       "videos": [],
       "texto": [],
       "inmuebles": [],
@@ -1142,10 +1118,6 @@
         {
           "origen": "https://raw.githubusercontent.com/fabricio754/petra-videos/videos/conjuntos/1032/d4de1b27c25a46f881399edffc313f6b.jpg",
           "alt": "Fachada Tierrabuena Reservado 2, Cr 98 No. 2-32"
-        },
-        {
-          "origen": "https://raw.githubusercontent.com/fabricio754/petra-videos/videos/conjuntos/1032/320bc5f750ab4b8c87c9d8d6a7d457e9.jpg",
-          "alt": "Afiche Petra con QR en la portería"
         }
       ],
       "videos": [],
@@ -1222,12 +1194,7 @@
       "nombre": "Tarento Apartamentos",
       "tipo_conjunto": "apartamentos",
       "zonas_comunes": [],
-      "fotos": [
-        {
-          "origen": "https://raw.githubusercontent.com/fabricio754/petra-videos/videos/conjuntos/1052/a0e149d6dac947c9aaebf9bbf6154f02.jpg",
-          "alt": "Comprobante de pago incentivos a Jessica Tatiana Algarra (2/12)"
-        }
-      ],
+      "fotos": [],
       "videos": [],
       "texto": [],
       "inmuebles": [
@@ -1595,12 +1562,7 @@
       "nombre": "Parque Central Salitre Etapa II",
       "tipo_conjunto": "apartamentos",
       "zonas_comunes": [],
-      "fotos": [
-        {
-          "origen": "https://raw.githubusercontent.com/fabricio754/petra-videos/videos/conjuntos/1054/b10b5c3bba1d4484b92e7982f1a4af83.jpg",
-          "alt": "Comprobante Nu: pago incentivo libro de anuncios $20.000 a Daniela Muñoz (Nequi 3208661405), 02/12/2026 18:43"
-        }
-      ],
+      "fotos": [],
       "videos": [],
       "texto": [],
       "inmuebles": [
@@ -1693,12 +1655,7 @@
       "nombre": "Conjunto Pimiento",
       "tipo_conjunto": "apartamentos",
       "zonas_comunes": [],
-      "fotos": [
-        {
-          "origen": "https://raw.githubusercontent.com/fabricio754/petra-videos/videos/conjuntos/1055/ea9aad142c45430292284aa2458d1198.jpg",
-          "alt": "Comprobante pago incentivo Angélica Pauwels (2-dic)"
-        }
-      ],
+      "fotos": [],
       "videos": [],
       "texto": [],
       "inmuebles": [
@@ -2101,12 +2058,7 @@
       "nombre": "Bonavista 1 Central Park",
       "tipo_conjunto": "apartamentos",
       "zonas_comunes": [],
-      "fotos": [
-        {
-          "origen": "https://petra-inmuebles.onrender.com/inm-media/conjuntos/1059/dad3a5561aba4d67b9702053979a5ce8.jpg",
-          "alt": "Comprobante de pago incentivo #21 a Jana Espejo (3-dic)"
-        }
-      ],
+      "fotos": [],
       "videos": [],
       "texto": [],
       "inmuebles": [
@@ -2491,12 +2443,7 @@
       "nombre": "Conjunto Residencial Caminos de Ibiza",
       "tipo_conjunto": "apartamentos",
       "zonas_comunes": [],
-      "fotos": [
-        {
-          "origen": "https://petra-inmuebles.onrender.com/inm-media/conjuntos/1061/615e7ff145e54138ac17e45423cc8e36.jpg",
-          "alt": "Comprobante de pago incentivo #10 a Saray (3-dic)"
-        }
-      ],
+      "fotos": [],
       "videos": [],
       "texto": [],
       "inmuebles": [
@@ -3036,14 +2983,6 @@
       "zonas_comunes": [],
       "fotos": [
         {
-          "origen": "https://petra-inmuebles.onrender.com/inm-media/conjuntos/1034/4bed5e074037450ebed3a4805661ac92.jpg",
-          "alt": "Display Petra con QR en el mostrador de portería"
-        },
-        {
-          "origen": "https://petra-inmuebles.onrender.com/inm-media/conjuntos/1034/38b2793024ca4513ac4972e2d81b8a80.jpg",
-          "alt": "Afiche Petra con QR en el tablero"
-        },
-        {
           "origen": "https://petra-inmuebles.onrender.com/inm-media/conjuntos/1034/87cdb9713328447bab3342dd643c46ad.jpg",
           "alt": "Entrada Ciudadela Tierra Buena 2"
         }
@@ -3110,12 +3049,7 @@
       "nombre": "Botanika Alameda",
       "tipo_conjunto": "apartamentos",
       "zonas_comunes": [],
-      "fotos": [
-        {
-          "origen": "https://petra-inmuebles.onrender.com/inm-media/conjuntos/1066/901660cfb4994a95abc7556ac1890520.jpg",
-          "alt": "Comprobante de pago incentivos #17 y #18 a Aida Ariza (3-dic)"
-        }
-      ],
+      "fotos": [],
       "videos": [],
       "texto": [],
       "inmuebles": [
@@ -3301,12 +3235,7 @@
       "nombre": "Conjunto Residencial Sauce 3",
       "tipo_conjunto": "apartamentos",
       "zonas_comunes": [],
-      "fotos": [
-        {
-          "origen": "https://petra-inmuebles.onrender.com/inm-media/conjuntos/1068/ef2e01a91066426a952f0b78ef33fa4a.jpg",
-          "alt": "Comprobante de pago incentivo #22 a Ana Bustos (3-dic)"
-        }
-      ],
+      "fotos": [],
       "videos": [],
       "texto": [],
       "inmuebles": [
@@ -3472,14 +3401,6 @@
         {
           "origen": "https://petra-inmuebles.onrender.com/inm-media/conjuntos/1034/81188f572b85460b8988c2f226e55538.jpg",
           "alt": "Fachada Parque Central Tintal Etapa 2"
-        },
-        {
-          "origen": "https://petra-inmuebles.onrender.com/inm-media/conjuntos/1034/4f6cf020bdb74f11920ca3e451661bd4.jpg",
-          "alt": "TEMP Parque Central Etapa 2 (02)"
-        },
-        {
-          "origen": "https://petra-inmuebles.onrender.com/inm-media/conjuntos/1034/0b48957681954993bdd1aa3ff5f05496.jpg",
-          "alt": "TEMP Parque Central Etapa 2 (03)"
         }
       ],
       "videos": [],
@@ -4132,12 +4053,7 @@
       "nombre": "Los cedros",
       "tipo_conjunto": "apartamentos",
       "zonas_comunes": [],
-      "fotos": [
-        {
-          "origen": "https://petra-inmuebles.onrender.com/inm-media/conjuntos/1044/580800208cce4c60922adf359fffbd1d.jpg",
-          "alt": "Cedral 8 · foto del QR Petra en la cartelera «Edificio Cedral 8» · reenviada por Del Mar 10 dic 3:15 p. m. (573181716257)"
-        }
-      ],
+      "fotos": [],
       "videos": [],
       "texto": [],
       "inmuebles": [],

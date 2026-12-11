@@ -31,6 +31,14 @@ import unicodedata
 import urllib.parse
 import urllib.request
 
+# fotos que NO son del edificio y nunca se publican (comprobantes, QR, carteleras, documentos...)
+FOTO_MALA = re.compile(r"comprobante|pago|incentivo|nequi|daviplata|transferencia|\bqr\b|display|mostrador|cartelera|libro|recibo|factura|c[eé]dula|documento|pantallazo|captura|chat|whatsapp|\btemp\b|aviso|letrero|se vende|se arrienda", re.I)
+
+
+def fotos_validas(c):
+    return [f for f in c.get("fotos", []) if f.get("origen") and not FOTO_MALA.search(f.get("alt", "") + " " + f.get("tipo", ""))]
+
+
 RAIZ = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 DATOS = os.path.join(RAIZ, "pi", "web", "conjuntos.json")
 CACHE = os.path.join(RAIZ, "pi", "web", ".cache")
@@ -133,7 +141,7 @@ for c in D["conjuntos"]:
         FALTA.append((nombre, "conjunto", "falta localidad"))
     if not c.get("mapa"):
         FALTA.append((nombre, "conjunto", "falta enlace de Google Maps"))
-    if not c.get("fotos"):
+    if not fotos_validas(c):
         FALTA.append((nombre, "conjunto", "faltan fotos del conjunto (fachada, zonas comunes)"))
     if not c.get("videos"):
         FALTA.append((nombre, "conjunto", "faltan videos (YouTube)"))
@@ -210,6 +218,7 @@ def descargar(origen):
 def procesar_fotos(c):
     """Crea <n>-600.webp, <n>-1200.webp y og.jpg (1200x630). Devuelve la lista de fotos listas."""
     salida = []
+    c["fotos"] = fotos_validas(c)
     if Image is None:
         print("AVISO: falta Pillow (pip install pillow); no se generan fotos.")
         return salida
@@ -238,10 +247,23 @@ def procesar_fotos(c):
             if n == 1:
                 og = ImageOps.fit(im, (1200, 630), Image.LANCZOS)
                 og.save(os.path.join(RAIZ, carpeta, "og.jpg"), "JPEG", quality=80, optimize=True, progressive=True)
-        if os.path.exists(os.path.join(RAIZ, rutas[1200])):
+        al_dia = os.path.exists(clave) and open(clave).read() == foto["origen"]
+        if not al_dia:  # la WebP guardada es de otra foto: no se publica (podría ser una foto retirada)
+            for r in rutas.values():
+                if os.path.exists(os.path.join(RAIZ, r)):
+                    os.remove(os.path.join(RAIZ, r))
+            if n == 1 and os.path.exists(os.path.join(RAIZ, carpeta, "og.jpg")):
+                os.remove(os.path.join(RAIZ, carpeta, "og.jpg"))
+        elif os.path.exists(os.path.join(RAIZ, rutas[1200])):
             with Image.open(os.path.join(RAIZ, rutas[1200])) as im2:
                 ancho, alto = im2.size
             salida.append({"src": "/" + rutas[1200], "src_s": "/" + rutas[600], "alt": foto["alt"], "w": ancho, "h": alto})
+    # borra lo que sobra de fotos anteriores (p. ej. una foto retirada no debe seguir publicada)
+    n_ok = len(c["fotos"])
+    for nombre in os.listdir(os.path.join(RAIZ, carpeta)):
+        m = re.match(r"\.?(\d+)(?:-\d+\.webp|\.origen)$", nombre)
+        if (m and int(m.group(1)) > n_ok) or (nombre == "og.jpg" and not n_ok):
+            os.remove(os.path.join(RAIZ, carpeta, nombre))
     c["og"] = f"/{carpeta}/og.jpg" if salida and os.path.exists(os.path.join(RAIZ, carpeta, "og.jpg")) else "/" + S["og_imagen_defecto"]
     return salida
 

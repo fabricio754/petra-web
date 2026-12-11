@@ -4,6 +4,7 @@ Generado el 2026-12-11 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 
 
 ## Torres de Sevilla II
+- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
 - conjunto: faltan videos (YouTube)
 - conjunto: faltan zonas comunes
 - TS2-56: falta precio
@@ -26,6 +27,7 @@ Generado el 2026-12-11 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - TS2-119: falta baños
 
 ## Ciudad Tintal SM3 SL1
+- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
 - conjunto: faltan videos (YouTube)
 - conjunto: faltan zonas comunes
 - CT1-141: falta m²
@@ -94,6 +96,7 @@ Generado el 2026-12-11 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 
 ## Alameda del Parque
 - conjunto: falta localidad
+- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
 - conjunto: faltan videos (YouTube)
 - conjunto: faltan zonas comunes
 - conjunto: falta texto propio (~300 palabras; hoy 0)
@@ -149,6 +152,7 @@ Generado el 2026-12-11 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - conjunto sin publicar: falta barrio, direccion
 
 ## Xmall Colina
+- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
 - conjunto: faltan videos (YouTube)
 - conjunto: faltan zonas comunes
 - conjunto: falta texto propio (~300 palabras; hoy 0)
@@ -364,6 +368,7 @@ Generado el 2026-12-11 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 
 ## Tarento Apartamentos
 - conjunto: falta localidad
+- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
 - conjunto: faltan videos (YouTube)
 - conjunto: faltan zonas comunes
 - conjunto: falta texto propio (~300 palabras; hoy 0)
@@ -500,6 +505,7 @@ Generado el 2026-12-11 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 
 ## Parque Central Salitre Etapa II
 - conjunto: falta localidad
+- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
 - conjunto: faltan videos (YouTube)
 - conjunto: faltan zonas comunes
 - conjunto: falta texto propio (~300 palabras; hoy 0)
@@ -538,6 +544,7 @@ Generado el 2026-12-11 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 
 ## Conjunto Pimiento
 - conjunto: falta localidad
+- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
 - conjunto: faltan videos (YouTube)
 - conjunto: faltan zonas comunes
 - conjunto: falta texto propio (~300 palabras; hoy 0)
@@ -708,6 +715,7 @@ Generado el 2026-12-11 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 
 ## Bonavista 1 Central Park
 - conjunto: falta localidad
+- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
 - conjunto: faltan videos (YouTube)
 - conjunto: faltan zonas comunes
 - conjunto: falta texto propio (~300 palabras; hoy 0)
@@ -778,6 +786,7 @@ Generado el 2026-12-11 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 
 ## Conjunto Residencial Caminos de Ibiza
 - conjunto: falta localidad
+- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
 - conjunto: faltan videos (YouTube)
 - conjunto: faltan zonas comunes
 - conjunto: falta texto propio (~300 palabras; hoy 0)
@@ -946,6 +955,7 @@ Generado el 2026-12-11 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 
 ## Botanika Alameda
 - conjunto: falta localidad
+- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
 - conjunto: faltan videos (YouTube)
 - conjunto: faltan zonas comunes
 - conjunto: falta texto propio (~300 palabras; hoy 0)
@@ -991,6 +1001,7 @@ Generado el 2026-12-11 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 
 ## Conjunto Residencial Sauce 3
 - conjunto: falta localidad
+- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
 - conjunto: faltan videos (YouTube)
 - conjunto: faltan zonas comunes
 - conjunto: falta texto propio (~300 palabras; hoy 0)
@@ -1244,6 +1255,7 @@ Generado el 2026-12-11 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 
 ## Los cedros
 - conjunto: falta localidad
+- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
 - conjunto: faltan videos (YouTube)
 - conjunto: faltan zonas comunes
 - conjunto: falta texto propio (~300 palabras; hoy 0)
