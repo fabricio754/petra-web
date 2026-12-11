@@ -6279,7 +6279,10 @@
       "ciudad": "Bogotá",
       "barrio": "Bosa",
       "direccion": "Calle 68 Sur #70D-71",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=Parque+Central+Bonavista+2&query_place_id=ChIJCRC7iQKfP44RMIRvg2ZrwDo"
+      "mapa": "https://www.google.com/maps/search/?api=1&query=4.5880809,-74.1646581",
+      "lat": 4.5880809,
+      "lng": -74.1646581,
+      "geo_fuente": "google-maps"
     },
     {
       "codigo": "1080",
