@@ -1478,7 +1478,10 @@
       "ciudad": "Madrid (Cundinamarca)",
       "barrio": "Vía variante Madrid–Facatativá",
       "direccion": "Calle 23 # 14-05",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=Calle+23+%2314-05+Madrid+Cundinamarca"
+      "mapa": "https://www.google.com/maps/search/?api=1&query=4.7420998,-74.2722462",
+      "lat": 4.7420998,
+      "lng": -74.2722462,
+      "geo_fuente": "google-maps"
     },
     {
       "codigo": "1053",
