@@ -3633,7 +3633,10 @@
       "ciudad": "Bogotá",
       "barrio": "Tierra Buena, Kennedy",
       "direccion": "Carrera 98 #0-41",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=Parque+Central+Tintal+Etapa+2&query_place_id=ChIJ-7uy2EqcP44RhSAm3eVLp6o"
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Parque+Central+Tintal+Etapa+2&query_place_id=ChIJ-7uy2EqcP44RhSAm3eVLp6o",
+      "lat": 4.65149,
+      "lng": -74.170305,
+      "geo_fuente": "google-maps"
     },
     {
       "codigo": "1071",
