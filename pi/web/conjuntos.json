@@ -3079,9 +3079,9 @@
       "ciudad": "Bogotá",
       "barrio": "Kennedy",
       "direccion": "Carrera 98 #2-44",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=4.6514439,-74.17268",
-      "lat": 4.6514439,
-      "lng": -74.17268,
+      "mapa": "https://www.google.com/maps/search/?api=1&query=4.651647,-74.169983",
+      "lat": 4.651647,
+      "lng": -74.169983,
       "geo_fuente": "google-maps"
     },
     {
