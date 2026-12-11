@@ -8075,7 +8075,32 @@
       "nombre": "Conjunto Solera",
       "tipo_conjunto": "apartamentos",
       "zonas_comunes": [],
-      "fotos": [],
+      "fotos": [
+        {
+          "origen": "pi/web/fotos/conjunto-solera/1.jpg",
+          "alt": "Entrada del Conjunto Solera, La Prosperidad, Madrid"
+        },
+        {
+          "origen": "pi/web/fotos/conjunto-solera/2.jpg",
+          "alt": "Torres del Conjunto Solera"
+        },
+        {
+          "origen": "pi/web/fotos/conjunto-solera/3.jpg",
+          "alt": "Torres y parqueadero del Conjunto Solera"
+        },
+        {
+          "origen": "pi/web/fotos/conjunto-solera/4.jpg",
+          "alt": "Parque infantil del Conjunto Solera"
+        },
+        {
+          "origen": "pi/web/fotos/conjunto-solera/5.jpg",
+          "alt": "Entorno del Conjunto Solera"
+        },
+        {
+          "origen": "pi/web/fotos/conjunto-solera/6.jpg",
+          "alt": "Vista desde el Conjunto Solera"
+        }
+      ],
       "videos": [],
       "texto": [],
       "inmuebles": [
