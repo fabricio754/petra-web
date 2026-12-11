@@ -8967,7 +8967,10 @@
       "ciudad": "Chía",
       "barrio": "Tranquilandia",
       "direccion": "Calle 11 # 6A-56",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=Calle+11+%236A-56+Ch%C3%ADa"
+      "mapa": "https://www.google.com/maps/search/?api=1&query=4.859648,-74.057175",
+      "lat": 4.859648,
+      "lng": -74.057175,
+      "geo_fuente": "google-maps"
     },
     {
       "codigo": "1095",
