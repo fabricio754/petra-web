@@ -4547,7 +4547,10 @@
       "ciudad": "Zipaquirá",
       "barrio": "La Toscana",
       "direccion": "Diagonal 4B #31-20",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=Sienna+La+Toscana&query_place_id=ChIJY52jNJ1xQI4RmG42UfAoLms"
+      "mapa": "https://www.google.com/maps/search/?api=1&query=5.0118755,-73.9929843",
+      "lat": 5.0118755,
+      "lng": -73.9929843,
+      "geo_fuente": "google-maps"
     },
     {
       "codigo": "1074",
@@ -5331,9 +5334,9 @@
       "ciudad": "Zipaquirá",
       "barrio": "La Toscana",
       "direccion": "Diagonal 4B Bis #30-26",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=5.0131,-73.99407",
-      "lat": 5.0131,
-      "lng": -73.99407,
+      "mapa": "https://www.google.com/maps/search/?api=1&query=5.0132815,-73.9940003",
+      "lat": 5.0132815,
+      "lng": -73.9940003,
       "geo_fuente": "google-maps"
     },
     {
