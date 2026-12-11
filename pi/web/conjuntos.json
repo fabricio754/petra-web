@@ -151,7 +151,24 @@
       "direccion": "Calle 8A Bis # 94-23",
       "mapa": "https://maps.app.goo.gl/uvoTJJ1sjsT71oEr6",
       "zonas_comunes": [],
-      "fotos": [],
+      "fotos": [
+        {
+          "origen": "pi/web/fotos/ciudad-tintal-sm3-sl1/1.jpg",
+          "alt": "Fachada de Ciudad Tintal SM3 SL1, Calle 8A Bis #94-23, Bogotá"
+        },
+        {
+          "origen": "pi/web/fotos/ciudad-tintal-sm3-sl1/2.jpg",
+          "alt": "Entrada de Ciudad Tintal SM3 SL1"
+        },
+        {
+          "origen": "pi/web/fotos/ciudad-tintal-sm3-sl1/3.jpg",
+          "alt": "Placa de Ciudad Tintal Casas SM3 SL1"
+        },
+        {
+          "origen": "pi/web/fotos/ciudad-tintal-sm3-sl1/4.jpg",
+          "alt": "Zonas verdes de Ciudad Tintal SM3 SL1"
+        }
+      ],
       "videos": [],
       "texto": [
         "Ciudad Tintal SM3 SL1 es un conjunto residencial de casas en la Calle 8A Bis # 94-23, en el barrio Nueva Castilla, dentro del sector de El Tintal, en la localidad de Kennedy, al occidente de Bogotá. Hace parte de la urbanización Ciudad Tintal, organizada en supermanzanas (SM) y superlotes (SL), con casas y portería propia.",

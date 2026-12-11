@@ -27,7 +27,6 @@ Generado el 2026-12-11 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - TS2-119: falta baños
 
 ## Ciudad Tintal SM3 SL1
-- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
 - conjunto: faltan videos (YouTube)
 - conjunto: faltan zonas comunes
 - CT1-141: falta m²
