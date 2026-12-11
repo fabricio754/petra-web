@@ -2774,7 +2774,10 @@
       "ciudad": "Bogotá",
       "barrio": "Kennedy",
       "direccion": "Calle 2 #93D-66 (Portería 2)",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=Parque+Central+Tintal+3&query_place_id=ChIJUTsKYgCdP44R4CQmeE23DY4"
+      "mapa": "https://www.google.com/maps/search/?api=1&query=4.65061,-74.169645",
+      "lat": 4.65061,
+      "lng": -74.169645,
+      "geo_fuente": "google-maps"
     },
     {
       "codigo": "1063",
@@ -6375,7 +6378,10 @@
       "ciudad": "Bogotá",
       "barrio": "Tintal",
       "direccion": "Carrera 94A #6-40",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=Ciudad+Tintal+2+Etapa+3&query_place_id=ChIJfSwDcEmcP44RAE8IdroGuQU"
+      "mapa": "https://www.google.com/maps/search/?api=1&query=4.651964,-74.166945",
+      "lat": 4.651964,
+      "lng": -74.166945,
+      "geo_fuente": "google-maps"
     },
     {
       "codigo": "1081",
