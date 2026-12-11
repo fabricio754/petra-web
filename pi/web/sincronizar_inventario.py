@@ -53,6 +53,9 @@ ORDER BY c.codigo, m.id
 """
 
 CIUDADES = {"bogota": "Bogotá", "zipaquira": "Zipaquirá", "medellin": "Medellín", "chia": "Chía"}
+FOTO_MALA = re.compile(r"comprobante|pago|incentivo|nequi|daviplata|transferencia|\bqr\b|display|mostrador|cartelera|libro|recibo|factura|c[eé]dula|documento|pantallazo|captura|chat|whatsapp|\btemp\b|aviso|letrero|se vende|se arrienda", re.I)
+TIPOS_FOTO = {"frente_conjunto": 0, "foto_conjunto": 1, "zonas_comunes": 2}
+TIPOS_FOTO_ALT = {"frente_conjunto": "Fachada de {}", "zonas_comunes": "Zonas comunes de {}"}
 TIPOS_OK = {"apartamento", "apartaestudio", "penthouse", "casa", "local", "habitacion", "parqueadero", "oficina", "lote"}
 
 
@@ -244,8 +247,16 @@ def sincronizar(dump):
             c["mapa"] = mapa_db
             for k in ("lat", "lng", "geo_fuente"):
                 c.pop(k, None)
-        if not c.get("fotos"):
-            c["fotos"] = [{"origen": m["url"], "alt": (m.get("nota") or f"Foto de {c['nombre']}").strip()} for m in media_por_conj.get(cod, [])[:3]]
+        # fotos del edificio: solo fachada, entrada y zonas comunes; nunca comprobantes, QR ni documentos
+        fotos = [f for f in c.get("fotos", []) if not FOTO_MALA.search(f.get("alt", ""))]
+        vistas = {f["origen"] for f in fotos}
+        for m in sorted(media_por_conj.get(cod, []), key=lambda m: TIPOS_FOTO.get(m.get("tipo"), 9)):
+            if len(fotos) >= 4:
+                break
+            if m.get("tipo") in TIPOS_FOTO and m["url"] not in vistas and not FOTO_MALA.search(m.get("nota") or ""):
+                fotos.append({"origen": m["url"], "alt": TIPOS_FOTO_ALT.get(m["tipo"], "Foto de {}").format(c["nombre"])})
+                vistas.add(m["url"])
+        c["fotos"] = fotos
         # solo donde PETRA está de verdad: edificios con inventario activo o con QR instalado
         c["publicar"] = not c.get("ocultar") and bool(c.get("ciudad")) and (bool(filas) or bool(base.get("qr_instalado")))
         if not c["publicar"]:
