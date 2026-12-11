@@ -5436,7 +5436,10 @@
       "ciudad": "Bogotá",
       "barrio": "Bosa",
       "direccion": "Transversal 70D Bis A #68 Sur",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=Conjunto+Residencial+Bellavista+2&query_place_id=ChIJeZqT_DWfP44Rxn_pucmue2o"
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Conjunto+Residencial+Bellavista+2&query_place_id=ChIJeZqT_DWfP44Rxn_pucmue2o",
+      "lat": 4.586347,
+      "lng": -74.160933,
+      "geo_fuente": "google-maps"
     },
     {
       "codigo": "1078",
@@ -5945,9 +5948,9 @@
       "ciudad": "Bogotá",
       "barrio": "Bosa",
       "direccion": "Transversal 70D Bis A #68-75 Sur",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=4.5861693,-74.1613852",
-      "lat": 4.5861693,
-      "lng": -74.1613852,
+      "mapa": "https://www.google.com/maps/search/?api=1&query=4.58634,-74.16134",
+      "lat": 4.58634,
+      "lng": -74.16134,
       "geo_fuente": "google-maps"
     },
     {
