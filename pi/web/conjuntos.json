@@ -3189,7 +3189,10 @@
       "ciudad": "Bogotá",
       "barrio": "Kennedy",
       "direccion": "Carrera 95A #26-86 Sur",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=Ciudadela+Tierra+Buena+2&query_place_id=ChIJuQ-3vbWdP44RxAlwS92W9YI"
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Ciudadela+Tierra+Buena+2&query_place_id=ChIJuQ-3vbWdP44RxAlwS92W9YI",
+      "lat": 4.648373,
+      "lng": -74.169705,
+      "geo_fuente": "google-maps"
     },
     {
       "codigo": "1066",
@@ -3716,7 +3719,10 @@
       "ciudad": "Bogotá",
       "barrio": "Tierra Buena, Kennedy",
       "direccion": "Carrera 95A #34-75 Sur",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=Los+Condominios+de+Tierra+Buena+II&query_place_id=ChIJjwgSwBOdP44RB5UvXgWhNvs"
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Los+Condominios+de+Tierra+Buena+II&query_place_id=ChIJjwgSwBOdP44RB5UvXgWhNvs",
+      "lat": 4.64863,
+      "lng": -74.17219,
+      "geo_fuente": "google-maps"
     },
     {
       "codigo": "1072",
