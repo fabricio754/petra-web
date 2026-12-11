@@ -6643,7 +6643,10 @@
       "ciudad": "Bogotá",
       "barrio": "Tintal (Kennedy)",
       "direccion": "Carrera 90 #6A-98",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=Carrera+90+%236A-98+Bogot%C3%A1"
+      "mapa": "https://www.google.com/maps/search/?api=1&query=4.649831,-74.157668",
+      "lat": 4.649831,
+      "lng": -74.157668,
+      "geo_fuente": "google-maps"
     },
     {
       "codigo": "1084",
