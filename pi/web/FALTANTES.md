@@ -171,7 +171,6 @@ Generado el 2026-12-11 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - conjunto: falta barrio
 - conjunto: falta localidad
 - conjunto: falta enlace de Google Maps
-- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
 - conjunto: faltan videos (YouTube)
 - conjunto: faltan zonas comunes
 - conjunto: falta texto propio (~300 palabras; hoy 0)

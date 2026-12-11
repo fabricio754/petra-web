@@ -531,7 +531,32 @@
       "nombre": "Los Sauces",
       "tipo_conjunto": "apartamentos",
       "zonas_comunes": [],
-      "fotos": [],
+      "fotos": [
+        {
+          "origen": "pi/web/fotos/los-sauces/1.jpg",
+          "alt": "Entrada de Los Sauces, Carrera 22 #9-68, Zipaquirá"
+        },
+        {
+          "origen": "pi/web/fotos/los-sauces/2.jpg",
+          "alt": "Torres y cancha de Los Sauces"
+        },
+        {
+          "origen": "pi/web/fotos/los-sauces/3.jpg",
+          "alt": "Terraza y parque infantil de Los Sauces"
+        },
+        {
+          "origen": "pi/web/fotos/los-sauces/4.jpg",
+          "alt": "Zona BBQ de Los Sauces"
+        },
+        {
+          "origen": "pi/web/fotos/los-sauces/5.jpg",
+          "alt": "Parqueadero de Los Sauces"
+        },
+        {
+          "origen": "pi/web/fotos/los-sauces/6.jpg",
+          "alt": "Los Sauces (imagen de referencia del proyecto)"
+        }
+      ],
       "videos": [],
       "texto": [],
       "inmuebles": [
