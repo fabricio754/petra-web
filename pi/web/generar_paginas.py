@@ -1041,7 +1041,7 @@ ICONOS = {
     "bus": '<path d="M5 17V6a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v11zM5 11h14M7 20v-3M17 20v-3"/><circle cx="8" cy="14" r="1"/><circle cx="16" cy="14" r="1"/>',
     "arbol": '<path d="M12 21v-6M7 15h10l-5-12z"/>',
     "historial": '<path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5M12 7v5l3 2"/>',
-    "historial": '<path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/><path d="M12 7.5V12l3 2"/>',
+    "insignia": '<circle cx="12" cy="9" r="6"/><path d="M9.5 9l1.8 1.8L14.8 7.3"/><path d="M8.5 14.2 7 21l5-2.6 5 2.6-1.5-6.8"/>',
     "lupareloj": '<circle cx="10.5" cy="10.5" r="7"/><path d="M21 21l-5.5-5.5M10.5 7v3.5l2.5 1.5"/>',
     "arena": '<path d="M6 3h12M6 21h12M7 3c0 5 10 5 10 9s-10 4-10 9M17 3c0 5-10 5-10 9s10 4 10 9"/>',
     "imagen": '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="M21 16l-5-5-6 6-3-3-4 4"/>',
@@ -2363,8 +2363,11 @@ def landing():
 </section>
 
 <section id="verificacion" class="vp2" aria-labelledby="vp-h">
-<div class="wrap">
-<h2 id="vp-h" class="sr-only">Verificación PETRA</h2>
+<img class="vp2-dz" src="/img/vp_izq.svg" alt="" aria-hidden="true" loading="lazy"><img class="vp2-dd" src="/img/vp_der.svg" alt="" aria-hidden="true" loading="lazy">
+<div class="wrap vp2-in">
+<div class="vp2-t"><span class="vp2-pill">{icono('insignia')}Tu tranquilidad es nuestra prioridad</span>
+<h2 id="vp-h">Inmuebles con el respaldo de PETRA</h2><i class="vp2-bar" aria-hidden="true"></i>
+<p>Gestionamos, verificamos y confirmamos la información para que arriendes o compres con confianza.</p></div>
 <div class="vp2-g">
 <picture><source srcset="/img/sello_gestionados.webp?v=2" type="image/webp"><img src="/img/sello_gestionados.jpg?v=2" width="800" height="1041" loading="lazy" decoding="async" alt="Gestionados PETRA: inmueble verificado (revisamos la información antes de publicarlo), fotografías reales (imágenes auténticas del inmueble, sin retoques) y agente responsable (un Agente PETRA te acompaña en todo el proceso)."></picture>
 <picture><source srcset="/img/sello_verificados.webp?v=3" type="image/webp"><img src="/img/sello_verificados.jpg?v=3" width="800" height="1041" loading="lazy" decoding="async" alt="Verificados PETRA: disponibilidad confirmada. Constatamos con el propietario que el inmueble sigue disponible."></picture>
@@ -3139,6 +3142,32 @@ a.burbuja:hover b{color:#1E8F5F}
 .vp2-g img{display:block;width:100%;height:auto;border-radius:clamp(16px,2vw,28px);transition:transform .35s cubic-bezier(.34,1.56,.64,1),filter .3s}
 @media (max-width:560px){.vp2-g{grid-template-columns:minmax(0,360px)}}
 .vp2-g picture:hover img{transform:translateY(-6px) rotate(-1deg);filter:drop-shadow(0 18px 30px rgba(0,21,16,.18))}
+/* verificación v2: igual al mockup (texto a la izquierda, sellos a la derecha, fondo crema con edificios) */
+.vp2{position:relative;overflow:hidden;background:#FBF8F1;padding:70px 0 150px!important}
+.vp2:before{content:"";position:absolute;left:-160px;top:-230px;width:520px;height:380px;border-radius:50%;background:linear-gradient(135deg,#B9E35A,#D6F25C 60%,#EEF8D2);transform:rotate(-28deg);opacity:.95;pointer-events:none}
+.vp2:after{content:"";position:absolute;left:-2%;right:-2%;bottom:-1px;height:110px;background:var(--bg);border-radius:60% 60% 0 0/100% 100% 0 0;pointer-events:none;z-index:1}
+.vp2-dz{position:absolute;left:0;bottom:66px;width:min(29vw,450px);height:auto;opacity:.75;filter:saturate(.75);pointer-events:none;-webkit-mask-image:linear-gradient(to right,#000 55%,transparent 100%),linear-gradient(to top,#000 70%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,#000 55%,transparent 100%),linear-gradient(to top,#000 70%,transparent);mask-composite:intersect}
+.vp2-dd{position:absolute;right:0;bottom:60px;width:min(12vw,200px);height:auto;opacity:.8;filter:saturate(.75);pointer-events:none;-webkit-mask-image:linear-gradient(to left,#000 50%,transparent);mask-image:linear-gradient(to left,#000 50%,transparent)}
+.vp2-in{position:relative;z-index:2;max-width:1360px;display:grid;grid-template-columns:minmax(0,370px) minmax(0,1fr);align-items:center;gap:clamp(24px,3.5vw,56px)}
+.vp2-t{padding-bottom:150px}
+.vp2-pill{display:inline-flex;align-items:center;gap:8px;background:#EEF8D2;color:#0B3B2C;font-weight:700;font-size:16px;border-radius:999px;padding:8px 16px 8px 12px}
+.vp2-pill .ico{width:22px;height:22px;color:#0B3B2C}
+.vp2-t h2{font-size:clamp(34px,3.3vw,52px);line-height:1.08;letter-spacing:-.02em;color:#0F2A22;margin:28px 0 18px;font-weight:800}
+.vp2-bar{display:block;width:80px;height:6px;border-radius:6px;background:#1E8F5F;margin:0 0 22px}
+.vp2-t p{font-size:clamp(18px,1.5vw,23px);line-height:1.35;color:#2B3833;margin:0}
+.vp2 .vp2-g{grid-template-columns:repeat(2,minmax(0,420px));justify-content:start;gap:clamp(16px,2.2vw,34px)}
+.vp2 .vp2-g img{border-radius:clamp(18px,2.2vw,32px);filter:drop-shadow(0 16px 30px rgba(20,40,20,.12))}
+@media (max-width:1079px){.vp2{padding:40px 0 70px!important}.vp2-in{grid-template-columns:1fr}.vp2-t{padding-bottom:0;text-align:center}.vp2-bar{margin:0 auto 18px}.vp2 .vp2-g{justify-content:center}.vp2-dz{opacity:.5;width:60vw}.vp2-dd{display:none}.vp2:after{height:60px}}
+@media (max-width:560px){.vp2 .vp2-g{grid-template-columns:minmax(0,360px)}.vp2-dz{display:none}.vp2:before{width:300px;height:220px;left:-120px;top:-140px}}
+/* ofertas: encabezado como el mockup */
+#ofertas .rec-ib{background:transparent;box-shadow:none;width:clamp(64px,6vw,96px);height:clamp(64px,6vw,96px)}
+#ofertas .rec-ib .ico{color:#1E7A3C;width:80%;height:80%}
+#ofertas .rec-h h2{color:#0F1A16}
+#ofertas .rec-h h2 em{color:#1E8F3C}
+#ofertas .rec-h>div{border-left-color:#0F2A22;border-left-width:2px}
+#ofertas .of-f[data-op=venta]{background:#E6F7CF;color:#0F2A22}
+#ofertas .of-f[data-op=arriendo]{background:#EFEFEA;color:#0F2A22}
+#ofertas .of-f[aria-pressed=true]{background:#0B3B2C;color:#fff}
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 /* alertas */
 .al{background:var(--bg);padding:30px 0 20px!important}
