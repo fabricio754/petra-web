@@ -3144,7 +3144,6 @@ a.burbuja:hover b{color:#1E8F5F}
 .vp2-g picture:hover img{transform:translateY(-6px) rotate(-1deg);filter:drop-shadow(0 18px 30px rgba(0,21,16,.18))}
 /* verificación v2: igual al mockup (texto a la izquierda, sellos a la derecha, fondo crema con edificios) */
 .vp2{position:relative;overflow:hidden;background:#FBF8F1;padding:70px 0 150px!important}
-.vp2:before{content:"";position:absolute;left:-160px;top:-230px;width:520px;height:380px;border-radius:50%;background:linear-gradient(135deg,#B9E35A,#D6F25C 60%,#EEF8D2);transform:rotate(-28deg);opacity:.95;pointer-events:none}
 .vp2:after{content:"";position:absolute;left:-2%;right:-2%;bottom:-1px;height:110px;background:var(--bg);border-radius:60% 60% 0 0/100% 100% 0 0;pointer-events:none;z-index:1}
 .vp2-dz{position:absolute;left:0;bottom:66px;width:min(29vw,450px);height:auto;opacity:.75;filter:saturate(.75);pointer-events:none;-webkit-mask-image:linear-gradient(to right,#000 55%,transparent 100%),linear-gradient(to top,#000 70%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,#000 55%,transparent 100%),linear-gradient(to top,#000 70%,transparent);mask-composite:intersect}
 .vp2-dd{position:absolute;right:0;bottom:60px;width:min(12vw,200px);height:auto;opacity:.8;filter:saturate(.75);pointer-events:none;-webkit-mask-image:linear-gradient(to left,#000 50%,transparent);mask-image:linear-gradient(to left,#000 50%,transparent)}
@@ -3158,7 +3157,7 @@ a.burbuja:hover b{color:#1E8F5F}
 .vp2 .vp2-g{grid-template-columns:repeat(2,minmax(0,420px));justify-content:start;gap:clamp(16px,2.2vw,34px)}
 .vp2 .vp2-g img{border-radius:clamp(18px,2.2vw,32px);filter:drop-shadow(0 16px 30px rgba(20,40,20,.12))}
 @media (max-width:1079px){.vp2{padding:40px 0 70px!important}.vp2-in{grid-template-columns:1fr}.vp2-t{padding-bottom:0;text-align:center}.vp2-bar{margin:0 auto 18px}.vp2 .vp2-g{justify-content:center}.vp2-dz{opacity:.5;width:60vw}.vp2-dd{display:none}.vp2:after{height:60px}}
-@media (max-width:560px){.vp2 .vp2-g{grid-template-columns:minmax(0,360px)}.vp2-dz{display:none}.vp2:before{width:300px;height:220px;left:-120px;top:-140px}}
+@media (max-width:560px){.vp2 .vp2-g{grid-template-columns:minmax(0,360px)}.vp2-dz{display:none}}
 /* ofertas: encabezado como el mockup */
 #ofertas .rec-ib{background:transparent;box-shadow:none;width:clamp(64px,6vw,96px);height:clamp(64px,6vw,96px)}
 #ofertas .rec-ib .ico{color:#1E7A3C;width:80%;height:80%}
@@ -3484,7 +3483,6 @@ a.burbuja:hover b{color:#1E8F5F}
 .rec-pb:focus-visible,.rec-l:focus-visible{box-shadow:0 0 0 3px rgba(30,143,95,.35)}
 /* recientes v3: igual al mockup (fondo crema, ícono sin cuadro, activo verde, chevrones, mancha verde) */
 #recientes{--rg:34px;background:#FBF8F1;position:relative;overflow:hidden;padding:44px 0 46px!important}
-#recientes:before{content:"";position:absolute;left:-70px;bottom:-70px;width:280px;height:200px;background:radial-gradient(closest-side,#D6F25C 97%,transparent 100%) 90px 90px/190px 150px no-repeat,radial-gradient(closest-side,#8CC46A 97%,transparent 100%) 0 0/190px 200px no-repeat;opacity:.9;pointer-events:none}
 #recientes .wrap{max-width:1532px;padding:0 24px;position:relative;z-index:1}
 #recientes .rec-h{margin-bottom:40px}
 #recientes .rec-ib{background:#EAF5E6;border-radius:28px;box-shadow:0 8px 24px rgba(11,59,44,.06)}
@@ -3520,7 +3518,7 @@ a.burbuja:hover b{color:#1E8F5F}
 #recientes .rec-pb i{background:#0E5E37}
 #recientes+section,#recientes~.rec-m{border-top:0}
 @media (max-width:999px){#recientes{--rg:22px}}
-@media (max-width:640px){#recientes{--rg:14px;padding:30px 0 34px!important}#recientes:before{display:none}#recientes .wrap{padding:0 16px}#recientes .rc-i svg{width:32px;height:32px}#recientes .rc-b{gap:12px}#recientes .rec-fl{width:46px;height:46px}#recientes .rec-nav{gap:16px}}
+@media (max-width:640px){#recientes{--rg:14px;padding:30px 0 34px!important}#recientes .wrap{padding:0 16px}#recientes .rc-i svg{width:32px;height:32px}#recientes .rc-b{gap:12px}#recientes .rec-fl{width:46px;height:46px}#recientes .rec-nav{gap:16px}}
 @media (prefers-reduced-motion:no-preference){
  #recientes .rc{opacity:0;translate:0 26px}
  #recientes.ve .rc{opacity:1;translate:0 0;transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s,border-color .3s,opacity .6s,translate .7s cubic-bezier(.2,.8,.2,1)}
