@@ -834,6 +834,40 @@ main.wrap{padding-bottom:48px}
 .eds .ed3 .ed3-l{margin:2px 0 10px;font-size:14px}
 .eds .ed3-inv{width:100%}
 }
+@media (min-width:1080px) and (prefers-reduced-motion:no-preference){
+.hh-izq h1 span{background:linear-gradient(var(--lima),var(--lima)) no-repeat 0 0/0% 100%,var(--lima2)!important;animation:hh-barre 1.1s .35s cubic-bezier(.6,0,.2,1) forwards!important}
+.hh-izq h1 span+span{animation-delay:.6s!important}
+@keyframes hh-barre{to{background-size:100% 100%,auto}}
+.hh-lead{animation:hh-sube .6s .15s both}
+.hn{animation:hh-entra .5s both}
+.hh-nav .hn:nth-child(1){animation-delay:.25s}.hh-nav .hn:nth-child(2){animation-delay:.32s}.hh-nav .hn:nth-child(3){animation-delay:.39s}.hh-nav .hn:nth-child(4){animation-delay:.46s}.hh-nav .hn:nth-child(5){animation-delay:.53s}
+.hn .ico{transition:transform .25s}
+.hn:hover .ico{transform:scale(1.15) rotate(-6deg)}
+.hn-p .hn-fl{transition:transform .25s}.hn-p:hover .hn-fl{transform:translateX(5px) scale(1)}
+.hn:active,.st-al:active,.fbtn:active,.fbar .seg2 button:active{transform:scale(.96)}
+.fbar{animation:hh-baja .6s .2s both}
+.filtros.fab .fpanel{animation:hh-baja .25s ease both}
+.fbar .seg2 button{transition:background .25s,color .25s,transform .15s}
+.fbar .seg2 button[aria-pressed=true] .ico{animation:hh-salto .45s ease}
+.hh-st{animation:hh-sube .6s .35s both}
+.st-i.bump b{animation:hh-bump .5s ease}
+.st-al .ico{transform-origin:50% 10%;animation:hh-campana 5s 2s infinite}
+.eds .ed3{animation:hh-sube .45s both}
+.eds .ed3:nth-child(1){animation-delay:.2s}.eds .ed3:nth-child(2){animation-delay:.28s}.eds .ed3:nth-child(3){animation-delay:.36s}.eds .ed3:nth-child(4){animation-delay:.44s}.eds .ed3:nth-child(5){animation-delay:.52s}
+.eds .ed3.entra{animation:hh-sube .4s both}
+.eds .ed3 .mi-f img{transition:transform .5s ease}
+.eds .ed3:hover .mi-f img,.eds .ed3.hl .mi-f img{transform:scale(1.08)}
+.eds .ed3.hl{border-color:var(--pino)}
+.pfav.ed3-fav:hover{color:#E0262B;transform:scale(1.2)}
+.pfav.ed3-fav[aria-pressed=true]{color:#E0262B}.pfav.ed3-fav[aria-pressed=true] svg{fill:#E0262B}
+.pin:hover .pn,.pin.hl .pn{transform:rotate(-45deg) scale(1.15);transition:transform .2s}
+@keyframes hh-entra{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:none}}
+@keyframes hh-sube{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes hh-baja{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+@keyframes hh-bump{40%{transform:scale(1.3);color:var(--lima)}}
+@keyframes hh-salto{40%{transform:translateY(-4px) scale(1.15)}}
+@keyframes hh-campana{0%,88%,100%{transform:rotate(0)}90%{transform:rotate(16deg)}93%{transform:rotate(-14deg)}96%{transform:rotate(8deg)}}
+}
 @media (min-width:1080px) and (max-width:1365px){
 .hh-box{grid-template-columns:300px minmax(0,1fr) 340px}
 .hh-izq .filtros{left:316px;right:356px}
@@ -1999,6 +2033,7 @@ function n(s){return (s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'
 var zsel='',zname='',invz=document.getElementById('invz'),edsw=document.querySelector('.eds'),dt=document.getElementById('der-t'),vb=document.getElementById('volver'),sinz=document.querySelector('.sin-z');
 function nm(x){return +String(x.value).replace(/[^0-9]/g,'')||0}
 f.querySelectorAll('[data-pesos]').forEach(function(x){x.addEventListener('input',function(){var v=nm(x);x.value=v?'$ '+v.toLocaleString('es-CO'):''})});
+function hhCuenta(el,to){var de=+el.textContent||0;if(de==to)return;var b=el.closest('.st-i');if(b){b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump')}if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=to;return}var t0=performance.now(),d=600;cancelAnimationFrame(el._r);(function paso(t){var x=Math.min(1,(t-t0)/d),y=1-Math.pow(1-x,3);el.textContent=Math.round(de+(to-de)*y);if(x<1)el._r=requestAnimationFrame(paso)})(t0)}
 var sf=false;function go(){var FV=sf&&window.petraFavC?petraFavC():[],q=window.petraQIgn?'':n(f.q.value),ti=f.tipo.value,h=0,k=0,a1=nm(f.m2min),a2=nm(f.m2max),p1=nm(f.pmin),p2=nm(f.pmax),activo=!!(q||op||ti||h||a1||a2||p1||p2),cm={},conjs={},kz=0,V=q?null:window.petraVis,nv=V?Object.keys(V).length:99,auto=false;
  mis.forEach(function(c){var d=c.dataset,base=(!op||d.op==op)&&(!ti||d.tipo==ti)&&(!h||(+d.hab||0)>=h)&&(!(a1||a2)||(+d.m2&&(!a1||+d.m2>=a1)&&(!a2||+d.m2<=a2)))&&(!(p1||p2)||(+d.precio&&(!p1||+d.precio>=p1)&&(!p2||+d.precio<=p2)))&&(!q||q.split(' ').every(function(w){return d.q.indexOf(w)>-1}));if(base)cm[d.conj]=(cm[d.conj]||0)+1;var ok=base&&(!cj||d.conj==cj)&&(cj||!V||V[d.conj]);if(ok){k++;conjs[d.conj]=1}var okz=base&&(zsel?d.zona==zsel:cj?d.conj==cj:(auto&&!!V[d.conj]));if(okz)kz++;c.hidden=!okz});
  window.petraEstado={cm:cm,q:q,ci:'',activo:activo,cj:cj};window.petraPintar&&petraPintar();
@@ -2010,7 +2045,7 @@ var sf=false;function go(){var FV=sf&&window.petraFavC?petraFavC():[],q=window.p
  sin.hidden=ne>0||sf;ver.hidden=false;ver.querySelector('span').textContent='Ver todos los edificios';
  var inv=!!(zsel||cj||auto);invz.hidden=!inv;edsw.hidden=inv;vb.hidden=!(zsel||cj);sinz.hidden=!inv||kz>0;
  if(inv){if(cj&&UR[cj]){dt.innerHTML='<a href="'+UR[cj]+'">'+(NN[cj]||N[cj]).replace(/[<>&"]/g,'')+'</a>';df.href=UR[cj];df.hidden=false;var dv=document.getElementById('der-fav');if(dv){var fv=window.petraFavC&&petraFavC().indexOf(cj)>-1;dv.dataset.s=cj;dv.setAttribute('aria-pressed',!!fv);dv.setAttribute('aria-label',(fv?'Quitar de':'Guardar en')+' favoritos');dv.hidden=false}}else{var dv2=document.getElementById('der-fav');if(dv2)dv2.hidden=true;dt.textContent=zsel?'Inventario en '+zname:'Inmuebles en la zona';df.hidden=true}zc.textContent=kz+(kz==1?' inmueble disponible':' inmuebles disponibles')+(auto?' en '+nv+(nv==1?' edificio':' edificios'):'');sin.hidden=true;ver.hidden=!kz;ver.querySelector('span').textContent=kz==1?'Ver el inmueble':'Ver los '+kz+' inmuebles';window.petraAlz&&petraAlz(cj?(NN[cj]||N[cj]):(zsel?zname:'esta zona'),op)}else{dt.textContent=sf?'Mis favoritos':'Edificios de la zona';df.hidden=true;window.petraAlz&&petraAlz('')}
- var sk=inv?kz:(sf?ksf:k),se=inv?(cj?1:(auto?nv:ne)):ne,e1=document.getElementById('st-k');if(e1){e1.textContent=sk;document.getElementById('st-kl').textContent=sk==1?'inmueble disponible':'inmuebles disponibles';document.getElementById('st-e').textContent=se;document.getElementById('st-el').textContent=(se==1?'edificio':'edificios')+(sf?' guardados':' en la zona')}
+ var sk=inv?kz:(sf?ksf:k),se=inv?(cj?1:(auto?nv:ne)):ne,e1=document.getElementById('st-k');if(e1){hhCuenta(e1,sk);document.getElementById('st-kl').textContent=sk==1?'inmueble disponible':'inmuebles disponibles';hhCuenta(document.getElementById('st-e'),se);document.getElementById('st-el').textContent=(se==1?'edificio':'edificios')+(sf?' guardados':' en la zona')}
  var nf=0;[ti,a1||a2,p1||p2].forEach(function(x){if(x)nf++});var fb=document.getElementById('fbn');if(fb){fb.textContent=nf;fb.hidden=!nf}
  window.petraMov&&petraMov({cj:cj,zsel:zsel,nom:cj?(NN[cj]||N[cj]):zname,op:op,ti:ti,a:a1||a2,p:p1||p2})}
 window.petraInventario=function(zs,zn,sl){zsel=zs;zname=zn;cj=sl||'';var w=document.getElementById('wa-z');w.setAttribute('data-wa','Hola, vi {origen} la zona '+zn+'. ¿Qué tienen disponible?');w.removeAttribute('data-listo');window.petraWA&&petraWA(sinz);go();document.querySelector('.mis').scrollTop=0;invz.scrollLeft=0;
@@ -2049,7 +2084,17 @@ ver.addEventListener('click',function(){if(invz.hidden){ver.href='/conjuntos/';r
  function alerta(){var z=cj?(NN[cj]||N[cj]):(zsel?zname:(f.q.value||'').trim()),num=document.getElementById('st-al').dataset.num,
   t='Hola PETRA, quiero crear una alerta: avísenme por WhatsApp cuando llegue un inmueble nuevo'+(op?' en '+op:'')+(f.tipo.value?' ('+f.tipo.options[f.tipo.selectedIndex].text.toLowerCase()+')':'')+(z?' en '+z:'')+'.';
   window.gtag&&gtag('event','alerta_whatsapp',{zona:z||'',op:op||''});window.open('https://wa.me/'+num+'?text='+encodeURIComponent(t),'_blank','noopener')}
- document.getElementById('st-al').addEventListener('click',alerta);document.getElementById('hn-alerta').addEventListener('click',alerta)})();
+ document.getElementById('st-al').addEventListener('click',alerta);document.getElementById('hn-alerta').addEventListener('click',alerta);
+ var quieto=matchMedia('(prefers-reduced-motion: reduce)').matches,mis=document.querySelector('.mis');
+ // al pasar por un pin, la tarjeta del edificio se resalta y aparece en la lista
+ window.addEventListener('load',function(){var o=window.petraHL;if(!o)return;window.petraHL=function(sl,on,solo){o(sl,on,solo);if(!on||solo||innerWidth<1080||!mis)return;var c=mis.querySelector('.eds .ed3[data-conj="'+sl+'"]');if(!c||c.hidden)return;var r=c.getBoundingClientRect(),m=mis.getBoundingClientRect();if(r.top<m.top||r.bottom>m.bottom)mis.scrollTo({top:mis.scrollTop+r.top-m.top-12,behavior:quieto?'auto':'smooth'})}});
+ // el buscador sugiere zonas reales mientras está vacío
+ var zonas=[];eds.forEach(function(r){var l=r.querySelector('.ed3-l');if(l){var z=l.textContent.trim().replace(/ *\(.*\)$/,'');if(z&&zonas.indexOf(z)<0)zonas.push(z)}});
+ if(!quieto&&zonas.length&&innerWidth>=1080){var iz=0,ic=0,borra=false,base='Zona, barrio o conjunto';(function tipea(){var q=f.q;if(document.activeElement==q||q.value){q.placeholder=base;return setTimeout(tipea,1500)}var z=zonas[iz%zonas.length];
+  if(!borra){ic++;q.placeholder='Busca en '+z.slice(0,ic);if(ic>=z.length){borra=true;return setTimeout(tipea,1600)}}else{ic--;q.placeholder='Busca en '+z.slice(0,ic);if(ic<=0){borra=false;iz++;q.placeholder=base;return setTimeout(tipea,1800)}}setTimeout(tipea,borra?35:85)})()}
+ // las tarjetas que vuelven a aparecer entran con una animación corta
+ if(!quieto&&window.MutationObserver){var vis={};eds.forEach(function(r){vis[r.dataset.conj]=!r.hidden});new MutationObserver(function(ms){var n=0;ms.forEach(function(m){var r=m.target;if(!r.classList.contains('ed3'))return;var v=!r.hidden;if(v&&!vis[r.dataset.conj]&&n<10){r.style.animationDelay=(n++*40)+'ms';r.classList.remove('entra');void r.offsetWidth;r.classList.add('entra')}vis[r.dataset.conj]=v})}).observe(document.querySelector('.eds'),{attributes:true,subtree:true,attributeFilter:['hidden']})}
+})();
 // onda al hacer clic en los controles del buscador
 document.querySelectorAll('.hh-izq .seg2 button,.hh-izq .btn.nar').forEach(function(el){el.addEventListener('click',function(ev){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var r=el.getBoundingClientRect(),d=Math.max(r.width,r.height),o=document.createElement('span');o.className='petra-onda';o.style.width=o.style.height=d+'px';o.style.left=(ev.clientX-r.left-d/2)+'px';o.style.top=(ev.clientY-r.top-d/2)+'px';el.appendChild(o);setTimeout(function(){o.remove()},650)})});
 // resaltar pin al pasar por un inmueble o edificio, y viceversa
