@@ -2187,7 +2187,8 @@ def landing():
         dep = {"bogota": "Cundinamarca", "zipaquira": "Cundinamarca", "chia": "Cundinamarca"}.get(c["ciudad_slug"], "")
         lugar = c.get("barrio") or c["corto"]
         titulo_of = f'{i["tipo_txt"]} en {lugar}' + (f' - {c["corto"]}' if c.get("barrio") and sin_tildes_web(c["corto"]) not in sin_tildes_web(lugar) else "")
-        ubic_of = ", ".join(x for x in [c.get("barrio") or c.get("localidad"), c["ciudad"]] if x)
+        _cd = re.sub(r"\s*\((.+)\)\s*$", r", \1", c["ciudad"])
+        ubic_of = _cd if _cd != c["ciudad"] else ", ".join(x for x in [c.get("barrio") or c.get("localidad"), c["ciudad"]] if x)
         det = [(icono("cama"), f'{i["habitaciones"]} hab.' if i.get("habitaciones") else "Hab: consultar"),
                (icono("bano"), (f'{i["banos"]} baño' + ("" if i["banos"] == 1 else "s")) if i.get("banos") else "Baños: consultar"),
                (icono("area"), f'{i["m2"]} m²' if i.get("m2") else "m²: consultar")]
@@ -2201,7 +2202,7 @@ def landing():
                 f'<div class="ofc-c"><h3><a href="{i["url"]}">{e(titulo_of)}</a></h3>'
                 f'<p class="ofc-l">{icono("pin")}{e(ubic_of)}</p>'
                 f'<p class="ofc-d">{"".join(f"<span>{ic}{e(t)}</span>" for ic, t in det)}</p>'
-                f'<p class="ofc-p">{ant}<b>{e(precio)}</b></p>'
+                f'<p class="ofc-p">{ant}<b>{("<em>COP</em>" + e(precio[3:])) if precio.startswith("COP ") and i["operacion"] == "venta" else e(precio)}</b></p>'
                 f'<a class="btn nar ofc-btn" href="{i["url"]}">Ver detalle {icono("flecha")}</a></div></article>')
     con_p = [(c, i) for c, i in todos_inm if i.get("precio")]
     con_p.sort(key=lambda x: (0 if foto_inm(*x) else 1, 0 if x[1].get("precio_anterior") else 1, completitud(x[1])))
@@ -2385,13 +2386,14 @@ def landing():
 
 <section id="ofertas" class="of" aria-labelledby="of-t">
 <div class="wrap">
-<div class="rec-h"><span class="rec-ib">{icono('casa')}</span><div><h2 id="of-t">Ofertas para este <em>fin de semana</em><i class="rayos" aria-hidden="true"></i></h2>
-<p class="of-sub">Aprovecha propiedades destacadas en</p></div>
-<div class="of-fs" role="group" aria-label="Filtrar ofertas"><button type="button" class="of-f" data-op="venta" aria-pressed="false">{icono('casa')}Venta</button><button type="button" class="of-f" data-op="arriendo" aria-pressed="false">{icono('llave')}Arriendo</button></div></div>
+<div class="rec-h"><span class="rec-ib"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="9" width="36" height="33" rx="7"/><path d="M6 19h36M16 5v8M32 5v8M18 30l4.5 4.5L31 26"/></svg></span><div><h2 id="of-t">Ofertas para este <em>fin de semana</em><i class="rayos" aria-hidden="true"></i></h2>
+<p class="of-sub">Aprovecha propiedades destacadas en PETRA.</p></div>
+<div class="of-fs" role="group" aria-label="Filtrar ofertas"><button type="button" class="of-f" data-op="venta" aria-pressed="false">{icono('casa')}Venta</button><button type="button" class="of-f" data-op="arriendo" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.6 18.4v2.4a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.2a1 1 0 0 0 .7-.3l.8-.8a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r="1.2" fill="currentColor"/></svg>Arriendo</button></div></div>
 <div class="of-cin"><button type="button" class="of-fl izq" aria-label="Ofertas anteriores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
 <div class="of-l">{ofertas_html}</div>
 <button type="button" class="of-fl der" aria-label="Ofertas siguientes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
 <div class="of-dots" role="tablist" aria-label="Páginas de ofertas"></div>
+<div class="of-ban"><span class="of-ban-ic"><svg viewBox="0 0 24 24"><path d="M13.5 2L5 13.5h6L9.5 22 19 9.5h-6z" fill="currentColor"/></svg></span><b>¡Nuevas oportunidades cada semana!</b><span class="of-ban-t">Explora más inmuebles y encuentra el que se adapta a ti.</span><a class="of-ban-b" href="/inmobiliaria/">Ver todas las ofertas<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
 </div>
 </section>
 
@@ -3291,6 +3293,34 @@ a.burbuja:hover b{color:#1E8F5F}
 .of-dots button[aria-selected=true]{background:#0B3B2C}
 .of-dots button:hover{transform:scale(1.2)}
 @media (max-width:1560px){.of-fl.izq{left:-14px}.of-fl.der{right:-14px}}
+/* ofertas v3: ajustes del mockup 6 */
+#ofertas{position:relative;overflow:hidden;isolation:isolate}
+#ofertas:before,#ofertas:after{content:"";position:absolute;z-index:-1;border-radius:50%;background:#B6F23A}
+#ofertas:before{left:-150px;top:-170px;width:330px;height:300px;transform:rotate(-25deg)}
+#ofertas:after{right:-170px;bottom:-190px;width:340px;height:300px;transform:rotate(-30deg)}
+#ofertas .rec-ib{background:#D7F59A;box-shadow:none}
+#ofertas .rec-ib svg{width:60%;height:60%;color:#0B3B2C}
+#ofertas .rec-h h2{color:#0B3B2C}
+#ofertas .rec-h h2 em{color:#0B3B2C;background:#C5F249;border-radius:.3em;padding:0 .22em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+#ofertas .rec-h:hover h2 em .lt,#ofertas .rec-h h2 em .lt{color:#0B3B2C!important;background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important}
+#ofertas .rec-h h2 em .lp{background:none}
+#ofertas .rayos{--naranja:#9EE35A}
+#ofertas .of-sub{color:#4A5550}
+#ofertas .of-fs{align-self:center;margin:0}
+#ofertas .of-f{border:0;box-shadow:0 8px 20px rgba(11,59,44,.08);background:#F3F7E6;color:#0B3B2C}
+#ofertas .of-fs:not(.sel) .of-f[data-op=venta],#ofertas .of-f[aria-pressed=true]{background:#0B3B2C;border-color:#0B3B2C;color:#fff}
+#ofertas .ofc-p b{background:#EEF7D9;color:#0B3B2C;border-radius:999px}
+#ofertas .ofc-p b em{font-style:normal;color:#1E9A2E}
+#ofertas .ofc-btn{background:#E8601C;border-radius:999px}
+#ofertas .ofc-btn:hover{background:#D24F10}
+.of-ban{display:flex;align-items:center;gap:14px 26px;margin:30px auto 0;max-width:1340px;background:#F0F7DC;border-radius:999px;padding:12px 14px 12px 34px;box-shadow:0 10px 26px rgba(11,59,44,.06)}
+.of-ban-ic{width:40px;height:40px;color:#8FD12E;flex:none;display:grid;place-items:center}.of-ban-ic svg{width:100%;height:100%;transform:rotate(12deg)}
+.of-ban b{font-size:clamp(18px,1.7vw,27px);color:#0B3B2C;letter-spacing:-.02em;white-space:nowrap}
+.of-ban-t{flex:1;color:#4A5550;font-size:clamp(15px,1.15vw,18px)}
+.of-ban-b{display:inline-flex;align-items:center;gap:10px;background:#0B3B2C;color:#fff;text-decoration:none;font-weight:800;font-size:clamp(16px,1.25vw,19px);padding:15px 28px;border-radius:999px;white-space:nowrap;transition:transform .2s,background .2s}
+.of-ban-b svg{width:22px;height:22px}.of-ban-b:hover{background:#138A3A;transform:translateY(-2px)}
+@media (max-width:1000px){.of-ban{flex-wrap:wrap;border-radius:28px;padding:18px 20px;justify-content:center;text-align:center}.of-ban b{white-space:normal}.of-ban-t{flex-basis:100%}}
+
 @media (max-width:1100px){#ofertas .ofc{flex-basis:calc((100% - 2*var(--og))/3)}}
 @media (max-width:860px){#ofertas .rec-h{flex-wrap:wrap}#ofertas .of-fs{align-self:auto;margin:0;width:100%}#ofertas .ofc{flex-basis:calc((100% - var(--og))/2)}}
 @media (max-width:560px){#ofertas{--og:14px}#ofertas .ofc{flex-basis:86%}.of-fl{display:none}#ofertas .of-f{padding:0 20px;min-height:48px}}
