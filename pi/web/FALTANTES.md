@@ -1,6 +1,6 @@
 # Datos que faltan
 
-Generado el 2026-12-14 por `pi/web/generar_paginas.py`. Mientras falten, la web muestra «Consultar».
+Generado el 2026-12-15 por `pi/web/generar_paginas.py`. Mientras falten, la web muestra «Consultar».
 
 
 ## Torres de Sevilla II
@@ -184,33 +184,16 @@ Generado el 2026-12-14 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - SAU-199: falta m²
 - SAU-199: falta habitaciones
 - SAU-199: falta baños
-- SAU-201: falta habitaciones
-- SAU-201: falta baños
 - SAU-202: falta precio
 - SAU-202: falta m²
 - SAU-202: falta habitaciones
 - SAU-202: falta baños
-- SAU-203: falta precio
-- SAU-203: falta m²
-- SAU-203: falta habitaciones
-- SAU-203: falta baños
-- SAU-205: falta precio
-- SAU-205: falta m²
-- SAU-205: falta habitaciones
-- SAU-205: falta baños
-- SAU-206: falta precio
-- SAU-206: falta m²
-- SAU-206: falta habitaciones
-- SAU-206: falta baños
 - SAU-207: falta habitaciones
 - SAU-207: falta baños
 - SAU-208: falta habitaciones
 - SAU-208: falta baños
 - SAU-209: falta habitaciones
 - SAU-209: falta baños
-- SAU-212: falta precio
-- SAU-212: falta habitaciones
-- SAU-212: falta baños
 - SAU-213: falta precio
 - SAU-213: falta m²
 - SAU-213: falta habitaciones
@@ -315,10 +298,6 @@ Generado el 2026-12-14 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - MIT-130: falta m²
 - MIT-130: falta habitaciones
 - MIT-130: falta baños
-- MIT-36879: falta precio
-- MIT-36879: falta m²
-- MIT-36879: falta habitaciones
-- MIT-36879: falta baños
 
 ## Ciudad Tintal SM5 SL3
 - conjunto: faltan fotos del conjunto (fachada, zonas comunes)
@@ -1648,6 +1627,10 @@ Generado el 2026-12-14 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - LT-36752: falta m²
 - LT-36752: falta habitaciones
 - LT-36752: falta baños
+- LT-37138: falta precio
+- LT-37138: falta m²
+- LT-37138: falta habitaciones
+- LT-37138: falta baños
 
 ## Conjunto Residencial Bellavista 2
 - conjunto: falta localidad
