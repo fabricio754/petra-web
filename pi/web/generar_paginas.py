@@ -2555,36 +2555,22 @@ def landing():
 </div>
 </section>
 
-<section id="agentes" class="k-sec" aria-labelledby="ag-t">
-<div class="wrap"><div class="k-ag">
-<div class="k-ag-i">
-<img src="/img/madre.webp" alt="Agente PETRA trabajando desde casa en su portátil junto a su hijo" loading="lazy" width="859" height="1279">
-<div class="k-ag-tx">
-<h2 id="ag-t">Conviértete en <span>Agente PETRA</span></h2>
-<p>Genera ingresos mostrando inmuebles en tu conjunto o zona, con el respaldo y la capacitación de PETRA.</p>
-<i class="rayita"></i>
-</div>
-</div>
-<div class="k-card">
-<h3 class="pill menta">¿Qué ganas como Agente PETRA?</h3>
-<ul class="k-lst">
-<li><span class="ic">{icono('monedas')}</span><span><b>Ingresos reales</b> y por tus visitas.</span></li>
-<li><span class="ic">{icono('calendario')}</span><span><b>Horario flexible,</b> ideal para mamás.</span></li>
-<li><span class="ic">{icono('portatil')}</span><span><b>Trabaja desde casa</b> y cerca de tu familia.</span></li>
-<li><span class="ic">{icono('birrete')}</span><span><b>Capacitación y</b> acompañamiento constante.</span></li>
-<li><span class="ic">{icono('personas')}</span><span><b>Haz parte de una red</b> de mamás como tú.</span></li>
+<section id="agentes" class="k-sec ag4" aria-labelledby="ag-t">
+<div class="wrap ag4-in">
+<div class="ag4-f"><img src="/img/madre.webp" alt="Agente PETRA trabajando desde casa" loading="lazy" width="859" height="1279"><i class="ag4-ry" aria-hidden="true"></i></div>
+<div class="ag4-tx">
+<span class="ag4-pill">{icono('personas')}Programa de Agentes PETRA</span>
+<h2 id="ag-t">Conviértete en <em>Agente PETRA</em></h2>
+<p>Crece profesionalmente, genera ingresos reales y haz parte de una red que transforma la experiencia inmobiliaria.</p>
+<ul class="ag4-l">
+<li>{icono('monedas')}<span><b>Ingresos</b> reales por tus visitas.</span></li>
+<li>{icono('calendario')}<span><b>Horario flexible,</b> ideal para tu ritmo.</span></li>
+<li>{icono('manos')}<span><b>Capacitación</b> y acompañamiento continuo.</span></li>
+<li>{icono('estrella')}<span><b>Haz parte</b> de una red de agentes con PETRA.</span></li>
 </ul>
+<a class="ag4-btn" href="{wa_href("Hola, quiero saber más sobre ser Agente PETRA", NUM_AGENTES)}" target="_blank" rel="noopener" data-wa="Hola, quiero saber más sobre ser Agente PETRA" data-conjunto="" data-inmueble="" data-op="" data-num="{NUM_AGENTES}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1M19 7v6M16 10h6"/></svg><span>Quiero ser Agente PETRA</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 </div>
-<div class="k-ag-d">
-{tarjeta_testimonio}
-<a class="btn nar k-quiero" href="{wa_href("Hola, soy mamá y quiero saber más sobre ser Agente PETRA", NUM_AGENTES)}" target="_blank" rel="noopener" data-wa="Hola, soy mamá y quiero saber más sobre ser Agente PETRA" data-conjunto="" data-inmueble="" data-op="" data-num="{NUM_AGENTES}">{icono('personas')}<span>Quiero ser Agente PETRA</span>{icono('flecha')}</a>
 </div>
-<ul class="k-cifras">
-<li>{icono('edificio')}<b>{e(CIF.get("conjuntos") or n_conj)}</b><span>conjuntos<br>{e(CIF.get("conjuntos_txt") or "conectados")}</span></li>
-<li>{icono('personas')}<b>{e(CIF.get("agentes") or n_inm)}</b><span>{"Agentes PETRA<br>(mamás como tú)" if CIF.get("agentes") else "inmuebles<br>publicados hoy"}</span></li>
-<li>{icono('casa')}<span><b class="t">{e(CIF.get("ciudades") or ciudades_txt)}</b>(y más ciudades en expansión)</span></li>
-</ul>
-</div></div>
 </section>
 </main>
 <style>{CSS_LANDING}</style>
@@ -3348,6 +3334,32 @@ a.burbuja:hover b{color:#1E8F5F}
 .vp2 .vp2-g img{border-radius:clamp(18px,2.2vw,32px);filter:drop-shadow(0 16px 30px rgba(20,40,20,.12))}
 @media (max-width:1079px){.vp2{padding:40px 0 70px!important}.vp2-in{grid-template-columns:1fr}.vp2-t{padding-bottom:0;text-align:center}.vp2-bar{margin:0 auto 18px}.vp2 .vp2-g{justify-content:center}.vp2-dz{opacity:.5;width:60vw}.vp2-dd{display:none}.vp2:after{height:60px}}
 @media (max-width:560px){.vp2 .vp2-g{grid-template-columns:minmax(0,360px)}.vp2-dz{display:none}}
+
+/* agentes v4: igual al mockup 11 */
+main>section.ag4{margin:clamp(40px,5vw,80px) 0;padding:60px 0 70px!important;background:#F8F6EE;position:relative;overflow:hidden;isolation:isolate}
+.ag4:before{content:"";position:absolute;right:-110px;top:-120px;width:300px;height:260px;border-radius:50%;background:#0B3B2C;z-index:-1}
+.ag4:after{content:"";position:absolute;right:-140px;bottom:-170px;width:420px;height:280px;border-radius:50%;background:#B6F23A;transform:rotate(-15deg);z-index:-1}
+.ag4-in{max-width:1560px;display:grid;grid-template-columns:minmax(0,44fr) minmax(0,56fr);gap:clamp(24px,3vw,56px);align-items:center}
+.ag4-f{position:relative;height:clamp(460px,46vw,700px)}
+.ag4-f img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;border-radius:46% 54% 42% 58%/30% 38% 62% 70%;box-shadow:-14px -10px 0 #B6F23A}
+.ag4-ry{position:absolute;right:6%;top:12%;width:70px;height:60px}
+.ag4-ry:before,.ag4-ry:after,.ag4-ry i{content:"";position:absolute;width:8px;border-radius:4px;background:#B6F23A}
+.ag4-ry:before{height:34px;left:0;top:0;transform:rotate(-10deg)}.ag4-ry:after{height:34px;left:28px;top:6px;transform:rotate(35deg)}
+.ag4-pill{display:inline-flex;align-items:center;gap:12px;background:#D9F59C;color:#0B3B2C;font-weight:800;font-size:clamp(16px,1.3vw,21px);padding:12px 26px;border-radius:999px}
+.ag4-pill .ico{width:28px;height:28px}
+.ag4 h2{font-size:clamp(42px,4.8vw,82px);line-height:1;letter-spacing:-.035em;color:#0B3B2C;margin:26px 0 22px}
+.ag4 h2 em{font-style:normal;color:#1E9A2E;display:block}
+.ag4-tx>p{font-size:clamp(18px,1.6vw,26px);line-height:1.35;color:#17221E;margin:0 0 34px;max-width:680px}
+.ag4-l{list-style:none;margin:0 0 40px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.4vw,22px)}
+.ag4-l li{background:#EAF8D6;border-radius:24px;padding:22px 14px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;color:#0B1A14;font-size:clamp(15px,1.25vw,20px);line-height:1.25;transition:transform .25s,box-shadow .25s}
+.ag4-l li:hover{transform:translateY(-5px);box-shadow:0 14px 30px rgba(20,40,20,.1)}
+.ag4-l .ico{width:58px;height:58px;color:#0B3B2C;stroke-width:1.6}
+.ag4-l b{display:block;font-weight:800}
+.ag4-btn{display:inline-flex;align-items:center;gap:20px;background:#F26A1E;color:#fff;text-decoration:none;font-weight:800;font-size:clamp(20px,1.8vw,30px);padding:20px 44px;border-radius:999px;box-shadow:0 14px 30px rgba(242,106,30,.3);transition:transform .2s,background .2s;margin-left:clamp(0px,6vw,100px)}
+.ag4-btn:hover{transform:translateY(-3px);background:#DC5A10}
+.ag4-btn svg{width:40px;height:40px;flex:none}.ag4-btn svg:last-child{width:32px;height:32px}
+@media (max-width:1100px){.ag4-in{grid-template-columns:1fr}.ag4-f{height:460px;max-width:520px;margin:0 auto;width:100%}.ag4-l{grid-template-columns:repeat(2,1fr)}.ag4-btn{margin-left:0}}
+@media (max-width:560px){main>section.ag4{padding:36px 0 50px!important}.ag4-f{height:380px}.ag4-btn{padding:16px 24px;gap:12px}.ag4-btn svg{width:30px;height:30px}}
 /* propietarios v4: igual al mockup 9 */
 main>section.pp4{margin-top:clamp(40px,5vw,80px);display:grid;grid-template-columns:minmax(0,51fr) minmax(0,49fr);padding:0!important;background:#F8F6EE;position:relative;overflow:hidden;isolation:isolate}
 .pp4:after{content:"";position:absolute;right:-120px;bottom:-150px;width:260px;height:220px;border-radius:50%;background:#B6F23A;z-index:-1}
