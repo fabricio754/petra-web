@@ -2186,18 +2186,20 @@ def landing():
         foto = f'<img src="{f["src_s"]}" alt="{e(i["tipo_txt"])} en {e(i["operacion"])} en {e(c["corto"])}" loading="lazy">' if f else f'<span class="of-ph">{icono(tipo_icono(i["tipo"]))}</span>'
         dep = {"bogota": "Cundinamarca", "zipaquira": "Cundinamarca", "chia": "Cundinamarca"}.get(c["ciudad_slug"], "")
         lugar = c.get("barrio") or c["corto"]
-        det = [(icono("area"), f'{i["m2"]} m²' if i.get("m2") else "m²: consultar"), (icono("cama"), f'{i["habitaciones"]} hab.' if i.get("habitaciones") else "Hab: consultar")]
-        if i.get("banos"):
-            det.append((icono("bano"), f'{i["banos"]} baños'))
+        titulo_of = f'{i["tipo_txt"]} en {lugar}' + (f' - {c["corto"]}' if c.get("barrio") and sin_tildes_web(c["corto"]) not in sin_tildes_web(lugar) else "")
+        ubic_of = ", ".join(x for x in [c.get("barrio") or c.get("localidad"), c["ciudad"]] if x)
+        det = [(icono("cama"), f'{i["habitaciones"]} hab.' if i.get("habitaciones") else "Hab: consultar"),
+               (icono("bano"), (f'{i["banos"]} baño' + ("" if i["banos"] == 1 else "s")) if i.get("banos") else "Baños: consultar"),
+               (icono("area"), f'{i["m2"]} m²' if i.get("m2") else "m²: consultar")]
         pr = precio_txt(i)
         ant = f'<s>COP {pesos(i["precio_anterior"])[1:]}</s>' if i.get("precio_anterior") else ""
         precio = ("COP " + pr[1:]) if pr else "Precio: consultar"
-        ico_op = icono("etiqueta") if i["operacion"] == "venta" else icono("llave")
+        ico_op = icono("etiqueta") if i["operacion"] == "venta" else icono("casa")
         return (f'<article class="ofc" data-op="{i["operacion"]}"><a class="ofc-f" href="{i["url"]}" tabindex="-1" aria-hidden="true">{foto}</a>'
                 f'<span class="ofc-b {i["operacion"]}">{ico_op}{e(cap(i["operacion"]))}</span>'
                 f'<button type="button" class="fav ofc-fav" data-cod="{e(i["codigo"])}" aria-pressed="false" aria-label="Guardar {e(i["codigo"])}">{icono("corazon")}</button>'
-                f'<div class="ofc-c"><h3><a href="{i["url"]}">{e(i["tipo_txt"])} en {e(lugar)}</a></h3>'
-                f'{sello_mini(c, i)}<p class="ofc-l">{icono("pin")}{e(c["ciudad"])}{", " + dep if dep else ""}</p>'
+                f'<div class="ofc-c"><h3><a href="{i["url"]}">{e(titulo_of)}</a></h3>'
+                f'<p class="ofc-l">{icono("pin")}{e(ubic_of)}</p>'
                 f'<p class="ofc-d">{"".join(f"<span>{ic}{e(t)}</span>" for ic, t in det)}</p>'
                 f'<p class="ofc-p">{ant}<b>{e(precio)}</b></p>'
                 f'<a class="btn nar ofc-btn" href="{i["url"]}">Ver detalle {icono("flecha")}</a></div></article>')
@@ -2211,7 +2213,7 @@ def landing():
         if vistos_c.get(par[0]["slug"], 0) >= 2:
             continue
         sel_of.append(par); vistos_c[par[0]["slug"]] = vistos_c.get(par[0]["slug"], 0) + 1
-        if len(sel_of) == 4:
+        if len(sel_of) == 12:
             break
     ofertas_html = "".join(oferta(c, i) for c, i in sel_of)
     chat_data = {"np": NUM_PETRA, "ej": next((c.get("localidad") or c.get("barrio") for c in conjuntos if c.get("localidad") or c.get("barrio")), ""),
@@ -2378,8 +2380,12 @@ def landing():
 <section id="ofertas" class="of" aria-labelledby="of-t">
 <div class="wrap">
 <div class="rec-h"><span class="rec-ib">{icono('casa')}</span><div><h2 id="of-t">Ofertas para este <em>fin de semana</em><i class="rayos" aria-hidden="true"></i></h2>
-<p class="of-sub">Aprovecha propiedades destacadas en <button type="button" class="of-f" data-op="venta" aria-pressed="false">{icono('casa')}Venta</button> o <button type="button" class="of-f" data-op="arriendo" aria-pressed="false">{icono('llave')}Arriendo</button></p></div></div>
+<p class="of-sub">Aprovecha propiedades destacadas en</p></div>
+<div class="of-fs" role="group" aria-label="Filtrar ofertas"><button type="button" class="of-f" data-op="venta" aria-pressed="false">{icono('casa')}Venta</button><button type="button" class="of-f" data-op="arriendo" aria-pressed="false">{icono('llave')}Arriendo</button></div></div>
+<div class="of-cin"><button type="button" class="of-fl izq" aria-label="Ofertas anteriores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
 <div class="of-l">{ofertas_html}</div>
+<button type="button" class="of-fl der" aria-label="Ofertas siguientes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
+<div class="of-dots" role="tablist" aria-label="Páginas de ofertas"></div>
 </div>
 </section>
 
@@ -3159,14 +3165,57 @@ a.burbuja:hover b{color:#1E8F5F}
 @media (max-width:1079px){.vp2{padding:40px 0 70px!important}.vp2-in{grid-template-columns:1fr}.vp2-t{padding-bottom:0;text-align:center}.vp2-bar{margin:0 auto 18px}.vp2 .vp2-g{justify-content:center}.vp2-dz{opacity:.5;width:60vw}.vp2-dd{display:none}.vp2:after{height:60px}}
 @media (max-width:560px){.vp2 .vp2-g{grid-template-columns:minmax(0,360px)}.vp2-dz{display:none}}
 /* ofertas: encabezado como el mockup */
-#ofertas .rec-ib{background:transparent;box-shadow:none;width:clamp(64px,6vw,96px);height:clamp(64px,6vw,96px)}
-#ofertas .rec-ib .ico{color:#1E7A3C;width:80%;height:80%}
+/* ofertas v2: igual al mockup (carrusel con flechas y puntos) */
+#ofertas{background:#FBF8F1;padding:50px 0 44px!important;--og:24px}
+#ofertas .wrap{max-width:1500px;padding:0 24px}
+#ofertas .rec-h{align-items:center;margin-bottom:46px}
+#ofertas .rec-h>div:not(.of-fs){flex:1;min-width:0;border-left:2px solid #0F2A22}
+#ofertas .rec-ib{background:#EAF5E6;box-shadow:0 8px 22px rgba(11,59,44,.06);border-radius:24px;width:clamp(70px,6.5vw,104px);height:clamp(70px,6.5vw,104px)}
+#ofertas .rec-ib .ico{color:#138A3A;width:66%;height:66%;stroke-width:2.4}
 #ofertas .rec-h h2{color:#0F1A16}
-#ofertas .rec-h h2 em{color:#1E8F3C}
-#ofertas .rec-h>div{border-left-color:#0F2A22;border-left-width:2px}
-#ofertas .of-f[data-op=venta]{background:#E6F7CF;color:#0F2A22}
-#ofertas .of-f[data-op=arriendo]{background:#EFEFEA;color:#0F2A22}
-#ofertas .of-f[aria-pressed=true]{background:#0B3B2C;color:#fff}
+#ofertas .rec-h h2 em{color:#1E9A2E}
+#ofertas .of-sub{color:#4A5550;font-size:clamp(18px,1.9vw,28px);margin:6px 0 0}
+#ofertas .of-fs{display:flex;gap:22px;flex:none;align-self:flex-end;margin-bottom:-10px;border:0!important;padding:0!important}
+#ofertas .rec-h h2{font-size:clamp(28px,3.2vw,50px);overflow-wrap:normal;word-break:normal;hyphens:none}
+#ofertas .of-f{min-height:58px;padding:0 34px;font-size:clamp(17px,1.3vw,20px);gap:14px;border-radius:999px;background:#fff;color:#0F2A22;border:2px solid #E3E6DC;box-shadow:none}
+#ofertas .of-f .ico{width:24px;height:24px}
+#ofertas .of-fs:not(.sel) .of-f[data-op=venta],#ofertas .of-f[aria-pressed=true]{background:#138A3A;border-color:#138A3A;color:#fff}
+#ofertas .of-f:hover{transform:translateY(-2px)}
+.of-cin{position:relative}
+#ofertas .of-l{display:flex;gap:var(--og);overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:6px 20px 30px;margin:0 -20px -14px;scroll-padding:0 20px}
+#ofertas .of-l::-webkit-scrollbar{display:none}
+#ofertas .ofc{flex:0 0 calc((100% - 3*var(--og))/4);scroll-snap-align:start;border-radius:20px;background:#FFFDF9;border:1px solid #EFE9DD;box-shadow:0 14px 32px rgba(40,30,10,.08)}
+#ofertas .ofc-f{height:clamp(170px,13vw,200px)}
+#ofertas .ofc-b{top:14px;left:14px;font-size:16px;padding:6px 14px;gap:6px}
+#ofertas .ofc-b.venta{background:#EE6A3C}
+#ofertas .ofc-b.arriendo{background:#138A3A}
+#ofertas .ofc-b .ico{width:19px;height:19px}
+#ofertas .ofc-fav{width:44px;height:44px;background:#fff;border-radius:50%;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+#ofertas .ofc-c{padding:18px 22px 18px}
+#ofertas .ofc h3{font-size:clamp(17px,1.3vw,20px);font-weight:800;line-height:1.2;margin:0 0 8px;color:#0F1A16}
+#ofertas .ofc h3 a{color:inherit}
+#ofertas .ofc-l{font-size:15.5px;color:#55605A;margin:0 0 14px}
+#ofertas .ofc-l .ico{color:#EE6A3C}
+#ofertas .ofc-d{justify-content:space-between;gap:6px 10px;font-size:15.5px;color:#1C2622;margin:0 0 16px}
+#ofertas .ofc-d .ico{width:21px;height:21px;color:#1C2622}
+#ofertas .ofc-p{margin:auto 0 14px}
+#ofertas .ofc-p b{display:block;width:100%;text-align:center;background:#EEF6DA;color:#0F2A22;border-radius:14px;padding:12px 10px;font-size:clamp(17px,1.45vw,22px)}
+#ofertas .ofc-btn{margin-top:0;min-height:52px;border-radius:14px;background:#EE6A3C;font-size:18px}
+#ofertas .ofc-btn:hover{background:#DC5A2D}
+.of-fl{position:absolute;top:calc(50% - 40px);z-index:3;width:58px;height:58px;border-radius:50%;border:0;background:#fff;color:#0B3B2C;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 22px rgba(40,30,10,.14);transition:transform .2s,background .2s,color .2s,opacity .2s}
+.of-fl svg{width:24px;height:24px}
+.of-fl.izq{left:-42px}.of-fl.der{right:-42px}
+.of-fl:not(:disabled):hover{background:#138A3A;color:#fff;transform:scale(1.08)}
+.of-fl:disabled{opacity:.45;cursor:default}
+.of-fl[hidden],.of-dots[hidden]{display:none}
+.of-dots{display:flex;justify-content:center;gap:14px;margin-top:22px}
+.of-dots button{width:18px;height:18px;border-radius:50%;border:0;padding:0;background:#D7EDC3;cursor:pointer;transition:background .2s,transform .2s}
+.of-dots button[aria-selected=true]{background:#0B3B2C}
+.of-dots button:hover{transform:scale(1.2)}
+@media (max-width:1560px){.of-fl.izq{left:-14px}.of-fl.der{right:-14px}}
+@media (max-width:1100px){#ofertas .ofc{flex-basis:calc((100% - 2*var(--og))/3)}}
+@media (max-width:860px){#ofertas .rec-h{flex-wrap:wrap}#ofertas .of-fs{align-self:auto;margin:0;width:100%}#ofertas .ofc{flex-basis:calc((100% - var(--og))/2)}}
+@media (max-width:560px){#ofertas{--og:14px}#ofertas .ofc{flex-basis:86%}.of-fl{display:none}#ofertas .of-f{padding:0 20px;min-height:48px}}
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 /* alertas */
 .al{background:var(--bg);padding:30px 0 20px!important}
@@ -3380,6 +3429,8 @@ a.burbuja:hover b{color:#1E8F5F}
 .rec-h:hover .rec-ib{transform:rotate(-6deg) scale(1.06);background:var(--menta);box-shadow:0 14px 30px rgba(30,143,95,.25)}
 .rec-h:hover .rec-ib .ico{animation:petra-lupa 1.6s ease-in-out infinite}
 @keyframes petra-lupa{0%,100%{transform:translate(0,0) rotate(0)}25%{transform:translate(-6%,-6%) rotate(-12deg)}50%{transform:translate(6%,-3%) rotate(8deg)}75%{transform:translate(3%,6%) rotate(-4deg)}}
+.rec-h h2 .lp{display:inline-block;white-space:nowrap}
+.rec-h h2 em .lp{background:inherit}
 .rec-h h2 .lt{display:inline-block;color:inherit;transition:transform .3s,color .3s}
 .rec-h:hover .lt{animation:petra-ola .7s cubic-bezier(.34,1.56,.64,1) both;animation-delay:calc(var(--i)*28ms)}
 @keyframes petra-ola{0%{transform:translateY(0)}40%{transform:translateY(-10px) rotate(-3deg)}70%{transform:translateY(2px)}100%{transform:translateY(0)}}
@@ -3787,7 +3838,7 @@ document.querySelectorAll('.mi,.ed3').forEach(function(e){e.addEventListener('mo
 })();
 // separar letras de los títulos para la ola
 document.querySelectorAll('.rec-h h2').forEach(function(h){var i=0;h.setAttribute('aria-label',h.textContent.trim());
- (function rec(n){[].slice.call(n.childNodes).forEach(function(c){if(c.nodeType==3){var fr=document.createDocumentFragment();c.textContent.split('').forEach(function(ch){if(ch==' '){fr.appendChild(document.createTextNode(' '));return}var sp=document.createElement('span');sp.className='lt';sp.setAttribute('aria-hidden','true');sp.style.setProperty('--i',i++);sp.textContent=ch;fr.appendChild(sp)});c.replaceWith(fr)}else if(c.nodeType==1&&!c.classList.contains('rayos'))rec(c)})})(h)});
+ (function rec(n){[].slice.call(n.childNodes).forEach(function(c){if(c.nodeType==3){var fr=document.createDocumentFragment();c.textContent.split(/( +)/).forEach(function(w){if(!w)return;if(/^ +$/.test(w)){fr.appendChild(document.createTextNode(w));return}var pw=document.createElement('span');pw.className='lp';pw.setAttribute('aria-hidden','true');w.split('').forEach(function(ch){var sp=document.createElement('span');sp.className='lt';sp.style.setProperty('--i',i++);sp.textContent=ch;pw.appendChild(sp)});fr.appendChild(pw)});c.replaceWith(fr)}else if(c.nodeType==1&&!c.classList.contains('rayos'))rec(c)})})(h)});
 // alerta del inventario (nombre + WhatsApp)
 (function(){var A=document.getElementById('alz');if(!A)return;var B=document.getElementById('alz-b'),F=document.getElementById('alz-f'),S=document.getElementById('alz-s'),E=document.getElementById('alz-err'),OK=document.getElementById('alz-listo'),dest='',dop='';
  try{var g=JSON.parse(localStorage.getItem('petra_alerta')||'{}');if(g.n)F.nombre.value=g.n;if(g.t)F.tel.value=g.t}catch(e){}
@@ -3916,7 +3967,20 @@ if(RS){var rqf=0;RL.addEventListener('scroll',function(){if(!rqf)rqf=requestAnim
  pintarRec()}
 // ofertas
 var ofb=[].slice.call(document.querySelectorAll('.of-f')),ofc=[].slice.call(document.querySelectorAll('.ofc')),oop='';
-ofb.forEach(function(b){b.addEventListener('click',function(){oop=oop==b.dataset.op?'':b.dataset.op;ofb.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.op==oop)});ofc.forEach(function(c){c.hidden=oop&&c.dataset.op!=oop})})});
+var OL=document.querySelector('.of-l'),OD=document.querySelector('.of-dots'),OFS=document.querySelector('.of-fs');
+function ofGap(){return parseFloat(getComputedStyle(OL).columnGap)||0}
+function ofPags(){var v=ofc.filter(function(c){return !c.hidden});if(!v.length)return 1;var w=v[0].getBoundingClientRect().width+ofGap(),pp=Math.max(1,Math.round((OL.clientWidth+ofGap())/w));return Math.max(1,Math.ceil(v.length/pp))}
+function ofPag(){var mx=OL.scrollWidth-OL.clientWidth;return mx<=4?0:Math.round(OL.scrollLeft/(OL.clientWidth+ofGap()))}
+function ofIr(n){OL.scrollTo({left:n*(OL.clientWidth+ofGap()),behavior:'smooth'})}
+function ofNav(){if(!OL)return;var n=ofPags(),a=Math.min(ofPag(),n-1),mx=OL.scrollWidth-OL.clientWidth;
+ if(OD.children.length!=n){OD.innerHTML='';for(var k=0;k<n;k++){var d=document.createElement('button');d.type='button';d.setAttribute('role','tab');d.setAttribute('aria-label','Página '+(k+1)+' de ofertas');(function(k){d.addEventListener('click',function(){ofIr(k)})})(k);OD.appendChild(d)}}
+ [].forEach.call(OD.children,function(d,k){d.setAttribute('aria-selected',k==(OL.scrollLeft>=mx-8&&mx>4?n-1:a))});
+ OD.hidden=n<2;document.querySelectorAll('.of-fl').forEach(function(b){b.hidden=n<2});
+ var iz=document.querySelector('.of-fl.izq'),de=document.querySelector('.of-fl.der');if(iz){iz.disabled=OL.scrollLeft<8;de.disabled=OL.scrollLeft>mx-8}}
+if(OL){var oqf=0;OL.addEventListener('scroll',function(){if(!oqf)oqf=requestAnimationFrame(function(){oqf=0;ofNav()})},{passive:true});window.addEventListener('resize',ofNav);
+ document.querySelectorAll('.of-fl').forEach(function(b){b.addEventListener('click',function(){var mx=OL.scrollWidth-OL.clientWidth;OL.scrollTo({left:Math.max(0,Math.min(mx,OL.scrollLeft+(b.classList.contains('izq')?-1:1)*(OL.clientWidth+ofGap()))),behavior:'smooth'})})});
+ OL.addEventListener('keydown',function(ev){if(ev.key=='ArrowRight'||ev.key=='ArrowLeft'){ev.preventDefault();document.querySelector('.of-fl.'+(ev.key=='ArrowRight'?'der':'izq')).click()}});ofNav()}
+ofb.forEach(function(b){b.addEventListener('click',function(){oop=oop==b.dataset.op?'':b.dataset.op;ofb.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.op==oop)});if(OFS)OFS.classList.toggle('sel',!!oop);ofc.forEach(function(c){c.hidden=oop&&c.dataset.op!=oop});if(OL){OL.scrollLeft=0;ofNav()}})});
 // edificios
 var ef={ciudad:'',tipo:'',ar:0,ve:0},eb=[].slice.call(document.querySelectorAll('.ed-chips button')),es=document.querySelector('.ed-chips select'),ec=[].slice.call(document.querySelectorAll('.ed-fila .ed'));
 function edir(){var todo=!ef.ciudad&&!ef.tipo&&!ef.ar&&!ef.ve;
