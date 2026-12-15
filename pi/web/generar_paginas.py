@@ -1041,6 +1041,7 @@ ICONOS = {
     "bus": '<path d="M5 17V6a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v11zM5 11h14M7 20v-3M17 20v-3"/><circle cx="8" cy="14" r="1"/><circle cx="16" cy="14" r="1"/>',
     "arbol": '<path d="M12 21v-6M7 15h10l-5-12z"/>',
     "historial": '<path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5M12 7v5l3 2"/>',
+    "historial": '<path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/><path d="M12 7.5V12l3 2"/>',
     "lupareloj": '<circle cx="10.5" cy="10.5" r="7"/><path d="M21 21l-5.5-5.5M10.5 7v3.5l2.5 1.5"/>',
     "arena": '<path d="M6 3h12M6 21h12M7 3c0 5 10 5 10 9s-10 4-10 9M17 3c0 5-10 5-10 9s10 4 10 9"/>',
     "imagen": '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="M21 16l-5-5-6 6-3-3-4 4"/>',
@@ -2356,8 +2357,8 @@ def landing():
 
 <section id="recientes" class="rec" aria-labelledby="rec-t" hidden data-cj="{e(json.dumps(rec_data, ensure_ascii=False))}">
 <div class="wrap">
-<div class="rec-h"><span class="rec-ib">{icono('lupareloj')}</span><div><h2 id="rec-t">Búsquedas <em>recientes</em><i class="rayos" aria-hidden="true"></i></h2><p>Retoma fácilmente los conjuntos e inmuebles que estuviste explorando.</p></div></div>
-<div class="rec-cin"><div class="rec-l" tabindex="0" role="region" aria-label="Conjuntos vistos recientemente"></div></div><div class="rec-nav"><button type="button" class="rec-fl izq" aria-label="Anteriores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><div class="rec-pb" role="slider" tabindex="0" aria-label="Avance del carrusel" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div><button type="button" class="rec-fl der" aria-label="Siguientes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+<div class="rec-h"><span class="rec-ib">{icono('historial')}</span><div><h2 id="rec-t">Búsquedas <em>recientes</em><i class="rayos" aria-hidden="true"></i></h2><p>Retoma fácilmente los conjuntos e inmuebles que estuviste explorando.</p></div></div>
+<div class="rec-cin"><div class="rec-l" tabindex="0" role="region" aria-label="Conjuntos vistos recientemente"></div></div><div class="rec-nav"><button type="button" class="rec-fl izq" aria-label="Anteriores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="rec-pb" role="slider" tabindex="0" aria-label="Avance del carrusel" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div><button type="button" class="rec-fl der" aria-label="Siguientes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
 </div>
 </section>
 
@@ -3381,8 +3382,8 @@ a.burbuja:hover b{color:#1E8F5F}
 .rec-cin{position:relative}
 .rec-l{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:6px 4px 22px;margin:0 -4px;scrollbar-width:thin;scrollbar-color:#1E8F5F transparent;-webkit-overflow-scrolling:touch}
 .rec-l::-webkit-scrollbar{height:8px}.rec-l::-webkit-scrollbar-thumb{background:#1E8F5F;border-radius:8px}
-.rec-l>.rc{flex:0 0 calc((100% - 44px)/3);scroll-snap-align:start}
-@media (max-width:999px){.rec-l>.rc{flex-basis:calc((100% - 22px)/2)}}
+.rec-l>.rc{flex:0 0 calc((100% - 2*var(--rg,22px))/3);scroll-snap-align:start}
+@media (max-width:999px){.rec-l>.rc{flex-basis:calc((100% - var(--rg,22px))/2)}}
 @media (max-width:640px){.rec-l>.rc{flex-basis:85%}}
 @media (max-width:640px){#recientes .rec-h{gap:14px}#recientes .rec-ib{width:60px;height:60px;border-radius:18px}#recientes .rec-h>div{padding-left:14px}#recientes .rec-h h2{font-size:24px;padding-right:0;white-space:nowrap}#recientes .rec-h .rayos{display:none}#recientes .rec-h p{font-size:15px}
 #recientes .rc-b{gap:10px;padding:14px}#recientes .rc-i{padding-right:10px}#recientes .rc-i svg{width:32px;height:32px}#recientes .rc-t small{font-size:14px}#recientes .rc-t small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}#recientes .rc-t small svg{vertical-align:-3px;margin-right:4px}#recientes .rc-a{width:42px;height:42px}#recientes .rc-v{font-size:13px;padding:5px 11px}}
@@ -3440,7 +3441,7 @@ a.burbuja:hover b{color:#1E8F5F}
 #recientes .rc-al{margin:0 22px 22px;min-height:50px;background:#F3FBF6;color:#0F5C45!important;border:1.5px solid #BFE3CF;font-size:15px}
 #recientes .rc-al svg{color:#1E8F5F}
 #recientes .rc-al:hover{background:#E3F6EB;border-color:#1E8F5F;transform:translateY(-2px);box-shadow:0 8px 18px rgba(30,143,95,.15)}
-.rec-nav{display:flex;align-items:center;justify-content:center;gap:22px;margin:4px auto 0;max-width:560px}
+.rec-nav{display:flex;align-items:center;justify-content:center;gap:36px;margin:8px auto 0;max-width:660px;position:relative;z-index:1}
 .rec-nav[hidden]{display:none}
 .rec-fl{flex:none;width:52px;height:52px;border-radius:50%;border:1.5px solid #DCE8E2;background:#fff;color:var(--bosque);display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 16px rgba(0,21,16,.08);transition:transform .2s,background .2s,color .2s,opacity .2s,border-color .2s}
 .rec-fl svg{width:22px;height:22px}
@@ -3452,6 +3453,45 @@ a.burbuja:hover b{color:#1E8F5F}
 .rec-pb.arr i{transition:none}
 .rec-pb:hover i,.rec-pb:focus-visible i{background:#1E8F5F}
 .rec-pb:focus-visible,.rec-l:focus-visible{box-shadow:0 0 0 3px rgba(30,143,95,.35)}
+/* recientes v3: igual al mockup (fondo crema, ícono sin cuadro, activo verde, chevrones, mancha verde) */
+#recientes{--rg:34px;background:#FBF8F1;position:relative;overflow:hidden;padding:44px 0 46px!important}
+#recientes:before{content:"";position:absolute;left:-70px;bottom:-70px;width:280px;height:200px;background:radial-gradient(closest-side,#D6F25C 97%,transparent 100%) 90px 90px/190px 150px no-repeat,radial-gradient(closest-side,#8CC46A 97%,transparent 100%) 0 0/190px 200px no-repeat;opacity:.9;pointer-events:none}
+#recientes .wrap{max-width:1532px;padding:0 24px;position:relative;z-index:1}
+#recientes .rec-h{margin-bottom:40px}
+#recientes .rec-ib{background:#EAF5E6;border-radius:28px;box-shadow:0 8px 24px rgba(11,59,44,.06)}
+#recientes .rec-ib .ico{color:#0B3B2C;stroke-width:2.1}
+#recientes .rec-h h2{color:#0B3B2C}
+#recientes .rec-h h2 em{color:#0E6B3F}
+#recientes .rec-h>div{border-left-color:#0E6B3F}
+#recientes .rec-h p{color:#4A5550}
+#recientes .rc{background:#FFFDF9;border-color:#EFE9DD;box-shadow:0 14px 34px rgba(40,30,10,.08)}
+#recientes .rc.act{transform:none;box-shadow:0 18px 42px rgba(40,30,10,.13);border-color:#E6DFD0}
+#recientes .rc-i,#recientes .rc.act .rc-i{width:auto;height:auto;background:transparent;color:#0B3B2C;border-radius:0}
+#recientes .rc-i svg{width:42px;height:42px;stroke-width:1.7}
+#recientes .rc-b{gap:22px;padding:22px 22px 18px}
+#recientes .rc-t b{font-size:clamp(18px,1.36vw,24px);color:#0B3B2C;letter-spacing:-.01em}
+#recientes .rc-b{flex:1}
+#recientes .rec-l{gap:var(--rg);padding:14px 20px 52px;margin:0 -20px -26px;scroll-padding:0 20px}
+#recientes .rc-t b{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.12;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#recientes .rc-ver{background:#EE6A3C;border-radius:16px}
+#recientes .rc-ver:hover{background:#DC5A2D}
+#recientes .rc.act .rc-ver{background:#0E5E37;box-shadow:none}
+#recientes .rc.act .rc-ver:hover{background:#0B4D2D}
+#recientes .rc-al{background:#F4FAEE;border-color:#C9E3B8;color:#0B3B2C!important;border-radius:16px}
+#recientes .rc-al svg{color:#0B3B2C}
+#recientes .rc-v{background:#EEF8D9}
+#recientes .rc-fav{color:#1A1A1A}
+#recientes .rc-fav[aria-pressed=true]{color:#E5484D}
+#recientes .rc-fav[aria-pressed=true] svg{fill:none;stroke:#E5484D}
+#recientes .rec-fl{width:58px;height:58px;border:0;background:#fff;color:#0B3B2C;box-shadow:0 8px 22px rgba(40,30,10,.12)}
+#recientes .rec-fl svg{width:24px;height:24px;stroke-width:2.6}
+#recientes .rec-fl:disabled{opacity:.55;box-shadow:0 6px 16px rgba(40,30,10,.08)}
+#recientes .rec-fl:not(:disabled):hover{background:#0E5E37;color:#fff}
+#recientes .rec-pb{height:10px;background:#E8EBDD}
+#recientes .rec-pb i{background:#0E5E37}
+#recientes+section,#recientes~.rec-m{border-top:0}
+@media (max-width:999px){#recientes{--rg:22px}}
+@media (max-width:640px){#recientes{--rg:14px;padding:30px 0 34px!important}#recientes:before{display:none}#recientes .wrap{padding:0 16px}#recientes .rc-i svg{width:32px;height:32px}#recientes .rc-b{gap:12px}#recientes .rec-fl{width:46px;height:46px}#recientes .rec-nav{gap:16px}}
 @media (prefers-reduced-motion:no-preference){
  #recientes .rc{opacity:0;translate:0 26px}
  #recientes.ve .rc{opacity:1;translate:0 0;transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s,border-color .3s,opacity .6s,translate .7s cubic-bezier(.2,.8,.2,1)}
@@ -3816,16 +3856,17 @@ function pintarRec(){if(!RS)return;var V=[];try{V=JSON.parse(localStorage.getIte
  RS.querySelectorAll('.rc-fav').forEach(function(b){b.addEventListener('click',function(){var i=FV.indexOf(b.dataset.s);i>-1?FV.splice(i,1):FV.push(b.dataset.s);b.setAttribute('aria-pressed',i<0);b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');try{localStorage.setItem('petra_favs_conj',JSON.stringify(FV))}catch(e){}window.petraFavMarca&&petraFavMarca(b.dataset.s,false)})});
  RL.scrollLeft=0;recFl()}
 var RL=RS&&RS.querySelector('.rec-l');
+function recGap(){return parseFloat(getComputedStyle(RL).columnGap)||22}
 function recCards(){return [].slice.call(RL.querySelectorAll('.rc'))}
 function recFl(){if(!RL)return;var a=RS.querySelector('.rec-fl.izq'),b=RS.querySelector('.rec-fl.der'),pb=RS.querySelector('.rec-pb'),mx=RL.scrollWidth-RL.clientWidth,cs=recCards(),
-  vis=cs.length?Math.max(1,Math.round(RL.clientWidth/(cs[0].getBoundingClientRect().width+22))):1,fr=Math.min(1,vis/Math.max(1,cs.length)),pr=mx>4?RL.scrollLeft/mx:0;
+  vis=cs.length?Math.max(1,Math.round(RL.clientWidth/(cs[0].getBoundingClientRect().width+recGap()))):1,fr=Math.min(1,vis/Math.max(1,cs.length)),pr=mx>4?RL.scrollLeft/mx:0;
  a.disabled=RL.scrollLeft<8;b.disabled=RL.scrollLeft>mx-8;RS.querySelector('.rec-nav').hidden=mx<=4;
  pb.style.setProperty('--w',(fr*100)+'%');pb.style.setProperty('--x',(pr*(1-fr)*100/fr)+'%');pb.setAttribute('aria-valuenow',Math.round(pr*100));
  if(!RS.classList.contains('hov')){var r=RL.getBoundingClientRect(),c=r.left+r.width/2,best=null,bd=1e9;
   if(vis>=3&&cs.length>=3){cs.forEach(function(x){var q=x.getBoundingClientRect(),d=Math.abs(q.left+q.width/2-c);if(d<bd){bd=d;best=x}})}
   else{cs.forEach(function(x){var q=x.getBoundingClientRect(),d=Math.abs(q.left-r.left);if(d<bd){bd=d;best=x}})}
   cs.forEach(function(x){x.classList.toggle('act',x===best)})}}
-function recPaso(d){var c=RL.querySelector('.rc'),w=c?c.getBoundingClientRect().width+22:RL.clientWidth;RL.scrollBy({left:d*w,behavior:'smooth'})}
+function recPaso(d){var c=RL.querySelector('.rc'),w=c?c.getBoundingClientRect().width+recGap():RL.clientWidth;RL.scrollBy({left:d*w,behavior:'smooth'})}
 if(RS){var rqf=0;RL.addEventListener('scroll',function(){if(!rqf)rqf=requestAnimationFrame(function(){rqf=0;recFl()})},{passive:true});window.addEventListener('resize',recFl);
  RS.querySelectorAll('.rec-fl').forEach(function(b){b.addEventListener('click',function(){recPaso(b.classList.contains('izq')?-1:1)})});
  RL.addEventListener('keydown',function(ev){if(ev.key=='ArrowRight'){ev.preventDefault();recPaso(1)}else if(ev.key=='ArrowLeft'){ev.preventDefault();recPaso(-1)}});
@@ -3837,7 +3878,7 @@ if(RS){var rqf=0;RL.addEventListener('scroll',function(){if(!rqf)rqf=requestAnim
  // arrastrar con mouse
  var dx=null,dl=0,mov=false;RL.addEventListener('pointerdown',function(ev){if(ev.pointerType!='mouse'||ev.button)return;dx=ev.clientX;dl=RL.scrollLeft;mov=false});
  window.addEventListener('pointermove',function(ev){if(dx===null)return;var d=ev.clientX-dx;if(!mov&&Math.abs(d)>6){mov=true;RL.classList.add('arr');RL.style.scrollBehavior='auto';RL.style.scrollSnapType='none'}if(mov)RL.scrollLeft=dl-d});
- window.addEventListener('pointerup',function(){if(dx===null)return;dx=null;if(mov){RL.classList.remove('arr');RL.style.scrollBehavior='';RL.style.scrollSnapType='';var c=RL.querySelector('.rc'),w=c?c.getBoundingClientRect().width+22:1;RL.scrollTo({left:Math.round(RL.scrollLeft/w)*w,behavior:'smooth'})}});
+ window.addEventListener('pointerup',function(){if(dx===null)return;dx=null;if(mov){RL.classList.remove('arr');RL.style.scrollBehavior='';RL.style.scrollSnapType='';var c=RL.querySelector('.rc'),w=c?c.getBoundingClientRect().width+recGap():1;RL.scrollTo({left:Math.round(RL.scrollLeft/w)*w,behavior:'smooth'})}});
  RL.addEventListener('click',function(ev){if(mov){ev.preventDefault();ev.stopPropagation();mov=false}},true);
  RL.addEventListener('dragstart',function(ev){ev.preventDefault()});
  // tarjeta activa al pasar el mouse
