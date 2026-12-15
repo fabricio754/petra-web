@@ -615,15 +615,23 @@ main.wrap{max-width:1080px}
 .mm-l{list-style:none;margin:0;padding:0 24px 0 0;border-right:1.5px solid #E3E8E1}
 .mm-l li+li{border-top:1.5px solid #EEF1EA}
 .mm-l a{white-space:normal;display:flex!important;align-items:center;gap:20px;padding:18px 18px!important;border-radius:16px!important;color:#0B1A14!important;font-size:19px!important;font-weight:600!important;text-decoration:none;transition:background .2s}
-.mm-l li:first-child a,.mm-l a:hover{background:linear-gradient(90deg,#E4F7CF,#F3FBEA)!important;color:#0B1A14!important}
-.mm-l li:first-child+li{border-top:0}
+.mm-l li.on a{background:linear-gradient(90deg,#E4F7CF,#F3FBEA)!important;color:#0B1A14!important}
+.mm-l li.on+li{border-top-color:transparent}
+.links .mm-l li a:hover,.links .mm-l li.on a,.links .mm-l li.on a:hover{color:#0B1A14!important}
+.mm-r{position:relative;min-height:330px}
+.links .mm-p{position:absolute!important;inset:0;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.links .mm-p.on{opacity:1;visibility:visible}
+.mm-ft{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 4s ease}
+.links .mm-p.on .mm-ft{transform:scale(1.06)}
+.links .mm-p:has(.mm-ft):before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(6,40,27,.93) 0%,rgba(8,50,33,.72) 50%,rgba(8,50,33,.08) 100%)}
+.links .mm-p .mm-pt{z-index:2}
 .mm-ic svg{width:34px;height:34px;color:#0B3B2C;display:block}
 .mm-l a>span:nth-child(2){flex:1}
 .mm-ch{width:20px;height:20px;color:#0B1A14;transition:transform .2s}
 .mm-l a:hover .mm-ch{transform:translateX(4px)}
 .links .mm-p{white-space:normal;position:relative;display:block;border-radius:26px!important;overflow:hidden;background:radial-gradient(120% 120% at 100% 0,#2F7D4E 0,#0E4A33 45%,#0A3324 100%);text-decoration:none;min-height:330px;padding:0!important}
 .links .mm-p:hover{background:radial-gradient(120% 120% at 100% 0,#2F7D4E 0,#0E4A33 45%,#0A3324 100%)!important}
-.mm-p img{position:absolute;right:-30px;bottom:-6px;width:78%;height:auto;opacity:.95;-webkit-mask-image:linear-gradient(to right,transparent,#000 40%);mask-image:linear-gradient(to right,transparent,#000 40%)}
+.mm-p img.mm-il{position:absolute;right:-30px;bottom:-6px;width:78%;height:auto;opacity:.95;-webkit-mask-image:linear-gradient(to right,transparent,#000 40%);mask-image:linear-gradient(to right,transparent,#000 40%)}
 .mm-pt{position:relative;display:flex;flex-direction:column;gap:18px;padding:70px 34px 34px;max-width:420px}
 .mm-pt b{color:#fff;font-size:32px;line-height:1.06;letter-spacing:-.025em;font-weight:900}
 .mm-pt b em{font-style:normal;color:#C5F249}
@@ -1176,7 +1184,7 @@ window.petraWA=function(r){(r||document).querySelectorAll('a[data-wa]').forEach(
 })};petraWA();
 (function(){var b=document.getElementById('hmb'),m=document.getElementById('menu-m');if(!b||!m)return;function t(o){m.hidden=!o;b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Cerrar menú':'Abrir menú');if(o)m.style.top=b.closest('.nav').offsetHeight+'px'}
  b.addEventListener('click',function(){t(m.hidden)});m.addEventListener('click',function(e){if(e.target.closest('a'))t(false)});document.addEventListener('keydown',function(e){if(e.key=='Escape')t(false)})})();
-(function(){var D=document.querySelector('.dd');if(D){var b=D.querySelector('.dd-b');function t(o){D.classList.toggle('open',o);b.setAttribute('aria-expanded',o)}b.addEventListener('click',function(){t(!D.classList.contains('open'))});document.addEventListener('click',function(e){if(!D.contains(e.target))t(false)});document.addEventListener('keydown',function(e){if(e.key=='Escape'){t(false);D.querySelectorAll('a').forEach(function(a){a.blur()})}});D.querySelectorAll('.mm a').forEach(function(a){a.addEventListener('click',function(){t(false)})})}
+(function(){var D=document.querySelector('.dd');if(D){var b=D.querySelector('.dd-b');function t(o){D.classList.toggle('open',o);b.setAttribute('aria-expanded',o)}b.addEventListener('click',function(){t(!D.classList.contains('open'))});document.addEventListener('click',function(e){if(!D.contains(e.target))t(false)});document.addEventListener('keydown',function(e){if(e.key=='Escape'){t(false);D.querySelectorAll('a').forEach(function(a){a.blur()})}});D.querySelectorAll('.mm a').forEach(function(a){a.addEventListener('click',function(){t(false)})});var LI=[].slice.call(D.querySelectorAll('.mm-l li')),PP=[].slice.call(D.querySelectorAll('.mm-p'));function sel(k){LI.forEach(function(l){l.classList.toggle('on',l.dataset.k==k)});PP.forEach(function(x){x.classList.toggle('on',x.dataset.k==k)})}LI.forEach(function(l){l.addEventListener('mouseenter',function(){sel(l.dataset.k)});l.addEventListener('focusin',function(){sel(l.dataset.k)})});D.addEventListener('mouseleave',function(){sel('todos')})}
  var fb=document.getElementById('hn-fav');document.querySelectorAll('.hi[data-hi]').forEach(function(a){a.addEventListener('click',function(e){var bi=document.getElementById('btop-in');if(a.dataset.hi=='bus'&&bi){e.preventDefault();scrollTo({top:0,behavior:'smooth'});bi.focus()}if(a.dataset.hi=='fav'&&fb){e.preventDefault();scrollTo({top:0,behavior:'smooth'});fb.click()}})});
  if(fb&&/[?&]fav=1/.test(location.search))setTimeout(function(){fb.click()},600)})();
 (function(){var T=document.getElementById('tabbar');if(!T)return;var A=[].slice.call(T.querySelectorAll('a')),pg=location.pathname;function act(k){A.forEach(function(a){a.classList.toggle('act',a.dataset.t==k)})}
@@ -1244,10 +1252,45 @@ CAMPANA = ('<a class="campana" target="_blank" rel="noopener" aria-label="Avísa
            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><i></i></a>')
 
 
+_MM_CACHE = {}
+def mm_promos():
+    """Tarjetas del menú de Edificios conectados: una por opción, con foto real y conteo real."""
+    if "h" in _MM_CACHE:
+        return _MM_CACHE["h"]
+    APTO = ("apartamento", "apartaestudio", "penthouse")
+    grupos = [("apto", lambda i: i["tipo"] in APTO, "Apartamentos en conjuntos <em>conectados</em>", "apartamento", "apartamentos", "/inmobiliaria/?tipo=apartamento", "Ver apartamentos"),
+              ("casa", lambda i: i["tipo"] == "casa", "Casas en conjuntos <em>conectados</em>", "casa", "casas", "/inmobiliaria/?tipo=casa", "Ver casas"),
+              ("arr", lambda i: i["operacion"] == "arriendo", "Inmuebles en <em>arriendo</em>", "inmueble", "inmuebles", "/inmobiliaria/?op=arriendo", "Ver arriendos"),
+              ("ven", lambda i: i["operacion"] == "venta", "Inmuebles en <em>venta</em>", "inmueble", "inmuebles", "/inmobiliaria/?op=venta", "Ver ventas")]
+    FL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
+    def tarjeta(k, href, fondo, titulo, texto, boton, on=False):
+        return (f'<a class="mm-p{" on" if on else ""}" data-k="{k}" href="{href}">{fondo}<span class="mm-pt"><i class="mm-ry" aria-hidden="true"></i>'
+                f'<b>{titulo}</b><span>{texto}</span><span class="mm-pb">{boton}{FL}</span></span></a>')
+    html = [tarjeta("todos", "/conjuntos/", '<img class="mm-il" src="/img/vp_izq.svg" alt="" aria-hidden="true">',
+                    "Explora nuestros conjuntos <em>conectados</em>", "Inmuebles verificados, con acompañamiento real.", "Ver conjuntos", True)]
+    usados = set()
+    for k, ok, titulo, sing, plur, href, boton in grupos:
+        lst = [(c, i) for c, i in todos_inm if ok(i)]
+        n = len(lst)
+        cand = [(c, i) for c, i in lst if i.get("fotos_ok")] or [(c, i) for c, i in lst if foto_inm(c, i)]
+        elegido = next(((c, i) for c, i in cand if c["slug"] not in usados), cand[0] if cand else None)
+        if elegido:
+            usados.add(elegido[0]["slug"])
+            f = foto_inm(*elegido)
+            fondo = f'<img class="mm-ft" src="{e(f["src"])}" alt="" aria-hidden="true" loading="lazy">'
+        else:
+            fondo = '<img class="mm-il" src="/img/vp_izq.svg" alt="" aria-hidden="true">'
+        texto = (f"{n} {sing if n == 1 else plur} disponible{'' if n == 1 else 's'} hoy, verificados por PETRA." if n else "Pregúntanos por WhatsApp qué hay disponible.")
+        html.append(tarjeta(k, href, fondo, titulo, texto, boton))
+    _MM_CACHE["h"] = "".join(html)
+    return _MM_CACHE["h"]
+
+
 def encabezado(tipo=""):
+    MM_PROMOS = mm_promos()
     return f"""<header class="top"><div class="wrap nav">
 <a class="brand" href="/"><img src="/img/logo.png" alt="PETRA Plataforma Inmobiliaria" width="126" height="22"><small>PLATAFORMA INMOBILIARIA</small></a>
-<nav class="links" aria-label="Principal"><a href="/#buscar" data-s="buscar">Inicio</a><div class="dd"><a href="/conjuntos/" data-s="edificios" class="dd-a">Edificios conectados<svg class="dd-ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a><button type="button" class="dd-b" aria-expanded="false" aria-controls="mm" aria-label="Abrir menú de edificios conectados"></button><div class="mm" id="mm"><ul class="mm-l"><li><a href="/conjuntos/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v16M14 9h5a1 1 0 0 1 1 1v11M3 21h18M8 8h2M8 12h2M8 16h2M17 13h0M17 17h0"/></svg></span><span>Todos los conjuntos</span><svg class="mm-ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a></li><li><a href="/inmobiliaria/?tipo=apartamento"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v16M14 9h5a1 1 0 0 1 1 1v11M3 21h18M8 8h2M8 12h2M8 16h2M17 13h0M17 17h0"/></svg></span><span>Apartamentos</span><svg class="mm-ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a></li><li><a href="/inmobiliaria/?tipo=casa"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6"/></svg></span><span>Casas</span><svg class="mm-ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a></li><li><a href="/inmobiliaria/?op=arriendo"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.6 18.4v2.4a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.2a1 1 0 0 0 .7-.3l.8-.8a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r="1.2" fill="currentColor"/></svg></span><span>Arriendo</span><svg class="mm-ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a></li><li><a href="/inmobiliaria/?op=venta"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.4"/></svg></span><span>Venta</span><svg class="mm-ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a></li></ul><a class="mm-p" href="/conjuntos/"><img src="/img/vp_izq.svg" alt="" aria-hidden="true"><span class="mm-pt"><i class="mm-ry" aria-hidden="true"></i><b>Explora nuestros conjuntos <em>conectados</em></b><span>Inmuebles verificados, con acompañamiento real.</span><span class="mm-pb">Ver conjuntos<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></a></div></div><a href="/#como-funciona" data-s="como-funciona">Cómo funciona</a><a href="/#propietarios" data-s="propietarios">Propietarios</a><a href="/#agentes" data-s="agentes">Agentes PETRA</a></nav>
+<nav class="links" aria-label="Principal"><a href="/#buscar" data-s="buscar">Inicio</a><div class="dd"><a href="/conjuntos/" data-s="edificios" class="dd-a">Edificios conectados<svg class="dd-ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a><button type="button" class="dd-b" aria-expanded="false" aria-controls="mm" aria-label="Abrir menú de edificios conectados"></button><div class="mm" id="mm"><ul class="mm-l"><li data-k="todos" class="on"><a href="/conjuntos/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v16M14 9h5a1 1 0 0 1 1 1v11M3 21h18M8 8h2M8 12h2M8 16h2M17 13h0M17 17h0"/></svg></span><span>Todos los conjuntos</span><svg class="mm-ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a></li><li data-k="apto"><a href="/inmobiliaria/?tipo=apartamento"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v16M14 9h5a1 1 0 0 1 1 1v11M3 21h18M8 8h2M8 12h2M8 16h2M17 13h0M17 17h0"/></svg></span><span>Apartamentos</span><svg class="mm-ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a></li><li data-k="casa"><a href="/inmobiliaria/?tipo=casa"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6"/></svg></span><span>Casas</span><svg class="mm-ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a></li><li data-k="arr"><a href="/inmobiliaria/?op=arriendo"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.6 18.4v2.4a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.2a1 1 0 0 0 .7-.3l.8-.8a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r="1.2" fill="currentColor"/></svg></span><span>Arriendo</span><svg class="mm-ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a></li><li data-k="ven"><a href="/inmobiliaria/?op=venta"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.4"/></svg></span><span>Venta</span><svg class="mm-ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a></li></ul><div class="mm-r">{MM_PROMOS}</div></div></div><a href="/#como-funciona" data-s="como-funciona">Cómo funciona</a><a href="/#propietarios" data-s="propietarios">Propietarios</a><a href="/#agentes" data-s="agentes">Agentes PETRA</a></nav>
 {HICONS}{boton_wa("Hola, vi PETRA {origen}. Quiero información.", "Contáctanos por WhatsApp", clase="btn wa-top")}
 {CAMPANA if tipo == "inicio" else ""}<button type="button" class="hmb" id="hmb" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-m"><span></span><span></span><span></span></button>
 </div>
