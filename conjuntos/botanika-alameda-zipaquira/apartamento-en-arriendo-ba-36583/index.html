@@ -323,6 +323,41 @@ main.wrap{max-width:1080px}
 .top .btn.wa{min-height:42px;padding:8px 16px;font-size:15px}
 @media (max-width:980px){.lema{display:none}.links{order:3;width:100%;margin:0}.top .nav{gap:6px 14px}.top .btn.wa{margin-left:auto}}
 .hmb,.campana,.menu-m{display:none}
+/* encabezado interactivo (computador) */
+@media (min-width:1080px) and (hover:hover){
+.top>.wrap.nav{background:radial-gradient(420px circle at var(--mx,-500px) var(--my,50%),rgba(197,242,73,.16),transparent 60%),#0B3B2C;transition:box-shadow .3s,transform .3s}
+.top>.wrap.nav:hover{box-shadow:0 16px 40px rgba(0,21,16,.32),inset 0 0 0 1.5px rgba(197,242,73,.35)}
+.brand{transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.brand:hover{transform:translateY(-2px) scale(1.04)}
+.brand small{transition:letter-spacing .35s,color .3s}
+.brand:hover small{letter-spacing:.4em;color:#C5F249}
+.links{position:relative}
+.lk-pill{position:absolute;top:50%;left:0;height:42px;width:0;border-radius:999px;background:rgba(197,242,73,.2);transform:translateY(-50%);opacity:0;pointer-events:none;transition:left .35s cubic-bezier(.34,1.3,.64,1),width .35s cubic-bezier(.34,1.3,.64,1),opacity .25s;z-index:0}
+.links.pv .lk-pill{opacity:1}
+.links>a,.links>.dd{position:relative;z-index:1}
+.links a:hover:not(.act){background:transparent!important}
+.top .links>a:not(.act):hover,.top .links .dd-a:not(.act):hover{color:#C5F249!important}
+.links>a,.links .dd-a{transition:color .2s,transform .2s}
+.links>a:active,.links .dd-a:active{transform:scale(.95)}
+.hi{transition:background .25s,border-color .25s,color .25s,transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .25s}
+.hi:hover{transform:translateY(-3px) scale(1.08);box-shadow:0 10px 22px rgba(197,242,73,.3)}
+.hi[data-hi=bus]:hover svg{animation:hi-lupa .7s ease}
+.hi[data-hi=fav]:hover svg{animation:hi-late .8s ease infinite;fill:#E5484D;stroke:#E5484D}
+.hi-al:hover svg{animation:hi-campana .9s ease;transform-origin:50% 8%}
+@keyframes hi-lupa{0%,100%{transform:rotate(0)}30%{transform:rotate(-18deg) scale(1.1)}60%{transform:rotate(12deg)}}
+@keyframes hi-late{0%,100%{transform:scale(1)}20%{transform:scale(1.22)}40%{transform:scale(.95)}60%{transform:scale(1.12)}}
+@keyframes hi-campana{0%,100%{transform:rotate(0)}15%{transform:rotate(22deg)}30%{transform:rotate(-18deg)}45%{transform:rotate(12deg)}60%{transform:rotate(-8deg)}75%{transform:rotate(4deg)}}
+.hi-al i{animation:hi-punto 2s ease-out infinite}
+@keyframes hi-punto{0%{box-shadow:0 0 0 0 rgba(238,106,60,.7)}70%{box-shadow:0 0 0 8px rgba(238,106,60,0)}100%{box-shadow:0 0 0 0 rgba(238,106,60,0)}}
+.top .btn.wa-top{overflow:hidden;transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .3s,background .3s}
+.top .btn.wa-top:after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);transition:left .6s ease}
+.top .btn.wa-top:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(238,106,60,.45);background:#F2783F}
+.top .btn.wa-top:hover:after{left:130%}
+.top .btn.wa-top:hover svg{animation:hi-wa .6s ease}
+@keyframes hi-wa{0%,100%{transform:rotate(0)}25%{transform:rotate(-14deg) scale(1.1)}50%{transform:rotate(10deg)}75%{transform:rotate(-5deg)}}
+}
+@media (prefers-reduced-motion:reduce){.lk-pill{transition:none}.hi svg,.hi-al i,.top .btn.wa-top svg{animation:none!important}}
+
 /* encabezado v2 (computador): barra redondeada, menú de edificios conectados */
 .hicons,.dd-b{display:none}
 @media (min-width:1080px){
@@ -902,6 +937,13 @@ window.petraWA=function(r){(r||document).querySelectorAll('a[data-wa]').forEach(
 (function(){var D=document.querySelector('.dd');if(D){var b=D.querySelector('.dd-b');function t(o){D.classList.toggle('open',o);b.setAttribute('aria-expanded',o)}b.addEventListener('click',function(){t(!D.classList.contains('open'))});document.addEventListener('click',function(e){if(!D.contains(e.target))t(false)});document.addEventListener('keydown',function(e){if(e.key=='Escape'){t(false);D.querySelectorAll('a').forEach(function(a){a.blur()})}});D.querySelectorAll('.mm a').forEach(function(a){a.addEventListener('click',function(){t(false)})});var LI=[].slice.call(D.querySelectorAll('.mm-l li')),PP=[].slice.call(D.querySelectorAll('.mm-p'));function sel(k){LI.forEach(function(l){l.classList.toggle('on',l.dataset.k==k)});PP.forEach(function(x){x.classList.toggle('on',x.dataset.k==k)})}LI.forEach(function(l){l.addEventListener('mouseenter',function(){sel(l.dataset.k)});l.addEventListener('focusin',function(){sel(l.dataset.k)})});D.addEventListener('mouseleave',function(){sel('todos')})}
  var fb=document.getElementById('hn-fav');document.querySelectorAll('.hi[data-hi]').forEach(function(a){a.addEventListener('click',function(e){var bi=document.getElementById('btop-in');if(a.dataset.hi=='bus'&&bi){e.preventDefault();scrollTo({top:0,behavior:'smooth'});bi.focus()}if(a.dataset.hi=='fav'&&fb){e.preventDefault();scrollTo({top:0,behavior:'smooth'});fb.click()}})});
  if(fb&&/[?&]fav=1/.test(location.search))setTimeout(function(){fb.click()},600)})();
+(function(){var N=document.querySelector('.top>.wrap.nav'),L=document.querySelector('.top .links');if(!N||!L||!matchMedia('(min-width:1080px) and (hover:hover)').matches)return;
+ N.addEventListener('pointermove',function(e){var r=N.getBoundingClientRect();N.style.setProperty('--mx',(e.clientX-r.left)+'px');N.style.setProperty('--my',(e.clientY-r.top)+'px')});
+ N.addEventListener('pointerleave',function(){N.style.setProperty('--mx','-500px')});
+ var P=document.createElement('span');P.className='lk-pill';P.setAttribute('aria-hidden','true');L.insertBefore(P,L.firstChild);
+ function ir(a){var r=a.getBoundingClientRect(),q=L.getBoundingClientRect();P.style.left=(r.left-q.left)+'px';P.style.width=r.width+'px';L.classList.add('pv')}
+ [].forEach.call(L.querySelectorAll(':scope>a,:scope>.dd>.dd-a'),function(a){a.addEventListener('mouseenter',function(){if(a.classList.contains('act'))L.classList.remove('pv');else ir(a)});a.addEventListener('focus',function(){ir(a)})});
+ L.addEventListener('mouseleave',function(){L.classList.remove('pv')})})();
 (function(){var T=document.getElementById('tabbar');if(!T)return;var A=[].slice.call(T.querySelectorAll('a')),pg=location.pathname;function act(k){A.forEach(function(a){a.classList.toggle('act',a.dataset.t==k)})}
  if(pg.indexOf('/conjuntos')==0||pg.indexOf('/barrios')==0||pg.indexOf('/ciudades')==0){act('conj');return}if(pg.indexOf('/inmobiliaria')==0){act('inm');return}if(pg!='/'&&pg!='/index.html'){act('');return}
  var B=document.body,ids=['como-funciona','propietarios','agentes'],S=ids.map(function(i){return document.getElementById(i)}).filter(Boolean),mov=function(){return innerWidth<1080};B.classList.add('app');
