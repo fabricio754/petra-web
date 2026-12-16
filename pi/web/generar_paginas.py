@@ -3119,8 +3119,6 @@ body.fhoja .fh-bk{display:block;position:fixed;inset:0;z-index:3000;background:r
 .franja2 li:nth-child(2):hover>.ico{animation:f2-cal .7s ease}
 .franja2 li[data-go="agentes"]:hover>.ico{animation:f2-sal .7s ease}
 .franja2 li[data-go="propietarios"]:hover>.ico{animation:f2-casa .7s ease}
-.franja2 li[data-go] b{background:linear-gradient(#C5F249,#C5F249) no-repeat 0 92%/0 6px;transition:background-size .35s;display:inline}
-.franja2 li[data-go]:hover b{background-size:100% 6px}
 .franja2 li[data-go]:after{content:"→";position:absolute;right:2px;top:2px;font-weight:800;font-size:18px;color:#0B3B2C;opacity:0;transform:translate(-8px,0);transition:opacity .3s,transform .3s}
 .franja2 li[data-go]:hover:after{opacity:1;transform:none}
 .franja2 .fb .btn{position:relative;overflow:hidden;isolation:isolate;transition:transform .3s cubic-bezier(.2,.8,.3,1.4),box-shadow .3s,background .3s}
