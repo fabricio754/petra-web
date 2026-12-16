@@ -2008,6 +2008,91 @@ def limpiar(o):
         return [limpiar(x) for x in o]
     return o
 
+OG_FUENTES = os.path.join(RAIZ, "pi", "web", "fuentes")
+OG_VERSION = 2
+OG_HECHAS = set()
+
+
+def og_inmueble(c, i):
+    """Imagen para compartir (1200x630) con foto, precio y marca PETRA. Solo si el inmueble tiene foto."""
+    f = foto_inm(c, i)
+    if Image is None or not f:
+        return c["og"]
+    try:
+        from PIL import ImageDraw, ImageFont
+        fx = lambda n, t: ImageFont.truetype(os.path.join(OG_FUENTES, f"Inter-{n}.otf"), t)
+        fx("ExtraBold", 10)
+    except Exception:
+        return c["og"]
+    carpeta = os.path.join(RAIZ, "img", "og")
+    os.makedirs(carpeta, exist_ok=True)
+    cod = re.sub(r"[^A-Za-z0-9_-]", "", str(i["codigo"])) or "x"
+    rel = f"img/og/{cod}.jpg"
+    precio = precio_txt(i) or "Precio: consultar"
+    datos = [x for x in (f'{f'{i["m2"]:g}'.replace('.', ',')} m²' if i.get("m2") else "", f'{i["habitaciones"]} hab.' if i.get("habitaciones") else "",
+                         f'{i["banos"]} baños' if i.get("banos") else "") if x]
+    lineas = [f"{i['tipo_txt']} en {i['operacion']}", f"{c['corto']} · {c['ciudad']}", " · ".join(datos)]
+    huella = hashlib.md5(json.dumps([OG_VERSION, f["src"], precio, lineas, cod]).encode()).hexdigest()
+    clave = os.path.join(carpeta, f".{cod}.origen")
+    OG_HECHAS.add(cod)
+    if os.path.exists(os.path.join(RAIZ, rel)) and os.path.exists(clave) and open(clave).read() == huella:
+        return "/" + rel
+    src = os.path.join(RAIZ, f["src"].lstrip("/"))
+    if not os.path.exists(src):
+        return c["og"]
+    W, H, P = 1200, 630, 460
+    lienzo = Image.new("RGB", (W, H), (10, 42, 32))
+    with Image.open(src) as im:
+        lienzo.paste(ImageOps.fit(im.convert("RGB"), (W - P, H), Image.LANCZOS), (0, 0))
+    d = ImageDraw.Draw(lienzo)
+    x0, ancho = W - P + 44, P - 88
+    with Image.open(os.path.join(RAIZ, "img", "logo.png")) as lg:
+        lg = lg.convert("RGBA")
+        lg.thumbnail((190, 60))
+        lienzo.paste(lg, (x0, 48), lg)
+
+    def ajustar(txt, n, t, minimo):
+        while t > minimo and d.textlength(txt, font=fx(n, t)) > ancho:
+            t -= 2
+        fuente = fx(n, t)
+        while d.textlength(txt, font=fuente) > ancho and len(txt) > 4:
+            txt = txt[:-2].rstrip() + "…"
+        return txt, fuente
+
+    y = 170
+    op, fo = ajustar(("EN " + i["operacion"]).upper(), "ExtraBold", 22, 22)
+    d.rounded_rectangle((x0, y, x0 + d.textlength(op, font=fo) + 32, y + 42), 21, fill=(156, 251, 215))
+    d.text((x0 + 16, y + 21), op, font=fo, fill=(0, 21, 16), anchor="lm")
+    y += 74
+    txt, fu = ajustar(precio, "ExtraBold", 56, 30)
+    d.text((x0, y), txt, font=fu, fill=(255, 255, 255), anchor="lt")
+    y += fu.size + 30
+    for n, linea in enumerate(lineas):
+        if not linea:
+            continue
+        txt, fu = ajustar(linea, "Medium", 30 if n == 0 else 26, 18)
+        d.text((x0, y), txt, font=fu, fill=(255, 255, 255) if n == 0 else (190, 214, 204), anchor="lt")
+        y += fu.size + 16
+    d.line((x0, H - 96, W - 44, H - 96), fill=(40, 84, 68), width=2)
+    d.text((x0, H - 58), f"Código {i['codigo']}", font=fx("Medium", 22), fill=(190, 214, 204), anchor="lm")
+    d.text((W - 44, H - 58), "soypetra.com", font=fx("ExtraBold", 22), fill=(156, 251, 215), anchor="rm")
+    lienzo.save(os.path.join(RAIZ, rel), "JPEG", quality=68, optimize=True, progressive=True)
+    with open(clave, "w") as fh:
+        fh.write(huella)
+    return "/" + rel
+
+
+def og_limpiar():
+    """Borra las imágenes de inmuebles que ya no se publican o ya no tienen foto."""
+    carpeta = os.path.join(RAIZ, "img", "og")
+    if not os.path.isdir(carpeta):
+        return
+    for nombre in os.listdir(carpeta):
+        m = re.match(r"\.?([A-Za-z0-9_-]+)(?:\.jpg|\.origen)$", nombre)
+        if m and m.group(1) not in OG_HECHAS:
+            os.remove(os.path.join(carpeta, nombre))
+
+
 # ------------------------------------------------------------------ páginas
 
 webp_landing()
@@ -2322,7 +2407,10 @@ g.querySelectorAll('.cg-t[data-n]').forEach(function(t){{t.addEventListener('cli
         d_inm = json.dumps({"u": r, "c": i["codigo"], "o": i["operacion"], "p": precio_txt(i) or "", "f": f_v["src_s"] if f_v else "",
                             "t": f'{i["tipo_txt"]} · {c["corto"]}'}, ensure_ascii=False)
         pagina(r, i["titulo"] + " | PETRA", d, cuerpo + vrec_html(i["codigo"]) + f'<i id="visto" hidden data-conj="{c["slug"]}" data-inm="{e(d_inm)}"></i>', [listing, {"@context": "https://schema.org", **AGENTE_LD}, mig_ld],
-               og_img=c["og"], tipo_pagina="inmueble")
+               og_img=og_inmueble(c, i), tipo_pagina="inmueble")
+
+
+og_limpiar()
 
 
 GRID_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>'
