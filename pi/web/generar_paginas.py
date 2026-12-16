@@ -1173,6 +1173,25 @@ body.agv-on #nv-s{bottom:156px}}
 .vrc-t{display:flex;flex-direction:column;gap:2px;padding:10px 12px 12px}.vrc-t b{font-size:16px}.vrc-t span{font-size:13px;color:#3C4A44;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.vrc-t small{font-size:11px;font-weight:700;color:#5E9E1F}
 .rec .vrec{margin:22px 0 0}
 @media (max-width:640px){.vrec{margin:18px 16px}.vrc{flex-basis:170px}.vrec h2{font-size:19px}}
+#fvb{position:fixed;left:18px;bottom:18px;z-index:1460;display:inline-flex;align-items:center;gap:8px;padding:11px 16px 11px 14px;border:0;border-radius:999px;background:#0B3B2C;color:#fff;font:inherit;font-weight:800;font-size:14px;cursor:pointer;box-shadow:0 12px 28px rgba(0,21,16,.32);transition:transform .25s}
+#fvb[hidden]{display:none}#fvb:hover{transform:translateY(-2px)}
+#fvb svg{width:20px;height:20px;fill:#E8794A}
+#fvb b{min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#C5F249;color:#0B3B2C;display:grid;place-items:center;font-size:12px;box-sizing:border-box}
+#fvb.pop{animation:fvb-pop .5s cubic-bezier(.3,1.6,.5,1)}@keyframes fvb-pop{40%{transform:scale(1.15)}}
+@media (max-width:1079px){#fvb{left:auto;right:12px;bottom:calc(84px + env(safe-area-inset-bottom) * .55);padding:10px 13px}#fvb span{display:none}body.agv-on #fvb{bottom:156px}}
+#fvd{border:0;padding:0;border-radius:24px;width:min(520px,calc(100% - 24px));max-height:calc(100dvh - 40px);box-shadow:0 30px 80px rgba(0,21,16,.45)}
+#fvd::backdrop{background:rgba(0,21,16,.6);backdrop-filter:blur(3px)}
+.fvd-c{position:relative;padding:26px 22px 20px;background:#F7F5EE;color:#0F2A22}
+.fvd-x{position:absolute;top:12px;right:14px;width:38px;height:38px;border-radius:50%;border:0;background:#0B3B2C;color:#C5F249;font-size:24px;line-height:1;cursor:pointer}
+#fvd h2{margin:0 0 4px;font-size:22px;color:#0B3B2C}.fvd-s{margin:0 0 14px;color:#4A5E57;font-size:14px}
+.fvd-l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.fvd-l li{display:flex;align-items:center;gap:8px;background:#fff;border-radius:14px;border:1px solid #E3ECE7}
+.fvd-l a{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;padding:10px 12px;text-decoration:none;color:inherit}
+.fvd-l a b{font-size:15px}.fvd-l a span{font-size:13px;color:#3C4A44;text-transform:none}.fvd-l a small{font-size:11px;font-weight:800;color:#5E9E1F}
+.fvd-l li>button{flex:none;width:34px;height:34px;margin-right:8px;border-radius:50%;border:0;background:#F1EEE4;color:#7A4A2F;font-size:20px;cursor:pointer}
+.fvd-wa{margin-top:16px;width:100%;display:flex;align-items:center;justify-content:center;gap:10px;padding:14px;border:0;border-radius:999px;background:#25D366;color:#fff;font:inherit;font-weight:800;font-size:16px;cursor:pointer;box-shadow:0 10px 24px rgba(37,211,102,.35)}
+.fvd-wa svg{width:22px;height:22px;fill:#fff}
+.fvd-b{display:block;margin:10px auto 0;border:0;background:none;font:inherit;font-size:13px;font-weight:700;color:#6B7C75;text-decoration:underline;cursor:pointer}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 """
 
@@ -1333,7 +1352,27 @@ window.petraVisto=function(sl){if(!sl)return;try{var V=JSON.parse(localStorage.g
 (function(){var L=[].slice.call(document.querySelectorAll('.links a')),pg=document.body.dataset.pagina,mapa={bio:'portafolio',inmueble:'portafolio',edificio:'edificios',conjuntos:'edificios',barrio:'edificios',ciudad:'edificios'};var ULT='';function act(k){L.forEach(function(a){a.classList.toggle('act',a.dataset.s==k)});if(k==ULT)return;ULT=k;var a=L.filter(function(x){return x.dataset.s==k})[0],n=a&&a.parentNode;if(n&&n.scrollWidth>n.clientWidth)n.scrollTo({left:Math.max(0,a.offsetLeft-n.offsetLeft-16),behavior:'smooth'})}
 if(pg!='inicio'){act(mapa[pg]||'');return}var S=L.map(function(a){return document.getElementById(a.dataset.s)}).filter(Boolean);function spy(){var y=scrollY+120,k='buscar';S.forEach(function(s){if(s.offsetTop<=y)k=s.id});act(k)}addEventListener('scroll',spy,{passive:true});spy()})();
 var FV=[];try{FV=JSON.parse(localStorage.getItem('petra_favs')||'[]')}catch(e){}
-window.petraFavBind=function(r){(r||document).querySelectorAll('.fav:not([data-fb])').forEach(function(b){b.dataset.fb=1;var k=b.dataset.cod;b.setAttribute('aria-pressed',FV.indexOf(k)>-1);b.addEventListener('click',function(){var i=FV.indexOf(k);i>-1?FV.splice(i,1):FV.push(k);b.setAttribute('aria-pressed',i<0);try{localStorage.setItem('petra_favs',JSON.stringify(FV))}catch(e){}})})};petraFavBind();
+var FD={};try{FD=JSON.parse(localStorage.getItem('petra_favs_d')||'{}')}catch(e){}
+function favDatos(b,k){var d=b.dataset;return {u:d.u||'',t:d.t||'',p:d.p||'',cj:d.cj||''}}
+function favGuardar(){try{localStorage.setItem('petra_favs',JSON.stringify(FV));localStorage.setItem('petra_favs_d',JSON.stringify(FD))}catch(e){}window.petraFavPinta&&petraFavPinta()}
+window.petraFavBind=function(r){(r||document).querySelectorAll('.fav[data-cod]:not([data-fb])').forEach(function(b){b.dataset.fb=1;var k=b.dataset.cod;b.setAttribute('aria-pressed',FV.indexOf(k)>-1);b.addEventListener('click',function(){var i=FV.indexOf(k);if(i>-1){FV.splice(i,1);delete FD[k]}else{FV.push(k);FD[k]=favDatos(b,k)}b.setAttribute('aria-pressed',i<0);favGuardar();if(i<0){var x=document.getElementById('fvb');if(x){x.classList.remove('pop');void x.offsetWidth;x.classList.add('pop')}}})})};petraFavBind();
+(function(){var B=document.createElement('button');B.type='button';B.id='fvb';B.hidden=true;B.setAttribute('aria-haspopup','dialog');
+ B.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-8-4.9-8-10.6A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.9c0 5.7-8 10.6-8 10.6z"/></svg><span>Mis favoritos</span><b></b>';document.body.appendChild(B);
+ var D=document.createElement('dialog');D.id='fvd';D.setAttribute('aria-labelledby','fvd-t');
+ D.innerHTML='<div class="fvd-c"><button type="button" class="fvd-x" aria-label="Cerrar">×</button><h2 id="fvd-t">Mis inmuebles favoritos</h2><p class="fvd-s">Envíalos en un solo mensaje y te ayudamos a agendar las visitas.</p><ol class="fvd-l"></ol><button type="button" class="fvd-wa"></button><button type="button" class="fvd-b">Borrar todos</button></div>';document.body.appendChild(D);
+ var L=D.querySelector('.fvd-l');function E(t){return String(t||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+ window.petraFavPinta=function(){B.hidden=!FV.length;B.querySelector('b').textContent=FV.length;
+  L.innerHTML=FV.map(function(k){var d=FD[k]||{};return '<li><a href="'+E(d.u||'#')+'"><b>'+E(d.t||'Inmueble')+'</b><span>'+E([d.p,d.cj].filter(Boolean).join(' · '))+'</span><small>'+E(k)+'</small></a><button type="button" data-k="'+E(k)+'" aria-label="Quitar '+E(k)+'">×</button></li>'}).join('');
+  D.querySelector('.fvd-wa').innerHTML=(window.WA_ICO||'')+'<span>Enviar '+(FV.length==1?'mi favorito':'mis '+FV.length+' favoritos')+' por WhatsApp</span>';if(!FV.length&&D.open)D.close()};
+ L.addEventListener('click',function(ev){var x=ev.target.closest('button[data-k]');if(!x)return;var k=x.dataset.k,i=FV.indexOf(k);if(i>-1)FV.splice(i,1);delete FD[k];favGuardar();document.querySelectorAll('.fav[data-cod="'+k+'"]').forEach(function(f){f.setAttribute('aria-pressed',false)})});
+ B.addEventListener('click',function(){petraFavPinta();D.showModal?D.showModal():D.setAttribute('open','');window.gtag&&gtag('event','favoritos_abrir',{n:FV.length})});
+ D.querySelector('.fvd-x').addEventListener('click',function(){D.close()});D.addEventListener('click',function(ev){if(ev.target===D)D.close()});
+ D.querySelector('.fvd-b').addEventListener('click',function(){FV.forEach(function(k){document.querySelectorAll('.fav[data-cod="'+k+'"]').forEach(function(f){f.setAttribute('aria-pressed',false)})});FV.length=0;FD={};favGuardar()});
+ D.querySelector('.fvd-wa').addEventListener('click',function(){var m=['Hola PETRA, me interesan estos inmuebles que guardé '+o+':'];
+  FV.forEach(function(k,n){var d=FD[k]||{};m.push((n+1)+'. '+[d.t,d.cj,d.p].filter(Boolean).join(' · ')+' (código '+k+')'+(d.u?' '+'https://soypetra.com'+d.u:''))});
+  m.push('¿Me ayudan a agendar las visitas?');window.gtag&&gtag('event','favoritos_enviar',{n:FV.length});
+  window.open('https://wa.me/'+N+'?text='+encodeURIComponent(m.join('\\n')),'_blank','noopener')});
+ petraFavPinta()})();
 document.querySelectorAll('a[href^="tel:"]').forEach(function(a){
   a.addEventListener('click',function(){gtag('event','telefono_click',{conjunto:a.dataset.conjunto||'',tipo_pagina:document.body.dataset.pagina||''});});
 });
@@ -1347,6 +1386,7 @@ document.querySelectorAll('button.video').forEach(function(b){
 });
 })();
 </script>""" % (json.dumps(FUENTES, ensure_ascii=False), json.dumps(ORIGEN_DEFECTO), S["whatsapp"])
+JS = JS.replace("(window.WA_ICO||'')", json.dumps('<svg viewBox="0 0 24 24" aria-hidden="true">' + WA_PATH + '</svg>'))
 
 
 def wa_href(msg, num=None):
@@ -1708,6 +1748,11 @@ def es_nuevo(i):
     return d is not None and 0 <= d <= DIAS_NUEVO
 
 
+def fav_datos(c, i):
+    """Datos que guarda el corazón para la lista «Mis favoritos»."""
+    return f'data-t="{e(i["tipo_txt"] + " en " + i["operacion"])}" data-cj="{e(c["corto"])}" data-p="{e(precio_txt(i) or "")}" data-u="{e(i["url"])}"'
+
+
 def sello_nuevo(i):
     return '<span class="nuevo" title="Publicado en los últimos 7 días">Nuevo</span>' if es_nuevo(i) else ""
 
@@ -1792,7 +1837,7 @@ def tarjeta_inm(c, i, con_conjunto=False):
     titulo = f"{i['tipo_txt']} en {i['operacion']}" + (f" · {i['m2']} m²" if i.get("m2") else "")
     return f"""<article class="card inm" {filtros}>
 <a class="foto" href="{i['url']}" tabindex="-1" aria-hidden="true">{dentro}{sello_nuevo(i)}<span class="badge {i['operacion']}">{e(cap(i['operacion']))}</span></a>
-<button type="button" class="fav" data-cod="{e(i['codigo'])}" aria-pressed="false" aria-label="Guardar {e(i['codigo'])} en favoritos">{icono('corazon')}</button>
+<button type="button" class="fav" data-cod="{e(i['codigo'])}" {fav_datos(c, i)} aria-pressed="false" aria-label="Guardar {e(i['codigo'])} en favoritos">{icono('corazon')}</button>
 <div class="cb">
 {sello_mini(c, i)}<p class="precio">{precio}</p>
 <h3><a href="{i['url']}">{e(titulo)}</a></h3>
@@ -1812,7 +1857,7 @@ def tarjeta_ot(c, i):
                               f'<span>{icono("bano")}{i["banos"]}</span>' if i.get("banos") else ""])
     return f"""<article class="ot" data-op="{i['operacion']}">
 <span class="ot-b {i['operacion']}">{e(cap(i['operacion']))}</span>
-<button type="button" class="fav" data-cod="{e(i['codigo'])}" aria-pressed="false" aria-label="Guardar {e(i['codigo'])} en favoritos">{icono('corazon')}</button>
+<button type="button" class="fav" data-cod="{e(i['codigo'])}" {fav_datos(c, i)} aria-pressed="false" aria-label="Guardar {e(i['codigo'])} en favoritos">{icono('corazon')}</button>
 <div class="ot-m"><a class="ot-f" href="{i['url']}" tabindex="-1" aria-hidden="true">{img}{sello_nuevo(i)}</a>
 <div class="ot-t"><p class="ot-p">{pr}</p><h3><a href="{i['url']}">{e(i['tipo_txt'])} en {e(i['operacion'])}{' · ' + str(i['m2']) + ' m²' if i.get('m2') else ''}</a></h3>
 <span class="ot-c">{e(c['corto'])}</span>{('<p class="ot-d">' + det + '</p>') if det else ''}</div></div>
@@ -1833,7 +1878,7 @@ def tarjeta_inv(c, i):
     return (f'<article class="ivc" data-pub="{e(i.get("publicado") or "")}" data-precio="{i.get("precio") or 0}" data-m2="{i.get("m2") or 0}" data-op="{i["operacion"]}">'
             f'<a class="ivc-f" href="{i["url"]}" tabindex="-1" aria-hidden="true">{foto}{sello_nuevo(i)}</a>'
             f'<span class="ofc-b {i["operacion"]}">{ico_op}{e(cap(i["operacion"]))}</span>'
-            f'<button type="button" class="fav ofc-fav" data-cod="{e(i["codigo"])}" aria-pressed="false" aria-label="Guardar {e(i["codigo"])}">{icono("corazon")}</button>'
+            f'<button type="button" class="fav ofc-fav" data-cod="{e(i["codigo"])}" {fav_datos(c, i)} aria-pressed="false" aria-label="Guardar {e(i["codigo"])}">{icono("corazon")}</button>'
             f'<div class="ivc-c"><h3><a href="{i["url"]}">{e(i["tipo_txt"])} en {e(i["operacion"])}</a></h3>'
             f'<p class="ivc-m"><small>{e(i["codigo"])}</small><span class="ivc-v">{icono("escudo")}{"Verificado PETRA" if len(verificacion(c, i)) == 4 else "Verificación PETRA"}</span></p><p class="ofc-d">{"".join(f"<span>{ic}{e(t)}</span>" for ic, t in det)}</p>'
             f'<p class="ivc-p"><b>{e(precio)}</b></p>'
@@ -1870,7 +1915,7 @@ def tarjeta_mini(c, i):
             f'<a class="mi-f" href="{i["url"]}" tabindex="-1" aria-hidden="true">{foto}{sello_nuevo(i)}</a>'
             + (sello_esq("vsel-mi") if conj_verificado(c) or i.get("verificado") else "") +
             f'<div class="mi-b"><span class="badge {i["operacion"]}">{e(cap(i["operacion"]))}</span>'
-            f'<button type="button" class="fav" data-cod="{e(i["codigo"])}" aria-pressed="false" aria-label="Guardar {e(i["codigo"])} en favoritos">{icono("corazon")}</button>'
+            f'<button type="button" class="fav" data-cod="{e(i["codigo"])}" {fav_datos(c, i)} aria-pressed="false" aria-label="Guardar {e(i["codigo"])} en favoritos">{icono("corazon")}</button>'
             f'<h3><a href="{i["url"]}">{e(i["tipo_txt"])}<small>{e(i["codigo"])}</small></a></h3>'
             f'{"<p class=mi-d>" + "".join(det) + "</p>" if det else ""}'
             f'<p class="mi-p{"" if precio_txt(i) else " sin"}">{e(precio_txt(i)) if precio_txt(i) else "Precio: Consultar"}</p></div>'
@@ -2742,7 +2787,7 @@ def landing():
         ico_op = icono("etiqueta") if i["operacion"] == "venta" else icono("casa")
         return (f'<article class="ofc" data-op="{i["operacion"]}"><a class="ofc-f" href="{i["url"]}" tabindex="-1" aria-hidden="true">{foto}</a>'
                 f'<span class="ofc-b {i["operacion"]}">{ico_op}{e(cap(i["operacion"]))}</span>'
-                f'<button type="button" class="fav ofc-fav" data-cod="{e(i["codigo"])}" aria-pressed="false" aria-label="Guardar {e(i["codigo"])}">{icono("corazon")}</button>'
+                f'<button type="button" class="fav ofc-fav" data-cod="{e(i["codigo"])}" {fav_datos(c, i)} aria-pressed="false" aria-label="Guardar {e(i["codigo"])}">{icono("corazon")}</button>'
                 f'<div class="ofc-c"><h3><a href="{i["url"]}">{e(titulo_of)}</a></h3>'
                 f'<p class="ofc-l">{icono("pin")}{e(ubic_of)}</p>'
                 f'<p class="ofc-d">{"".join(f"<span>{ic}{e(t)}</span>" for ic, t in det)}</p>'
