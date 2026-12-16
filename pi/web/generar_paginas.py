@@ -1550,6 +1550,15 @@ def foto_inm(c, i):
     return (i.get("fotos_ok") or c.get("fotos_ok") or [None])[0]
 
 
+def orden_vitrina(lista):
+    """Primero los inmuebles con foto y precio, luego con foto, luego con precio, luego el resto."""
+    def k(x):
+        c, i = x
+        f, p = bool(foto_inm(c, i)), bool(i.get("precio"))
+        return (0 if f and p else 1 if f else 2 if p else 3, completitud(i))
+    return sorted(lista, key=k)
+
+
 def tipo_icono(tipo):
     return "casa" if tipo in ("casa", "lote") else "edificio"
 
@@ -1668,7 +1677,7 @@ def invz_html():
     """Tarjetas del inicio: el <article> (con sus datos para filtrar) va en el HTML y su
     contenido se arma después en el navegador, para que la página cargue más rápido."""
     cascaras, internos = [], []
-    for c, i in todos_inm:
+    for c, i in orden_vitrina(todos_inm):
         t = tarjeta_mini(c, i)
         k = t.index(">") + 1
         assert t.endswith("</article>")
@@ -2187,7 +2196,7 @@ def ops_texto_ciudades(cs):
     return cs[0] if len(cs) == 1 else ", ".join(cs[:-1]) + " y " + cs[-1]
 
 
-inm_bio = sorted(todos_inm, key=lambda x: (0 if x[1].get("precio") else 1, completitud(x[1])))
+inm_bio = orden_vitrina(todos_inm)
 sin_inv = [c for c in conjuntos if not c["inmuebles"]]
 opciones_conj = "".join(f'<option value="{c["slug"]}">{e(c["corto"])}</option>' for c in conjuntos if c["inmuebles"])
 
