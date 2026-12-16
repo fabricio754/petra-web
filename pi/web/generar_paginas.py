@@ -1149,6 +1149,16 @@ body.agv-on #nv-s{bottom:156px}}
 .cmp svg{width:18px;height:18px}
 .cmp:hover{background:var(--bosque);color:#C5F249;transform:translateY(-2px)}
 @media (max-width:1079px){.agv-w .cmp{flex:1;justify-content:center}.agv-w .agv{flex:2}.agv-w small{flex-basis:100%}}
+.bio-f2{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:-4px 0 14px}
+.bio-f2 select{font:inherit;font-size:14px;font-weight:600;padding:10px 34px 10px 14px;border-radius:999px;border:1.5px solid #CFDCD5;background:#fff;color:#0F2A22;cursor:pointer}
+.bf-ck{display:inline-flex;cursor:pointer}.bf-ck input{position:absolute;opacity:0;pointer-events:none}
+.bf-ck span{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:999px;border:1.5px solid #CFDCD5;background:#fff;font-weight:700;font-size:14px;transition:background .2s,color .2s,border-color .2s}
+.bf-ck span:before{content:"";width:14px;height:14px;border-radius:4px;border:2px solid currentColor;box-sizing:border-box}
+.bf-ck input:checked+span{background:var(--bosque);border-color:var(--bosque);color:#C5F249}
+.bf-ck input:checked+span:before{background:#C5F249;border-color:#C5F249;box-shadow:inset 0 0 0 2px var(--bosque)}
+.bf-ck input:focus-visible+span{outline:3px solid var(--naranja);outline-offset:2px}
+.bf-lim{font:inherit;font-size:14px;font-weight:700;padding:10px 6px;border:0;background:none;color:var(--naranja2);text-decoration:underline;cursor:pointer}
+@media (max-width:640px){.bio-f2 select{flex:1 1 45%;min-width:0}.bf-ck{flex:1 1 40%}.bf-ck span{width:100%;justify-content:center}.bf-lim{flex-basis:100%;text-align:center}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 """
 
@@ -1748,7 +1758,7 @@ def tarjeta_inm(c, i, con_conjunto=False):
     m2 = f"{i['m2']} m²" if i.get("m2") else "m²: consultar"
     lugar = " · ".join(x for x in [c["corto"] if con_conjunto else "", c.get("barrio") if con_conjunto else "", cap(i["ubic"]) if i["ubic"] else ""] if x)
     filtros = (f'data-op="{i["operacion"]}" data-tipo="{i["tipo"]}" data-ciudad="{c["ciudad_slug"]}" data-conj="{c["slug"]}" '
-               f'data-hab="{i.get("habitaciones") or ""}" data-q="{e(slug(" ".join([c["nombre"], c.get("barrio") or "", c.get("localidad") or "", c["ciudad"], i["tipo_txt"], i["operacion"], i["codigo"]])).replace("-", " "))}"')
+               f'data-hab="{i.get("habitaciones") or ""}" data-precio="{i.get("precio") or ""}" data-foto="{1 if foto_inm(c, i) else ""}" data-q="{e(slug(" ".join([c["nombre"], c.get("barrio") or "", c.get("localidad") or "", c["ciudad"], i["tipo_txt"], i["operacion"], i["codigo"]])).replace("-", " "))}"')
     f = foto_inm(c, i)
     dentro = (f'<img src="{f["src_s"]}" alt="" loading="lazy" decoding="async" width="600" height="450">' if f
               else f'{ph_foto(tipo_icono(i["tipo"]))}')
@@ -2374,6 +2384,15 @@ cuerpo_bio = f"""<div class="bio-hero">
 <button type="button" data-op="" aria-pressed="true">Todos</button><button type="button" data-op="arriendo" aria-pressed="false">Arriendo</button><button type="button" data-op="venta" aria-pressed="false">Venta</button>
 <select aria-label="Conjunto"><option value="">Todos los conjuntos</option>{opciones_conj}</select>
 </div>
+<div class="bio-f2" role="group" aria-label="Más filtros">
+<select class="bf-pr" aria-label="Precio máximo"><option value="">Precio</option>
+<optgroup label="Arriendo (por mes)"><option value="arriendo:1000000">Arriendo hasta $1.000.000</option><option value="arriendo:1500000">Arriendo hasta $1.500.000</option><option value="arriendo:2000000">Arriendo hasta $2.000.000</option><option value="arriendo:3000000">Arriendo hasta $3.000.000</option></optgroup>
+<optgroup label="Venta"><option value="venta:200000000">Venta hasta $200 millones</option><option value="venta:300000000">Venta hasta $300 millones</option><option value="venta:500000000">Venta hasta $500 millones</option><option value="venta:800000000">Venta hasta $800 millones</option></optgroup></select>
+<select class="bf-hab" aria-label="Habitaciones"><option value="">Habitaciones</option><option value="1">1 o más</option><option value="2">2 o más</option><option value="3">3 o más</option><option value="4">4 o más</option></select>
+<label class="bf-ck"><input type="checkbox" class="bf-foto"><span>Con foto</span></label>
+<label class="bf-ck"><input type="checkbox" class="bf-precio"><span>Con precio</span></label>
+<button type="button" class="bf-lim" hidden>Limpiar filtros</button>
+</div>
 <p class="bio-conteo" aria-live="polite"></p>
 <div class="bio-grid inv-bio">{''.join(tarjeta_inm(c, i, True) for c, i in inm_bio)}</div>
 <p class="bio-sin" hidden>No hay inmuebles con ese filtro ahora. {boton_wa("Hola, vi {origen} los inmuebles. ¿Qué tienen disponible?", 'Contáctanos', '', '', '')}</p>
@@ -2384,9 +2403,18 @@ cuerpo_bio = f"""<div class="bio-hero">
 var q=new URLSearchParams(location.search),op=q.get('op')||'',cj=q.get('conjunto')||'',tp=q.get('tipo')||'',TPG={{apartamento:['apartamento','apartaestudio','penthouse']}};
 var bs=[].slice.call(document.querySelectorAll('.bio-filtros button')),sel=document.querySelector('.bio-filtros select');
 var cards=[].slice.call(document.querySelectorAll('.inv-bio .card')),out=document.querySelector('.bio-conteo'),sin=document.querySelector('.bio-sin');
+var F2=document.querySelector('.bio-f2'),fpr=F2.querySelector('.bf-pr'),fhb=F2.querySelector('.bf-hab'),ffo=F2.querySelector('.bf-foto'),fpe=F2.querySelector('.bf-precio'),lim=F2.querySelector('.bf-lim');
+var mx=+(q.get('max')||0),hb=+(q.get('hab')||0);if(mx&&op)fpr.value=op+':'+mx;if(hb)fhb.value=String(Math.min(hb,4));
 function go(){{var k=0;bs.forEach(function(b){{b.setAttribute('aria-pressed',b.dataset.op==op)}});sel.value=cj;
-cards.forEach(function(c){{var ok=(!op||c.dataset.op==op)&&(!cj||c.dataset.conj==cj)&&(!tp||(TPG[tp]||[tp]).indexOf(c.dataset.tipo)>-1);c.hidden=!ok;if(ok)k++}});
+var pv=fpr.value.split(':'),pmax=+pv[1]||0,hmin=+fhb.value||0;if(pmax&&op&&pv[0]!=op){{fpr.value='';pmax=0}}
+cards.forEach(function(c){{var d=c.dataset,pr=+d.precio||0,h=+d.hab||0;var ok=(!op||d.op==op)&&(!cj||d.conj==cj)&&(!tp||(TPG[tp]||[tp]).indexOf(d.tipo)>-1)
+ &&(!pmax||(pr&&pr<=pmax))&&(!hmin||h>=hmin)&&(!ffo.checked||d.foto)&&(!fpe.checked||pr);c.hidden=!ok;if(ok)k++}});
+lim.hidden=!(pmax||hmin||ffo.checked||fpe.checked||op||cj);
 out.textContent=k+(k==1?' inmueble':' inmuebles');sin.hidden=k>0;}}
+fpr.addEventListener('change',function(){{var v=fpr.value.split(':')[0];if(v)op=v;go();window.gtag&&gtag('event','filtro_inmuebles',{{filtro:'precio',valor:fpr.value}})}});
+fhb.addEventListener('change',function(){{go();window.gtag&&gtag('event','filtro_inmuebles',{{filtro:'habitaciones',valor:fhb.value}})}});
+[ffo,fpe].forEach(function(x){{x.addEventListener('change',go)}});
+lim.addEventListener('click',function(){{op='';cj='';fpr.value='';fhb.value='';ffo.checked=fpe.checked=false;go()}});
 bs.forEach(function(b){{b.addEventListener('click',function(){{op=b.dataset.op;go()}})}});
 sel.addEventListener('change',function(){{cj=sel.value;go()}});
 if(!sel.querySelector('option[value="'+cj+'"]'))cj='';go();
