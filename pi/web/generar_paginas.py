@@ -1461,7 +1461,7 @@ NUM_AGENTES = "573181419767"   # Quiero ser Agente PETRA
 
 
 BUSCA_TOP = ('<div class="bwrap"><form class="btop" role="search" id="btop"><label class="btop-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>'
-             '<span class="sr">Buscar</span><input type="search" id="btop-in" placeholder="Busca zona o conjunto" autocomplete="off" enterkeyhint="search"></label></form>'
+             '<span class="sr">Buscar</span><input type="search" id="btop-in" placeholder="Busca zona, conjunto o código" autocomplete="off" enterkeyhint="search"></label></form>'
              '<div class="chips"><button type="button" class="chip" id="btop-f" aria-label="Filtros" aria-expanded="false" aria-controls="filtros-hoja"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Filtros<b class="chip-n" id="chip-n" hidden>0</b></button>'
              '<button type="button" class="chip area" id="chip-area" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg><span id="chip-area-t">Área seleccionada</span><i aria-label="Quitar selección"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg></i></button>'
              '<button type="button" class="chip" id="chip-lista" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h0M4 12h0M4 18h0"/></svg><span>Lista</span></button></div></div>')
@@ -3007,6 +3007,33 @@ FAQ_HTML = (f'<section id="preguntas" class="faq" aria-labelledby="faq-t"><div c
             + '</div></div></section>')
 
 
+# --- búsqueda por código: índice liviano que la portada solo descarga si escriben algo con forma de código
+codigos = {}
+for c in conjuntos:
+    for i in c["inmuebles"]:
+        codigos[re.sub(r"[^A-Z0-9]", "", str(i["codigo"]).upper())] = [i["url"], str(i["codigo"]), f'{i["tipo_txt"]} en {i["operacion"]} · {c["corto"]}']
+escribir("datos/codigos.json", json.dumps(dict(sorted(codigos.items())), ensure_ascii=False, separators=(",", ":")))
+COD_HTML = """<a id="codsug" hidden href="/"><b></b><span></span><i aria-hidden="true">→</i></a>
+<style>#codsug{position:fixed;left:16px;top:120px;z-index:2000;display:flex;align-items:center;gap:12px;max-width:calc(100% - 32px);padding:12px 18px;border-radius:999px;background:var(--bosque);color:#fff;text-decoration:none;box-shadow:0 14px 34px rgba(0,21,16,.35);animation:cs .25s ease-out}
+#codsug[hidden]{display:none}#codsug b{background:var(--menta);color:var(--bosque);padding:4px 10px;border-radius:999px;font-size:14px;white-space:nowrap}#codsug span{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#codsug i{font-style:normal;color:var(--menta);font-weight:800}
+@keyframes cs{from{opacity:0;transform:translateY(-6px)}}</style>
+<script>(function(){var S=document.getElementById('codsug'),Q=document.querySelector('.qbox input[name=q]'),F=Q&&Q.form,B=document.getElementById('btop-in'),D=null,P=null;if(!Q)return;document.body.appendChild(S);
+var RX=/^[a-z][a-z0-9]{0,4}[\\s-]*[0-9]{2,6}$/i,skip=false;
+function datos(){return P||(P=fetch('/datos/codigos.json').then(function(r){return r.json()}).then(function(j){D=j;return j}).catch(function(){P=null;return {}}))}
+function k(v){return (v||'').toUpperCase().replace(/[^A-Z0-9]/g,'')}
+function buscar(v){v=(v||'').trim();if(!RX.test(v))return Promise.resolve(null);return datos().then(function(j){return j[k(v)]||null})}
+var X=null;function pos(){if(S.hidden||!X)return;var b=X.getBoundingClientRect();S.style.top=(b.bottom+10)+'px';var l=Math.max(16,Math.min(b.left,innerWidth-340));S.style.left=l+'px';S.style.maxWidth=(innerWidth-l-16)+'px';requestAnimationFrame(pos)}
+function mostrar(v,x){buscar(v).then(function(r){if(!r){S.hidden=true;return}X=x.offsetWidth?x:[Q,B].filter(function(y){return y&&y.offsetWidth})[0]||x;S.href=r[0];S.querySelector('b').textContent=r[1];S.querySelector('span').textContent=r[2];S.hidden=false;pos()})}
+[Q,B].forEach(function(x){x&&x.addEventListener('input',function(){mostrar(x.value,x)})});
+S.addEventListener('click',function(){window.gtag&&gtag('event','buscar_codigo',{codigo:S.querySelector('b').textContent})});
+function sub(ev){if(skip){skip=false;return}var fm=ev.target,x=fm===F?Q:B;if(!x||!RX.test((x.value||'').trim()))return;var v=x.value;
+ if(D){var r=D[k(v)];if(!r)return;ev.preventDefault();ev.stopImmediatePropagation();window.gtag&&gtag('event','buscar_codigo',{codigo:r[1]});location.href=r[0];return}
+ ev.preventDefault();ev.stopImmediatePropagation();buscar(v).then(function(r){if(r){window.gtag&&gtag('event','buscar_codigo',{codigo:r[1]});location.href=r[0]}else{skip=true;if(fm.requestSubmit)fm.requestSubmit();else fm.dispatchEvent(new Event('submit',{cancelable:true}))}})}
+F&&F.addEventListener('submit',sub,true);var BT=document.getElementById('btop');BT&&BT.addEventListener('submit',sub,true);
+})();</script>
+"""
+
+
 def landing():
     ciudades_l = sorted({c["ciudad"] for c in conjuntos})
     ciudades_txt = lista_txt(ciudades_l)
@@ -3213,7 +3240,7 @@ def landing():
 <form class="filtros" role="search">
 <div class="fbar">
 <div class="seg2" role="group" aria-label="Operación"><button type="button" data-op="arriendo" aria-pressed="false">{icono('casa')}Arriendo</button><button type="button" data-op="venta" aria-pressed="false">{icono('etiqueta')}Venta</button></div>
-<label class="qbox">{icono('lupa')}<span class="sr">Buscar</span><input name="q" type="search" placeholder="Zona, barrio o conjunto" autocomplete="off"></label>
+<label class="qbox">{icono('lupa')}<span class="sr">Buscar</span><input name="q" type="search" placeholder="Zona, conjunto o código" autocomplete="off"></label>
 <button type="button" class="fbtn" id="fbtn" aria-expanded="false" aria-controls="fpanel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Filtros<b class="fbn" id="fbn" hidden></b></button>
 </div>
 <div class="fpanel" id="fpanel">
@@ -3371,6 +3398,7 @@ def landing():
 </div>
 </div>
 </section>
+{COD_HTML}
 {FAQ_HTML}
 </main>
 <style>{CSS_LANDING}</style>
@@ -5208,7 +5236,7 @@ ver.addEventListener('click',function(){if(invz.hidden){ver.href='/conjuntos/';r
  window.addEventListener('load',function(){var o=window.petraHL;if(!o)return;window.petraHL=function(sl,on,solo){o(sl,on,solo);if(!on||solo||innerWidth<1080||!mis)return;var c=mis.querySelector('.eds .ed3[data-conj="'+sl+'"]');if(!c||c.hidden)return;var r=c.getBoundingClientRect(),m=mis.getBoundingClientRect();if(r.top<m.top||r.bottom>m.bottom)mis.scrollTo({top:mis.scrollTop+r.top-m.top-12,behavior:quieto?'auto':'smooth'})}});
  // el buscador sugiere zonas reales mientras está vacío
  var zonas=[];eds.forEach(function(r){var l=r.querySelector('.ed3-l');if(l){var z=l.textContent.trim().replace(/ *\(.*\)$/,'');if(z&&zonas.indexOf(z)<0)zonas.push(z)}});
- if(!quieto&&zonas.length&&innerWidth>=1080){var iz=0,ic=0,borra=false,base='Zona, barrio o conjunto';(function tipea(){var q=f.q;if(document.activeElement==q||q.value){q.placeholder=base;return setTimeout(tipea,1500)}var z=zonas[iz%zonas.length];
+ if(!quieto&&zonas.length&&innerWidth>=1080){var iz=0,ic=0,borra=false,base='Zona, conjunto o código';(function tipea(){var q=f.q;if(document.activeElement==q||q.value){q.placeholder=base;return setTimeout(tipea,1500)}var z=zonas[iz%zonas.length];
   if(!borra){ic++;q.placeholder='Busca en '+z.slice(0,ic);if(ic>=z.length){borra=true;return setTimeout(tipea,1600)}}else{ic--;q.placeholder='Busca en '+z.slice(0,ic);if(ic<=0){borra=false;iz++;q.placeholder=base;return setTimeout(tipea,1800)}}setTimeout(tipea,borra?35:85)})()}
  // las tarjetas que vuelven a aparecer entran con una animación corta
  if(!quieto&&window.MutationObserver){var vis={};eds.forEach(function(r){vis[r.dataset.conj]=!r.hidden});new MutationObserver(function(ms){var n=0;ms.forEach(function(m){var r=m.target;if(!r.classList.contains('ed3'))return;var v=!r.hidden;if(v&&!vis[r.dataset.conj]&&n<10){r.style.animationDelay=(n++*40)+'ms';r.classList.remove('entra');void r.offsetWidth;r.classList.add('entra')}vis[r.dataset.conj]=v})}).observe(document.querySelector('.eds'),{attributes:true,subtree:true,attributeFilter:['hidden']})}
