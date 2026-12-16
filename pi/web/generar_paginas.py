@@ -1225,7 +1225,7 @@ body.agv-on #nv-s{bottom:156px}}
 .fvd-tw .mej{background:#C5F249;border-radius:999px;padding:2px 8px}
 .fvd-tw tbody th:first-child,.fvd-tw thead th:first-child{position:sticky;left:0}
 .ret{max-width:760px;margin:48px auto 24px;text-align:center}.ret h1{font-size:clamp(28px,3.4vw,42px);margin:6px 0 14px}.ret p{font-size:17px;line-height:1.55;color:#3d4a45}.ret-k{display:inline-block;background:var(--menta);color:var(--bosque)!important;font-weight:700;font-size:14px!important;padding:6px 14px;border-radius:99px}.ret-b{margin:22px 0}.ret-l a{font-weight:600}
-section.ret{border-top:none!important}.e404 h2{font-size:22px;margin:30px 0 12px}.e404-c{justify-content:center}.e404-c a{text-decoration:none;font-weight:600}.e404-c small{opacity:.6;font-weight:500}.e404 .ret-b{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}@media (max-width:700px){.ret{margin-top:8px}}
+section.ret{border-top:none!important}.alb{display:flex;align-items:center;gap:16px;margin:22px 0 4px;padding:18px 22px;border-radius:20px;background:linear-gradient(135deg,#0B3B2C,#14523F);color:#fff}.alb-i{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:rgba(156,251,215,.15);color:var(--menta)}.alb-i .ico{width:24px;height:24px}.alb p{margin:0;flex:1;display:flex;flex-direction:column;gap:3px;font-size:15px;color:#cfe3da}.alb p b{color:#fff;font-size:17px}.alb-b{flex:none;display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border:0;border-radius:999px;background:var(--menta);color:var(--bosque);font:inherit;font-weight:800;font-size:15px;cursor:pointer;transition:transform .2s}.alb-b:hover{transform:translateY(-2px)}.alb-b .ico{width:18px;height:18px}@media (max-width:640px){.alb{flex-wrap:wrap;padding:16px}.alb-i{display:none}.alb-b{width:100%;justify-content:center}}.e404 h2{font-size:22px;margin:30px 0 12px}.e404-c{justify-content:center}.e404-c a{text-decoration:none;font-weight:600}.e404-c small{opacity:.6;font-weight:500}.e404 .ret-b{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}@media (max-width:700px){.ret{margin-top:8px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 """
 
@@ -1534,6 +1534,57 @@ def vrec_html(excl=""):
             '<button type="button" class="vrec-b">Borrar</button></div><div class="vrec-l" tabindex="0" role="region" aria-label="Inmuebles vistos recientemente"></div></section>')
 
 
+def alerta_banner(lugar):
+    """Franja «Avísame»: abre el formulario de alerta para ese conjunto o zona."""
+    return (f'<div class="alb"><span class="alb-i">{icono("campana")}</span><p><b>¿No encuentras lo que buscas en {e(lugar)}?</b>'
+            f'<span>Cuéntanos qué necesitas y te avisamos por WhatsApp apenas llegue algo.</span></p>'
+            f'<button type="button" class="alb-b" data-alerta="{e(lugar)}">{icono("campana")}Avísame</button></div>')
+
+
+def alerta_form():
+    """Formulario «Avísame»: arma el mensaje y lo abre en WhatsApp. No guarda datos."""
+    base = "\n".join(x for x in re.search(r"<style>(.*?)</style>", pub_form(), re.S).group(1).split("\n") if x.startswith((".pubf", "@media")))
+    return f"""<dialog id="alf" aria-labelledby="alf-t"><form method="dialog" class="pubf-c" novalidate>
+<button type="submit" value="x" class="pubf-x" aria-label="Cerrar" formnovalidate>×</button>
+<p class="pubf-k">Alerta por WhatsApp</p><h2 id="alf-t">Te avisamos cuando llegue algo en <span class="alf-l"></span></h2>
+<p class="pubf-s">Elige lo que buscas. Los campos con * son obligatorios.</p>
+<fieldset class="pubf-op"><legend>¿Qué buscas? *</legend>
+<label><input type="radio" name="op" value="arriendo" required><span>Arriendo</span></label>
+<label><input type="radio" name="op" value="compra"><span>Compra</span></label></fieldset>
+<div class="pubf-g">
+<label>Tipo de inmueble<select name="tipo"><option value="">Cualquiera</option><option>Apartamento</option><option>Casa</option><option>Apartaestudio</option><option>Local</option><option>Oficina</option></select></label>
+<label>Habitaciones<select name="hab"><option value="">Cualquiera</option><option>1</option><option>2</option><option value="3 o más">3 o más</option></select></label>
+<label>Presupuesto máximo<input name="precio" inputmode="numeric" autocomplete="off" placeholder="$ (opcional)"></label>
+<label>Tu nombre<input name="nombre" autocomplete="given-name" placeholder="Opcional"></label>
+</div>
+<p class="pubf-e" role="alert" hidden>Falta elegir si buscas arriendo o compra.</p>
+<button type="button" class="pubf-ok">{WA_SVG}<span>Activar alerta por WhatsApp</span></button>
+<p class="pubf-n">No guardamos estos datos: solo arman el mensaje que tú envías.</p>
+</form></dialog>
+<style>
+#alf{{border:0;padding:0;border-radius:26px;width:min(520px,calc(100% - 24px));max-height:calc(100dvh - 24px);box-shadow:0 30px 80px rgba(0,21,16,.45);color:#0F2A22}}
+#alf::backdrop{{background:rgba(0,21,16,.6);backdrop-filter:blur(3px)}}
+#alf h2{{margin:0 0 6px;font-size:23px;line-height:1.15;color:#0B3B2C}}
+#alf .pubf-g label:nth-child(2){{grid-column:auto}}
+{base}
+@media (max-width:480px){{#alf h2{{font-size:20px}}}}
+</style>
+<script>(function(){{var d=document.getElementById('alf');if(!d||!d.showModal)return;var f=d.querySelector('form'),er=d.querySelector('.pubf-e'),lg='';
+function num(v){{return (v||'').replace(/\\D/g,'')}}
+var pr=f.precio;pr.addEventListener('input',function(){{var n=num(pr.value);pr.value=n?'$'+(+n).toLocaleString('es-CO'):''}});
+document.querySelectorAll('[data-alerta]').forEach(function(a){{a.addEventListener('click',function(ev){{ev.preventDefault();lg=a.dataset.alerta;d.querySelector('.alf-l').textContent=lg;er.hidden=true;d.showModal();window.gtag&&gtag('event','alerta_abrir',{{lugar:lg}})}})}});
+d.addEventListener('click',function(ev){{if(ev.target===d)d.close()}});f.addEventListener('change',function(){{if(f.querySelector('input[name=op]:checked'))er.hidden=true}});
+d.querySelector('.pubf-ok').addEventListener('click',function(){{
+ var op=f.querySelector('input[name=op]:checked');er.hidden=!!op;if(!op)return;
+ var L=['Hola PETRA, quiero que me avisen cuando haya un inmueble en '+(op.value=='compra'?'venta':'arriendo')+' en '+lg+'.'];
+ if(f.tipo.value)L.push('• Tipo: '+f.tipo.value);if(f.hab.value)L.push('• Habitaciones: '+f.hab.value);
+ if(num(f.precio.value))L.push('• Presupuesto máximo: '+f.precio.value);if(f.nombre.value.trim())L.push('• Mi nombre: '+f.nombre.value.trim());
+ L.push('(Lo envío desde soypetra.com)');
+ window.gtag&&gtag('event','alerta_enviar',{{lugar:lg,operacion:op.value}});
+ window.open('https://wa.me/{S["whatsapp"]}?text='+encodeURIComponent(L.join('\\n')),'_blank','noopener');d.close()}});
+}})();</script>"""
+
+
 def pub_form():
     """Formulario «Publica tu inmueble»: arma el mensaje y lo abre en WhatsApp. No guarda datos."""
     nombres = sorted({c["nombre"] for c in conjuntos}, key=lambda x: slug(x))
@@ -1709,6 +1760,7 @@ def documento(ruta, titulo, desc, main_html, ld=(), og_img=None, tipo_pagina="",
 {pie()}
 {JS}
 {pub_form() if 'data-pubf' in main_html else ''}
+{alerta_form() if 'data-alerta' in main_html else ''}
 {NAVIDAD}
 </body>
 </html>
@@ -2234,7 +2286,8 @@ L.marker(ll,{{icon:L.divIcon({{className:'ub-pin',html:'<span class="ub-lb">'+el
 <div class="ivh"><span class="ivn">{icono('edificio')}{n} inmueble{'s' if n != 1 else ''} disponible{'s' if n != 1 else ''}</span>
 {('<div class="ivf" role="group" aria-label="Filtrar"><button type="button" data-o="" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>Todos</button><button type="button" data-o="venta" aria-pressed="false">' + icono('etiqueta') + 'Venta</button><button type="button" data-o="arriendo" aria-pressed="false">' + icono('llave') + 'Arriendo</button></div>') if n > 1 else ''}
 {('<label class="ivo">Ordenar por:<select class="iv-ord"><option value="pub">Más recientes</option><option value="pa">Menor precio</option><option value="pd">Mayor precio</option><option value="m2">Mayor área</option></select></label><div class="ivv" role="group" aria-label="Vista"><button type="button" data-v="g" aria-pressed="true" aria-label="Cuadrícula"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></button><button type="button" data-v="l" aria-pressed="false" aria-label="Lista"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></button></div>') if n > 1 else ''}</div>
-{inv}</section>
+{inv}
+{alerta_banner(c['corto'])}</section>
 <script>(function(){{var l=document.querySelector('.ivl'),o=document.querySelector('.iv-ord');if(!l||!o)return;
 o.addEventListener('change',function(){{var c=[].slice.call(l.children),v=o.value;c.sort(function(a,b){{var A=a.dataset,B=b.dataset;if(v=='pa')return ((+A.precio||9e15)-(+B.precio||9e15));if(v=='pd')return (+B.precio)-(+A.precio);if(v=='m2')return (+B.m2)-(+A.m2);return (B.pub||'').localeCompare(A.pub||'')}});c.forEach(function(x){{l.appendChild(x)}})}});
 document.querySelectorAll('.ivf button').forEach(function(b){{b.addEventListener('click',function(){{document.querySelectorAll('.ivf button').forEach(function(x){{x.setAttribute('aria-pressed',x===b)}});[].slice.call(l.children).forEach(function(c){{c.hidden=b.dataset.o&&c.dataset.op!=b.dataset.o}})}})}});
@@ -2571,6 +2624,7 @@ def pagina_lista(ruta, h1, titulo, desc, conjs, migas_items, intro, tipo_pagina,
 <div class="ed2-l">{''.join(tarjeta_ed2(c, k == 0) for k, c in enumerate(conjs_o))}</div>
 </section>
 {('<section class="ivs" aria-labelledby="in-t"><h2 id="in-t" class="ed2-h">Inventario disponible en ' + e(lugar_h) + '</h2>' + barra_inv(len(inm)) + '<div class="ivl">' + ''.join(tarjeta_inv(c, i) for c, i in inm) + '</div></section>' + JS_INV) if inm else ''}
+{alerta_banner(lugar_h)}
 {extra}"""
     lista_ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": titulo, "url": url_abs(ruta), "description": desc,
                 "mainEntity": {"@type": "ItemList", "itemListElement": [
