@@ -1125,6 +1125,17 @@ main.wrap{padding-bottom:48px}
 .phx small{color:#C5F249;font-size:10px;font-weight:800;letter-spacing:2.5px;opacity:.75}
 @container (max-height:130px){.phx b{font-size:10px}.phx small{display:none}.phx:after{inset:4px}}
 @container (max-height:80px){.phx b{display:none}}
+.agv-w{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px}
+.agv{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 26px;border-radius:999px;background:var(--naranja,#E8794A);color:#fff;font-weight:800;font-size:16px;text-decoration:none;box-shadow:0 10px 24px rgba(232,121,74,.35);transition:transform .2s,box-shadow .2s}
+.agv:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(232,121,74,.45)}
+.agv .ico{width:20px!important;height:20px!important;min-width:0!important;color:#fff}
+.agv-w small{color:var(--muted);font-size:13px;max-width:240px}
+.agv-bar{display:none}
+@media (max-width:1079px){.agv-w .agv{width:100%}.agv-w small{max-width:none}
+.agv-bar:not([hidden]){display:flex;position:fixed;left:10px;right:10px;bottom:calc(76px + env(safe-area-inset-bottom) * .55);z-index:2400;align-items:center;gap:10px;justify-content:space-between;background:#fff;border-radius:18px;padding:10px 10px 10px 16px;box-shadow:0 10px 30px rgba(0,21,16,.25);border:1px solid rgba(11,59,44,.08)}
+.agv-bar div{display:flex;flex-direction:column;min-width:0}.agv-bar small{font-size:11px;color:#5B6B66;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.agv-bar b{font-size:15px;color:var(--bosque);white-space:nowrap}
+.agv-bar .agv{padding:11px 16px;font-size:14px;flex:none}
+body.agv-on #nv-s{bottom:156px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 """
 
@@ -1546,6 +1557,12 @@ def msg_inm(c, i):
     ub = f", {i['ubic']}" if i["ubic"] else ""
     return (f"Hola, vi {{origen}} el {i['tipo_txt'].lower()} en {i['operacion']} de "
             f"{c['corto']}{ub} (código {i['codigo']}). ¿Me das más información?")
+
+
+def msg_visita(c, i):
+    ub = f", {i['ubic']}" if i["ubic"] else ""
+    return (f"Hola, vi {{origen}} el {i['tipo_txt'].lower()} en {i['operacion']} de "
+            f"{c['corto']}{ub} (código {i['codigo']}). Quiero agendar una visita. ¿Qué días y horas tienen disponibles?")
 
 
 def msg_conj(c, op=None):
@@ -1988,6 +2005,17 @@ document.querySelectorAll('.ivv button').forEach(function(b){{b.addEventListener
         contacto = (f'<a class="inm-ct" href="{wa_href(msg, num_an)}" target="_blank" rel="noopener" data-wa="{e(msg)}"{(' data-num="' + e(num_an) + '"') if num_an else ''} data-conjunto="{e(c["nombre"])}" '
                     f'data-inmueble="{e(i["codigo"])}" data-op="{e(i["operacion"])}"><span class="inm-ct-i">{WA_SVG}</span>'
                     f'<span><b>Contacto:</b> Comunícate con nuestro equipo para conocer más detalles y agendar una visita.</span>{icono("flecha")}</a>')
+        mv = msg_visita(c, i)
+        datos_v = (f'href="{wa_href(mv, num_an)}" target="_blank" rel="noopener" data-wa="{e(mv)}"{(' data-num="' + e(num_an) + '"') if num_an else ''} '
+                   f'data-conjunto="{e(c["nombre"])}" data-inmueble="{e(i["codigo"])}" data-op="{e(i["operacion"])}"')
+        pv_txt = precio_txt(i)
+        agendar = (f'<div class="agv-w"><a class="agv" id="agv" {datos_v}>{icono("calendario")}<span>Agendar visita</span></a>'
+                   f'<small>Te respondemos por WhatsApp con los horarios disponibles.</small></div>'
+                   f'<div class="agv-bar" id="agv-bar" hidden><div><small>{e(i["tipo_txt"])} · {e(i["codigo"])}</small>'
+                   f'<b>{e(pv_txt) if pv_txt else "Precio: consultar"}</b></div>'
+                   f'<a class="agv" {datos_v}>{icono("calendario")}<span>Agendar visita</span></a></div>'
+                   '<script>(function(){var a=document.getElementById("agv"),b=document.getElementById("agv-bar");if(!a||!b||!window.IntersectionObserver)return;'
+                   'new IntersectionObserver(function(x){var v=!x[0].isIntersecting;b.hidden=!v;document.body.classList.toggle("agv-on",v)}).observe(a)})();</script>')
         hermanos = [x for x in c["inmuebles"] if x is not i]
         vistas, gal = set(), []
         for f in (i.get("fotos_ok") or []) + (c.get("fotos_ok") or []):
@@ -2030,6 +2058,7 @@ g.querySelectorAll('.cg-t[data-n]').forEach(function(t){{t.addEventListener('cli
 <h1>{e(i['tipo_txt'])} en {e(i['operacion'])} en {e(sector)}, {e(c['ciudad'])}</h1>
 <p class="inm-intro">{e(intro)}</p>
 <div class="inm-c">{cards}</div>
+{agendar}
 </div></div>
 <div class="inm-bx">
 <section class="inm-vp" aria-labelledby="vp-t"><h2 id="vp-t"><span class="inm-ok">{icono('check')}</span>Verificación PETRA</h2><ul>{vp}</ul></section>
