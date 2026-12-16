@@ -4,7 +4,8 @@
   "c": "AA-36588",
   "t": "Apartamento en arriendo en Arbórea Alameda, Alameda, Zipaquirá · 3 hab · 65 m²",
   "op": "arriendo",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 1500000
  },
  "/conjuntos/arborea-alameda-zipaquira/apartamento-en-arriendo-aa-36589/": {
   "cj": "arborea-alameda-zipaquira",
@@ -25,21 +26,24 @@
   "c": "AA-36591",
   "t": "Apartamento en arriendo en Arbórea Alameda, Alameda, Zipaquirá · 3 hab · 74 m²",
   "op": "arriendo",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 1564000
  },
  "/conjuntos/arborea-alameda-zipaquira/apartamento-en-arriendo-aa-36594/": {
   "cj": "arborea-alameda-zipaquira",
   "c": "AA-36594",
   "t": "Apartamento en arriendo en Arbórea Alameda, Alameda, Zipaquirá · 3 hab · Código AA-36594",
   "op": "arriendo",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 1800000
  },
  "/conjuntos/arborea-alameda-zipaquira/apartamento-en-arriendo-aa-36595/": {
   "cj": "arborea-alameda-zipaquira",
   "c": "AA-36595",
   "t": "Apartamento en arriendo en Arbórea Alameda, Alameda, Zipaquirá · 3 hab · Código AA-36595",
   "op": "arriendo",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 1550000
  },
  "/conjuntos/arborea-alameda-zipaquira/apartamento-en-venta-aa-36592/": {
   "cj": "arborea-alameda-zipaquira",
@@ -53,7 +57,8 @@
   "c": "AA-36593",
   "t": "Apartamento en venta en Arbórea Alameda, Alameda, Zipaquirá · 63 m²",
   "op": "venta",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 330000000
  },
  "/conjuntos/arezzo-la-toscana-conjunto-uso-mixto-arezzo-p-h-zipaquira/apartamento-en-arriendo-atu-36668/": {
   "cj": "arezzo-la-toscana-conjunto-uso-mixto-arezzo-p-h-zipaquira",
@@ -67,7 +72,8 @@
   "c": "ATU-36672",
   "t": "Apartamento en arriendo en Arezzo La Toscana (Conjunto Uso Mixto Arezzo P.H.), La Toscana, Zipaquirá · 3 hab · Código ATU-36672",
   "op": "arriendo",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 1400000
  },
  "/conjuntos/arezzo-la-toscana-conjunto-uso-mixto-arezzo-p-h-zipaquira/apartamento-en-arriendo-atu-36674/": {
   "cj": "arezzo-la-toscana-conjunto-uso-mixto-arezzo-p-h-zipaquira",
@@ -81,14 +87,16 @@
   "c": "ATU-36676",
   "t": "Apartamento en arriendo en Arezzo La Toscana (Conjunto Uso Mixto Arezzo P.H.), La Toscana, Zipaquirá · 3 hab · Código ATU-36676",
   "op": "arriendo",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 1400000
  },
  "/conjuntos/arezzo-la-toscana-conjunto-uso-mixto-arezzo-p-h-zipaquira/apartamento-en-arriendo-atu-36677/": {
   "cj": "arezzo-la-toscana-conjunto-uso-mixto-arezzo-p-h-zipaquira",
   "c": "ATU-36677",
   "t": "Apartamento en arriendo en Arezzo La Toscana (Conjunto Uso Mixto Arezzo P.H.), La Toscana, Zipaquirá · 3 hab · Código ATU-36677",
   "op": "arriendo",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 1300000
  },
  "/conjuntos/arezzo-la-toscana-conjunto-uso-mixto-arezzo-p-h-zipaquira/apartamento-en-arriendo-atu-36678/": {
   "cj": "arezzo-la-toscana-conjunto-uso-mixto-arezzo-p-h-zipaquira",
@@ -102,14 +110,16 @@
   "c": "ATU-36679",
   "t": "Apartamento en arriendo en Arezzo La Toscana (Conjunto Uso Mixto Arezzo P.H.), La Toscana, Zipaquirá · 3 hab · Código ATU-36679",
   "op": "arriendo",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 1200000
  },
  "/conjuntos/arezzo-la-toscana-conjunto-uso-mixto-arezzo-p-h-zipaquira/apartamento-en-arriendo-atu-36681/": {
   "cj": "arezzo-la-toscana-conjunto-uso-mixto-arezzo-p-h-zipaquira",
   "c": "ATU-36681",
   "t": "Apartamento en arriendo en Arezzo La Toscana (Conjunto Uso Mixto Arezzo P.H.), La Toscana, Zipaquirá · Código ATU-36681",
   "op": "arriendo",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 1000000
  },
  "/conjuntos/arezzo-la-toscana-conjunto-uso-mixto-arezzo-p-h-zipaquira/apartamento-en-arriendo-atu-36682/": {
   "cj": "arezzo-la-toscana-conjunto-uso-mixto-arezzo-p-h-zipaquira",
@@ -158,14 +168,16 @@
   "c": "ATU-36697",
   "t": "Apartamento en arriendo en Arezzo La Toscana (Conjunto Uso Mixto Arezzo P.H.), La Toscana, Zipaquirá · Código ATU-36697",
   "op": "arriendo",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 1390000
  },
  "/conjuntos/arezzo-la-toscana-conjunto-uso-mixto-arezzo-p-h-zipaquira/apartamento-en-arriendo-atu-36706/": {
   "cj": "arezzo-la-toscana-conjunto-uso-mixto-arezzo-p-h-zipaquira",
   "c": "ATU-36706",
   "t": "Apartamento en arriendo en Arezzo La Toscana (Conjunto Uso Mixto Arezzo P.H.), La Toscana, Zipaquirá · 3 hab · Código ATU-36706",
   "op": "arriendo",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 1200000
  },
  "/conjuntos/arezzo-la-toscana-conjunto-uso-mixto-arezzo-p-h-zipaquira/apartamento-en-arriendo-atu-36720/": {
   "cj": "arezzo-la-toscana-conjunto-uso-mixto-arezzo-p-h-zipaquira",
@@ -200,7 +212,8 @@
   "c": "ATU-36673",
   "t": "Apartamento en venta en Arezzo La Toscana (Conjunto Uso Mixto Arezzo P.H.), La Toscana, Zipaquirá · 3 hab · Código ATU-36673",
   "op": "venta",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 235000000
  },
  "/conjuntos/arezzo-la-toscana-conjunto-uso-mixto-arezzo-p-h-zipaquira/apartamento-en-venta-atu-36686/": {
   "cj": "arezzo-la-toscana-conjunto-uso-mixto-arezzo-p-h-zipaquira",
@@ -431,7 +444,8 @@
   "c": "B1C-36496",
   "t": "Apartamento en venta en Bonavista 1 Central Park, Bosa, Bogotá · 3 hab · Código B1C-36496",
   "op": "venta",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 210000000
  },
  "/conjuntos/bonavista-1-central-park-bogota/apartamento-en-venta-b1c-36497/": {
   "cj": "bonavista-1-central-park-bogota",
@@ -466,7 +480,8 @@
   "c": "B1C-36501",
   "t": "Apartamento en venta en Bonavista 1 Central Park, Bosa, Bogotá · Código B1C-36501",
   "op": "venta",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 260000000
  },
  "/conjuntos/bonavista-1-central-park-bogota/apartamento-en-venta-b1c-36502/": {
   "cj": "bonavista-1-central-park-bogota",
@@ -529,7 +544,8 @@
   "c": "B1C-36510",
   "t": "Apartamento en venta en Bonavista 1 Central Park, Bosa, Bogotá · 3 hab · 53 m²",
   "op": "venta",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 210000000
  },
  "/conjuntos/bonavista-1-central-park-bogota/apartamento-en-venta-b1c-36511/": {
   "cj": "bonavista-1-central-park-bogota",
@@ -746,7 +762,8 @@
   "c": "CT1-174",
   "t": "Casa en venta en Ciudad Tintal, Nueva Castilla, Bogotá · 53 m²",
   "op": "venta",
-  "tipo": "Casa"
+  "tipo": "Casa",
+  "p": 200000000
  },
  "/conjuntos/ciudad-tintal-sm3-sl1-bogota/casa-en-venta-ct1-175/": {
   "cj": "ciudad-tintal-sm3-sl1-bogota",
@@ -760,14 +777,16 @@
   "c": "CT1-141",
   "t": "Habitación en arriendo en Ciudad Tintal, Nueva Castilla, Bogotá",
   "op": "arriendo",
-  "tipo": "Habitación"
+  "tipo": "Habitación",
+  "p": 550000
  },
  "/conjuntos/ciudad-tintal-sm5-sl3-bogota/casa-en-venta-ctsm5-221/": {
   "cj": "ciudad-tintal-sm5-sl3-bogota",
   "c": "CTSM5-221",
   "t": "Casa en venta en Ciudad Tintal SM5 SL3, Ciudad Tintal, Bogotá · 3 hab · 56 m²",
   "op": "venta",
-  "tipo": "Casa"
+  "tipo": "Casa",
+  "p": 250000000
  },
  "/conjuntos/ciudadela-tierra-buena-2-bogota/apartamento-en-venta-ctb-36597/": {
   "cj": "ciudadela-tierra-buena-2-bogota",
@@ -830,7 +849,8 @@
   "c": "ABU-37046",
   "t": "Apartamento en arriendo en Conjunto Abundara, Ciudadela La Prosperidad, Madrid (Cundinamarca) · 3 hab · 65 m²",
   "op": "arriendo",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 950000
  },
  "/conjuntos/conjunto-abundara-madrid-cundinamarca/apartamento-en-arriendo-abu-37047/": {
   "cj": "conjunto-abundara-madrid-cundinamarca",
@@ -1201,7 +1221,8 @@
   "c": "NAT-36964",
   "t": "Apartamento en arriendo en Conjunto Natura, Madrid (Cundinamarca) · 3 hab · Código NAT-36964",
   "op": "arriendo",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 900000
  },
  "/conjuntos/conjunto-natura-madrid-cundinamarca/apartamento-en-arriendo-nat-36965/": {
   "cj": "conjunto-natura-madrid-cundinamarca",
@@ -1236,7 +1257,8 @@
   "c": "NAT-36971",
   "t": "Apartamento en arriendo en Conjunto Natura, Madrid (Cundinamarca) · 3 hab · Código NAT-36971",
   "op": "arriendo",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 1300000
  },
  "/conjuntos/conjunto-natura-madrid-cundinamarca/apartamento-en-arriendo-nat-36973/": {
   "cj": "conjunto-natura-madrid-cundinamarca",
@@ -1285,14 +1307,16 @@
   "c": "NAT-36968",
   "t": "Apartamento en venta en Conjunto Natura, Madrid (Cundinamarca) · Código NAT-36968",
   "op": "venta",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 200000000
  },
  "/conjuntos/conjunto-natura-madrid-cundinamarca/apartamento-en-venta-nat-36972/": {
   "cj": "conjunto-natura-madrid-cundinamarca",
   "c": "NAT-36972",
   "t": "Apartamento en venta en Conjunto Natura, Madrid (Cundinamarca) · 3 hab",
   "op": "venta",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 195000000
  },
  "/conjuntos/conjunto-natura-madrid-cundinamarca/apartamento-en-venta-nat-36977/": {
   "cj": "conjunto-natura-madrid-cundinamarca",
@@ -1502,7 +1526,8 @@
   "c": "AMA-37025",
   "t": "Apartamento en arriendo en Conjunto Residencial Amatista, La Prosperidad, Madrid (Cundinamarca) · Código AMA-37025",
   "op": "arriendo",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 720000
  },
  "/conjuntos/conjunto-residencial-amatista-madrid-cundinamarca/apartamento-en-venta-ama-36930/": {
   "cj": "conjunto-residencial-amatista-madrid-cundinamarca",
@@ -1677,21 +1702,24 @@
   "c": "AMB-36903",
   "t": "Apartamento en arriendo en Conjunto Residencial Ámbar, La Prosperidad, Madrid (Cundinamarca) · 3 hab · 54 m²",
   "op": "arriendo",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 1100000
  },
  "/conjuntos/conjunto-residencial-ambar-madrid-cundinamarca/apartamento-en-arriendo-amb-36905/": {
   "cj": "conjunto-residencial-ambar-madrid-cundinamarca",
   "c": "AMB-36905",
   "t": "Apartamento en arriendo en Conjunto Residencial Ámbar, La Prosperidad, Madrid (Cundinamarca) · 3 hab · 63 m²",
   "op": "arriendo",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 1300000
  },
  "/conjuntos/conjunto-residencial-ambar-madrid-cundinamarca/apartamento-en-arriendo-amb-36906/": {
   "cj": "conjunto-residencial-ambar-madrid-cundinamarca",
   "c": "AMB-36906",
   "t": "Apartamento en arriendo en Conjunto Residencial Ámbar, La Prosperidad, Madrid (Cundinamarca) · 3 hab · 57 m²",
   "op": "arriendo",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 1250000
  },
  "/conjuntos/conjunto-residencial-ambar-madrid-cundinamarca/apartamento-en-arriendo-amb-36909/": {
   "cj": "conjunto-residencial-ambar-madrid-cundinamarca",
@@ -1712,7 +1740,8 @@
   "c": "AMB-36919",
   "t": "Apartamento en arriendo en Conjunto Residencial Ámbar, La Prosperidad, Madrid (Cundinamarca) · Código AMB-36919",
   "op": "arriendo",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 1200000
  },
  "/conjuntos/conjunto-residencial-ambar-madrid-cundinamarca/apartamento-en-venta-amb-36911/": {
   "cj": "conjunto-residencial-ambar-madrid-cundinamarca",
@@ -1852,7 +1881,8 @@
   "c": "CI-36529",
   "t": "Habitación en arriendo en Conjunto Residencial Caminos de Ibiza, Usaquén, Bogotá · Código CI-36529",
   "op": "arriendo",
-  "tipo": "Habitación"
+  "tipo": "Habitación",
+  "p": 750000
  },
  "/conjuntos/conjunto-residencial-fontana-ii-madrid-cundinamarca/apartamento-en-arriendo-fi-36888/": {
   "cj": "conjunto-residencial-fontana-ii-madrid-cundinamarca",
@@ -1929,7 +1959,8 @@
   "c": "FI-36901",
   "t": "Apartamento en arriendo en Conjunto Residencial Fontana II, La Prosperidad, Madrid (Cundinamarca) · Código FI-36901",
   "op": "arriendo",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 1200000
  },
  "/conjuntos/conjunto-residencial-fontana-ii-madrid-cundinamarca/apartamento-en-venta-fi-36889/": {
   "cj": "conjunto-residencial-fontana-ii-madrid-cundinamarca",
@@ -1964,14 +1995,16 @@
   "c": "MUR-37097",
   "t": "Apartamento en arriendo en Conjunto Residencial Murano, Ciudadela La Prosperidad, Madrid (Cundinamarca) · 3 hab · Código MUR-37097",
   "op": "arriendo",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 1100000
  },
  "/conjuntos/conjunto-residencial-murano-madrid-cundinamarca/apartamento-en-arriendo-mur-37098/": {
   "cj": "conjunto-residencial-murano-madrid-cundinamarca",
   "c": "MUR-37098",
   "t": "Apartamento en arriendo en Conjunto Residencial Murano, Ciudadela La Prosperidad, Madrid (Cundinamarca) · 3 hab · Código MUR-37098",
   "op": "arriendo",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 1000000
  },
  "/conjuntos/conjunto-residencial-murano-madrid-cundinamarca/apartamento-en-arriendo-mur-37099/": {
   "cj": "conjunto-residencial-murano-madrid-cundinamarca",
@@ -2097,7 +2130,8 @@
   "c": "TBR2-36552",
   "t": "Apartamento en arriendo en Conjunto Residencial Tierra Buena Reservado 1, Kennedy, Bogotá",
   "op": "arriendo",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 950000
  },
  "/conjuntos/conjunto-residencial-tierra-buena-reservado-1-bogota/apartamento-en-arriendo-tbr2-36553/": {
   "cj": "conjunto-residencial-tierra-buena-reservado-1-bogota",
@@ -2146,7 +2180,8 @@
   "c": "TBR-36537",
   "t": "Habitación en arriendo en Conjunto Residencial Tierra Buena Reservado 2, Kennedy, Bogotá",
   "op": "arriendo",
-  "tipo": "Habitación"
+  "tipo": "Habitación",
+  "p": 350000
  },
  "/conjuntos/conjunto-residencial-toscana-apartamentos-p-h-madrid-cundinamarca/apartamento-en-arriendo-tap-36428/": {
   "cj": "conjunto-residencial-toscana-apartamentos-p-h-madrid-cundinamarca",
@@ -2503,7 +2538,8 @@
   "c": "SOL-37079",
   "t": "Apartamento en arriendo en Conjunto Solera, Ciudadela La Prosperidad, Madrid (Cundinamarca) · Código SOL-37079",
   "op": "arriendo",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 1200000
  },
  "/conjuntos/conjunto-solera-madrid-cundinamarca/apartamento-en-venta-sol-37062/": {
   "cj": "conjunto-solera-madrid-cundinamarca",
@@ -2622,14 +2658,16 @@
   "c": "ZAF-37013",
   "t": "Apartamento en arriendo en Conjunto Zafiro, Ciudadela La Prosperidad, Madrid (Cundinamarca) · 3 hab · Código ZAF-37013",
   "op": "arriendo",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 1200000
  },
  "/conjuntos/conjunto-zafiro-madrid-cundinamarca/apartamento-en-arriendo-zaf-37014/": {
   "cj": "conjunto-zafiro-madrid-cundinamarca",
   "c": "ZAF-37014",
   "t": "Apartamento en arriendo en Conjunto Zafiro, Ciudadela La Prosperidad, Madrid (Cundinamarca) · Código ZAF-37014",
   "op": "arriendo",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 1200000
  },
  "/conjuntos/conjunto-zafiro-madrid-cundinamarca/apartamento-en-arriendo-zaf-37015/": {
   "cj": "conjunto-zafiro-madrid-cundinamarca",
@@ -2643,7 +2681,8 @@
   "c": "ZAF-37017",
   "t": "Apartamento en arriendo en Conjunto Zafiro, Ciudadela La Prosperidad, Madrid (Cundinamarca) · 3 hab · 57 m²",
   "op": "arriendo",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 1230000
  },
  "/conjuntos/conjunto-zafiro-madrid-cundinamarca/apartamento-en-arriendo-zaf-37018/": {
   "cj": "conjunto-zafiro-madrid-cundinamarca",
@@ -2657,7 +2696,8 @@
   "c": "ZAF-37019",
   "t": "Apartamento en arriendo en Conjunto Zafiro, Ciudadela La Prosperidad, Madrid (Cundinamarca) · 3 hab · Código ZAF-37019",
   "op": "arriendo",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 1200000
  },
  "/conjuntos/conjunto-zafiro-madrid-cundinamarca/apartamento-en-arriendo-zaf-37020/": {
   "cj": "conjunto-zafiro-madrid-cundinamarca",
@@ -2678,7 +2718,8 @@
   "c": "ZAF-36986",
   "t": "Apartamento en venta en Conjunto Zafiro, Ciudadela La Prosperidad, Madrid (Cundinamarca) · Código ZAF-36986",
   "op": "venta",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 200000000
  },
  "/conjuntos/conjunto-zafiro-madrid-cundinamarca/apartamento-en-venta-zaf-36987/": {
   "cj": "conjunto-zafiro-madrid-cundinamarca",
@@ -2748,14 +2789,16 @@
   "c": "ZAF-36996",
   "t": "Apartamento en venta en Conjunto Zafiro, Ciudadela La Prosperidad, Madrid (Cundinamarca) · 3 hab · 63 m² · Código ZAF-36996",
   "op": "venta",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 205000000
  },
  "/conjuntos/conjunto-zafiro-madrid-cundinamarca/apartamento-en-venta-zaf-36997/": {
   "cj": "conjunto-zafiro-madrid-cundinamarca",
   "c": "ZAF-36997",
   "t": "Apartamento en venta en Conjunto Zafiro, Ciudadela La Prosperidad, Madrid (Cundinamarca) · 3 hab · 63 m² · Código ZAF-36997",
   "op": "venta",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 250000000
  },
  "/conjuntos/conjunto-zafiro-madrid-cundinamarca/apartamento-en-venta-zaf-36998/": {
   "cj": "conjunto-zafiro-madrid-cundinamarca",
@@ -2769,7 +2812,8 @@
   "c": "ZAF-36999",
   "t": "Apartamento en venta en Conjunto Zafiro, Ciudadela La Prosperidad, Madrid (Cundinamarca) · 3 hab · 63 m² · Código ZAF-36999",
   "op": "venta",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 198000000
  },
  "/conjuntos/conjunto-zafiro-madrid-cundinamarca/apartamento-en-venta-zaf-37000/": {
   "cj": "conjunto-zafiro-madrid-cundinamarca",
@@ -2783,28 +2827,32 @@
   "c": "ZAF-37001",
   "t": "Apartamento en venta en Conjunto Zafiro, Ciudadela La Prosperidad, Madrid (Cundinamarca) · 3 hab · Código ZAF-37001",
   "op": "venta",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 240000000
  },
  "/conjuntos/conjunto-zafiro-madrid-cundinamarca/apartamento-en-venta-zaf-37002/": {
   "cj": "conjunto-zafiro-madrid-cundinamarca",
   "c": "ZAF-37002",
   "t": "Apartamento en venta en Conjunto Zafiro, Ciudadela La Prosperidad, Madrid (Cundinamarca) · 3 hab · Código ZAF-37002",
   "op": "venta",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 270000000
  },
  "/conjuntos/conjunto-zafiro-madrid-cundinamarca/apartamento-en-venta-zaf-37003/": {
   "cj": "conjunto-zafiro-madrid-cundinamarca",
   "c": "ZAF-37003",
   "t": "Apartamento en venta en Conjunto Zafiro, Ciudadela La Prosperidad, Madrid (Cundinamarca) · 3 hab · 63 m² · Código ZAF-37003",
   "op": "venta",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 250000000
  },
  "/conjuntos/conjunto-zafiro-madrid-cundinamarca/apartamento-en-venta-zaf-37004/": {
   "cj": "conjunto-zafiro-madrid-cundinamarca",
   "c": "ZAF-37004",
   "t": "Apartamento en venta en Conjunto Zafiro, Ciudadela La Prosperidad, Madrid (Cundinamarca) · 3 hab · 63 m² · Código ZAF-37004",
   "op": "venta",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 220000000
  },
  "/conjuntos/conjunto-zafiro-madrid-cundinamarca/apartamento-en-venta-zaf-37005/": {
   "cj": "conjunto-zafiro-madrid-cundinamarca",
@@ -2825,14 +2873,16 @@
   "c": "ZAF-37022",
   "t": "Apartamento en venta en Conjunto Zafiro, Ciudadela La Prosperidad, Madrid (Cundinamarca) · Código ZAF-37022",
   "op": "venta",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 260000000
  },
  "/conjuntos/conjunto-zafiro-madrid-cundinamarca/apartamento-en-venta-zaf-37023/": {
   "cj": "conjunto-zafiro-madrid-cundinamarca",
   "c": "ZAF-37023",
   "t": "Apartamento en venta en Conjunto Zafiro, Ciudadela La Prosperidad, Madrid (Cundinamarca) · Código ZAF-37023",
   "op": "venta",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 250000000
  },
  "/conjuntos/estancia-70-club-residencial-bogota/apartamento-en-arriendo-e70c-36518/": {
   "cj": "estancia-70-club-residencial-bogota",
@@ -2846,14 +2896,16 @@
   "c": "E70C-36519",
   "t": "Apartamento en arriendo en Estancia 70 Club Residencial, Ciudad Bolívar, Bogotá · 2 hab · Código E70C-36519",
   "op": "arriendo",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 1300000
  },
  "/conjuntos/estancia-70-club-residencial-bogota/apartamento-en-arriendo-e70c-36520/": {
   "cj": "estancia-70-club-residencial-bogota",
   "c": "E70C-36520",
   "t": "Apartamento en arriendo en Estancia 70 Club Residencial, Ciudad Bolívar, Bogotá · 2 hab · 40 m²",
   "op": "arriendo",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 1200000
  },
  "/conjuntos/estancia-70-club-residencial-bogota/apartamento-en-arriendo-e70c-36521/": {
   "cj": "estancia-70-club-residencial-bogota",
@@ -2895,14 +2947,16 @@
   "c": "FT-36723",
   "t": "Apartamento en arriendo en Firenze La Toscana, La Toscana, Zipaquirá · 3 hab · Código FT-36723",
   "op": "arriendo",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 1600000
  },
  "/conjuntos/firenze-la-toscana-zipaquira/apartamento-en-arriendo-ft-36724/": {
   "cj": "firenze-la-toscana-zipaquira",
   "c": "FT-36724",
   "t": "Apartamento en arriendo en Firenze La Toscana, La Toscana, Zipaquirá · 3 hab · Código FT-36724",
   "op": "arriendo",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 1600000
  },
  "/conjuntos/firenze-la-toscana-zipaquira/apartamento-en-arriendo-ft-36725/": {
   "cj": "firenze-la-toscana-zipaquira",
@@ -3035,21 +3089,24 @@
   "c": "SAU-207",
   "t": "Apartamento en venta en Los Sauces, Zipaquirá · 72 m² · Código SAU-207",
   "op": "venta",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 250000000
  },
  "/conjuntos/los-sauces-zipaquira/apartamento-en-venta-sau-208/": {
   "cj": "los-sauces-zipaquira",
   "c": "SAU-208",
   "t": "Apartamento en venta en Los Sauces, Zipaquirá · 73 m²",
   "op": "venta",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 290000000
  },
  "/conjuntos/los-sauces-zipaquira/apartamento-en-venta-sau-209/": {
   "cj": "los-sauces-zipaquira",
   "c": "SAU-209",
   "t": "Apartamento en venta en Los Sauces, Zipaquirá · 72 m² · Código SAU-209",
   "op": "venta",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 260000000
  },
  "/conjuntos/los-sauces-zipaquira/apartamento-en-venta-sau-212/": {
   "cj": "los-sauces-zipaquira",
@@ -3070,7 +3127,8 @@
   "c": "SAU-214",
   "t": "Apartamento en venta en Los Sauces, Zipaquirá · 72 m² · Código SAU-214",
   "op": "venta",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 249000000
  },
  "/conjuntos/los-sauces-zipaquira/habitacion-en-arriendo-sau-198/": {
   "cj": "los-sauces-zipaquira",
@@ -3154,7 +3212,8 @@
   "c": "LT-36730",
   "t": "Apartamento en venta en Lucca La Toscana, La Toscana, Zipaquirá · 3 hab · 62 m² · Código LT-36730",
   "op": "venta",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 248000000
  },
  "/conjuntos/lucca-la-toscana-zipaquira/apartamento-en-venta-lt-36731/": {
   "cj": "lucca-la-toscana-zipaquira",
@@ -3203,7 +3262,8 @@
   "c": "LT-36747",
   "t": "Apartamento en venta en Lucca La Toscana, La Toscana, Zipaquirá · Código LT-36747",
   "op": "venta",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 260000000
  },
  "/conjuntos/lucca-la-toscana-zipaquira/apartamento-en-venta-lt-36748/": {
   "cj": "lucca-la-toscana-zipaquira",
@@ -3259,7 +3319,8 @@
   "c": "MM-219",
   "t": "Local en arriendo en Mirador Manizales, Manizales · 23 m²",
   "op": "arriendo",
-  "tipo": "Local"
+  "tipo": "Local",
+  "p": 3700000
  },
  "/conjuntos/mirador-manizales-manizales/local-en-arriendo-mm-220/": {
   "cj": "mirador-manizales-manizales",
@@ -3273,7 +3334,8 @@
   "c": "MIT-105",
   "t": "Apartamento en arriendo en Mitika, Zipaquirá · 64 m²",
   "op": "arriendo",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 1480000
  },
  "/conjuntos/mitika-zipaquira/apartamento-en-arriendo-mit-108/": {
   "cj": "mitika-zipaquira",
@@ -3301,42 +3363,48 @@
   "c": "MIT-71",
   "t": "Apartamento en arriendo en Mitika, Zipaquirá · 72 m² · Código MIT-71",
   "op": "arriendo",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 1600000
  },
  "/conjuntos/mitika-zipaquira/apartamento-en-arriendo-mit-76/": {
   "cj": "mitika-zipaquira",
   "c": "MIT-76",
   "t": "Apartamento en arriendo en Mitika, Zipaquirá · 72 m² · Código MIT-76",
   "op": "arriendo",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 1820000
  },
  "/conjuntos/mitika-zipaquira/apartamento-en-arriendo-mit-88/": {
   "cj": "mitika-zipaquira",
   "c": "MIT-88",
   "t": "Apartamento en arriendo en Mitika, Zipaquirá · 48 m²",
   "op": "arriendo",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 1350000
  },
  "/conjuntos/mitika-zipaquira/apartamento-en-arriendo-mit-92/": {
   "cj": "mitika-zipaquira",
   "c": "MIT-92",
   "t": "Apartamento en arriendo en Mitika, Zipaquirá · 72 m² · Código MIT-92",
   "op": "arriendo",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 1600000
  },
  "/conjuntos/mitika-zipaquira/apartamento-en-venta-mit-100/": {
   "cj": "mitika-zipaquira",
   "c": "MIT-100",
   "t": "Apartamento en venta en Mitika, Zipaquirá · 83 m² · Código MIT-100",
   "op": "venta",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 380000000
  },
  "/conjuntos/mitika-zipaquira/apartamento-en-venta-mit-111/": {
   "cj": "mitika-zipaquira",
   "c": "MIT-111",
   "t": "Apartamento en venta en Mitika, Zipaquirá · 80 m² · Código MIT-111",
   "op": "venta",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 410000000
  },
  "/conjuntos/mitika-zipaquira/apartamento-en-venta-mit-114/": {
   "cj": "mitika-zipaquira",
@@ -3357,28 +3425,32 @@
   "c": "MIT-118",
   "t": "Apartamento en venta en Mitika, Zipaquirá · 53 m²",
   "op": "venta",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 310000000
  },
  "/conjuntos/mitika-zipaquira/apartamento-en-venta-mit-78/": {
   "cj": "mitika-zipaquira",
   "c": "MIT-78",
   "t": "Apartamento en venta en Mitika, Zipaquirá · 80 m² · Código MIT-78",
   "op": "venta",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 380000000
  },
  "/conjuntos/mitika-zipaquira/apartamento-en-venta-mit-79/": {
   "cj": "mitika-zipaquira",
   "c": "MIT-79",
   "t": "Apartamento en venta en Mitika, Zipaquirá · 65 m²",
   "op": "venta",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 350000000
  },
  "/conjuntos/mitika-zipaquira/apartamento-en-venta-mit-80/": {
   "cj": "mitika-zipaquira",
   "c": "MIT-80",
   "t": "Apartamento en venta en Mitika, Zipaquirá · 73 m² · Código MIT-80",
   "op": "venta",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 370000000
  },
  "/conjuntos/mitika-zipaquira/apartamento-en-venta-mit-81/": {
   "cj": "mitika-zipaquira",
@@ -3392,7 +3464,8 @@
   "c": "MIT-82",
   "t": "Apartamento en venta en Mitika, Zipaquirá · 83 m² · Código MIT-82",
   "op": "venta",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 400000000
  },
  "/conjuntos/mitika-zipaquira/apartamento-en-venta-mit-84/": {
   "cj": "mitika-zipaquira",
@@ -3413,21 +3486,24 @@
   "c": "MIT-87",
   "t": "Apartamento en venta en Mitika, Zipaquirá · 73 m² · Código MIT-87",
   "op": "venta",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 390000000
  },
  "/conjuntos/mitika-zipaquira/apartamento-en-venta-mit-90/": {
   "cj": "mitika-zipaquira",
   "c": "MIT-90",
   "t": "Apartamento en venta en Mitika, Zipaquirá · 80 m² · Código MIT-90",
   "op": "venta",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 415000000
  },
  "/conjuntos/mitika-zipaquira/apartamento-en-venta-mit-91/": {
   "cj": "mitika-zipaquira",
   "c": "MIT-91",
   "t": "Apartamento en venta en Mitika, Zipaquirá · 72 m² · Código MIT-91",
   "op": "venta",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 360000000
  },
  "/conjuntos/mitika-zipaquira/apartamento-en-venta-mit-93/": {
   "cj": "mitika-zipaquira",
@@ -3441,14 +3517,16 @@
   "c": "MIT-94",
   "t": "Apartamento en venta en Mitika, Zipaquirá · 74 m²",
   "op": "venta",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 365000000
  },
  "/conjuntos/mitika-zipaquira/apartamento-en-venta-mit-98/": {
   "cj": "mitika-zipaquira",
   "c": "MIT-98",
   "t": "Apartamento en venta en Mitika, Zipaquirá · 82 m²",
   "op": "venta",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 415000000
  },
  "/conjuntos/mitika-zipaquira/apartamento-en-venta-mit-99/": {
   "cj": "mitika-zipaquira",
@@ -3497,7 +3575,8 @@
   "c": "OCC-37127",
   "t": "Oficina en venta en Offices Center Chía Elite, Tranquilandia, Chía · 31 m²",
   "op": "venta",
-  "tipo": "Oficina"
+  "tipo": "Oficina",
+  "p": 200000000
  },
  "/conjuntos/parque-central-bonavista-2-bogota/apartamento-en-arriendo-cb2-36823/": {
   "cj": "parque-central-bonavista-2-bogota",
@@ -3840,14 +3919,16 @@
   "c": "CT3-36544",
   "t": "Apartamento en arriendo en Parque Central Tintal 3, Kennedy, Bogotá · 2 hab · Código CT3-36544",
   "op": "arriendo",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 1300000
  },
  "/conjuntos/parque-central-tintal-3-bogota/apartamento-en-arriendo-ct3-36546/": {
   "cj": "parque-central-tintal-3-bogota",
   "c": "CT3-36546",
   "t": "Apartamento en arriendo en Parque Central Tintal 3, Kennedy, Bogotá · 3 hab",
   "op": "arriendo",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 1150000
  },
  "/conjuntos/parque-central-tintal-3-bogota/apartamento-en-arriendo-ct3-36548/": {
   "cj": "parque-central-tintal-3-bogota",
@@ -3875,14 +3956,16 @@
   "c": "CT3-36541",
   "t": "Apartamento en venta en Parque Central Tintal 3, Kennedy, Bogotá · 3 hab · Código CT3-36541",
   "op": "venta",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 195000000
  },
  "/conjuntos/parque-central-tintal-3-bogota/apartamento-en-venta-ct3-36542/": {
   "cj": "parque-central-tintal-3-bogota",
   "c": "CT3-36542",
   "t": "Apartamento en venta en Parque Central Tintal 3, Kennedy, Bogotá · 3 hab · Código CT3-36542",
   "op": "venta",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 225000000
  },
  "/conjuntos/parque-central-tintal-3-bogota/apartamento-en-venta-ct3-36543/": {
   "cj": "parque-central-tintal-3-bogota",
@@ -3896,7 +3979,8 @@
   "c": "CT3-36545",
   "t": "Apartamento en venta en Parque Central Tintal 3, Kennedy, Bogotá · 3 hab · Código CT3-36545",
   "op": "venta",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 230000000
  },
  "/conjuntos/parque-central-tintal-3-bogota/apartamento-en-venta-ct3-36547/": {
   "cj": "parque-central-tintal-3-bogota",
@@ -4106,7 +4190,8 @@
   "c": "SG1D-137",
   "t": "Casa en venta en Parque Residencial Sabana Grande 1D, Bogotá · 54 m²",
   "op": "venta",
-  "tipo": "Casa"
+  "tipo": "Casa",
+  "p": 230000000
  },
  "/conjuntos/parque-residencial-sabana-grande-bogota/casa-en-venta-sg-136/": {
   "cj": "parque-residencial-sabana-grande-bogota",
@@ -4120,21 +4205,24 @@
   "c": "P1-36072",
   "t": "Apartamento en arriendo en Prados 1, Zipaquirá · 2 hab · 55 m²",
   "op": "arriendo",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 1250000
  },
  "/conjuntos/prados-1-zipaquira/apartamento-en-arriendo-p1-36073/": {
   "cj": "prados-1-zipaquira",
   "c": "P1-36073",
   "t": "Apartamento en arriendo en Prados 1, Zipaquirá · 3 hab · 70 m²",
   "op": "arriendo",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 1650000
  },
  "/conjuntos/prados-1-zipaquira/apartamento-en-venta-p1-36074/": {
   "cj": "prados-1-zipaquira",
   "c": "P1-36074",
   "t": "Apartamento en venta en Prados 1, Zipaquirá · 2 hab · 60 m²",
   "op": "venta",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 185000000
  },
  "/conjuntos/prados-de-castilla-7-fase-c-bogota/casa-en-arriendo-pc7-36865/": {
   "cj": "prados-de-castilla-7-fase-c-bogota",
@@ -5016,7 +5104,8 @@
   "c": "TS2-119",
   "t": "Apartamento en venta en Torres de Sevilla II, Colina Campestre, Bogotá · 106 m²",
   "op": "venta",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 720000000
  },
  "/conjuntos/torres-de-sevilla-ii-bogota/apartamento-en-venta-ts2-56/": {
   "cj": "torres-de-sevilla-ii-bogota",
