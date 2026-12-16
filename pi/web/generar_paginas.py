@@ -1289,6 +1289,10 @@ section.ret{border-top:none!important}.alb{display:flex;align-items:center;gap:1
 .fv-st{font-style:normal;font-size:12px;font-weight:800;border-radius:8px;padding:2px 8px;align-self:flex-start;margin:2px 0}.fv-st.bajo{background:#E3F6EA;color:#157A55}.fv-st.sube{background:#F1EEE4;color:#5B4A2F}.fv-st.no{background:#FBE9E0;color:#9A3F14}
 .fvd-l li.fv-no a b{text-decoration:line-through;text-decoration-thickness:1.5px;color:#5B6B66}
 #fvb.fv-al::after{content:"";position:absolute;top:6px;right:6px;width:11px;height:11px;border-radius:50%;background:#E8794A;border:2px solid #fff}
+#appi{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:2900;display:flex;align-items:center;gap:10px;width:min(460px,calc(100vw - 20px));box-sizing:border-box;background:#fff;color:#0B3B2C;border-radius:18px;padding:10px 8px 10px 10px;box-shadow:0 14px 36px rgba(0,21,16,.3);border:1px solid rgba(11,59,44,.1);animation:horin .25s ease-out}
+#appi img{border-radius:11px;flex:none}#appi span{display:flex;flex-direction:column;min-width:0;flex:1}#appi b{font-size:14px}#appi small{font-size:12px;color:#4A5E57;line-height:1.3}
+.appi-ok{flex:none;border:0;border-radius:999px;background:#0B3B2C;color:#C5F249;font:inherit;font-weight:800;font-size:14px;padding:10px 14px;cursor:pointer}
+.appi-x{flex:none;border:0;background:none;font-size:22px;line-height:1;color:#4A5E57;cursor:pointer;min-width:32px;min-height:32px}
 /* accesibilidad: contraste mínimo 4.5:1 en textos sobre naranja y verde */
 .btn.nar,.badge.venta,.ofc-b:not(.arriendo),.mas-of,.ed2c .mas-of,.fv-tag,.ot-b:not(.arriendo),.pill.nar,.agv,.ot-v:hover,#ofertas .ofc-b.venta{background:#B9531E!important;border-color:#B9531E}
 .ot-b.arriendo{background:#157A55!important}.ot-w{background:#178046!important}.mi .badge.arriendo{background:#157A55!important}
@@ -1532,6 +1536,15 @@ window.petraFavBind=function(r){(r||document).querySelectorAll('.fav[data-cod]:n
  window.petraHorAviso=avisa;
  document.addEventListener('visibilitychange',function(){if(T&&!document.hidden){clearTimeout(tm);tm=setTimeout(cerrar,10000)}});
  document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a[href*="wa.me/"]');if(!a)return;var m=(a.getAttribute('href').match(/wa[.]me[/]([0-9]+)/)||[])[1];if(m==N)avisa()},true)})();
+if('serviceWorker' in navigator&&(location.protocol=='https:'||location.hostname=='localhost'))addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})});
+(function(){var ev=null;addEventListener('beforeinstallprompt',function(e){e.preventDefault();ev=e;var t=0;try{t=+localStorage.getItem('petra_app_no')||0}catch(x){}if(Date.now()-t<30*864e5||!matchMedia('(max-width:1079px)').matches)return;setTimeout(mostrar,20000)});
+ function mostrar(){if(!ev||document.getElementById('appi'))return;var s=document.getElementById('sigue');if(s&&!s.hidden&&s.offsetParent){setTimeout(mostrar,15000);return}
+  var d=document.createElement('div');d.id='appi';d.setAttribute('role','dialog');d.setAttribute('aria-label','Instalar PETRA');
+  d.innerHTML='<img src="/img/app-192.png" alt="" width="42" height="42"><span><b>Instala PETRA en tu celular</b><small>Ábrela desde tu pantalla de inicio, sin buscarla.</small></span><button type="button" class="appi-ok">Instalar</button><button type="button" class="appi-x" aria-label="Ahora no">×</button>';
+  document.body.appendChild(d);window.gtag&&gtag('event','app_ofrecer');
+  d.querySelector('.appi-ok').addEventListener('click',function(){ev.prompt();ev.userChoice.then(function(r){window.gtag&&gtag('event','app_instalar',{resultado:r.outcome})});ev=null;d.remove()});
+  d.querySelector('.appi-x').addEventListener('click',function(){try{localStorage.setItem('petra_app_no',Date.now())}catch(x){}d.remove()})}
+ addEventListener('appinstalled',function(){window.gtag&&gtag('event','app_instalada')})})();
 document.querySelectorAll('a[href^="tel:"]').forEach(function(a){
   a.addEventListener('click',function(){gtag('event','telefono_click',{conjunto:a.dataset.conjunto||'',tipo_pagina:document.body.dataset.pagina||''});});
 });
@@ -1914,6 +1927,7 @@ def documento(ruta, titulo, desc, main_html, ld=(), og_img=None, tipo_pagina="",
 {meta_head(titulo, desc, ruta, og_img or S['og_imagen_defecto'], og_tipo)}
 <meta name="theme-color" content="#001510">
 <link rel="icon" type="image/png" href="/favicon.png">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="PETRA">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" media="print" data-m="all" onload="this.media=this.dataset.m"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"></noscript>
 <style>{CSS}</style>
@@ -2866,6 +2880,38 @@ doc404 = documento("/404.html", "Página no encontrada | PETRA", "La página que
 doc404 = doc404.replace('<meta name="robots" content="index,follow">', '<meta name="robots" content="noindex,follow">', 1)
 doc404 = re.sub(r'<link rel="canonical" href="[^"]*">\n?', "", doc404, count=1)
 escribir("404.html", doc404)
+
+# --- app instalable: manifiesto, página sin conexión y service worker
+cuerpo_off = f"""<section class="ret e404">
+<p class="ret-k">Sin conexión</p>
+<h1>No hay internet en este momento</h1>
+<p>Revisa tu conexión y vuelve a intentarlo. Las páginas que ya abriste siguen disponibles.</p>
+<p class="ret-b"><a class="btn" href="/" onclick="location.reload();return false">Reintentar</a> <a class="btn" href="/inmobiliaria/">Inmuebles disponibles</a></p>
+</section>"""
+doc_off = documento("/sin-conexion.html", "Sin conexión | PETRA", "No hay conexión a internet.", f'<main class="wrap">\n{cuerpo_off}\n</main>', (), None, "error")
+doc_off = doc_off.replace('<meta name="robots" content="index,follow">', '<meta name="robots" content="noindex,nofollow">', 1)
+doc_off = re.sub(r'<link rel="canonical" href="[^"]*">\n?', "", doc_off, count=1)
+escribir("sin-conexion.html", doc_off)
+escribir("manifest.webmanifest", json.dumps({
+    "name": "PETRA · Plataforma inmobiliaria", "short_name": "PETRA", "lang": "es-CO", "dir": "ltr",
+    "description": "Apartamentos y casas en arriendo y venta en conjuntos conectados.",
+    "start_url": "/", "scope": "/", "display": "standalone", "orientation": "portrait",
+    "background_color": "#001510", "theme_color": "#001510",
+    "icons": [{"src": "/img/app-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+              {"src": "/img/app-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+              {"src": "/img/app-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}],
+    "shortcuts": [{"name": "Inmuebles disponibles hoy", "url": "/inmobiliaria/"}, {"name": "Recién publicados", "url": "/recien-publicados/"}]
+}, ensure_ascii=False, indent=1))
+escribir("sw.js", """// PETRA: páginas con red primero (copia para usar sin conexión); imágenes y librerías desde la copia y se refrescan
+var V='petra-v1',OFF='/sin-conexion.html';
+self.addEventListener('install',function(e){e.waitUntil(caches.open(V).then(function(c){return c.addAll([OFF,'/img/logo-h.webp'])}).then(function(){return self.skipWaiting()}))});
+self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x.indexOf(V)!=0}).map(function(x){return caches.delete(x)}))}).then(function(){return self.clients.claim()}))});
+function recorta(c,max){c.keys().then(function(k){if(k.length>max)c.delete(k[0]).then(function(){recorta(c,max)})})}
+self.addEventListener('fetch',function(e){var r=e.request,u=new URL(r.url);if(r.method!='GET'||u.origin!=location.origin)return;
+ if(r.mode=='navigate'){e.respondWith(fetch(r).then(function(res){if(res.ok){var cp=res.clone();caches.open(V+'-p').then(function(c){c.put(r,cp);recorta(c,40)})}return res}).catch(function(){return caches.match(r).then(function(m){return m||caches.match(OFF)})}));return}
+ if(/^[/](img|vendor)[/]/.test(u.pathname)){e.respondWith(caches.open(V+'-i').then(function(c){return c.match(r).then(function(m){var red=fetch(r).then(function(res){if(res.ok){c.put(r,res.clone());recorta(c,200)}return res}).catch(function(){return m});return m||red})}));}
+});
+""")
 
 
 
