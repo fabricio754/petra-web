@@ -605,7 +605,7 @@ main.wrap{max-width:1080px}
 .lk-pill{position:absolute;top:50%;left:0;height:42px;width:0;border-radius:999px;background:rgba(197,242,73,.2);transform:translateY(-50%);opacity:0;pointer-events:none;transition:left .35s cubic-bezier(.34,1.3,.64,1),width .35s cubic-bezier(.34,1.3,.64,1),opacity .25s;z-index:0}
 .links.pv .lk-pill{opacity:1}
 .links>a,.links>.dd{position:relative;z-index:1}
-.links a:hover:not(.act){background:transparent!important}
+.links>a:hover:not(.act){background:transparent!important}
 .top .links>a:not(.act):hover,.top .links .dd-a:not(.act):hover{color:#C5F249!important}
 .links>a,.links .dd-a{transition:color .2s,transform .2s}
 .links>a:active,.links .dd-a:active{transform:scale(.95)}
@@ -646,7 +646,8 @@ main.wrap{max-width:1080px}
 .mm{position:absolute;left:50%;top:calc(100% + 18px);transform:translate(-36%,8px);width:min(1000px,calc(100vw - 80px));background:#fff;border-radius:30px;box-shadow:0 30px 60px rgba(0,21,16,.25);padding:30px;display:grid;grid-template-columns:minmax(0,370px) minmax(0,1fr);gap:24px;opacity:0;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s;z-index:60}
 .mm:before{content:"";position:absolute;left:36%;top:-10px;width:22px;height:22px;background:#fff;transform:rotate(45deg);border-radius:4px}
 .mm:after{content:"";position:absolute;left:0;right:0;top:-22px;height:22px}
-.dd:hover .mm,.dd:focus-within .mm,.dd.open .mm{opacity:1;visibility:visible;transform:translate(-36%,0)}
+.mm{pointer-events:none}
+.dd:hover .mm,.dd:focus-within .mm,.dd.open .mm{pointer-events:auto;opacity:1;visibility:visible;transform:translate(-36%,0)}
 .mm-l{list-style:none;margin:0;padding:0 24px 0 0;border-right:1.5px solid #E3E8E1}
 .mm-l li+li{border-top:1.5px solid #EEF1EA}
 .mm-l a{white-space:normal;display:flex!important;align-items:center;gap:20px;padding:18px 18px!important;border-radius:16px!important;color:#0B1A14!important;font-size:19px!important;font-weight:600!important;text-decoration:none;transition:background .2s}
@@ -655,7 +656,7 @@ main.wrap{max-width:1080px}
 .links .mm-l li a:hover,.links .mm-l li.on a,.links .mm-l li.on a:hover{color:#0B1A14!important}
 .mm-r{position:relative;min-height:330px}
 .links .mm-p{position:absolute!important;inset:0;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
-.links .mm-p.on{opacity:1;visibility:visible}
+.links .mm-p.on{opacity:1;visibility:inherit}
 .mm-ft{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 4s ease}
 .links .mm-p.on .mm-ft{transform:scale(1.06)}
 .links .mm-p:has(.mm-ft):before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(6,40,27,.93) 0%,rgba(8,50,33,.72) 50%,rgba(8,50,33,.08) 100%)}
