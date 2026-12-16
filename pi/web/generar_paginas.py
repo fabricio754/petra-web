@@ -316,6 +316,12 @@ def webp_landing():
     """Crea versiones .webp de las fotos de la landing (img/*.jpg)."""
     if Image is None:
         return
+    logo, logo_h = os.path.join(RAIZ, "img", "logo.png"), os.path.join(RAIZ, "img", "logo-h.webp")
+    if not os.path.exists(logo_h) or os.path.getmtime(logo_h) < os.path.getmtime(logo):
+        with Image.open(logo) as lg:  # logo del encabezado y el pie: liviano (el PNG grande queda para Google y las imágenes)
+            lg = lg.convert("RGBA")
+            lg.thumbnail((600, 600))
+            lg.save(logo_h, "WEBP", quality=90, method=6)
     for nombre in os.listdir(os.path.join(RAIZ, "img")):
         if not nombre.lower().endswith(".jpg") or nombre.startswith("og"):
             continue
@@ -1538,7 +1544,7 @@ def mm_promos():
 def encabezado(tipo=""):
     MM_PROMOS = mm_promos()
     return f"""<header class="top"><div class="wrap nav">
-<a class="brand" href="/"><img src="/img/logo.png" alt="PETRA Plataforma Inmobiliaria" width="126" height="22"><small>PLATAFORMA INMOBILIARIA</small></a>
+<a class="brand" href="/"><img src="/img/logo-h.webp" alt="PETRA Plataforma Inmobiliaria" width="126" height="22"><small>PLATAFORMA INMOBILIARIA</small></a>
 <nav class="links" aria-label="Principal"><a href="/#buscar" data-s="buscar">Inicio</a><div class="dd"><a href="/conjuntos/" data-s="edificios" class="dd-a">Edificios conectados<svg class="dd-ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a><button type="button" class="dd-b" aria-expanded="false" aria-controls="mm" aria-label="Abrir menú de edificios conectados"></button><div class="mm" id="mm"><ul class="mm-l"><li data-k="todos" class="on"><a href="/conjuntos/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v16M14 9h5a1 1 0 0 1 1 1v11M3 21h18M8 8h2M8 12h2M8 16h2M17 13h0M17 17h0"/></svg></span><span>Todos los conjuntos</span><svg class="mm-ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a></li><li data-k="apto"><a href="/inmobiliaria/?tipo=apartamento"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v16M14 9h5a1 1 0 0 1 1 1v11M3 21h18M8 8h2M8 12h2M8 16h2M17 13h0M17 17h0"/></svg></span><span>Apartamentos</span><svg class="mm-ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a></li><li data-k="casa"><a href="/inmobiliaria/?tipo=casa"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6"/></svg></span><span>Casas</span><svg class="mm-ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a></li><li data-k="arr"><a href="/inmobiliaria/?op=arriendo"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.6 18.4v2.4a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.2a1 1 0 0 0 .7-.3l.8-.8a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r="1.2" fill="currentColor"/></svg></span><span>Arriendo</span><svg class="mm-ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a></li><li data-k="ven"><a href="/inmobiliaria/?op=venta"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.4"/></svg></span><span>Venta</span><svg class="mm-ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a></li></ul><div class="mm-r">{MM_PROMOS}</div></div></div><a href="/#como-funciona" data-s="como-funciona">Cómo funciona</a><a href="/#propietarios" data-s="propietarios">Propietarios</a><a href="/#agentes" data-s="agentes">Agentes PETRA</a></nav>
 {HICONS}{boton_wa("Hola, vi PETRA {origen}. Quiero información.", "Contáctanos por WhatsApp", clase="btn wa-top")}
 {CAMPANA if tipo == "inicio" else ""}<button type="button" class="hmb" id="hmb" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-m"><span></span><span></span><span></span></button>
@@ -1551,7 +1557,7 @@ def encabezado(tipo=""):
 def pie():
     ciudades_pie = "".join(f'<a href="/ciudades/{s}/">Inmuebles en {e(n)}</a>' for s, n in sorted({(c['ciudad_slug'], c['ciudad']) for c in conjuntos}))
     return f"""<footer class="pie"><div class="wrap">
-<div><img src="/img/logo.png" alt="PETRA" width="115" height="20" loading="lazy"><p>Cada edificio, conectado. Toda la oferta inmobiliaria de tu conjunto en un solo canal: WhatsApp.</p></div>
+<div><img src="/img/logo-h.webp" alt="PETRA" width="115" height="20" loading="lazy"><p>Cada edificio, conectado. Toda la oferta inmobiliaria de tu conjunto en un solo canal: WhatsApp.</p></div>
 <div><b>Inmuebles</b><a href="/#buscar">Buscar inmueble</a><a href="/inmobiliaria/">Disponibles hoy</a><a href="/conjuntos/">Edificios conectados</a>{ciudades_pie}</div>
 <div><b>PETRA</b><a href="/#como-funciona">Cómo funciona</a><a href="/#propietarios">Propietarios</a><a href="/#agentes">Agentes PETRA</a><a href="/capacitacion/">Capacitación de Agentes</a><a href="/#preguntas">Preguntas frecuentes</a></div>
 <div><b>Contacto</b><span>WhatsApp {e(S['telefono_visible'])}</span><br><span>{e(cap(S['horario']))}</span></div>
@@ -2055,8 +2061,9 @@ def invz_html():
         assert t.endswith("</article>")
         cascaras.append(t[:k] + "</article>")
         internos.append(t[k:-len("</article>")])
-    datos = json.dumps(internos, ensure_ascii=False).replace("</", "<\\/")
-    return ("".join(cascaras), datos)
+    datos = json.dumps(internos, ensure_ascii=False, separators=(",", ":"))
+    escribir("datos/invz.json", datos)
+    return ("".join(cascaras), datos, hashlib.md5(datos.encode()).hexdigest()[:8])
 
 
 def tarjeta_mini(c, i):
@@ -3334,8 +3341,11 @@ def landing():
 <button type="submit" class="alz-go">{WA_SVG}Activar alerta por WhatsApp</button></form><p class="alz-listo" id="alz-listo" hidden></p></div>
 <div class="mis"><div class="eds">{''.join(fila_ed(c) for c in sorted(conjuntos, key=lambda c: -len(c["inmuebles"])))}</div>
 <script type="application/json" id="al-precios">{e(json.dumps({i["codigo"]: i.get("precio") or 0 for _, i in todos_inm}))}</script>
-<div class="inm-ocultos" id="invz" hidden>{INVZ[0]}</div><script type="application/json" id="invz-d">{INVZ[1]}</script>
-<script>(function(){{var hecho=0;window.petraInvLlenar=function(){{if(hecho)return;hecho=1;var z=document.getElementById('invz'),d=document.getElementById('invz-d');if(!z||!d)return;var D=JSON.parse(d.textContent),A=z.children;for(var i=0;i<A.length&&i<D.length;i++)A[i].innerHTML=D[i];d.remove();window.petraWA&&petraWA(z);window.petraFavBind&&petraFavBind(z)}};function ocio(){{(window.requestIdleCallback||function(f){{setTimeout(f,200)}})(petraInvLlenar,{{timeout:5000}})}}if(document.readyState=='complete')setTimeout(ocio,1500);else addEventListener('load',function(){{setTimeout(ocio,1500)}})}})();</script>
+<div class="inm-ocultos" id="invz" hidden data-v="{INVZ[2]}">{INVZ[0]}</div>
+<script>(function(){{var hecho=0,P=null;function traer(){{var z=document.getElementById('invz');return P||(P=fetch('/datos/invz.json?v='+(z&&z.dataset.v||'')).then(function(r){{return r.json()}}).catch(function(){{P=null;return []}}))}}
+var poco=0;window.petraInvLlenar=function(){{if(hecho){{poco=0;return}}hecho=1;var z=document.getElementById('invz');if(!z)return;var lento=poco;poco=0;traer().then(function(D){{if(!D.length){{hecho=0;return}}var A=z.children,i=0;
+ (function lote(){{var fin=lento?Math.min(i+40,A.length,D.length):Math.min(A.length,D.length);for(;i<fin;i++)if(!A[i].innerHTML)A[i].innerHTML=D[i];if(i<Math.min(A.length,D.length)){{if(poco)setTimeout(lote,16);else{{lento=0;lote()}}return}}window.petraWA&&petraWA(z);window.petraFavBind&&petraFavBind(z)}})()}})}};
+function ocio(){{traer();(window.requestIdleCallback||function(f){{setTimeout(f,200)}})(function(){{poco=1;petraInvLlenar()}},{{timeout:5000}})}}if(document.readyState=='complete')setTimeout(ocio,1500);else addEventListener('load',function(){{setTimeout(ocio,1500)}})}})();</script>
 <p class="sin" hidden>No encontramos inmuebles con esos filtros. {boton_wa("Hola, vi {origen} y estoy buscando un inmueble. ¿Me ayudas?", 'Cuéntanos qué buscas', '', '', '')}</p>
 <p class="sin-z" hidden>Aún no hay inmuebles publicados en esta zona. Escríbenos y te avisamos apenas haya uno. <a class="btn wa" id="wa-z" target="_blank" rel="noopener" data-wa="Hola, vi {{origen}} la zona. ¿Qué tienen disponible?" data-conjunto="" data-inmueble="" data-op="" href="#">{WA_SVG}Preguntar por WhatsApp</a></p></div>
 <a class="btn ver2" href="/conjuntos/" id="ver-todos"><span>Ver todos los edificios</span>{icono('flecha')}</a>
