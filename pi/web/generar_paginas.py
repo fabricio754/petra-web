@@ -1280,6 +1280,11 @@ section.ret{border-top:none!important}.alb{display:flex;align-items:center;gap:1
 .hor-t button{flex:none;background:none;border:0;font-size:22px;line-height:1;color:#3D4F49;cursor:pointer;padding:0 4px;min-width:32px;min-height:32px}
 @keyframes horin{from{opacity:0;transform:translate(-50%,-10px)}to{opacity:1;transform:translate(-50%,0)}}
 .cmp-cj{margin-top:4px;padding:10px 18px;font-size:14px}.cmp-cj small{font-weight:700;font-size:12px;opacity:.75;border-left:1.5px solid currentColor;padding-left:8px}
+.m2c{display:flex;align-items:center;gap:16px;margin:14px 0 4px;padding:14px 18px;border-radius:18px;background:#F2F7F4;border:1.5px solid #D5E5DC}
+.m2c-v{display:flex;flex-direction:column;flex:none;padding-right:16px;border-right:1.5px solid #D5E5DC}.m2c-v small{font-size:12px;color:#4A5E57;font-weight:700}.m2c-v b{font-size:18px;color:#0B3B2C;white-space:nowrap}
+.m2c p{margin:0;font-size:14px;line-height:1.45;color:#2F443D}.m2c p small{display:block;color:#5B6B66;font-size:12px;margin-top:2px}
+.m2c-bajo{background:#EEF9F1;border-color:#BFE3CB}.m2c-bajo p>b{color:#157A55}
+@media (max-width:560px){.m2c{flex-direction:column;align-items:flex-start;gap:8px}.m2c-v{border-right:0;padding-right:0}}
 /* accesibilidad: contraste mínimo 4.5:1 en textos sobre naranja y verde */
 .btn.nar,.badge.venta,.ofc-b:not(.arriendo),.mas-of,.ed2c .mas-of,.fv-tag,.ot-b:not(.arriendo),.pill.nar,.agv,.ot-v:hover,#ofertas .ofc-b.venta{background:#B9531E!important;border-color:#B9531E}
 .ot-b.arriendo{background:#157A55!important}.ot-w{background:#178046!important}.mi .badge.arriendo{background:#157A55!important}
@@ -2379,6 +2384,39 @@ def og_inmueble(c, i):
     return "/" + rel
 
 
+def m2_comparar(c, i):
+    """Precio por m² frente al promedio de inmuebles parecidos publicados (mismo tipo y operación).
+    Usa el conjunto, si no el barrio, si no la ciudad; solo con 3 o más comparables reales con precio y área."""
+    if not (i.get("precio") and i.get("m2")):
+        return ""
+    L = [(c2, i2) for c2, i2 in todos_inm if i2 is not i and i2.get("precio") and i2.get("m2")
+         and i2["operacion"] == i["operacion"] and i2["tipo"] == i["tipo"]]
+    niveles = [(f"en {c['corto']}", lambda c2: c2 is c)]
+    if c.get("barrio"):
+        niveles.append((f"en el barrio {c['barrio']}", lambda c2: c2.get("barrio") == c.get("barrio") and c2["ciudad"] == c["ciudad"]))
+    niveles.append((f"en {c['ciudad']}", lambda c2: c2["ciudad"] == c["ciudad"]))
+    for lugar, f in niveles:
+        o = [i2["precio"] / i2["m2"] for c2, i2 in L if f(c2)]
+        if len(o) >= 3:
+            break
+    else:
+        return ""
+    prom = sum(o) / len(o)
+    mio = i["precio"] / i["m2"]
+    dif = round((mio - prom) / prom * 100)
+    plural = TIPOS[i["tipo"]][1].lower() if i["tipo"] in TIPOS else "inmuebles"
+    suf = " al mes" if i["operacion"] == "arriendo" else ""
+    if abs(dif) <= 3:
+        est, cls = "En el promedio", "igual"
+    elif dif < 0:
+        est, cls = f"{-dif} % por debajo del promedio", "bajo"
+    else:
+        est, cls = f"{dif} % por encima del promedio", "alto"
+    return (f'<div class="m2c m2c-{cls}"><span class="m2c-v"><small>Precio por m²</small><b>{e(pesos(mio))}{suf}</b></span>'
+            f'<p><b>{est}</b> de {e(plural)} en {e(i["operacion"])} {e(lugar)} ({e(pesos(prom))} por m²{suf}). '
+            f'<small>Calculado con otros {len(o)} inmuebles publicados en PETRA.</small></p></div>')
+
+
 def compartir_cj(c, ruta):
     """Botón «Compartir» del conjunto: el mensaje lleva cuántos inmuebles hay hoy, por operación."""
     I = c.get("inmuebles") or []
@@ -2697,6 +2735,7 @@ g.querySelectorAll('.cg-t[data-n]').forEach(function(t){{t.addEventListener('cli
 <h1>{e(i['tipo_txt'])} en {e(i['operacion'])} en {e(sector)}, {e(c['ciudad'])}</h1>
 <p class="inm-intro">{e(intro)}</p>
 <div class="inm-c">{cards}</div>
+{m2_comparar(c, i)}
 {agendar}
 </div></div>
 <div class="inm-bx">
