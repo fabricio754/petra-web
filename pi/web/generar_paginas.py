@@ -1139,6 +1139,12 @@ body.agv-on #nv-s{bottom:156px}}
 @media (min-width:1080px) and (max-width:1799px){.top .btn.wa-top{display:none}}
 @media (min-width:1080px) and (max-width:1365px){.top .nav{gap:14px 12px}.brand{padding-right:14px}.links{gap:2px!important}.links a{padding:8px 11px!important;font-size:15px}.hicons{gap:8px;margin-left:0}.hicons .hi{width:44px;height:44px}}
 @media (min-width:1080px) and (max-width:1199px){.links a{padding:8px 8px!important;font-size:14px}}
+.nuevo{position:absolute;left:10px;bottom:10px;z-index:3;display:inline-flex;align-items:center;gap:5px;padding:5px 11px 5px 9px;border-radius:999px;background:#C5F249;color:#0B3B2C;font-size:12px;font-weight:800;letter-spacing:.3px;line-height:1;box-shadow:0 4px 12px rgba(0,21,16,.25);pointer-events:none}
+.nuevo:before{content:"";width:7px;height:7px;border-radius:50%;background:#0B3B2C;animation:nuevo-p 1.6s ease-in-out infinite}
+@keyframes nuevo-p{50%{transform:scale(.55);opacity:.5}}
+*:has(>.nuevo){position:relative}
+.mi-f .nuevo{left:6px;bottom:6px;padding:4px 8px 4px 7px;font-size:10.5px}
+.nuevo.nuevo-k{position:static;margin-left:12px;font-size:13px;vertical-align:middle;box-shadow:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 """
 
@@ -1579,12 +1585,32 @@ def foto_inm(c, i):
     return (i.get("fotos_ok") or c.get("fotos_ok") or [None])[0]
 
 
+DIAS_NUEVO = 7
+
+
+def dias_publicado(i):
+    try:
+        return (datetime.date.fromisoformat(HOY) - datetime.date.fromisoformat(str(i.get("publicado") or "")[:10])).days
+    except ValueError:
+        return None
+
+
+def es_nuevo(i):
+    d = dias_publicado(i)
+    return d is not None and 0 <= d <= DIAS_NUEVO
+
+
+def sello_nuevo(i):
+    return '<span class="nuevo" title="Publicado en los últimos 7 días">Nuevo</span>' if es_nuevo(i) else ""
+
+
 def orden_vitrina(lista):
-    """Primero los inmuebles con foto y precio, luego con foto, luego con precio, luego el resto."""
+    """Primero los inmuebles con foto y precio, luego con foto, luego con precio, luego el resto.
+    Dentro de cada grupo, primero los nuevos (publicados en los últimos 7 días)."""
     def k(x):
         c, i = x
         f, p = bool(foto_inm(c, i)), bool(i.get("precio"))
-        return (0 if f and p else 1 if f else 2 if p else 3, completitud(i))
+        return (0 if f and p else 1 if f else 2 if p else 3, 0 if es_nuevo(i) else 1, completitud(i))
     return sorted(lista, key=k)
 
 
@@ -1657,7 +1683,7 @@ def tarjeta_inm(c, i, con_conjunto=False):
     precio = e(pr) if pr else '<span class="consultar">Precio: consultar</span>'
     titulo = f"{i['tipo_txt']} en {i['operacion']}" + (f" · {i['m2']} m²" if i.get("m2") else "")
     return f"""<article class="card inm" {filtros}>
-<a class="foto" href="{i['url']}" tabindex="-1" aria-hidden="true">{dentro}<span class="badge {i['operacion']}">{e(cap(i['operacion']))}</span></a>
+<a class="foto" href="{i['url']}" tabindex="-1" aria-hidden="true">{dentro}{sello_nuevo(i)}<span class="badge {i['operacion']}">{e(cap(i['operacion']))}</span></a>
 <button type="button" class="fav" data-cod="{e(i['codigo'])}" aria-pressed="false" aria-label="Guardar {e(i['codigo'])} en favoritos">{icono('corazon')}</button>
 <div class="cb">
 {sello_mini(c, i)}<p class="precio">{precio}</p>
@@ -1679,7 +1705,7 @@ def tarjeta_ot(c, i):
     return f"""<article class="ot" data-op="{i['operacion']}">
 <span class="ot-b {i['operacion']}">{e(cap(i['operacion']))}</span>
 <button type="button" class="fav" data-cod="{e(i['codigo'])}" aria-pressed="false" aria-label="Guardar {e(i['codigo'])} en favoritos">{icono('corazon')}</button>
-<div class="ot-m"><a class="ot-f" href="{i['url']}" tabindex="-1" aria-hidden="true">{img}</a>
+<div class="ot-m"><a class="ot-f" href="{i['url']}" tabindex="-1" aria-hidden="true">{img}{sello_nuevo(i)}</a>
 <div class="ot-t"><p class="ot-p">{pr}</p><h3><a href="{i['url']}">{e(i['tipo_txt'])} en {e(i['operacion'])}{' · ' + str(i['m2']) + ' m²' if i.get('m2') else ''}</a></h3>
 <span class="ot-c">{e(c['corto'])}</span>{('<p class="ot-d">' + det + '</p>') if det else ''}</div></div>
 <div class="ot-btn"><a class="ot-v" href="{i['url']}">Ver detalles {icono('chevron')}</a>{boton_wa(msg_inm(c, i), 'Consultar por WhatsApp', c['nombre'], i['codigo'], i['operacion'], clase='ot-w')}</div>
@@ -1697,7 +1723,7 @@ def tarjeta_inv(c, i):
     precio = ("COP " + pr[1:]) if pr else "Precio: consultar"
     ico_op = icono("etiqueta") if i["operacion"] == "venta" else icono("llave")
     return (f'<article class="ivc" data-pub="{e(i.get("publicado") or "")}" data-precio="{i.get("precio") or 0}" data-m2="{i.get("m2") or 0}" data-op="{i["operacion"]}">'
-            f'<a class="ivc-f" href="{i["url"]}" tabindex="-1" aria-hidden="true">{foto}</a>'
+            f'<a class="ivc-f" href="{i["url"]}" tabindex="-1" aria-hidden="true">{foto}{sello_nuevo(i)}</a>'
             f'<span class="ofc-b {i["operacion"]}">{ico_op}{e(cap(i["operacion"]))}</span>'
             f'<button type="button" class="fav ofc-fav" data-cod="{e(i["codigo"])}" aria-pressed="false" aria-label="Guardar {e(i["codigo"])}">{icono("corazon")}</button>'
             f'<div class="ivc-c"><h3><a href="{i["url"]}">{e(i["tipo_txt"])} en {e(i["operacion"])}</a></h3>'
@@ -1733,7 +1759,7 @@ def tarjeta_mini(c, i):
         det.append(f"<span>{icono('area')}{i['m2']} m²</span>")
     q = e(slug(" ".join([c["nombre"], c.get("barrio") or "", c.get("localidad") or "", c["ciudad"], c.get("direccion") or "", i["tipo_txt"], i["operacion"], i["codigo"]])).replace("-", " "))
     return (f'<article class="mi" data-zona="{c.get("barrio_slug") or c["ciudad_slug"]}" data-op="{i["operacion"]}" data-tipo="{i["tipo"]}" data-conj="{c["slug"]}" data-hab="{i.get("habitaciones") or ""}" data-banos="{i.get("banos") or ""}" data-m2="{i.get("m2") or ""}" data-precio="{i.get("precio") or ""}" data-q="{q}">'
-            f'<a class="mi-f" href="{i["url"]}" tabindex="-1" aria-hidden="true">{foto}</a>'
+            f'<a class="mi-f" href="{i["url"]}" tabindex="-1" aria-hidden="true">{foto}{sello_nuevo(i)}</a>'
             + (sello_esq("vsel-mi") if conj_verificado(c) or i.get("verificado") else "") +
             f'<div class="mi-b"><span class="badge {i["operacion"]}">{e(cap(i["operacion"]))}</span>'
             f'<button type="button" class="fav" data-cod="{e(i["codigo"])}" aria-pressed="false" aria-label="Guardar {e(i["codigo"])} en favoritos">{icono("corazon")}</button>'
@@ -2055,7 +2081,7 @@ g.querySelectorAll('.cg-ar').forEach(function(b){{b.addEventListener('click',fun
 g.querySelectorAll('.cg-t[data-n]').forEach(function(t){{t.addEventListener('click',function(){{ir(+t.dataset.n)}})}})}})();</script>"""
         cuerpo = f"""{mig}
 <div class="hero inm2">
-<p class="inm-k"><span class="inm-ki">{icono('casa')}</span>Inmueble en {e(i['operacion'])}</p>
+<p class="inm-k"><span class="inm-ki">{icono('casa')}</span>Inmueble en {e(i['operacion'])}{(' <span class="nuevo nuevo-k">Nuevo · ' + ('publicado hoy' if dias_publicado(i) == 0 else 'publicado ayer' if dias_publicado(i) == 1 else f'publicado hace {dias_publicado(i)} días') + '</span>') if es_nuevo(i) else ''}</p>
 <div class="inm-top">
 <div class="inm-f">{foto1}</div>
 <div class="inm-d">
