@@ -2551,10 +2551,10 @@ def landing():
 </div>
 </div>
 <ul class="franja2">
-<li>{icono('qr')}<span><b>Conéctate por edificio</b><span>Escanea el QR del conjunto y ve toda la oferta por WhatsApp.</span></span></li>
-<li>{icono('calendario')}<span><b>Agenda tu visita</b><span>En el chat, fácil y rápido.</span></span></li>
-<li>{icono('personas')}<span><b>Te acompaña una Agente PETRA</b><span>Mamás del conjunto o cerca que te muestran el inmueble.</span></span></li>
-<li>{icono('casa')}<span><b>También para propietarios</b><span>Arrienda, vende o administra tu inmueble con PETRA.</span></span></li>
+<li data-go="como-funciona" tabindex="0">{icono('qr')}<span><b>Conéctate por edificio</b><span>Escanea el QR del conjunto y ve toda la oferta por WhatsApp.</span></span></li>
+<li data-go="como-funciona" tabindex="0">{icono('calendario')}<span><b>Agenda tu visita</b><span>En el chat, fácil y rápido.</span></span></li>
+<li data-go="agentes" tabindex="0">{icono('personas')}<span><b>Te acompaña una Agente PETRA</b><span>Mamás del conjunto o cerca que te muestran el inmueble.</span></span></li>
+<li data-go="propietarios" tabindex="0">{icono('casa')}<span><b>También para propietarios</b><span>Arrienda, vende o administra tu inmueble con PETRA.</span></span></li>
 <li class="fb">{boton_wa("Hola PETRA, quiero publicar mi inmueble gratis (los encontré {origen}).", "Publica tu inmueble gratis en PETRA", clase="btn nar", num=NUM_PETRA)}</li>
 </ul>
 </div>
@@ -3106,6 +3106,36 @@ body.fhoja .fh-bk{display:block;position:fixed;inset:0;z-index:3000;background:r
 .franja2 li span span{display:block;font-size:14px;color:var(--ink);margin-top:2px}
 .franja2 .btn{min-height:72px;font-size:19px;border-radius:18px;padding:0 26px;width:100%}
 .franja2 .btn svg{width:30px;height:30px;fill:#fff}
+@media (min-width:1080px) and (hover:hover) and (prefers-reduced-motion:no-preference){
+.franja2{position:relative}
+.franja2 li[data-go]{position:relative;cursor:pointer;isolation:isolate;transition:transform .3s cubic-bezier(.2,.8,.3,1.4),opacity .3s,background .3s!important}
+.franja2 li[data-go]:before{content:"";position:absolute;inset:-6px -8px;z-index:-1;border-radius:18px;background:radial-gradient(180px circle at var(--mx,50%) var(--my,50%),rgba(197,242,73,.45),transparent 70%),#F4FBEA;opacity:0;transition:opacity .3s}
+.franja2:hover li[data-go]:not(:hover){opacity:.6}
+.franja2 li[data-go]:hover{transform:translateY(-5px);background:transparent!important}
+.franja2 li[data-go]:hover:before{opacity:1}
+.franja2 li[data-go]>.ico{border-radius:14px;padding:6px;box-sizing:border-box;transition:background .3s,color .3s,transform .3s}
+.franja2 li[data-go]:hover>.ico{background:#C5F249;color:#0B3B2C!important;transform:rotate(-6deg) scale(1.08)}
+.franja2 li[data-go="como-funciona"]:first-child:hover>.ico{animation:f2-qr .9s ease}
+.franja2 li:nth-child(2):hover>.ico{animation:f2-cal .7s ease}
+.franja2 li[data-go="agentes"]:hover>.ico{animation:f2-sal .7s ease}
+.franja2 li[data-go="propietarios"]:hover>.ico{animation:f2-casa .7s ease}
+.franja2 li[data-go] b{background:linear-gradient(#C5F249,#C5F249) no-repeat 0 92%/0 6px;transition:background-size .35s;display:inline}
+.franja2 li[data-go]:hover b{background-size:100% 6px}
+.franja2 li[data-go]:after{content:"→";position:absolute;right:2px;top:2px;font-weight:800;font-size:18px;color:#0B3B2C;opacity:0;transform:translate(-8px,0);transition:opacity .3s,transform .3s}
+.franja2 li[data-go]:hover:after{opacity:1;transform:none}
+.franja2 .fb .btn{position:relative;overflow:hidden;isolation:isolate;transition:transform .3s cubic-bezier(.2,.8,.3,1.4),box-shadow .3s,background .3s}
+.franja2 .fb .btn:before{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;z-index:1;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);pointer-events:none;animation:f2-brillo 4s 1.5s infinite}
+.franja2 .fb .btn:hover{transform:translateY(-4px) scale(1.02);box-shadow:0 16px 32px rgba(232,121,74,.45),0 0 0 6px rgba(232,121,74,.15)}
+.franja2 .fb .btn:hover:before{animation:f2-brillo .8s ease}
+.franja2 .fb .btn:hover svg{animation:f2-wa .7s ease}
+.franja2 .fb .btn:active,.franja2 li[data-go]:active{transform:scale(.97)}
+@keyframes f2-brillo{0%,100%{left:-60%}30%{left:130%}}
+@keyframes f2-qr{25%{transform:scale(1.15) rotate(0)}50%{transform:scale(.95) rotate(-6deg)}75%{transform:scale(1.12) rotate(-6deg)}}
+@keyframes f2-cal{30%{transform:rotateX(60deg) rotate(-6deg)}60%{transform:rotateX(0) rotate(-6deg) scale(1.12)}}
+@keyframes f2-sal{30%{transform:translateY(-8px) rotate(-6deg)}55%{transform:translateY(0) scaleY(.9) rotate(-6deg)}}
+@keyframes f2-casa{30%{transform:rotate(-14deg) scale(1.12)}60%{transform:rotate(6deg) scale(1.12)}}
+@keyframes f2-wa{20%{transform:rotate(-15deg) scale(1.15)}40%{transform:rotate(12deg) scale(1.15)}60%{transform:rotate(-8deg)}}
+}
 .conteo{color:var(--muted);font-size:14px;margin:0 0 12px}
 .zona{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
 @media (min-width:1150px){.zona{grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -4247,6 +4277,7 @@ ver.addEventListener('click',function(){if(invz.hidden){ver.href='/conjuntos/';r
  document.addEventListener('pointerdown',function(ev){if(f.classList.contains('fab')&&!f.contains(ev.target))abrir(false)},true);
  document.addEventListener('keydown',function(ev){if(ev.key=='Escape')abrir(false)});
  (function(){if(!matchMedia('(hover:hover)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;document.querySelectorAll('.hh-nav .hn').forEach(function(b){b.addEventListener('mousemove',function(ev){var r=b.getBoundingClientRect();b.style.setProperty('--mx',(ev.clientX-r.left)+'px');b.style.setProperty('--my',(ev.clientY-r.top)+'px')})});document.addEventListener('pointerdown',function(ev){var b=ev.target.closest&&ev.target.closest('.hh-nav .hn,.eds .ed3-inv,#ver-todos');if(b){var r=b.getBoundingClientRect(),o=document.createElement('span');o.className='rip';o.style.left=(ev.clientX-r.left)+'px';o.style.top=(ev.clientY-r.top)+'px';b.appendChild(o);setTimeout(function(){o.remove()},650)}var h=ev.target.closest&&ev.target.closest('.ed3-fav');if(h){h.classList.remove('pop');void h.offsetWidth;h.classList.add('pop');setTimeout(function(){h.classList.remove('pop')},460)}})})();
+ document.querySelectorAll('.franja2 li[data-go]').forEach(function(l){function ir(){var t=document.getElementById(l.dataset.go);if(t)t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}l.addEventListener('click',ir);l.addEventListener('keydown',function(ev){if(ev.key=='Enter'||ev.key==' '){ev.preventDefault();ir()}});l.addEventListener('mousemove',function(ev){var r=l.getBoundingClientRect();l.style.setProperty('--mx',(ev.clientX-r.left)+'px');l.style.setProperty('--my',(ev.clientY-r.top)+'px')})});
  function favMarcar(){var F=window.petraFavC?petraFavC():[];document.querySelectorAll('.ed3-fav').forEach(function(b){var on=F.indexOf(b.dataset.s)>-1;b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',(on?'Quitar de':'Guardar en')+' favoritos')});var c=document.getElementById('hn-favn');if(c){c.textContent=F.length;c.hidden=!F.length}}
  document.addEventListener('click',function(ev){if(ev.target.closest&&ev.target.closest('.pfav'))setTimeout(function(){favMarcar();if(sf)go()},0)},true);
  window.addEventListener('load',favMarcar);setTimeout(favMarcar,0);
