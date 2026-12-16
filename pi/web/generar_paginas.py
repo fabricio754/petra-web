@@ -1296,6 +1296,7 @@ section.ret{border-top:none!important}.alb{display:flex;align-items:center;gap:1
 article[data-pz]:empty{min-height:340px;background:linear-gradient(90deg,#EEF3F0,#F6F9F7,#EEF3F0);border-radius:22px}.ivl.lista article[data-pz]:empty{min-height:150px}
 #fvr h2{padding-right:46px}.fvd-sh{display:flex;align-items:center;justify-content:center;gap:8px}.fvd-sh svg{width:18px;height:18px}.fvr-g:disabled{opacity:.8;cursor:default}
 .inm-ant{display:flex;align-items:center;gap:8px;margin:-4px 0 14px;font-size:14px;color:#3D4F49}.inm-ant .ico{width:18px!important;height:18px!important;min-width:0!important;color:#157A55;flex:none}.ant-b{color:#157A55}
+.faq-cj{border-radius:28px;padding:clamp(22px,3vw,40px)!important;margin:28px 0}.faq-cj .faq-h h2{font-size:clamp(26px,2.6vw,38px)}
 /* accesibilidad: contraste mínimo 4.5:1 en textos sobre naranja y verde */
 .btn.nar,.badge.venta,.ofc-b:not(.arriendo),.mas-of,.ed2c .mas-of,.fv-tag,.ot-b:not(.arriendo),.pill.nar,.agv,.ot-v:hover,#ofertas .ofc-b.venta{background:#B9531E!important;border-color:#B9531E}
 .ot-b.arriendo{background:#157A55!important}.ot-w{background:#178046!important}.mi .badge.arriendo{background:#157A55!important}
@@ -2553,6 +2554,54 @@ def m2_comparar(c, i):
             f'<small>Calculado con otros {len(o)} inmuebles publicados en PETRA.</small></p></div>')
 
 
+def faq_conj(c):
+    """Preguntas frecuentes del conjunto, respondidas solo con sus datos reales. Devuelve (html, ld)."""
+    nom, I = c["nombre"], c["inmuebles"]
+    Q = []
+    na = [i for i in I if i["operacion"] == "arriendo"]
+    nv = [i for i in I if i["operacion"] == "venta"]
+    if I:
+        partes = [x for x in [f"{len(na)} en arriendo" if na else "", f"{len(nv)} en venta" if nv else ""] if x]
+        Q.append((f"¿Cuántos inmuebles hay disponibles en {nom}?",
+                  f"Hoy hay {len(I)} inmueble{'s' if len(I) != 1 else ''} publicado{'s' if len(I) != 1 else ''} en PETRA: " + " y ".join(partes) + "."))
+    else:
+        Q.append((f"¿Hay inmuebles disponibles en {nom}?",
+                  "Por ahora no hay inmuebles publicados. Activa una alerta por WhatsApp y te avisamos apenas llegue uno."))
+    for L, op, suf in ((na, "arriendo", " al mes"), (nv, "venta", "")):
+        pr = sorted(int(i["precio"]) for i in L if i.get("precio"))
+        if not pr:
+            continue
+        q = f"¿Cuánto cuesta el arriendo en {nom}?" if op == "arriendo" else f"¿Cuánto cuesta comprar en {nom}?"
+        if len(pr) == 1:
+            a = f"Hay un inmueble en {op} publicado por {pesos(pr[0])}{suf}."
+        elif pr[0] == pr[-1]:
+            a = f"Los {len(pr)} inmuebles en {op} con precio publicado están en {pesos(pr[0])}{suf}."
+        else:
+            a = f"Los inmuebles en {op} con precio publicado van desde {pesos(pr[0])} hasta {pesos(pr[-1])}{suf} ({len(pr)} con precio)."
+        sin = len(L) - len(pr)
+        if sin:
+            a += f" {sin} más tiene{'n' if sin != 1 else ''} precio por consultar."
+        Q.append((q, a))
+    m2 = sorted(int(i["m2"]) for i in I if i.get("m2"))
+    if len(m2) >= 2 and m2[0] != m2[-1]:
+        Q.append((f"¿De qué tamaño son los inmuebles en {nom}?", f"Los publicados van de {m2[0]} m² a {m2[-1]} m²."))
+    lugar = ", ".join(x for x in [c.get("barrio"), c.get("localidad"), c["ciudad"]] if x)
+    Q.append((f"¿Dónde queda {nom}?", (f"Queda en {c['direccion']}, {lugar}." if c.get("direccion") else f"Queda en {lugar}.")))
+    if c.get("zonas_comunes"):
+        z = c["zonas_comunes"]
+        Q.append((f"¿Qué zonas comunes tiene {nom}?", (", ".join(z[:-1]) + " y " + z[-1] if len(z) > 1 else z[0]) + "."))
+    Q.append((f"¿Cómo agendo una visita en {nom}?",
+              "Entra al inmueble que te interesa y toca «Agendar visita»: eliges el día y la franja, y se abre WhatsApp con el código del inmueble para confirmarte." if I else
+              "Escríbenos por WhatsApp y te contamos qué hay disponible y cuándo se puede visitar."))
+    html_ = ('<section class="faq faq-cj" aria-labelledby="fqc-t"><div class="faq-in"><div class="faq-h">'
+             f'<span class="faq-pill">{icono("info")}Lo que más nos preguntan</span><h2 id="fqc-t">Preguntas sobre <em>{e(c["corto"])}</em></h2></div>'
+             '<div class="faq-l">' + "".join(f'<details{" open" if n == 0 else ""}><summary>{e(q)}<i aria-hidden="true"></i></summary><p>{e(a)}</p></details>' for n, (q, a) in enumerate(Q))
+             + '</div></div></section>')
+    ld = {"@context": "https://schema.org", "@type": "FAQPage",
+          "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in Q]}
+    return html_, ld
+
+
 def compartir_cj(c, ruta):
     """Botón «Compartir» del conjunto: el mensaje lleva cuántos inmuebles hay hoy, por operación."""
     I = c.get("inmuebles") or []
@@ -2714,6 +2763,7 @@ L.marker(ll,{{icon:L.divIcon({{className:'ub-pin',html:'<span class="ub-lb">'+el
     inv = ('<div class="ivl">' + "".join(tarjeta_inv(c, i) for i in c["inmuebles"]) + "</div>") if c["inmuebles"] else \
         f'<p>Todavía no hay inmuebles publicados en {e(c["nombre"])}. Escríbenos y te avisamos apenas haya uno en {e(c["ops"])}.</p>'
     otros = [x for x in conjuntos if x is not c and (x.get("barrio_slug") == c.get("barrio_slug") or x["ciudad_slug"] == c["ciudad_slug"])]
+    faq_c_html, faq_c_ld = faq_conj(c)
     cuerpo = f"""{mig}
 <div class="hero edh">
 <div class="edh-t"><span class="edh-ib">{icono('casa')}</span>
@@ -2734,6 +2784,7 @@ document.querySelectorAll('.ivf button').forEach(function(b){{b.addEventListener
 document.querySelectorAll('.ivv button').forEach(function(b){{b.addEventListener('click',function(){{document.querySelectorAll('.ivv button').forEach(function(x){{x.setAttribute('aria-pressed',x===b)}});l.classList.toggle('lista',b.dataset.v=='l')}})}})}})();</script>
 {seccion_fotos.replace("{TEXTO}", texto)}
 {seccion_zu}
+{faq_c_html}
 <section aria-labelledby="mas-t"><h2 id="mas-t">Otros conjuntos en {e(c['ciudad'])}</h2>
 <p>{f'<a href="/barrios/{c["barrio_slug"]}/">Inmuebles en {e(c["barrio"])}</a> · ' if c.get('barrio') else ''}<a href="/ciudades/{c['ciudad_slug']}/">Inmuebles en {e(c['ciudad'])}</a> · <a href="/#buscar">Buscar en todos los edificios</a></p>
 {('<div class="lista">' + ''.join(tarjeta_conj(x) for x in otros[:6]) + '</div>') if otros else ''}
@@ -2748,7 +2799,7 @@ document.querySelectorAll('.ivv button').forEach(function(b){{b.addEventListener
         "numberOfAvailableAccommodationUnits": n or None,
         "containsPlace": [{"@type": i["schema_tipo"], "name": i["titulo"], "url": url_abs(i["url"])} for i in c["inmuebles"]],
     })
-    pagina(ruta, titulo, desc, cuerpo + f'<i id="visto" hidden data-conj="{c["slug"]}"></i>', [complejo, mig_ld], og_img=c["og"], tipo_pagina="edificio")
+    pagina(ruta, titulo, desc, cuerpo + f'<i id="visto" hidden data-conj="{c["slug"]}"></i>', [complejo, mig_ld, faq_c_ld], og_img=c["og"], tipo_pagina="edificio")
 
     # --- inmuebles
     for i in c["inmuebles"]:
