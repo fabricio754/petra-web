@@ -1004,11 +1004,11 @@ document.querySelectorAll('button.video').forEach(function(b){
  var d=new Date(),m=d.getMonth(),dia=d.getDate();
  if(!((m==11&&dia>=1)||(m==0&&dia<=6)))return;
  var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
- var on=localStorage.getItem('petraSonido')!=='0',ctx=null,mus=null,fx=null,vueltas=null,arrancado=false;
+ var VOL=.04,on=localStorage.getItem('petraSonido')!=='0',ctx=null,mus=null,fx=null,vueltas=null,arrancado=false;
  var b=document.createElement('button');b.id='nv-s';b.type='button';b.title='Música navideña';b.setAttribute('aria-label','Encender o apagar la música navideña');
  b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" stroke="none"/><path class="on" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/><path class="off" d="M16 9l5 6M21 9l-5 6"/></svg>';
  document.body.appendChild(b);
- function icono(){b.setAttribute('aria-pressed',on);b.querySelector('.on').style.display=on?'':'none';b.querySelector('.off').style.display=on?'none':'';b.classList.toggle('suena',on&&arrancado)}
+ function icono(){b.setAttribute('aria-pressed',on);b.querySelector('.on').style.display=on?'':'none';b.querySelector('.off').style.display=on?'none':'';b.classList.toggle('suena',on&&!!ctx&&ctx.state==='running')}
  // notas (melodías tradicionales de dominio público: Jingle Bells, We Wish You a Merry Christmas)
  var F={C4:261.6,D4:293.7,E4:329.6,F4:349.2,'F#4':370,G4:392,A4:440,B4:493.9,C5:523.3,D5:587.3,E5:659.3,F5:698.5,'F#5':740,G5:784,A5:880,B5:987.8,C6:1046.5,D6:1174.7,E6:1318.5,G6:1568,A6:1760};
  var JB='E5 1,E5 1,E5 2,E5 1,E5 1,E5 2,E5 1,G5 1,C5 1.5,D5 .5,E5 4,F5 1,F5 1,F5 1.5,F5 .5,F5 1,E5 1,E5 1,E5 .5,E5 .5,E5 1,D5 1,D5 1,E5 1,D5 2,G5 2,E5 1,E5 1,E5 2,E5 1,E5 1,E5 2,E5 1,G5 1,C5 1.5,D5 .5,E5 4,F5 1,F5 1,F5 1.5,F5 .5,F5 1,E5 1,E5 1,E5 .5,E5 .5,G5 1,G5 1,F5 1,D5 1,C5 4';
@@ -1017,18 +1017,19 @@ document.querySelectorAll('button.video').forEach(function(b){
  var CANC=[[sec(JB),.42],[sec(WW),.5]],ci=0;
  function caja(dest,f,t,dur,vol){var o=ctx.createOscillator(),o2=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o2.type='triangle';o.frequency.value=f;o2.frequency.value=f*2;var g2=ctx.createGain();g2.gain.value=.18;o2.connect(g2);g2.connect(g);o.connect(g);g.connect(dest);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+Math.max(.6,dur*1.8));o.start(t);o2.start(t);o.stop(t+Math.max(.7,dur*1.9));o2.stop(t+Math.max(.7,dur*1.9))}
  function cascabel(dest,t,vol){var n=ctx.sampleRate*.12,buf=ctx.createBuffer(1,n,ctx.sampleRate),c=buf.getChannelData(0);for(var i=0;i<n;i++)c[i]=(Math.random()*2-1)*Math.pow(1-i/n,3);var s=ctx.createBufferSource(),hp=ctx.createBiquadFilter(),g=ctx.createGain();hp.type='highpass';hp.frequency.value=6500;g.gain.value=vol;s.buffer=buf;s.connect(hp);hp.connect(g);g.connect(dest);s.start(t)}
- function tocar(){if(!on||!ctx)return;if(document.hidden){vueltas=setTimeout(tocar,3000);return}var c=CANC[ci%CANC.length],bt=c[1],t=ctx.currentTime+.15,t0=t;ci++;
+ function tocar(){if(!on||!ctx)return;if(document.hidden||ctx.state!=='running'){vueltas=setTimeout(tocar,document.hidden?3000:400);return}var c=CANC[ci%CANC.length],bt=c[1],t=ctx.currentTime+.15,t0=t;ci++;
   c[0].forEach(function(n){caja(mus,n[0],t,n[1]*bt,.5);t+=n[1]*bt});
   if(ci%2==1){for(var x=t0;x<t;x+=bt)cascabel(mus,x,.12)}
   vueltas=setTimeout(tocar,(t-ctx.currentTime+4)*1000)}
- function arrancar(){if(arrancado||!on)return;arrancado=true;ctx=new AC();mus=ctx.createGain();mus.gain.value=0;mus.connect(ctx.destination);mus.gain.linearRampToValueAtTime(.07,ctx.currentTime+2);fx=ctx.createGain();fx.gain.value=.09;fx.connect(ctx.destination);tocar();icono()}
+ function arrancar(){if(arrancado||!on)return;arrancado=true;ctx=new AC();mus=ctx.createGain();mus.gain.value=0;mus.connect(ctx.destination);mus.gain.linearRampToValueAtTime(VOL,ctx.currentTime+2);ctx.onstatechange=icono;fx=ctx.createGain();fx.gain.value=.09;fx.connect(ctx.destination);tocar();icono()}
  function campanita(){if(!on||!ctx)return;var t=ctx.currentTime,ns=[F.C6,F.E6,F.G6,F.A6,F.D6],a=ns[Math.random()*ns.length|0];caja(fx,a,t,.25,.6);caja(fx,a*1.5,t+.09,.3,.45);cascabel(fx,t,.25)}
- function primer(e){if(e.target.closest&&e.target.closest('#nv-s'))return;arrancar()}
- document.addEventListener('pointerdown',primer,true);document.addEventListener('keydown',primer,true);
+ function primer(e){if(e.target.closest&&e.target.closest('#nv-s'))return;if(!arrancado)arrancar();if(ctx&&on&&ctx.state==='suspended'&&!document.hidden)ctx.resume()}
+ ['pointerdown','touchend','keydown','click'].forEach(function(ev){document.addEventListener(ev,primer,true)});
  document.addEventListener('click',function(e){var el=e.target.closest&&e.target.closest('a,button,[role=button],[data-go],summary,label,select');if(el&&el.id!=='nv-s')campanita()},true);
- b.addEventListener('click',function(){on=!on;localStorage.setItem('petraSonido',on?'1':'0');if(on){if(!arrancado)arrancar();else{mus.disconnect();mus=ctx.createGain();mus.gain.value=0;mus.connect(ctx.destination);ctx.resume();mus.gain.linearRampToValueAtTime(.07,ctx.currentTime+1.5);clearTimeout(vueltas);tocar()}}else if(ctx){clearTimeout(vueltas);ctx.suspend()}icono()});
+ b.addEventListener('click',function(){on=!on;localStorage.setItem('petraSonido',on?'1':'0');if(on){if(!arrancado)arrancar();else{mus.disconnect();mus=ctx.createGain();mus.gain.value=0;mus.connect(ctx.destination);ctx.resume();mus.gain.linearRampToValueAtTime(VOL,ctx.currentTime+1.5);clearTimeout(vueltas);tocar()}}else if(ctx){clearTimeout(vueltas);ctx.suspend()}icono()});
  document.addEventListener('visibilitychange',function(){if(!ctx)return;if(document.hidden)ctx.suspend();else if(on)ctx.resume()});
  icono();
+ try{arrancar();if(ctx)ctx.resume().catch(function(){})}catch(e){}
 })();
 </script>
 </body>
