@@ -903,11 +903,11 @@ body.agv-on #nv-s{bottom:156px}}
 #fvb b{min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#C5F249;color:#0B3B2C;display:grid;place-items:center;font-size:12px;box-sizing:border-box}
 #fvb.pop{animation:fvb-pop .5s cubic-bezier(.3,1.6,.5,1)}@keyframes fvb-pop{40%{transform:scale(1.15)}}
 @media (max-width:1079px){#fvb{left:auto;right:12px;bottom:calc(84px + env(safe-area-inset-bottom) * .55);padding:10px 13px}#fvb span{display:none}body.agv-on #fvb{bottom:156px}}
-#fvd{border:0;padding:0;border-radius:24px;width:min(520px,calc(100% - 24px));max-height:calc(100dvh - 40px);box-shadow:0 30px 80px rgba(0,21,16,.45)}
-#fvd::backdrop{background:rgba(0,21,16,.6);backdrop-filter:blur(3px)}
+#fvd,#fvr{border:0;padding:0;border-radius:24px;width:min(520px,calc(100% - 24px));max-height:calc(100dvh - 40px);box-shadow:0 30px 80px rgba(0,21,16,.45)}
+#fvd::backdrop,#fvr::backdrop{background:rgba(0,21,16,.6);backdrop-filter:blur(3px)}
 .fvd-c{position:relative;padding:26px 22px 20px;background:#F7F5EE;color:#0F2A22}
 .fvd-x{position:absolute;top:12px;right:14px;width:38px;height:38px;border-radius:50%;border:0;background:#0B3B2C;color:#C5F249;font-size:24px;line-height:1;cursor:pointer}
-#fvd h2{margin:0 0 4px;font-size:22px;color:#0B3B2C}.fvd-s{margin:0 0 14px;color:#4A5E57;font-size:14px}
+#fvd h2,#fvr h2{margin:0 0 4px;font-size:22px;color:#0B3B2C}.fvd-s{margin:0 0 14px;color:#4A5E57;font-size:14px}
 .fvd-l[hidden]{display:none!important}
 .fvd-l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 .fvd-l li{display:flex;align-items:center;gap:8px;background:#fff;border-radius:14px;border:1px solid #E3ECE7}
@@ -981,6 +981,7 @@ section.ret{border-top:none!important}.alb{display:flex;align-items:center;gap:1
 .appi-ok{flex:none;border:0;border-radius:999px;background:#0B3B2C;color:#C5F249;font:inherit;font-weight:800;font-size:14px;padding:10px 14px;cursor:pointer}
 .appi-x{flex:none;border:0;background:none;font-size:22px;line-height:1;color:#4A5E57;cursor:pointer;min-width:32px;min-height:32px}
 article[data-pz]:empty{min-height:340px;background:linear-gradient(90deg,#EEF3F0,#F6F9F7,#EEF3F0);border-radius:22px}.ivl.lista article[data-pz]:empty{min-height:150px}
+#fvr h2{padding-right:46px}.fvd-sh{display:flex;align-items:center;justify-content:center;gap:8px}.fvd-sh svg{width:18px;height:18px}.fvr-g:disabled{opacity:.8;cursor:default}
 /* accesibilidad: contraste mínimo 4.5:1 en textos sobre naranja y verde */
 .btn.nar,.badge.venta,.ofc-b:not(.arriendo),.mas-of,.ed2c .mas-of,.fv-tag,.ot-b:not(.arriendo),.pill.nar,.agv,.ot-v:hover,#ofertas .ofc-b.venta{background:#B9531E!important;border-color:#B9531E}
 .ot-b.arriendo{background:#157A55!important}.ot-w{background:#178046!important}.mi .badge.arriendo{background:#157A55!important}
@@ -1160,7 +1161,7 @@ window.petraFavBind=function(r){(r||document).querySelectorAll('.fav[data-cod]:n
 (function(){var B=document.createElement('button');B.type='button';B.id='fvb';B.hidden=true;B.setAttribute('aria-haspopup','dialog');
  B.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-8-4.9-8-10.6A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.9c0 5.7-8 10.6-8 10.6z"/></svg><span>Mis favoritos</span><b></b>';document.body.appendChild(B);
  var D=document.createElement('dialog');D.id='fvd';D.setAttribute('aria-labelledby','fvd-t');
- D.innerHTML='<div class="fvd-c"><button type="button" class="fvd-x" aria-label="Cerrar">×</button><h2 id="fvd-t">Mis inmuebles favoritos</h2><p class="fvd-s">Envíalos en un solo mensaje y te ayudamos a agendar las visitas.</p><ol class="fvd-l"></ol><div class="fvd-cmp" hidden></div><button type="button" class="fvd-ct" hidden>Comparar lado a lado</button><button type="button" class="fvd-wa"></button><button type="button" class="fvd-b">Borrar todos</button></div>';document.body.appendChild(D);
+ D.innerHTML='<div class="fvd-c"><button type="button" class="fvd-x" aria-label="Cerrar">×</button><h2 id="fvd-t">Mis inmuebles favoritos</h2><p class="fvd-s">Envíalos en un solo mensaje y te ayudamos a agendar las visitas.</p><ol class="fvd-l"></ol><div class="fvd-cmp" hidden></div><button type="button" class="fvd-ct" hidden>Comparar lado a lado</button><button type="button" class="fvd-wa"></button><button type="button" class="fvd-ct fvd-sh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Compartir esta lista</button><button type="button" class="fvd-b">Borrar todos</button></div>';document.body.appendChild(D);
  var L=D.querySelector('.fvd-l'),ST={},STV=0;function $m(n){return '$'+(+n).toLocaleString('es-CO')}
  function estado(k){var d=FD[k]||{};if(!STV)return '';if(!(k in ST))return 'no';var c=+ST[k],a=+d.pr;if(c>0&&a>0&&c<a)return 'bajo';if(c>0&&a>0&&c>a)return 'sube';return ''}
  function cargarST(){if(!FV.length||STV)return;fetch('/datos/fav.json?v=c9fd4184').then(function(r){return r.json()}).then(function(j){ST=j;STV=1;petraFavPinta();var n=FV.filter(function(k){var e=estado(k);return e=='bajo'||e=='no'}).length;if(n)window.gtag&&gtag('event','favoritos_aviso',{n:n})}).catch(function(){})}
@@ -1190,6 +1191,25 @@ window.petraFavBind=function(r){(r||document).querySelectorAll('.fav[data-cod]:n
   FV.forEach(function(k,n){var d=FD[k]||{};var es=estado(k);m.push((n+1)+'. '+[d.t,d.cj,(es=='bajo'||es=='sube')?$m(ST[k]):d.p].filter(Boolean).join(' · ')+' (código '+k+')'+(es=='no'?' [ya no aparece disponible]':'')+(d.u?' '+'https://soypetra.com'+d.u:''))});
   m.push('¿Me ayudan a agendar las visitas?');window.gtag&&gtag('event','favoritos_enviar',{n:FV.length});
   window.open('https://wa.me/'+N+'?text='+encodeURIComponent(m.join('\n')),'_blank','noopener');window.petraHorAviso&&petraHorAviso()});
+ function nk(k){return String(k||'').toUpperCase().replace(/[^A-Z0-9]/g,'')}
+ D.querySelector('.fvd-sh').addEventListener('click',function(){var u='https://soypetra.com/?favs='+FV.map(encodeURIComponent).join(','),t='Mira los inmuebles que guardé en PETRA:';
+  window.gtag&&gtag('event','favoritos_compartir',{n:FV.length,metodo:navigator.share?'nativo':'whatsapp'});
+  if(navigator.share){navigator.share({title:'Mis favoritos en PETRA',text:t,url:u}).catch(function(){});return}
+  window.open('https://wa.me/?text='+encodeURIComponent(t+' '+u),'_blank','noopener')});
+ (function(){var q=new URLSearchParams(location.search).get('favs');if(!q)return;var K=q.split(',').map(function(x){return x.trim()}).filter(Boolean).slice(0,30);if(!K.length)return;
+  try{var U=new URL(location.href);U.searchParams.delete('favs');history.replaceState(null,'',U.pathname+U.search+U.hash)}catch(e){}
+  Promise.all([fetch('/datos/codigos.json').then(function(r){return r.json()}),fetch('/datos/fav.json?v=c9fd4184').then(function(r){return r.json()})]).then(function(R){var C=R[0],PR=R[1];
+   var X=K.map(function(k){var c=C[nk(k)];return c?{k:c[1],u:c[0],t:c[2],p:PR[c[1]]}:{k:k,no:1}});
+   var R2=document.createElement('dialog');R2.id='fvr';R2.setAttribute('aria-labelledby','fvr-t');
+   R2.innerHTML='<div class="fvd-c"><button type="button" class="fvd-x" aria-label="Cerrar">×</button><h2 id="fvr-t">Te compartieron '+(X.length==1?'un inmueble':X.length+' inmuebles')+'</h2><p class="fvd-s">Ábrelos para ver fotos y detalles, o guárdalos en tus favoritos.</p><ol class="fvd-l">'
+    +X.map(function(x){if(x.no)return '<li class="fv-no"><a href="/recien-publicados/"><b>Código '+E(x.k)+'</b><em class="fv-st no">Ya no está disponible · mira lo nuevo</em></a></li>';
+     var op=/arriendo/i.test(x.t)?'arriendo':'venta';return '<li><a href="'+E(x.u)+'"><b>'+E(x.t)+'</b><span>'+(+x.p?$m(x.p)+(op=='arriendo'?' / mes':''):'Precio: consultar')+'</span><small>'+E(x.k)+'</small></a></li>'}).join('')
+    +'</ol><button type="button" class="fvd-wa fvr-g">Guardar en mis favoritos</button></div>';
+   document.body.appendChild(R2);R2.querySelector('.fvd-x').addEventListener('click',function(){R2.close()});R2.addEventListener('click',function(ev){if(ev.target===R2)R2.close()});
+   var G=R2.querySelector('.fvr-g'),ok=X.filter(function(x){return !x.no});G.hidden=!ok.length;
+   G.addEventListener('click',function(){ok.forEach(function(x){if(FV.indexOf(x.k)<0){FV.push(x.k);var op=/arriendo/i.test(x.t)?'arriendo':'venta',pt=x.t.split(' · ');FD[x.k]={u:x.u,t:pt[0]||x.t,p:+x.p?$m(x.p)+(op=='arriendo'?' / mes':''):'',cj:pt[1]||'',pr:+x.p?String(x.p):'',op:op}}document.querySelectorAll('.fav[data-cod="'+x.k+'"]').forEach(function(f){f.setAttribute('aria-pressed',true)})});
+    favGuardar();G.textContent='Guardados ✓';G.disabled=true;window.gtag&&gtag('event','favoritos_compartidos_guardar',{n:ok.length});setTimeout(function(){R2.close()},900)});
+   R2.showModal?R2.showModal():R2.setAttribute('open','');window.gtag&&gtag('event','favoritos_compartidos_abrir',{n:X.length})}).catch(function(){})})();
  petraFavPinta();if('requestIdleCallback' in window)requestIdleCallback(cargarST);else setTimeout(cargarST,1500)})();
 (function(){var FE=window.petraFest=["2026-01-01", "2026-01-12", "2026-03-23", "2026-04-02", "2026-04-03", "2026-05-01", "2026-05-18", "2026-06-08", "2026-06-15", "2026-06-29", "2026-07-20", "2026-08-07", "2026-08-17", "2026-10-12", "2026-11-02", "2026-11-16", "2026-12-08", "2026-12-25", "2027-01-01", "2027-01-11", "2027-03-22", "2027-03-25", "2027-03-26", "2027-05-01", "2027-05-10", "2027-05-31", "2027-06-07", "2027-07-05", "2027-07-20", "2027-08-07", "2027-08-16", "2027-10-18", "2027-11-01", "2027-11-15", "2027-12-08", "2027-12-25"];
  function bog(t){var q={};new Intl.DateTimeFormat('en-CA',{timeZone:'America/Bogota',year:'numeric',month:'2-digit',day:'2-digit',hour:'numeric',hourCycle:'h23',weekday:'short'}).formatToParts(t).forEach(function(x){q[x.type]=x.value});return {f:q.year+'-'+q.month+'-'+q.day,h:+q.hour,d:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(q.weekday)}}
