@@ -1293,6 +1293,7 @@ section.ret{border-top:none!important}.alb{display:flex;align-items:center;gap:1
 #appi img{border-radius:11px;flex:none}#appi span{display:flex;flex-direction:column;min-width:0;flex:1}#appi b{font-size:14px}#appi small{font-size:12px;color:#4A5E57;line-height:1.3}
 .appi-ok{flex:none;border:0;border-radius:999px;background:#0B3B2C;color:#C5F249;font:inherit;font-weight:800;font-size:14px;padding:10px 14px;cursor:pointer}
 .appi-x{flex:none;border:0;background:none;font-size:22px;line-height:1;color:#4A5E57;cursor:pointer;min-width:32px;min-height:32px}
+article[data-pz]:empty{min-height:340px;background:linear-gradient(90deg,#EEF3F0,#F6F9F7,#EEF3F0);border-radius:22px}.ivl.lista article[data-pz]:empty{min-height:150px}
 /* accesibilidad: contraste mínimo 4.5:1 en textos sobre naranja y verde */
 .btn.nar,.badge.venta,.ofc-b:not(.arriendo),.mas-of,.ed2c .mas-of,.fv-tag,.ot-b:not(.arriendo),.pill.nar,.agv,.ot-v:hover,#ofertas .ofc-b.venta{background:#B9531E!important;border-color:#B9531E}
 .ot-b.arriendo{background:#157A55!important}.ot-w{background:#178046!important}.mi .badge.arriendo{background:#157A55!important}
@@ -1942,6 +1943,7 @@ def documento(ruta, titulo, desc, main_html, ld=(), og_img=None, tipo_pagina="",
 {pub_form() if 'data-pubf' in main_html else ''}
 {alerta_form() if 'data-alerta' in main_html else ''}
 {agenda_form() if 'id="agv"' in main_html else ''}
+{pz_script() if 'data-pz=' in main_html else ''}
 {NAVIDAD}
 </body>
 </html>
@@ -2238,6 +2240,59 @@ def tarjeta_ot(c, i):
 <span class="ot-c">{e(c['corto'])}</span>{('<p class="ot-d">' + det + '</p>') if det else ''}</div></div>
 <div class="ot-btn"><a class="ot-v" href="{i['url']}">Ver detalles {icono('chevron')}</a>{boton_wa(msg_inm(c, i), 'Consultar por WhatsApp', c['nombre'], i['codigo'], i['operacion'], clase='ot-w')}</div>
 </article>"""
+
+
+PZ_N = 24        # tarjetas completas en el HTML; el resto se arma en el navegador
+PZ_MIN = 40      # solo en listas con más tarjetas que esto
+_PZ = {}
+
+
+def pz_datos():
+    """Contenido de cada tarjeta (sin la etiqueta raíz) por código, en datos/pz-inv.json y datos/pz-inm.json."""
+    if not _PZ:
+        for tipo, fn in (("inv", tarjeta_inv), ("inm", lambda c, i: tarjeta_inm(c, i, True))):
+            d = {}
+            for c, i in todos_inm:
+                t = fn(c, i).strip()
+                j = t.index(">") + 1
+                d[i["codigo"]] = t[j:-len("</article>")]
+            txt = json.dumps(d, ensure_ascii=False, separators=(",", ":"))
+            escribir(f"datos/pz-{tipo}.json", txt)
+            _PZ[tipo] = hashlib.md5(txt.encode()).hexdigest()[:8]
+    return _PZ
+
+
+def lista_pz(pares, tipo):
+    """Une las tarjetas de una lista larga: las primeras PZ_N completas y el resto como cáscara con data-pz."""
+    fn = tarjeta_inv if tipo == "inv" else (lambda c, i: tarjeta_inm(c, i, True))
+    pares = list(pares)
+    if len(pares) <= PZ_MIN:
+        return "".join(fn(c, i) for c, i in pares)
+    pz_datos()
+    out = []
+    for k, (c, i) in enumerate(pares):
+        t = fn(c, i).strip()
+        if k < PZ_N:
+            out.append(t)
+            continue
+        assert t.endswith("</article>")
+        j = t.index(">")
+        out.append(t[:j] + f' data-pz="{tipo}:{e(i["codigo"])}"></article>')
+    return "".join(out)
+
+
+def pz_script():
+    v = json.dumps(pz_datos())
+    return ("<script>(function(){var S=[].slice.call(document.querySelectorAll('[data-pz]')),V=" + v + ",J={},P=null;if(!S.length)return;"
+            "function traer(){if(P)return P;var T={};S.forEach(function(s){T[s.dataset.pz.split(':')[0]]=1});"
+            "return P=Promise.all(Object.keys(T).map(function(t){return fetch('/datos/pz-'+t+'.json?v='+V[t]).then(function(r){return r.json()}).then(function(j){J[t]=j})})).catch(function(){P=null})}"
+            "function pon(s){var k=(s.dataset.pz||'').split(':');if(!k[0])return;var h=(J[k[0]]||{})[k.slice(1).join(':')];if(!h)return;if(!s.innerHTML)s.innerHTML=h;s.removeAttribute('data-pz');window.petraWA&&petraWA(s);window.petraFavBind&&petraFavBind(s)}"
+            "if(!('IntersectionObserver' in window)){traer().then(function(){S.forEach(pon)});return}"
+            "var io=new IntersectionObserver(function(E){var v=E.filter(function(x){return x.isIntersecting}).map(function(x){return x.target});if(!v.length)return;"
+            "traer().then(function(){v.forEach(function(s){io.unobserve(s);pon(s)})})},{rootMargin:'1500px 0px'});"
+            "S.forEach(function(s){io.observe(s)});"
+            "addEventListener('beforeprint',function(){traer().then(function(){S.forEach(pon)})});"
+            "(window.requestIdleCallback||function(f){setTimeout(f,1500)})(traer,{timeout:5000})})();</script>")
 
 
 def tarjeta_inv(c, i):
@@ -2994,7 +3049,7 @@ def pagina_lista(ruta, h1, titulo, desc, conjs, migas_items, intro, tipo_pagina,
 <div class="ivh"><h2 id="ed-t" class="ed2-h">Conjuntos en {e(lugar_h)}</h2><span class="ivn">{icono('edificio')}{nconj} conjunto{'s' if nconj != 1 else ''} conectado{'s' if nconj != 1 else ''}</span></div>
 <div class="ed2-l">{''.join(tarjeta_ed2(c, k == 0) for k, c in enumerate(conjs_o))}</div>
 </section>
-{('<section class="ivs" aria-labelledby="in-t"><h2 id="in-t" class="ed2-h">Inventario disponible en ' + e(lugar_h) + '</h2>' + barra_inv(len(inm)) + '<div class="ivl">' + ''.join(tarjeta_inv(c, i) for c, i in inm) + '</div></section>' + JS_INV) if inm else ''}
+{('<section class="ivs" aria-labelledby="in-t"><h2 id="in-t" class="ed2-h">Inventario disponible en ' + e(lugar_h) + '</h2>' + barra_inv(len(inm)) + '<div class="ivl">' + lista_pz(inm, "inv") + '</div></section>' + JS_INV) if inm else ''}
 {alerta_banner(lugar_h)}
 {extra}"""
     lista_ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": titulo, "url": url_abs(ruta), "description": desc,
@@ -3061,7 +3116,7 @@ for (cs, tipo, op), items in CTO.items():
 <p class="edh-l">{icono('pin')}{e(intro)}</p></div></div>
 <div class="edh-f">{('<img src="' + f0['src'] + '" alt="" fetchpriority="high">') if f0 else '<span class="edh-ph">' + icono('edificio') + '</span>'}</div>
 </div>
-<section class="ivs" aria-labelledby="cto-in"><h2 id="cto-in" class="sr">{e(plural)} en {e(op)} en {e(ciudad)}</h2>{barra_inv(len(items), ops=False)}<div class="ivl">{''.join(tarjeta_inv(c, i) for c, i in lista)}</div>
+<section class="ivs" aria-labelledby="cto-in"><h2 id="cto-in" class="sr">{e(plural)} en {e(op)} en {e(ciudad)}</h2>{barra_inv(len(items), ops=False)}<div class="ivl">{lista_pz(lista, "inv")}</div>
 {alerta_banner(ciudad)}</section>{JS_INV}
 {cto_chips(cs, (cs, tipo, op))}
 <section><p><a href="/ciudades/{cs}/">Todos los inmuebles en {e(ciudad)}</a> · <a href="/inmobiliaria/">Todos los inmuebles</a> · <a href="/">Inicio</a></p></section>"""
@@ -3085,7 +3140,7 @@ def _rp():
              + (f": {na} en arriendo y {nv} en venta." if n else ".") + " Se actualiza todos los días.")
     f0 = next((foto_inm(c, i) for c, i in nuevos if foto_inm(c, i)), None)
     sec_bajo = (f'<section class="ivs" aria-labelledby="rp-b"><h2 id="rp-b">Bajaron de precio</h2><div class="ivl">{"".join(tarjeta_inv(c, i) for c, i in bajos)}</div></section>') if bajos else ""
-    lista = (f'{barra_inv(n)}<div class="ivl">{"".join(tarjeta_inv(c, i) for c, i in nuevos)}</div>' if nuevos else
+    lista = (f'{barra_inv(n)}<div class="ivl">{lista_pz(nuevos, "inv")}</div>' if nuevos else
              f'<p>Esta semana no hay inmuebles nuevos. Mira <a href="/inmobiliaria/">todos los inmuebles disponibles</a> o activa una alerta y te avisamos.</p>')
     cuerpo = f"""{mig}
 <div class="hero edh">
@@ -3192,7 +3247,7 @@ cuerpo_bio = f"""<div class="bio-hero">
 </div>
 {(f'<a class="bf-rp" href="/recien-publicados/">{icono("calendario")}Ver solo los recién publicados <b>{sum(1 for _c, _i in todos_inm if es_nuevo(_i))}</b></a>') if any(es_nuevo(_i) for _c, _i in todos_inm) else ''}
 <p class="bio-conteo" aria-live="polite"></p>
-<h2 class="sr">Inmuebles disponibles</h2><div class="bio-grid inv-bio">{''.join(tarjeta_inm(c, i, True) for c, i in inm_bio)}</div>
+<h2 class="sr">Inmuebles disponibles</h2><div class="bio-grid inv-bio">{lista_pz(inm_bio, "inm")}</div>
 <p class="bio-sin" hidden>No hay inmuebles con ese filtro ahora. {boton_wa("Hola, vi {origen} los inmuebles. ¿Qué tienen disponible?", 'Contáctanos', '', '', '')}</p>
 {('<section aria-labelledby="mas-t"><h2 id="mas-t">Más conjuntos</h2><div class="bio-grid">' + ''.join(tarjeta_conj_bio(c) for c in sin_inv) + '</div></section>') if sin_inv else ''}
 <style>{CSS_BIO}</style>

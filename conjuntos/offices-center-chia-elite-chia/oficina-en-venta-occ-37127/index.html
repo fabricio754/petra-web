@@ -980,6 +980,7 @@ section.ret{border-top:none!important}.alb{display:flex;align-items:center;gap:1
 #appi img{border-radius:11px;flex:none}#appi span{display:flex;flex-direction:column;min-width:0;flex:1}#appi b{font-size:14px}#appi small{font-size:12px;color:#4A5E57;line-height:1.3}
 .appi-ok{flex:none;border:0;border-radius:999px;background:#0B3B2C;color:#C5F249;font:inherit;font-weight:800;font-size:14px;padding:10px 14px;cursor:pointer}
 .appi-x{flex:none;border:0;background:none;font-size:22px;line-height:1;color:#4A5E57;cursor:pointer;min-width:32px;min-height:32px}
+article[data-pz]:empty{min-height:340px;background:linear-gradient(90deg,#EEF3F0,#F6F9F7,#EEF3F0);border-radius:22px}.ivl.lista article[data-pz]:empty{min-height:150px}
 /* accesibilidad: contraste mínimo 4.5:1 en textos sobre naranja y verde */
 .btn.nar,.badge.venta,.ofc-b:not(.arriendo),.mas-of,.ed2c .mas-of,.fv-tag,.ot-b:not(.arriendo),.pill.nar,.agv,.ot-v:hover,#ofertas .ofc-b.venta{background:#B9531E!important;border-color:#B9531E}
 .ot-b.arriendo{background:#157A55!important}.ot-w{background:#178046!important}.mi .badge.arriendo{background:#157A55!important}
@@ -1253,6 +1254,7 @@ d.querySelector('.pubf-ok').addEventListener('click',function(){var di=f.querySe
  var n=f.nombre.value.trim();if(n)t+=' Mi nombre es '+n+'.';ir(t,true,fr)});
 d.querySelector('.agf-sin').addEventListener('click',function(){var t=texto(),n=f.nombre.value.trim();if(n)t+=' Mi nombre es '+n+'.';ir(t,false,'')});
 })();</script>
+
 <style>
 #nv-c{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1400}
 #nv-b{position:fixed;left:18px;bottom:18px;z-index:1450;width:48px;height:48px;border-radius:50%;border:0;background:#0B3B2C;color:#C5F249;display:none;place-items:center;cursor:pointer;box-shadow:0 10px 24px rgba(0,21,16,.3);transition:transform .3s cubic-bezier(.2,.8,.3,1.6),background .3s}
