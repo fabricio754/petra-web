@@ -19,7 +19,6 @@
 <meta name="theme-color" content="#001510">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://unpkg.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" media="print" data-m="all" onload="this.media=this.dataset.m"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"></noscript>
 <style>
 :where(svg.i){fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -3261,7 +3260,7 @@ function petraMapa(){var el=document.getElementById('mapa');if(!el||!window.L)re
  function vis(){var bd=petraM.getBounds(),V={};petraP.forEach(function(x){if(bd.contains([x.lat,x.lng]))V[x.slug]=1});window.petraVis=V;window.petraZoom=petraM.getZoom();window.petraGo&&petraGo()}
  petraM.on('moveend',vis);vis();}
 </script>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" media="print" data-m="all" onload="this.media=this.dataset.m"><script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" onload="petraMapa()"></script>
+<link rel="stylesheet" href="/vendor/leaflet-1.9.4/leaflet.css" media="print" data-m="all" onload="this.media=this.dataset.m"><script defer src="/vendor/leaflet-1.9.4/leaflet.js" onload="petraMapa()"></script>
 <footer class="pie"><div class="wrap">
 <div><img src="/img/logo.png" alt="PETRA" width="115" height="20" loading="lazy"><p>Cada edificio, conectado. Toda la oferta inmobiliaria de tu conjunto en un solo canal: WhatsApp.</p></div>
 <div><b>Inmuebles</b><a href="/#buscar">Buscar inmueble</a><a href="/inmobiliaria/">Disponibles hoy</a><a href="/conjuntos/">Edificios conectados</a><a href="/ciudades/bogota/">Inmuebles en Bogotá</a><a href="/ciudades/chia/">Inmuebles en Chía</a><a href="/ciudades/madrid-cundinamarca/">Inmuebles en Madrid (Cundinamarca)</a><a href="/ciudades/manizales/">Inmuebles en Manizales</a><a href="/ciudades/soacha/">Inmuebles en Soacha</a><a href="/ciudades/zipaquira/">Inmuebles en Zipaquirá</a></div>
