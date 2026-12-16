@@ -1131,7 +1131,7 @@ main.wrap{padding-bottom:48px}
 .agv .ico{width:20px!important;height:20px!important;min-width:0!important;color:#fff}
 .agv-w small{color:var(--muted);font-size:13px;max-width:240px}
 .agv-bar{display:none}
-@media (max-width:1079px){.agv-w .agv{width:100%}.agv-w small{max-width:none}
+@media (max-width:1079px){.agv-w small{max-width:none}
 .agv-bar:not([hidden]){display:flex;position:fixed;left:10px;right:10px;bottom:calc(76px + env(safe-area-inset-bottom) * .55);z-index:2400;align-items:center;gap:10px;justify-content:space-between;background:#fff;border-radius:18px;padding:10px 10px 10px 16px;box-shadow:0 10px 30px rgba(0,21,16,.25);border:1px solid rgba(11,59,44,.08)}
 .agv-bar div{display:flex;flex-direction:column;min-width:0}.agv-bar small{font-size:11px;color:#5B6B66;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.agv-bar b{font-size:15px;color:var(--bosque);white-space:nowrap}
 .agv-bar .agv{padding:11px 16px;font-size:14px;flex:none}
@@ -1145,6 +1145,10 @@ body.agv-on #nv-s{bottom:156px}}
 *:has(>.nuevo){position:relative}
 .mi-f .nuevo{left:6px;bottom:6px;padding:4px 8px 4px 7px;font-size:10.5px}
 .nuevo.nuevo-k{position:static;margin-left:12px;font-size:13px;vertical-align:middle;box-shadow:none}
+.cmp{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;border:2px solid var(--bosque);color:var(--bosque);font-weight:800;font-size:15px;text-decoration:none;background:#fff;transition:background .2s,color .2s,transform .2s}
+.cmp svg{width:18px;height:18px}
+.cmp:hover{background:var(--bosque);color:#C5F249;transform:translateY(-2px)}
+@media (max-width:1079px){.agv-w .cmp{flex:1;justify-content:center}.agv-w .agv{flex:2}.agv-w small{flex-basis:100%}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 """
 
@@ -2039,7 +2043,15 @@ document.querySelectorAll('.ivv button').forEach(function(b){{b.addEventListener
         datos_v = (f'href="{wa_href(mv, num_an)}" target="_blank" rel="noopener" data-wa="{e(mv)}"{(' data-num="' + e(num_an) + '"') if num_an else ''} '
                    f'data-conjunto="{e(c["nombre"])}" data-inmueble="{e(i["codigo"])}" data-op="{e(i["operacion"])}"')
         pv_txt = precio_txt(i)
-        agendar = (f'<div class="agv-w"><a class="agv" id="agv" {datos_v}>{icono("calendario")}<span>Agendar visita</span></a>'
+        txt_c = f"Mira este {i['tipo_txt'].lower()} en {i['operacion']} en {c['corto']}" + (f" por {pv_txt}" if pv_txt else "") + " en PETRA:"
+        url_c = url_abs(r)
+        compartir = (f'<a class="cmp" href="https://wa.me/?text={urllib.parse.quote(txt_c + " " + url_c)}" target="_blank" rel="noopener" '
+                     f'data-t="{e(txt_c)}" data-u="{e(url_c)}" data-cod="{e(i["codigo"])}" aria-label="Compartir este inmueble">'
+                     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span>Compartir</span></a>'
+                     '<script>(function(){document.querySelectorAll(".cmp").forEach(function(a){a.addEventListener("click",function(ev){'
+                     'window.gtag&&gtag("event","compartir",{inmueble:a.dataset.cod,metodo:navigator.share?"nativo":"whatsapp"});'
+                     'if(navigator.share){ev.preventDefault();navigator.share({title:document.title,text:a.dataset.t,url:a.dataset.u}).catch(function(){})}})})})();</script>')
+        agendar = (f'<div class="agv-w"><a class="agv" id="agv" {datos_v}>{icono("calendario")}<span>Agendar visita</span></a>{compartir}'
                    f'<small>Te respondemos por WhatsApp con los horarios disponibles.</small></div>'
                    f'<div class="agv-bar" id="agv-bar" hidden><div><small>{e(i["tipo_txt"])} · {e(i["codigo"])}</small>'
                    f'<b>{e(pv_txt) if pv_txt else "Precio: consultar"}</b></div>'
