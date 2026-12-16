@@ -1,6 +1,6 @@
 # Datos que faltan
 
-Generado el 2026-12-15 por `pi/web/generar_paginas.py`. Mientras falten, la web muestra «Consultar».
+Generado el 2026-12-16 por `pi/web/generar_paginas.py`. Mientras falten, la web muestra «Consultar».
 
 
 ## Torres de Sevilla II
@@ -181,9 +181,6 @@ Generado el 2026-12-15 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - SAU-198: falta m²
 - SAU-198: falta habitaciones
 - SAU-198: falta baños
-- SAU-199: falta m²
-- SAU-199: falta habitaciones
-- SAU-199: falta baños
 - SAU-202: falta precio
 - SAU-202: falta m²
 - SAU-202: falta habitaciones
@@ -246,8 +243,6 @@ Generado el 2026-12-15 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - MIT-91: falta baños
 - MIT-92: falta habitaciones
 - MIT-92: falta baños
-- MIT-93: falta habitaciones
-- MIT-93: falta baños
 - MIT-94: falta habitaciones
 - MIT-94: falta baños
 - MIT-98: falta habitaciones
@@ -367,10 +362,6 @@ Generado el 2026-12-15 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - TA-36409: falta m²
 - TA-36409: falta habitaciones
 - TA-36409: falta baños
-- TA-36410: falta precio
-- TA-36410: falta m²
-- TA-36410: falta habitaciones
-- TA-36410: falta baños
 - TA-36411: falta precio
 - TA-36411: falta m²
 - TA-36411: falta habitaciones
@@ -379,17 +370,10 @@ Generado el 2026-12-15 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - TA-36412: falta m²
 - TA-36413: falta precio
 - TA-36413: falta m²
-- TA-36414: falta precio
-- TA-36414: falta m²
-- TA-36414: falta habitaciones
-- TA-36414: falta baños
 - TA-36415: falta precio
 - TA-36415: falta m²
 - TA-36415: falta habitaciones
 - TA-36415: falta baños
-- TA-36416: falta precio
-- TA-36416: falta habitaciones
-- TA-36416: falta baños
 - TA-36417: falta precio
 - TA-36417: falta m²
 - TA-36417: falta habitaciones
@@ -1283,8 +1267,6 @@ Generado el 2026-12-15 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - MM-218: falta baños
 - MM-219: falta habitaciones
 - MM-219: falta baños
-- MM-220: falta habitaciones
-- MM-220: falta baños
 
 ## Sienna La Toscana
 - conjunto: falta localidad
