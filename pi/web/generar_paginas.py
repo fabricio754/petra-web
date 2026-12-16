@@ -1286,6 +1286,8 @@ section.ret{border-top:none!important}.alb{display:flex;align-items:center;gap:1
 .m2c-bajo{background:#EEF9F1;border-color:#BFE3CB}.m2c-bajo p>b{color:#157A55}
 @media (max-width:560px){.m2c{flex-direction:column;align-items:flex-start;gap:8px}.m2c-v{border-right:0;padding-right:0}}
 .bf-rp{display:inline-flex;align-items:center;gap:8px;margin:0 0 12px;padding:9px 16px;border-radius:999px;background:#EEF9F1;border:1.5px solid #BFE3CB;color:#0B3B2C;font-weight:700;font-size:14px;text-decoration:none}.bf-rp .ico{width:18px!important;height:18px!important;min-width:0!important}.bf-rp b{background:#0B3B2C;color:#C5F249;border-radius:99px;padding:1px 8px;font-size:12px}.bf-rp:hover{background:#DDF3E4}
+.bf-asb{display:flex;align-items:center;gap:8px;flex-wrap:wrap;width:100%;margin:0 0 12px;padding:12px 16px;border-radius:16px;background:#0B3B2C;border:0;color:#E8F5D9;font:inherit;font-size:14px;font-weight:600;text-align:left;cursor:pointer}.bf-asb b{color:#C5F249}.bf-asb .ico{width:18px!important;height:18px!important;min-width:0!important;color:#C5F249}.bf-asb:hover{background:#114D3A}
+#resultados-asb{scroll-margin-top:110px}
 .fv-st{font-style:normal;font-size:12px;font-weight:800;border-radius:8px;padding:2px 8px;align-self:flex-start;margin:2px 0}.fv-st.bajo{background:#E3F6EA;color:#157A55}.fv-st.sube{background:#F1EEE4;color:#5B4A2F}.fv-st.no{background:#FBE9E0;color:#9A3F14}
 .fvd-l li.fv-no a b{text-decoration:line-through;text-decoration-thickness:1.5px;color:#5B6B66}
 #fvb.fv-al::after{content:"";position:absolute;top:6px;right:6px;width:11px;height:11px;border-radius:50%;background:#E8794A;border:2px solid #fff}
@@ -1297,6 +1299,7 @@ article[data-pz]:empty{min-height:340px;background:linear-gradient(90deg,#EEF3F0
 #fvr h2{padding-right:46px}.fvd-sh{display:flex;align-items:center;justify-content:center;gap:8px}.fvd-sh svg{width:18px;height:18px}.fvr-g:disabled{opacity:.8;cursor:default}
 .inm-ant{display:flex;align-items:center;gap:8px;margin:-4px 0 14px;font-size:14px;color:#3D4F49}.inm-ant .ico{width:18px!important;height:18px!important;min-width:0!important;color:#157A55;flex:none}.ant-b{color:#157A55}
 .faq-cj{border-radius:28px;padding:clamp(22px,3vw,40px)!important;margin:28px 0}.faq-cj .faq-h h2{font-size:clamp(26px,2.6vw,38px)}
+a.chip[data-asb]{text-decoration:none}a.chip[data-asb] svg{width:17px;height:17px;color:#4E9A1C}
 /* accesibilidad: contraste mínimo 4.5:1 en textos sobre naranja y verde */
 .btn.nar,.badge.venta,.ofc-b:not(.arriendo),.mas-of,.ed2c .mas-of,.fv-tag,.ot-b:not(.arriendo),.pill.nar,.agv,.ot-v:hover,#ofertas .ofc-b.venta{background:#B9531E!important;border-color:#B9531E}
 .ot-b.arriendo{background:#157A55!important}.ot-w{background:#178046!important}.mi .badge.arriendo{background:#157A55!important}
@@ -1445,6 +1448,13 @@ def festivos_co():
 FAV_JSON = json.dumps({i["codigo"]: int(i["precio"]) if i.get("precio") else 0 for _c, i in todos_inm}, ensure_ascii=False, separators=(",", ":"))
 FAV_V = hashlib.md5(FAV_JSON.encode()).hexdigest()[:8]
 escribir("datos/fav.json", FAV_JSON)
+_ASB_C = sorted({(c["ciudad_slug"], c["ciudad"]) for c, _i in todos_inm}, key=lambda x: x[1])
+_ASB_IX = {k: n for n, (k, _t) in enumerate(_ASB_C)}
+ASB_JSON = json.dumps({"c": [list(x) for x in _ASB_C],
+                       "i": [[1 if i["operacion"] == "arriendo" else 0, _ASB_IX[c["ciudad_slug"]], int(i["precio"]) if i.get("precio") else 0] for c, i in todos_inm]},
+                      ensure_ascii=False, separators=(",", ":"))
+ASB_V = hashlib.md5(ASB_JSON.encode()).hexdigest()[:8]
+escribir("datos/asb.json", ASB_JSON)
 
 
 JS = """<script>
@@ -1616,6 +1626,7 @@ NUM_AGENTES = "573181419767"   # Quiero ser Agente PETRA
 BUSCA_TOP = ('<div class="bwrap"><form class="btop" role="search" id="btop"><label class="btop-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>'
              '<span class="sr">Buscar</span><input type="search" id="btop-in" placeholder="Busca zona, conjunto o código" autocomplete="off" enterkeyhint="search"></label></form>'
              '<div class="chips"><button type="button" class="chip" id="btop-f" aria-label="Filtros" aria-expanded="false" aria-controls="filtros-hoja"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Filtros<b class="chip-n" id="chip-n" hidden>0</b></button>'
+             '<a class="chip" href="/inmobiliaria/#asistente" data-asb><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9l-4.7 1.8L12 15.5l-1.8-4.7L5.5 9l4.7-1.3z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>Ayúdame a buscar</span></a>'
              '<button type="button" class="chip area" id="chip-area" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg><span id="chip-area-t">Área seleccionada</span><i aria-label="Quitar selección"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg></i></button>'
              '<button type="button" class="chip" id="chip-lista" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h0M4 12h0M4 18h0"/></svg><span>Lista</span></button></div></div>')
 HICONS = ('<div class="hicons"><a class="hi" href="/#buscar" data-hi="bus" aria-label="Buscar" title="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></a><a class="hi" href="/?fav=1" data-hi="fav" aria-label="Mis favoritos" title="Mis favoritos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg></a><a class="hi hi-al" target="_blank" rel="noopener" aria-label="Avísame cuando haya inmuebles nuevos" title="Alertas" data-wa="Hola PETRA, vi {origen} y quiero que me avisen por WhatsApp cuando haya inmuebles nuevos." data-conjunto="" data-inmueble="" data-op="" data-num="'+NUM_PETRA+'" href="https://wa.me/'+NUM_PETRA+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><i></i></a></div>')
@@ -1665,7 +1676,7 @@ def encabezado(tipo=""):
 {HICONS}{boton_wa("Hola, vi PETRA {origen}. Quiero información.", "Contáctanos por WhatsApp", clase="btn wa-top")}
 {CAMPANA if tipo == "inicio" else ""}<button type="button" class="hmb" id="hmb" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-m"><span></span><span></span><span></span></button>
 </div>
-<nav class="menu-m" id="menu-m" aria-label="Menú" hidden><a href="/#buscar">Mapa</a><a href="/conjuntos/">Conjuntos</a><a href="/inmobiliaria/">Inmuebles disponibles hoy</a><a href="/recien-publicados/">Recién publicados</a><a href="/#como-funciona">Cómo funciona</a><a href="/#propietarios">Propietarios</a><a href="/#agentes">Agentes PETRA</a>{boton_wa("Hola, vi PETRA {origen}. Quiero información.", "Escríbenos por WhatsApp", clase="btn wa menu-wa")}</nav>
+<nav class="menu-m" id="menu-m" aria-label="Menú" hidden><a href="/#buscar">Mapa</a><a href="/conjuntos/">Conjuntos</a><a href="/inmobiliaria/">Inmuebles disponibles hoy</a><a href="/inmobiliaria/#asistente" data-asb>Ayúdame a buscar</a><a href="/recien-publicados/">Recién publicados</a><a href="/#como-funciona">Cómo funciona</a><a href="/#propietarios">Propietarios</a><a href="/#agentes">Agentes PETRA</a>{boton_wa("Hola, vi PETRA {origen}. Quiero información.", "Escríbenos por WhatsApp", clase="btn wa menu-wa")}</nav>
 {BUSCA_TOP if tipo == "inicio" else ""}</header>
 <nav class="tabbar" id="tabbar" aria-label="Menú principal"><a href="/#buscar" data-t="mapa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-5h4v5"/></svg><span>Mapa</span></a><a href="/conjuntos/" data-t="conj"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/><path d="M3 17.5l9 5 9-5"/></svg><span>Conjuntos</span></a><a href="/inmobiliaria/" data-t="inm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v16M14 9h5a1 1 0 0 1 1 1v11M3 21h18M8 8h2M8 12h2M8 16h2M17 13h0M17 17h0"/></svg><span>Inmuebles hoy</span></a><a href="/#como-funciona" data-t="como-funciona"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h0"/></svg><span>Cómo funciona</span></a><a href="/#propietarios" data-t="propietarios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.6"/><path d="M15.5 14.2c3 .1 5.5 2.6 5.5 5.8"/></svg><span>Propietarios</span></a><a href="/#agentes" data-t="agentes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><span>Agentes PETRA</span></a></nav>"""
 
@@ -1741,6 +1752,72 @@ d.querySelector('.pubf-ok').addEventListener('click',function(){{var di=f.queryS
  var n=f.nombre.value.trim();if(n)t+=' Mi nombre es '+n+'.';ir(t,true,fr)}});
 d.querySelector('.agf-sin').addEventListener('click',function(){{var t=texto(),n=f.nombre.value.trim();if(n)t+=' Mi nombre es '+n+'.';ir(t,false,'')}});
 }})();</script>"""
+
+
+def asb_form():
+    """Asistente de búsqueda en 3 pasos (operación, ciudad, presupuesto) que abre /inmobiliaria con esos filtros."""
+    base = "\n".join(x for x in re.search(r"<style>(.*?)</style>", pub_form(), re.S).group(1).split("\n") if x.startswith((".pubf", "@media")))
+    css = base
+    return ("""<dialog id="asb" aria-labelledby="asb-t"><form method="dialog" class="pubf-c" novalidate>
+<button type="submit" value="x" class="pubf-x" aria-label="Cerrar" formnovalidate>×</button>
+<p class="pubf-k">Asistente de búsqueda · <span class="asb-n">Paso 1 de 3</span></p>
+<div class="asb-bar" aria-hidden="true"><i></i></div>
+<h2 id="asb-t" tabindex="-1">¿Arriendo o compra?</h2>
+<p class="pubf-s asb-s">Te mostramos solo lo que está disponible hoy.</p>
+<div class="asb-o" role="group" aria-labelledby="asb-t"></div>
+<p class="asb-nota" hidden></p>
+<button type="button" class="asb-at" hidden>← Volver</button>
+</form></dialog>
+<style>
+#asb{border:0;padding:0;border-radius:26px;width:min(500px,calc(100% - 24px));max-height:calc(100dvh - 24px);box-shadow:0 30px 80px rgba(0,21,16,.45);color:#0F2A22}
+#asb::backdrop{background:rgba(0,21,16,.6);backdrop-filter:blur(3px)}
+#asb h2{margin:0 0 6px;font-size:24px;line-height:1.15;color:#0B3B2C;padding-right:46px;outline:none}
+"""
+            + css +
+            """
+.asb-bar{height:6px;border-radius:9px;background:#E3EBDF;margin:2px 0 16px;overflow:hidden}.asb-bar i{display:block;height:100%;width:33.3%;background:#0B3B2C;border-radius:9px;transition:width .3s}
+.asb-o{display:grid;gap:8px}
+.asb-o button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:14px 16px;border-radius:16px;border:2px solid #CFDCD5;background:#fff;font:inherit;font-weight:700;font-size:16px;color:#0B3B2C;cursor:pointer;text-align:left;transition:border-color .2s,background .2s}
+.asb-o button:hover,.asb-o button:focus-visible{border-color:#0B3B2C;background:#F2FAE0;outline:none}
+.asb-o button b{flex:none;font-size:13px;font-weight:800;padding:4px 10px;border-radius:999px;background:#C5F249;color:#0B3B2C;white-space:nowrap}
+.asb-o .asb-t{border-style:dashed}
+.asb-nota{margin:12px 0 0;font-size:13px;color:#4A5E57}
+.asb-at{display:block;margin:12px auto 0;background:none;border:0;font:inherit;font-weight:700;font-size:14px;color:#0B3B2C;text-decoration:underline;cursor:pointer;padding:6px}.asb-at[hidden]{display:none}
+@media (max-width:480px){#asb h2{font-size:21px}.asb-o button{padding:12px 14px;font-size:15px}}
+</style>
+<script>(function(){var d=document.getElementById('asb');if(!d||!d.showModal)return;
+var O=d.querySelector('.asb-o'),T=d.querySelector('#asb-t'),S=d.querySelector('.asb-s'),N=d.querySelector('.asb-n'),B=d.querySelector('.asb-bar i'),NT=d.querySelector('.asb-nota'),AT=d.querySelector('.asb-at'),D=null,P=null,st={},paso=1;
+var TOP={1:[1e6,15e5,2e6,3e6],0:[2e8,3e8,5e8,8e8]};
+function traer(){return P||(P=fetch('/datos/asb.json?v=__V__').then(function(r){return r.json()}).then(function(j){D=j;return j}).catch(function(){P=null;return null}))}
+function mil(v){return v>=1e8?'$'+Math.round(v/1e6)+' millones':'$'+String(v).replace(/[0-9](?=([0-9]{3})+$)/g,'$&.')}
+function lista(){return D.i.filter(function(x){return x[0]==st.o&&(st.c<0||x[1]==st.c)})}
+function bt(txt,n,fn,cl){var b=document.createElement('button');b.type='button';if(cl)b.className=cl;b.innerHTML='<span></span><b></b>';b.firstChild.textContent=txt;b.lastChild.textContent=n+(n==1?' inmueble':' inmuebles');b.addEventListener('click',fn);O.appendChild(b)}
+function pinta(){O.innerHTML='';NT.hidden=true;AT.hidden=paso==1;N.textContent='Paso '+paso+' de 3';B.style.width=(paso*33.34)+'%';
+ if(paso==1){T.textContent='¿Arriendo o compra?';S.textContent='Te mostramos solo lo que está disponible hoy.';
+  [[1,'Quiero arrendar'],[0,'Quiero comprar']].forEach(function(o){var n=D.i.filter(function(x){return x[0]==o[0]}).length;if(n)bt(o[1],n,function(){st.o=o[0];paso=2;pinta();ga('operacion',o[0]?'arriendo':'venta')})})}
+ else if(paso==2){T.textContent='¿Dónde?';S.textContent=st.o?'Ciudades con inmuebles en arriendo hoy.':'Ciudades con inmuebles en venta hoy.';
+  var k={};D.i.forEach(function(x){if(x[0]==st.o)k[x[1]]=(k[x[1]]||0)+1});
+  Object.keys(k).sort(function(a,b){return k[b]-k[a]}).forEach(function(ci){bt(D.c[ci][1],k[ci],function(){st.c=+ci;paso=3;pinta();ga('ciudad',D.c[ci][0])})});
+  var t=0;for(var z in k)t+=k[z];if(Object.keys(k).length>1)bt('Cualquier ciudad',t,function(){st.c=-1;paso=3;pinta();ga('ciudad','todas')},'asb-t')}
+ else{T.textContent='¿Cuál es tu presupuesto?';S.textContent=st.o?'Valor máximo del arriendo al mes.':'Valor máximo de compra.';
+  var L=lista(),cp=L.filter(function(x){return x[2]}),vistos=-1;
+  TOP[st.o].forEach(function(m){var n=cp.filter(function(x){return x[2]<=m}).length;if(n&&n>vistos){vistos=n;bt('Hasta '+mil(m),n,function(){ir(m)})}});
+  bt('No tengo un tope',L.length,function(){ir(0)},'asb-t');
+  var sp=L.length-cp.length;if(sp&&cp.length){NT.hidden=false;NT.textContent=sp+(sp==1?' inmueble tiene':' inmuebles tienen')+' precio por consultar: los ves si eliges «No tengo un tope».'}}
+ T.focus()}
+function ga(p,v){window.gtag&&gtag('event','asistente_paso',{paso:p,valor:String(v)})}
+function ir(m){var q=new URLSearchParams();q.set('op',st.o?'arriendo':'venta');if(st.c>=0)q.set('ciudad',D.c[st.c][0]);if(m)q.set('max',m);
+ window.gtag&&gtag('event','asistente_ver',{operacion:st.o?'arriendo':'venta',ciudad:st.c>=0?D.c[st.c][0]:'todas',max:m||0,transport_type:'beacon'});
+ location.href='/inmobiliaria/?'+q.toString()+'#resultados-asb'}
+AT.addEventListener('click',function(){paso--;pinta()});
+d.addEventListener('click',function(ev){if(ev.target===d)d.close()});
+function abrir(){st={};paso=1;var m=document.getElementById('menu-m');if(m&&!m.hidden){var t=document.querySelector('[aria-controls="menu-m"]');t?t.click():m.hidden=true}
+ O.innerHTML='<p class="asb-nota">Cargando…</p>';if(!d.open)d.showModal();window.gtag&&gtag('event','asistente_abrir',{tipo_pagina:document.body.dataset.pagina||''});
+ traer().then(function(j){if(!j){O.innerHTML='<p class="asb-nota">No pudimos cargar los datos. Intenta de nuevo.</p>';return}pinta()})}
+document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('[data-asb]');if(!a)return;ev.preventDefault();abrir()});
+if(location.hash=='#asistente'){history.replaceState(null,'',location.pathname+location.search);abrir()}
+document.querySelectorAll('[data-asb]').forEach(function(a){a.addEventListener('pointerenter',traer,{once:true});a.addEventListener('focus',traer,{once:true})});
+})();</script>""").replace("__V__", ASB_V)
 
 
 def alerta_form():
@@ -1965,6 +2042,7 @@ def documento(ruta, titulo, desc, main_html, ld=(), og_img=None, tipo_pagina="",
 {pub_form() if 'data-pubf' in main_html else ''}
 {alerta_form() if 'data-alerta' in main_html else ''}
 {agenda_form() if 'id="agv"' in main_html else ''}
+{asb_form() if 'data-asb' in main_html else ''}
 {pz_script() if 'data-pz=' in main_html else ''}
 {NAVIDAD}
 </body>
@@ -3347,31 +3425,33 @@ cuerpo_bio = f"""<div class="bio-hero">
 <button type="button" class="bf-lim" hidden>Limpiar filtros</button>
 </div>
 {(f'<a class="bf-rp" href="/recien-publicados/">{icono("calendario")}Ver solo los recién publicados <b>{sum(1 for _c, _i in todos_inm if es_nuevo(_i))}</b></a>') if any(es_nuevo(_i) for _c, _i in todos_inm) else ''}
-<p class="bio-conteo" aria-live="polite"></p>
+<button type="button" class="bf-asb" data-asb>{icono('lupa')}¿No sabes por dónde empezar? <b>Te ayudamos en 3 pasos</b></button>
+<p class="bio-conteo" id="resultados-asb" aria-live="polite"></p>
 <h2 class="sr">Inmuebles disponibles</h2><div class="bio-grid inv-bio">{lista_pz(inm_bio, "inm")}</div>
 <p class="bio-sin" hidden>No hay inmuebles con ese filtro ahora. {boton_wa("Hola, vi {origen} los inmuebles. ¿Qué tienen disponible?", 'Contáctanos', '', '', '')}</p>
 {('<section aria-labelledby="mas-t"><h2 id="mas-t">Más conjuntos</h2><div class="bio-grid">' + ''.join(tarjeta_conj_bio(c) for c in sin_inv) + '</div></section>') if sin_inv else ''}
 <style>{CSS_BIO}</style>
 <script>
 (function(){{
-var q=new URLSearchParams(location.search),op=q.get('op')||'',cj=q.get('conjunto')||'',tp=q.get('tipo')||'',TPG={{apartamento:['apartamento','apartaestudio','penthouse']}};
+var CN={json.dumps({k: v for k, v in sorted({(c["ciudad_slug"], c["ciudad"]) for c in conjuntos})}, ensure_ascii=False)};
+var q=new URLSearchParams(location.search),op=q.get('op')||'',cj=q.get('conjunto')||'',tp=q.get('tipo')||'',ci=q.get('ciudad')||'',TPG={{apartamento:['apartamento','apartaestudio','penthouse']}};
 var bs=[].slice.call(document.querySelectorAll('.bio-filtros button')),sel=document.querySelector('.bio-filtros select');
 var cards=[].slice.call(document.querySelectorAll('.inv-bio .card')),out=document.querySelector('.bio-conteo'),sin=document.querySelector('.bio-sin');
 var F2=document.querySelector('.bio-f2'),fpr=F2.querySelector('.bf-pr'),fhb=F2.querySelector('.bf-hab'),ffo=F2.querySelector('.bf-foto'),fpe=F2.querySelector('.bf-precio'),lim=F2.querySelector('.bf-lim');
 var mx=+(q.get('max')||0),hb=+(q.get('hab')||0);if(mx&&op)fpr.value=op+':'+mx;if(hb)fhb.value=String(Math.min(hb,4));
 function go(){{var k=0;bs.forEach(function(b){{b.setAttribute('aria-pressed',b.dataset.op==op)}});sel.value=cj;
 var pv=fpr.value.split(':'),pmax=+pv[1]||0,hmin=+fhb.value||0;if(pmax&&op&&pv[0]!=op){{fpr.value='';pmax=0}}
-cards.forEach(function(c){{var d=c.dataset,pr=+d.precio||0,h=+d.hab||0;var ok=(!op||d.op==op)&&(!cj||d.conj==cj)&&(!tp||(TPG[tp]||[tp]).indexOf(d.tipo)>-1)
+cards.forEach(function(c){{var d=c.dataset,pr=+d.precio||0,h=+d.hab||0;var ok=(!op||d.op==op)&&(!cj||d.conj==cj)&&(!ci||d.ciudad==ci)&&(!tp||(TPG[tp]||[tp]).indexOf(d.tipo)>-1)
  &&(!pmax||(pr&&pr<=pmax))&&(!hmin||h>=hmin)&&(!ffo.checked||d.foto)&&(!fpe.checked||pr);c.hidden=!ok;if(ok)k++}});
-lim.hidden=!(pmax||hmin||ffo.checked||fpe.checked||op||cj);
-out.textContent=k+(k==1?' inmueble':' inmuebles');sin.hidden=k>0;}}
+lim.hidden=!(pmax||hmin||ffo.checked||fpe.checked||op||cj||ci);
+out.textContent=k+(k==1?' inmueble':' inmuebles')+(ci&&CN[ci]?' en '+CN[ci]:'');sin.hidden=k>0;}}
 fpr.addEventListener('change',function(){{var v=fpr.value.split(':')[0];if(v)op=v;go();window.gtag&&gtag('event','filtro_inmuebles',{{filtro:'precio',valor:fpr.value}})}});
 fhb.addEventListener('change',function(){{go();window.gtag&&gtag('event','filtro_inmuebles',{{filtro:'habitaciones',valor:fhb.value}})}});
 [ffo,fpe].forEach(function(x){{x.addEventListener('change',go)}});
-lim.addEventListener('click',function(){{op='';cj='';fpr.value='';fhb.value='';ffo.checked=fpe.checked=false;go()}});
+lim.addEventListener('click',function(){{op='';cj='';ci='';fpr.value='';fhb.value='';ffo.checked=fpe.checked=false;go()}});
 bs.forEach(function(b){{b.addEventListener('click',function(){{op=b.dataset.op;go()}})}});
-sel.addEventListener('change',function(){{cj=sel.value;go()}});
-if(!sel.querySelector('option[value="'+cj+'"]'))cj='';go();
+sel.addEventListener('change',function(){{cj=sel.value;if(cj)ci='';go()}});
+if(!sel.querySelector('option[value="'+cj+'"]'))cj='';if(!CN[ci])ci='';go();
 }})();
 </script>"""
 pagina("/inmobiliaria/",
@@ -3483,7 +3563,7 @@ CSS_HH2 = """
 @keyframes hh-barre{to{background-size:100% 100%,auto}}
 .hh-lead{animation:hh-sube .6s .15s both}
 .hn{animation:hh-entra .5s both}
-.hh-nav .hn:nth-child(1){animation-delay:.25s}.hh-nav .hn:nth-child(2){animation-delay:.32s}.hh-nav .hn:nth-child(3){animation-delay:.39s}.hh-nav .hn:nth-child(4){animation-delay:.46s}.hh-nav .hn:nth-child(5){animation-delay:.53s}
+.hh-nav .hn:nth-child(1){animation-delay:.25s}.hh-nav .hn:nth-child(2){animation-delay:.32s}.hh-nav .hn:nth-child(3){animation-delay:.39s}.hh-nav .hn:nth-child(4){animation-delay:.46s}.hh-nav .hn:nth-child(5){animation-delay:.53s}.hh-nav .hn:nth-child(6){animation-delay:.6s}
 .hn .ico{transition:transform .25s}
 .hn:hover .ico{transform:scale(1.15) rotate(-6deg)}
 .hn-p .hn-fl{transition:transform .25s}.hn-p:hover .hn-fl{transform:translateX(5px) scale(1)}
@@ -3881,6 +3961,7 @@ def landing():
 <button type="button" class="hn hn-p" id="hn-buscar">{icono('pin')}<span>Buscar en el mapa</span>{icono('derecha', 'hn-fl')}</button>
 <button type="button" class="hn" id="hn-eds" aria-pressed="false">{icono('edificio')}<span>Edificios conectados</span></button>
 <a class="hn" href="/inmobiliaria/">{icono('casa')}<span>Propiedades</span></a>
+<button type="button" class="hn" data-asb>{icono('lupa')}<span>Ayúdame a buscar</span></button>
 <button type="button" class="hn" id="hn-alerta">{icono('campana')}<span>Crear alerta</span></button>
 <button type="button" class="hn" id="hn-fav" aria-pressed="false">{icono('corazon')}<span>Mis favoritos</span><b class="hn-n" id="hn-favn" hidden></b></button>
 </nav>
