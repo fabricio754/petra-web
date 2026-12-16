@@ -831,6 +831,14 @@ main.wrap{padding-bottom:48px}
 .zc-vacio,.fv-vacio{transition:box-shadow .3s}
 .zc-vacio:hover,.fv-vacio:hover{box-shadow:0 12px 28px rgba(0,21,16,.1)}
 .pie img{transition:transform .3s}.pie img:hover{transform:scale(1.06)}
+.phx{position:absolute!important;inset:0;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:auto!important;background:radial-gradient(circle at 30% 20%,#1A6B51,#0B3B2C 72%);color:#C5F249!important;container-type:size;text-align:center;overflow:hidden}
+.phx:after{content:"";position:absolute;inset:8px;border:1.5px dashed rgba(197,242,73,.28);border-radius:10px;pointer-events:none}
+*:has(>.phx){position:relative}
+.phx .ico{width:30%!important;height:auto!important;max-width:64px!important;min-width:0!important;opacity:1!important;color:#C5F249!important;stroke-width:1.5}
+.phx b{color:#fff;font-size:13px;font-weight:700;letter-spacing:.2px;line-height:1.1}
+.phx small{color:#C5F249;font-size:10px;font-weight:800;letter-spacing:2.5px;opacity:.75}
+@container (max-height:130px){.phx b{font-size:10px}.phx small{display:none}.phx:after{inset:4px}}
+@container (max-height:80px){.phx b{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-8K37R515DW"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-8K37R515DW');</script>
@@ -899,19 +907,19 @@ L.marker(ll,{icon:L.divIcon({className:'ub-pin',html:'<span class="ub-lb">'+el.d
 <section aria-labelledby="mas-t"><h2 id="mas-t">Otros conjuntos en Zipaquirá</h2>
 <p><a href="/ciudades/zipaquira/">Inmuebles en Zipaquirá</a> · <a href="/#buscar">Buscar en todos los edificios</a></p>
 <div class="lista"><article class="card conj" data-ciudad="bogota" data-tipo="apartamentos">
-<a class="foto osc" href="/conjuntos/anillo-2-bogota/" tabindex="-1" aria-hidden="true"><span class="ph"><svg class="ico i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-edificio"/></svg></span><span class="badge">Conectado</span></a>
+<a class="foto osc" href="/conjuntos/anillo-2-bogota/" tabindex="-1" aria-hidden="true"><span class="ph phx"><svg class="ico i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-edificio"/></svg><b>Fotos pronto</b><small>PETRA</small></span><span class="badge">Conectado</span></a>
 <h3><a href="/conjuntos/anillo-2-bogota/">Anillo 2</a></h3>
 <p class="meta"><svg class="ico i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg> Bogotá</p>
 <p class="fila"><span class="tipo"><svg class="ico i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-edificio"/></svg>Apartamentos</span><span>0 inmuebles</span></p>
 <div class="btns"><a class="btn wa" href="https://wa.me/573001215868?text=Hola%2C%20vi%20Anillo%202%20en%20soypetra.com.%20%C2%BFQu%C3%A9%20tienen%20disponible%3F" target="_blank" rel="noopener" data-wa="Hola, vi Anillo 2 {origen}. ¿Qué tienen disponible?" data-conjunto="Anillo 2" data-inmueble="" data-op=""><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Ver inmuebles por WhatsApp</a></div>
 </article><article class="card conj" data-ciudad="bogota" data-tipo="casas">
-<a class="foto osc" href="/conjuntos/parque-residencial-sabana-grande-bogota/" tabindex="-1" aria-hidden="true"><span class="ph"><svg class="ico i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-casa"/></svg></span><span class="badge venta">1 inmueble</span></a>
+<a class="foto osc" href="/conjuntos/parque-residencial-sabana-grande-bogota/" tabindex="-1" aria-hidden="true"><span class="ph phx"><svg class="ico i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-casa"/></svg><b>Fotos pronto</b><small>PETRA</small></span><span class="badge venta">1 inmueble</span></a>
 <h3><a href="/conjuntos/parque-residencial-sabana-grande-bogota/">Parque Residencial Sabana Grande</a></h3>
 <p class="meta"><svg class="ico i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg> Bogotá</p>
 <p class="fila"><span class="tipo"><svg class="ico i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-casa"/></svg>Casas</span><span>1 en venta</span></p>
 <div class="btns"><a class="btn wa" href="https://wa.me/573001215868?text=Hola%2C%20vi%20Parque%20Residencial%20Sabana%20Grande%20en%20soypetra.com.%20%C2%BFQu%C3%A9%20tienen%20disponible%3F" target="_blank" rel="noopener" data-wa="Hola, vi Parque Residencial Sabana Grande {origen}. ¿Qué tienen disponible?" data-conjunto="Parque Residencial Sabana Grande" data-inmueble="" data-op=""><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Ver inmuebles por WhatsApp</a></div>
 </article><article class="card conj" data-ciudad="bogota" data-tipo="casas">
-<a class="foto osc" href="/conjuntos/parque-residencial-sabana-grande-1d-bogota/" tabindex="-1" aria-hidden="true"><span class="ph"><svg class="ico i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-casa"/></svg></span><span class="badge venta">1 inmueble</span></a>
+<a class="foto osc" href="/conjuntos/parque-residencial-sabana-grande-1d-bogota/" tabindex="-1" aria-hidden="true"><span class="ph phx"><svg class="ico i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-casa"/></svg><b>Fotos pronto</b><small>PETRA</small></span><span class="badge venta">1 inmueble</span></a>
 <h3><a href="/conjuntos/parque-residencial-sabana-grande-1d-bogota/">Parque Residencial Sabana Grande 1D</a></h3>
 <p class="meta"><svg class="ico i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg> Bogotá</p>
 <p class="fila"><span class="tipo"><svg class="ico i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-casa"/></svg>Casas</span><span>1 en venta</span></p>
@@ -923,13 +931,13 @@ L.marker(ll,{icon:L.divIcon({className:'ub-pin',html:'<span class="ub-lb">'+el.d
 <p class="fila"><span class="tipo"><svg class="ico i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-edificio"/></svg>Apartamentos</span><span>13 en arriendo | 18 en venta</span></p>
 <div class="btns"><a class="btn wa" href="https://wa.me/573001215868?text=Hola%2C%20vi%20Mitika%20en%20soypetra.com.%20%C2%BFQu%C3%A9%20tienen%20disponible%3F" target="_blank" rel="noopener" data-wa="Hola, vi Mitika {origen}. ¿Qué tienen disponible?" data-conjunto="Mitika" data-inmueble="" data-op=""><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Ver inmuebles por WhatsApp</a></div>
 </article><article class="card conj" data-ciudad="zipaquira" data-tipo="apartamentos">
-<a class="foto osc" href="/conjuntos/prados-1-zipaquira/" tabindex="-1" aria-hidden="true"><span class="ph"><svg class="ico i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-edificio"/></svg></span><span class="badge venta">3 inmuebles</span></a>
+<a class="foto osc" href="/conjuntos/prados-1-zipaquira/" tabindex="-1" aria-hidden="true"><span class="ph phx"><svg class="ico i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-edificio"/></svg><b>Fotos pronto</b><small>PETRA</small></span><span class="badge venta">3 inmuebles</span></a>
 <h3><a href="/conjuntos/prados-1-zipaquira/">Prados 1</a></h3>
 <p class="meta"><svg class="ico i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg> Zipaquirá</p>
 <p class="fila"><span class="tipo"><svg class="ico i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-edificio"/></svg>Apartamentos</span><span>2 en arriendo | 1 en venta</span></p>
 <div class="btns"><a class="btn wa" href="https://wa.me/573001215868?text=Hola%2C%20vi%20Prados%201%20en%20soypetra.com.%20%C2%BFQu%C3%A9%20tienen%20disponible%3F" target="_blank" rel="noopener" data-wa="Hola, vi Prados 1 {origen}. ¿Qué tienen disponible?" data-conjunto="Prados 1" data-inmueble="" data-op=""><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Ver inmuebles por WhatsApp</a></div>
 </article><article class="card conj" data-ciudad="zipaquira" data-tipo="apartamentos">
-<a class="foto osc" href="/conjuntos/botanika-alameda-zipaquira/" tabindex="-1" aria-hidden="true"><span class="ph"><svg class="ico i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-edificio"/></svg></span><span class="badge venta">6 inmuebles</span></a>
+<a class="foto osc" href="/conjuntos/botanika-alameda-zipaquira/" tabindex="-1" aria-hidden="true"><span class="ph phx"><svg class="ico i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-edificio"/></svg><b>Fotos pronto</b><small>PETRA</small></span><span class="badge venta">6 inmuebles</span></a>
 <h3><a href="/conjuntos/botanika-alameda-zipaquira/">Botanika Alameda</a></h3>
 <p class="meta"><svg class="ico i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg> Alameda, Zipaquirá</p>
 <p class="fila"><span class="tipo"><svg class="ico i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-edificio"/></svg>Apartamentos</span><span>6 en arriendo</span></p>
