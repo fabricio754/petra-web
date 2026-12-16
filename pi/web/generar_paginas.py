@@ -2709,12 +2709,12 @@ document.querySelectorAll('.ivf button').forEach(function(b){b.addEventListener(
 document.querySelectorAll('.ivv button').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.ivv button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});l.classList.toggle('lista',b.dataset.v=='l')})})})();</script>"""
 
 
-def barra_inv(n):
+def barra_inv(n, ops=True):
     tools = ""
     if n > 1:
-        tools = (f'<div class="ivf" role="group" aria-label="Filtrar"><button type="button" data-o="" aria-pressed="true">{GRID_SVG}Todos</button>'
-                 f'<button type="button" data-o="venta" aria-pressed="false">{icono("etiqueta")}Venta</button><button type="button" data-o="arriendo" aria-pressed="false">{icono("llave")}Arriendo</button></div>'
-                 '<label class="ivo">Ordenar por:<select class="iv-ord"><option value="pub">Más recientes</option><option value="pa">Menor precio</option><option value="pd">Mayor precio</option><option value="m2">Mayor área</option></select></label>'
+        filtro = (f'<div class="ivf" role="group" aria-label="Filtrar"><button type="button" data-o="" aria-pressed="true">{GRID_SVG}Todos</button>'
+                  f'<button type="button" data-o="venta" aria-pressed="false">{icono("etiqueta")}Venta</button><button type="button" data-o="arriendo" aria-pressed="false">{icono("llave")}Arriendo</button></div>') if ops else ""
+        tools = (filtro + '<label class="ivo">Ordenar por:<select class="iv-ord"><option value="pub">Más recientes</option><option value="pa">Menor precio</option><option value="pd">Mayor precio</option><option value="m2">Mayor área</option></select></label>'
                  f'<div class="ivv" role="group" aria-label="Vista"><button type="button" data-v="g" aria-pressed="true" aria-label="Cuadrícula">{GRID_SVG}</button><button type="button" data-v="l" aria-pressed="false" aria-label="Lista">{LIST_SVG}</button></div>')
     return f'<div class="ivh"><span class="ivn">{icono("edificio")}{n} inmueble{"s" if n != 1 else ""} disponible{"s" if n != 1 else ""}</span>{tools}</div>'
 
@@ -2807,6 +2807,57 @@ for bs, cs in barrios.items():
                  f"Conjuntos conectados a PETRA en {c0['barrio']}" + (f", localidad de {c0['localidad']}" if c0.get("localidad") else "") + f", {c0['ciudad']}.",
                  "barrio", zona=c0["barrio"])
 
+# --- páginas por ciudad + tipo + operación (p. ej. «Apartamentos en venta en Bogotá»), solo con 3 o más inmuebles
+MIN_CTO = 3
+CTO = {}
+for c in conjuntos:
+    for i in c["inmuebles"]:
+        CTO.setdefault((c["ciudad_slug"], i["tipo"], i["operacion"]), []).append((c, i))
+CTO = {k: v for k, v in CTO.items() if len(v) >= MIN_CTO}
+
+
+def cto_ruta(cs, tipo, op):
+    return f"/ciudades/{cs}/{slug((TIPOS.get(tipo) or (0, tipo + 's'))[1])}-en-{op}/"
+
+
+def cto_chips(cs, actual=None):
+    ks = sorted((k for k in CTO if k[0] == cs), key=lambda k: -len(CTO[k]))
+    if not ks:
+        return ""
+    return ('<section aria-labelledby="cto-t"><h2 id="cto-t">Busca por tipo</h2><ul class="chips">'
+            + "".join(f'<li><a href="{cto_ruta(*k)}"{" aria-current=\"page\"" if k == actual else ""}>{e((TIPOS.get(k[1]) or (0, k[1]))[1])} en {k[2]} <small>{len(CTO[k])}</small></a></li>' for k in ks)
+            + "</ul></section>")
+
+
+for (cs, tipo, op), items in CTO.items():
+    c0 = items[0][0]
+    ciudad, plural = c0["ciudad"], (TIPOS.get(tipo) or (0, tipo + "s"))[1]
+    ruta = cto_ruta(cs, tipo, op)
+    lista = orden_vitrina(items)
+    nconj = len({c["slug"] for c, _ in items})
+    precios = sorted(i["precio"] for _, i in items if i.get("precio"))
+    rango = (f" Precios publicados desde {pesos(precios[0])} hasta {pesos(precios[-1])}" + (" al mes." if op == "arriendo" else ".")) if len(precios) >= 2 else ""
+    f0 = next((foto_inm(c, i) for c, i in lista if foto_inm(c, i)), None)
+    mig, mig_ld = migas([("Inicio", "/"), (ciudad, f"/ciudades/{cs}/"), (f"{plural} en {op}", ruta)])
+    intro = f"{len(items)} {plural.lower()} en {op} en {nconj} conjunto{'s' if nconj != 1 else ''} conectado{'s' if nconj != 1 else ''} a PETRA.{rango}"
+    cuerpo = f"""{mig}
+<div class="hero edh">
+<div class="edh-t"><span class="edh-ib">{icono('casa')}</span>
+<div><h1><span class="edh-n">{e(plural)} <em>en {e(op)}</em><i class="rayos" aria-hidden="true"></i></span><span class="edh-pre">en <b class="edh-pill">{e(ciudad)}</b></span></h1>
+<p class="edh-l">{icono('pin')}{e(intro)}</p></div></div>
+<div class="edh-f">{('<img src="' + f0['src'] + '" alt="" fetchpriority="high">') if f0 else '<span class="edh-ph">' + icono('edificio') + '</span>'}</div>
+</div>
+<section class="ivs" aria-labelledby="cto-in"><h2 id="cto-in" class="sr">{e(plural)} en {e(op)} en {e(ciudad)}</h2>{barra_inv(len(items), ops=False)}<div class="ivl">{''.join(tarjeta_inv(c, i) for c, i in lista)}</div>
+{alerta_banner(ciudad)}</section>{JS_INV}
+{cto_chips(cs, (cs, tipo, op))}
+<section><p><a href="/ciudades/{cs}/">Todos los inmuebles en {e(ciudad)}</a> · <a href="/inmobiliaria/">Todos los inmuebles</a> · <a href="/">Inicio</a></p></section>"""
+    ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": f"{plural} en {op} en {ciudad}", "url": url_abs(ruta),
+          "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": n + 1, "url": url_abs(i["url"])} for n, (c, i) in enumerate(lista)]}}
+    pagina(ruta, f"{plural} en {op} en {ciudad}: {len(items)} disponibles | PETRA",
+           f"{plural} en {op} en {ciudad}: {len(items)} opciones en {nconj} conjuntos conectados, con fotos, precio y contacto por WhatsApp.{rango}",
+           cuerpo, [ld, mig_ld], og_img=(f0["src"] if f0 else None), tipo_pagina="ciudad")
+
+
 # --- ciudades
 ciudades = {}
 for c in conjuntos:
@@ -2816,6 +2867,7 @@ for cs_slug, cs in ciudades.items():
     bl = sorted({(c["barrio_slug"], c["barrio"]) for c in cs if c.get("barrio")}, key=lambda x: x[1])
     extra = ('<section aria-labelledby="ba-t"><h2 id="ba-t">Barrios</h2><ul class="chips">'
              + "".join(f'<li><a href="/barrios/{s}/">{e(b)}</a></li>' for s, b in bl) + "</ul></section>") if bl else ""
+    extra = cto_chips(cs_slug) + extra
     n = sum(len(c["inmuebles"]) for c in cs)
     pagina_lista(f"/ciudades/{cs_slug}/", f"Apartamentos y casas en venta y arriendo en {ciudad}",
                  f"Apartamentos y casas en venta y arriendo en {ciudad} | Conjuntos conectados | PETRA",
