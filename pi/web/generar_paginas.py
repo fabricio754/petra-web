@@ -1499,7 +1499,7 @@ window.petraFavBind=function(r){(r||document).querySelectorAll('.fav[data-cod]:n
   m.push('¿Me ayudan a agendar las visitas?');window.gtag&&gtag('event','favoritos_enviar',{n:FV.length});
   window.open('https://wa.me/'+N+'?text='+encodeURIComponent(m.join('\\n')),'_blank','noopener');window.petraHorAviso&&petraHorAviso()});
  petraFavPinta()})();
-(function(){var FE=window.PETRA_FEST||[];
+(function(){var FE=window.petraFest=window.PETRA_FEST||[];
  function bog(t){var q={};new Intl.DateTimeFormat('en-CA',{timeZone:'America/Bogota',year:'numeric',month:'2-digit',day:'2-digit',hour:'numeric',hourCycle:'h23',weekday:'short'}).formatToParts(t).forEach(function(x){q[x.type]=x.value});return {f:q.year+'-'+q.month+'-'+q.day,h:+q.hour,d:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(q.weekday)}}
  function habil(b){return b.d>=1&&b.d<=5&&FE.indexOf(b.f)<0}
  window.petraHorario=function(){try{var a=bog(new Date());if(habil(a)&&a.h>=8&&a.h<17)return '';if(habil(a)&&a.h<8)return 'hoy';
@@ -1634,6 +1634,55 @@ def alerta_banner(lugar):
     return (f'<div class="alb"><span class="alb-i">{icono("campana")}</span><p><b>¿No encuentras lo que buscas en {e(lugar)}?</b>'
             f'<span>Cuéntanos qué necesitas y te avisamos por WhatsApp apenas llegue algo.</span></p>'
             f'<button type="button" class="alb-b" data-alerta="{e(lugar)}">{icono("campana")}Avísame</button></div>')
+
+
+def agenda_form():
+    """«Agendar visita»: la persona elige día y franja y se arma el mensaje de WhatsApp. No guarda datos."""
+    base = "\n".join(x for x in re.search(r"<style>(.*?)</style>", pub_form(), re.S).group(1).split("\n") if x.startswith((".pubf", "@media")))
+    return f"""<dialog id="agf" aria-labelledby="agf-t"><form method="dialog" class="pubf-c" novalidate>
+<button type="submit" value="x" class="pubf-x" aria-label="Cerrar" formnovalidate>×</button>
+<p class="pubf-k">Agendar visita</p><h2 id="agf-t">¿Cuándo te gustaría ir?</h2>
+<p class="pubf-s">Elige el día y la franja que prefieres. Te confirmamos por WhatsApp si se puede.</p>
+<fieldset class="pubf-op agf-d"><legend>Día *</legend></fieldset>
+<fieldset class="pubf-op"><legend>Franja</legend>
+<label><input type="radio" name="fr" value="en la mañana"><span>Mañana</span></label>
+<label><input type="radio" name="fr" value="en la tarde"><span>Tarde</span></label>
+<label><input type="radio" name="fr" value="" checked><span>Cualquier hora</span></label></fieldset>
+<div class="pubf-g"><label class="pubf-w">Tu nombre<input name="nombre" autocomplete="given-name" placeholder="Opcional"></label></div>
+<p class="pubf-e" role="alert" hidden>Falta elegir el día.</p>
+<button type="button" class="pubf-ok">{WA_SVG}<span>Enviar por WhatsApp</span></button>
+<button type="button" class="agf-sin">Prefiero que me propongan horarios</button>
+<p class="pubf-n">No guardamos estos datos: solo arman el mensaje que tú envías.</p>
+</form></dialog>
+<style>
+#agf{{border:0;padding:0;border-radius:26px;width:min(520px,calc(100% - 24px));max-height:calc(100dvh - 24px);box-shadow:0 30px 80px rgba(0,21,16,.45);color:#0F2A22}}
+#agf::backdrop{{background:rgba(0,21,16,.6);backdrop-filter:blur(3px)}}
+#agf h2{{margin:0 0 6px;font-size:23px;line-height:1.15;color:#0B3B2C}}
+{base}
+.agf-d span{{text-align:center;min-width:64px}}.agf-d small{{display:block;font-size:11px;font-weight:600;opacity:.8}}
+.agf-sin{{display:block;margin:10px auto 0;background:none;border:0;font:inherit;font-weight:700;font-size:14px;color:#0B3B2C;text-decoration:underline;cursor:pointer;padding:6px}}
+@media (max-width:480px){{#agf h2{{font-size:20px}}#agf .pubf-s{{margin-bottom:12px}}.agf-d{{display:grid!important;grid-template-columns:repeat(4,1fr);gap:6px!important}}.agf-d span{{display:block;padding:7px 4px;min-width:0;font-size:13px;border-width:1.5px;border-radius:14px;white-space:nowrap}}#agf .pubf-op{{margin-bottom:10px}}#agf .pubf-op span{{padding:7px 12px}}}}
+</style>
+<script>(function(){{var d=document.getElementById('agf');if(!d||!d.showModal)return;var f=d.querySelector('form'),er=d.querySelector('.pubf-e'),A=null,DS=d.querySelector('.agf-d');
+var fu=(new URLSearchParams(location.search).get('fuente')||'').toLowerCase();
+function bog(t,o){{return new Intl.DateTimeFormat('es-CO',Object.assign({{timeZone:'America/Bogota'}},o)).format(t)}}
+function dias(){{var h=+bog(new Date(),{{hour:'numeric',hourCycle:'h23'}}),k0=h<15?0:1,html='<legend>Día *</legend>';
+ for(var k=k0;k<k0+7;k++){{var t=new Date(Date.now()+k*864e5),wd=bog(t,{{weekday:'long'}}),dm=bog(t,{{day:'numeric',month:'long'}}),et=k==0?'Hoy':k==1?'Mañana':wd.charAt(0).toUpperCase()+wd.slice(1,3);
+  html+='<label><input type="radio" name="dia" value="'+(k==0?'hoy, ':k==1?'mañana, ':'el ')+wd+' '+dm+'"><span>'+et+'<small>'+((window.petraFest||[]).indexOf(new Intl.DateTimeFormat('en-CA',{{timeZone:'America/Bogota'}}).format(t))>-1?'Festivo':bog(t,{{day:'numeric',month:'short'}}).replace('.','').replace(' de ',' '))+'</small></span></label>'}}
+ DS.innerHTML=html}}
+function texto(){{try{{return new URL(A.href).searchParams.get('text')||''}}catch(e){{return ''}}}}
+function num(){{var m=A.href.match(/wa[.]me[/]([0-9]+)/);return m?m[1]:'{S["whatsapp"]}'}}
+function ir(msg,dia,fr){{window.gtag&&gtag('event','whatsapp_click',{{conjunto:A.dataset.conjunto||'',inmueble:A.dataset.inmueble||'',operacion:A.dataset.op||'',tipo_pagina:document.body.dataset.pagina||'',fuente:fu||'web',transport_type:'beacon'}});
+ window.gtag&&gtag('event','agendar_visita',{{inmueble:A.dataset.inmueble||'',con_dia:dia?'si':'no',franja:fr||'cualquiera'}});
+ window.open('https://wa.me/'+num()+'?text='+encodeURIComponent(msg),'_blank','noopener');d.close()}}
+document.addEventListener('click',function(ev){{var a=ev.target.closest&&ev.target.closest('a.agv');if(!a)return;ev.preventDefault();ev.stopPropagation();A=a;dias();er.hidden=true;d.showModal();window.gtag&&gtag('event','agendar_abrir',{{inmueble:a.dataset.inmueble||''}})}},true);
+d.addEventListener('click',function(ev){{if(ev.target===d)d.close()}});f.addEventListener('change',function(){{if(f.querySelector('input[name=dia]:checked'))er.hidden=true}});
+d.querySelector('.pubf-ok').addEventListener('click',function(){{var di=f.querySelector('input[name=dia]:checked');er.hidden=!!di;if(!di)return;
+ var fr=f.querySelector('input[name=fr]:checked').value,t=texto(),p='Me gustaría ir '+di.value+(fr?' '+fr:', a cualquier hora')+'. ¿Me confirman si se puede?';
+ t=t.indexOf('¿Qué días y horas tienen disponibles?')>-1?t.replace('¿Qué días y horas tienen disponibles?',p):t+' '+p;
+ var n=f.nombre.value.trim();if(n)t+=' Mi nombre es '+n+'.';ir(t,true,fr)}});
+d.querySelector('.agf-sin').addEventListener('click',function(){{var t=texto(),n=f.nombre.value.trim();if(n)t+=' Mi nombre es '+n+'.';ir(t,false,'')}});
+}})();</script>"""
 
 
 def alerta_form():
@@ -1856,6 +1905,7 @@ def documento(ruta, titulo, desc, main_html, ld=(), og_img=None, tipo_pagina="",
 {JS}
 {pub_form() if 'data-pubf' in main_html else ''}
 {alerta_form() if 'data-alerta' in main_html else ''}
+{agenda_form() if 'id="agv"' in main_html else ''}
 {NAVIDAD}
 </body>
 </html>
