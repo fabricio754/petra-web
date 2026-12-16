@@ -1279,6 +1279,7 @@ section.ret{border-top:none!important}.alb{display:flex;align-items:center;gap:1
 .hor-t div{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}.hor-t b{font-size:15px}.hor-t span{font-size:14px;line-height:1.4;color:#3D4F49}
 .hor-t button{flex:none;background:none;border:0;font-size:22px;line-height:1;color:#3D4F49;cursor:pointer;padding:0 4px;min-width:32px;min-height:32px}
 @keyframes horin{from{opacity:0;transform:translate(-50%,-10px)}to{opacity:1;transform:translate(-50%,0)}}
+.cmp-cj{margin-top:4px;padding:10px 18px;font-size:14px}.cmp-cj small{font-weight:700;font-size:12px;opacity:.75;border-left:1.5px solid currentColor;padding-left:8px}
 /* accesibilidad: contraste mínimo 4.5:1 en textos sobre naranja y verde */
 .btn.nar,.badge.venta,.ofc-b:not(.arriendo),.mas-of,.ed2c .mas-of,.fv-tag,.ot-b:not(.arriendo),.pill.nar,.agv,.ot-v:hover,#ofertas .ofc-b.venta{background:#B9531E!important;border-color:#B9531E}
 .ot-b.arriendo{background:#157A55!important}.ot-w{background:#178046!important}.mi .badge.arriendo{background:#157A55!important}
@@ -2328,6 +2329,28 @@ def og_inmueble(c, i):
     return "/" + rel
 
 
+def compartir_cj(c, ruta):
+    """Botón «Compartir» del conjunto: el mensaje lleva cuántos inmuebles hay hoy, por operación."""
+    I = c.get("inmuebles") or []
+    na = sum(1 for i in I if i.get("operacion") == "arriendo")
+    nv = sum(1 for i in I if i.get("operacion") == "venta")
+    partes = [x for x in [f"{na} en arriendo" if na else "", f"{nv} en venta" if nv else ""] if x]
+    if partes:
+        txt = f"Mira los inmuebles de {c['nombre']} ({c['ciudad']}): " + " y ".join(partes) + " en PETRA:"
+    else:
+        txt = f"Mira {c['nombre']} ({c['ciudad']}) en PETRA:"
+    url = url_abs(ruta)
+    n = len(I)
+    sub = f'<small>{n} disponible{"s" if n != 1 else ""}</small>' if n else ""
+    return (f'<a class="cmp cmp-cj" href="https://wa.me/?text={urllib.parse.quote(txt + " " + url)}" target="_blank" rel="noopener" '
+            f'data-t="{e(txt)}" data-u="{e(url)}" data-cj="{e(c["nombre"])}" aria-label="Compartir {e(c["nombre"])}">'
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>'
+            f'<span>Compartir</span>{sub}</a>'
+            '<script>(function(){var a=document.querySelector(".cmp-cj");a&&a.addEventListener("click",function(ev){'
+            'window.gtag&&gtag("event","compartir",{conjunto:a.dataset.cj,metodo:navigator.share?"nativo":"whatsapp"});'
+            'if(navigator.share){ev.preventDefault();navigator.share({title:document.title,text:a.dataset.t,url:a.dataset.u}).catch(function(){})}})})();</script>')
+
+
 def og_limpiar():
     """Borra las imágenes de inmuebles que ya no se publican o ya no tienen foto."""
     carpeta = os.path.join(RAIZ, "img", "og")
@@ -2471,7 +2494,7 @@ L.marker(ll,{{icon:L.divIcon({{className:'ub-pin',html:'<span class="ub-lb">'+el
 <div class="hero edh">
 <div class="edh-t"><span class="edh-ib">{icono('casa')}</span>
 <div><h1><span class="edh-n">Inventario <em>disponible</em><i class="rayos" aria-hidden="true"></i></span><span class="edh-pre">{e(c['tipo_plural'])} en {e(c['ops'])} en <b class="edh-pill">{e(c["nombre"])}</b></span></h1>
-<p class="edh-l">{icono('pin')}{e(c.get('direccion') or '')}{' · ' if c.get('direccion') else ''}{e(', '.join(x for x in [c.get('barrio'), c.get('localidad'), c['ciudad']] if x))}</p></div></div>
+<p class="edh-l">{icono('pin')}{e(c.get('direccion') or '')}{' · ' if c.get('direccion') else ''}{e(', '.join(x for x in [c.get('barrio'), c.get('localidad'), c['ciudad']] if x))}</p>{compartir_cj(c, ruta)}</div></div>
 <div class="edh-f">{('<img src="' + fotos[0]['src'] + '" alt="' + e(fotos[0]['alt']) + '" fetchpriority="high">') if fotos else '<span class="edh-ph">' + icono('edificio') + '</span>'}</div>
 </div>
 <section class="ivs" id="inventario" aria-labelledby="inv-t">
