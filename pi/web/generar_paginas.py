@@ -216,6 +216,27 @@ for c in conjuntos:
     c["inmuebles"].sort(key=completitud)
 todos_inm = sorted(((c, i) for c in conjuntos for i in c["inmuebles"]), key=lambda x: completitud(x[1]))
 
+# --- historial de precios (pi/web/publicados.json): marca «Bajó de precio» durante DIAS_BAJO días
+DIAS_BAJO = 30
+try:
+    with open(os.path.join(RAIZ, "pi", "web", "publicados.json"), encoding="utf-8") as fh:
+        REG_PREV = json.load(fh)
+except (OSError, ValueError):
+    REG_PREV = {}
+for _c, _i in todos_inm:
+    _r, _p = REG_PREV.get(_i["url"]) or {}, _i.get("precio")
+    if not _p:
+        continue
+    if _r.get("p") and _p < _r["p"]:  # bajó desde la última vez
+        _i["precio_antes"], _i["bajo"] = _r["p"], HOY
+    elif _r.get("pa") and _r.get("p") == _p and _r.get("fb"):  # sigue con el precio rebajado
+        try:
+            _dias = (datetime.date.fromisoformat(HOY) - datetime.date.fromisoformat(_r["fb"])).days
+        except ValueError:
+            _dias = DIAS_BAJO + 1
+        if 0 <= _dias <= DIAS_BAJO and _r["pa"] > _p:
+            _i["precio_antes"], _i["bajo"] = _r["pa"], _r["fb"]
+
 # ------------------------------------------------------------------- fotos
 
 def descargar(origen):
@@ -1144,6 +1165,7 @@ body.agv-on #nv-s{bottom:156px}}
 @keyframes nuevo-p{50%{transform:scale(.55);opacity:.5}}
 *:has(>.nuevo){position:relative}
 .mi-f .nuevo{left:6px;bottom:6px;padding:4px 8px 4px 7px;font-size:10.5px}
+.nuevo.bajo{background:#E87C48;color:#fff}.nuevo.bajo:before{background:#fff}s.antes,s.ic-antes{color:#8A9690;font-weight:600;font-size:.8em;text-decoration-thickness:1.5px}s.ic-antes{display:block;margin-top:4px;font-size:14px}
 .nuevo.nuevo-k{position:static;margin-left:12px;font-size:13px;vertical-align:middle;box-shadow:none}
 .cmp{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;border:2px solid var(--bosque);color:var(--bosque);font-weight:800;font-size:15px;text-decoration:none;background:#fff;transition:background .2s,color .2s,transform .2s}
 .cmp svg{width:18px;height:18px}
@@ -1850,6 +1872,8 @@ def fav_datos(c, i):
 
 
 def sello_nuevo(i):
+    if i.get("precio_antes"):
+        return f'<span class="nuevo bajo" title="Antes {pesos(i["precio_antes"])}">Bajó de precio</span>'
     return '<span class="nuevo" title="Publicado en los últimos 7 días">Nuevo</span>' if es_nuevo(i) else ""
 
 
@@ -1859,7 +1883,7 @@ def orden_vitrina(lista):
     def k(x):
         c, i = x
         f, p = bool(foto_inm(c, i)), bool(i.get("precio"))
-        return (0 if f and p else 1 if f else 2 if p else 3, 0 if es_nuevo(i) else 1, completitud(i))
+        return (0 if f and p else 1 if f else 2 if p else 3, 0 if (es_nuevo(i) or i.get("precio_antes")) else 1, completitud(i))
     return sorted(lista, key=k)
 
 
@@ -1929,7 +1953,7 @@ def tarjeta_inm(c, i, con_conjunto=False):
     f = foto_inm(c, i)
     dentro = (f'<img src="{f["src_s"]}" alt="" loading="lazy" decoding="async" width="600" height="450">' if f
               else f'{ph_foto(tipo_icono(i["tipo"]))}')
-    precio = e(pr) if pr else '<span class="consultar">Precio: consultar</span>'
+    precio = (e(pr) + (f' <s class="antes">{e(pesos(i["precio_antes"]))}</s>' if i.get("precio_antes") else '')) if pr else '<span class="consultar">Precio: consultar</span>'
     titulo = f"{i['tipo_txt']} en {i['operacion']}" + (f" · {i['m2']} m²" if i.get("m2") else "")
     return f"""<article class="card inm" {filtros}>
 <a class="foto" href="{i['url']}" tabindex="-1" aria-hidden="true">{dentro}{sello_nuevo(i)}<span class="badge {i['operacion']}">{e(cap(i['operacion']))}</span></a>
@@ -2347,7 +2371,7 @@ document.querySelectorAll('.ivv button').forEach(function(b){{b.addEventListener
         def ic(etq, val, cls=""):
             return f'<div class="ic{cls}"><small>{etq}</small>{val if val else "<b class=consultar>Consultar</b>"}</div>'
         cards = "".join([
-            ic("Canon de arrendamiento" if arr else "Precio de venta", (f'<b class="ic-p">{e(pesos(i["precio"]))}</b>' + ('<span>mensuales</span>' if arr else '')) if i.get("precio") else "", " ic-pr"),
+            ic("Canon de arrendamiento" if arr else "Precio de venta", (f'<b class="ic-p">{e(pesos(i["precio"]))}</b>' + ('<span>mensuales</span>' if arr else '') + (f'<s class="ic-antes">Antes {e(pesos(i["precio_antes"]))}</s>' if i.get("precio_antes") else '')) if i.get("precio") else "", " ic-pr"),
             ic("Área", f"<b>{i['m2']} m²</b>" if i.get("m2") else ""),
             ic("Habitaciones", f"<b>{i['habitaciones']}</b>") if i.get("habitaciones") else "",
             ic("Baños", f"<b>{i['banos']}</b>") if i.get("banos") else "",
@@ -2477,7 +2501,8 @@ publicadas = set()
 for c in conjuntos:
     for i in c["inmuebles"]:
         publicadas.add(i["url"])
-        registro[i["url"]] = {"cj": c["slug"], "c": i["codigo"], "t": i["titulo"], "op": i["operacion"], "tipo": i["tipo_txt"]}
+        registro[i["url"]] = limpiar({"cj": c["slug"], "c": i["codigo"], "t": i["titulo"], "op": i["operacion"], "tipo": i["tipo_txt"],
+                                     "p": i.get("precio"), "pa": i.get("precio_antes"), "fb": i.get("bajo")})
 with open(REG_PUB, "w", encoding="utf-8") as fh:
     json.dump(dict(sorted(registro.items())), fh, ensure_ascii=False, indent=1)
     fh.write("\n")
