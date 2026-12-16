@@ -69,7 +69,24 @@ def e(txt):
     return html.escape(str(txt), quote=True)
 
 
+_SIMB_RE = re.compile(r"#i-([a-z0-9_]+)")
+
+
+def con_sprite(html):
+    """Pone una sola vez cada ícono usado (los <use href="#i-..."> lo reutilizan)."""
+    if "<body" not in html:
+        return html
+    usados = sorted({n for n in _SIMB_RE.findall(html) if n in ICONOS or n == "wa"})
+    if not usados:
+        return html
+    simb = "".join(f'<symbol id="i-{n}" viewBox="0 0 24 24">{WA_PATH if n == "wa" else ICONOS[n]}</symbol>' for n in usados)
+    k = html.index(">", html.index("<body")) + 1
+    return html[:k] + f'<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false"><defs>{simb}</defs></svg>' + html[k:]
+
+
 def escribir(ruta_rel, contenido):
+    if ruta_rel.endswith(".html"):
+        contenido = con_sprite(contenido)
     ruta = os.path.join(RAIZ, ruta_rel)
     os.makedirs(os.path.dirname(ruta), exist_ok=True)
     with open(ruta, "w", encoding="utf-8") as f:
@@ -291,6 +308,7 @@ def webp_landing():
 # ------------------------------------------------------------------ plantilla
 
 CSS = """
+:where(svg.i){fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 /* listas (ciudad, barrio, conjuntos): tarjetas de conjunto */
 body[data-pagina=ciudad] main.wrap,body[data-pagina=barrio] main.wrap,body[data-pagina=conjuntos] main.wrap{max-width:1400px}
 .ed2-h{font-size:clamp(24px,2.4vw,34px);margin:0}
@@ -1172,11 +1190,13 @@ def vp_svg(nombre, clase):
 
 
 def icono(nombre, clase=""):
-    return (f'<svg class="ico {clase}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" '
-            f'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{ICONOS[nombre]}</svg>')
+    assert nombre in ICONOS, nombre
+    cl = f"ico i {clase}".strip()
+    return f'<svg class="{cl}" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-{nombre}"/></svg>'
 
 
-WA_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2.1 1.3 2.4 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>'
+WA_PATH = '<path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2.1 1.3 2.4 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/>'
+WA_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>'
 
 
 def ga_head():
@@ -1458,7 +1478,8 @@ def documento(ruta, titulo, desc, main_html, ld=(), og_img=None, tipo_pagina="",
 <meta name="theme-color" content="#001510">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="preconnect" href="https://unpkg.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"></noscript>
 <style>{CSS}</style>
 {ga_head()}
 {ld_html}
@@ -1822,7 +1843,7 @@ var T=S.querySelector('.fv-tira');if(T){{if(T.scrollWidth<=T.clientWidth+4)S.que
 <div class="ub-b"><a class="btn nar" href="{e(llegar)}" target="_blank" rel="noopener">{icono('flecha2')}Cómo llegar {icono('flecha')}</a>{('<a class="btn ub-gm" href="' + e(c['mapa']) + '" target="_blank" rel="noopener">' + icono('mapa') + 'Ver en Google Maps ' + icono('externo') + '</a>') if c.get('mapa') else ''}</div>
 </div></div>
 </section>
-{('<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" onload="petraUb()"></script>') if c.get('lat') else ''}
+{('<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" media="print" onload="this.media='all'"><script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" onload="petraUb()"></script>') if c.get('lat') else ''}
 <script>function petraUb(){{var el=document.getElementById('ubmapa');if(!el||!window.L)return;var ll=[+el.dataset.lat,+el.dataset.lng],m=L.map(el,{{scrollWheelZoom:false,zoomControl:false,doubleClickZoom:false}}).setView(ll,16);m.on('dblclick',function(ev){{m.flyTo(ev.latlng,Math.min(m.getZoom()+2,18),{{duration:.6}})}});L.control.zoom({{position:'bottomright'}}).addTo(m);
 L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{{z}}/{{y}}/{{x}}',{{maxZoom:19,attribution:'&copy; Esri, OpenStreetMap'}}).addTo(m);
 L.marker(ll,{{icon:L.divIcon({{className:'ub-pin',html:'<span class="ub-lb">'+el.dataset.n+'</span><span class="ub-pt"></span>',iconSize:[40,40],iconAnchor:[20,40]}})}}).addTo(m)}}
@@ -2768,7 +2789,7 @@ def landing():
 </main>
 <style>{CSS_LANDING}</style>
 <script>{JS_LANDING}</script>
-{('<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" onload="petraMapa()"></script>') if con_coord else ''}"""
+{('<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" media="print" onload="this.media='all'"><script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" onload="petraMapa()"></script>') if con_coord else ''}"""
     doc = documento("/", titulo, desc, main, [web_ld, agente], tipo_pagina="inicio",
                     head_extra='<meta name="facebook-domain-verification" content="h9w46ps079fdd50sn5f9nvfk4jfwzq">')
     assert doc.count("<h1") == 1, "la landing debe tener un solo H1"
