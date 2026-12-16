@@ -960,6 +960,11 @@ section.ret{border-top:none!important}.alb{display:flex;align-items:center;gap:1
 .sim-r ul{list-style:none;margin:0;padding:12px 0 0;border-top:1px solid rgba(255,255,255,.15);display:grid;gap:8px}.sim-r li b{font-size:16px}
 @media (max-width:1079px){.sim-in{grid-template-columns:1fr;padding:20px}}@media (max-width:480px){.sim-f{grid-template-columns:1fr}}
 .par-s{margin:-6px 0 16px;color:#4A5E57}
+.hor-t{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:3000;display:flex;align-items:flex-start;gap:12px;width:min(440px,calc(100vw - 24px));background:#fff;color:#0B3B2C;border-radius:16px;padding:14px 12px 14px 16px;box-shadow:0 14px 36px rgba(0,21,16,.28);border:1px solid rgba(11,59,44,.1);animation:horin .25s ease-out}
+.hor-t svg{width:22px;height:22px;flex:none;fill:none;stroke:#B9531E;stroke-width:2.2;stroke-linecap:round;margin-top:1px}
+.hor-t div{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}.hor-t b{font-size:15px}.hor-t span{font-size:14px;line-height:1.4;color:#3D4F49}
+.hor-t button{flex:none;background:none;border:0;font-size:22px;line-height:1;color:#3D4F49;cursor:pointer;padding:0 4px;min-width:32px;min-height:32px}
+@keyframes horin{from{opacity:0;transform:translate(-50%,-10px)}to{opacity:1;transform:translate(-50%,0)}}
 /* accesibilidad: contraste mínimo 4.5:1 en textos sobre naranja y verde */
 .btn.nar,.badge.venta,.ofc-b:not(.arriendo),.mas-of,.ed2c .mas-of,.fv-tag,.ot-b:not(.arriendo),.pill.nar,.agv,.ot-v:hover,#ofertas .ofc-b.venta{background:#B9531E!important;border-color:#B9531E}
 .ot-b.arriendo{background:#157A55!important}.ot-w{background:#178046!important}.mi .badge.arriendo{background:#157A55!important}
@@ -1093,8 +1098,20 @@ window.petraFavBind=function(r){(r||document).querySelectorAll('.fav[data-cod]:n
  D.querySelector('.fvd-wa').addEventListener('click',function(){var m=['Hola PETRA, me interesan estos inmuebles que guardé '+o+':'];
   FV.forEach(function(k,n){var d=FD[k]||{};m.push((n+1)+'. '+[d.t,d.cj,d.p].filter(Boolean).join(' · ')+' (código '+k+')'+(d.u?' '+'https://soypetra.com'+d.u:''))});
   m.push('¿Me ayudan a agendar las visitas?');window.gtag&&gtag('event','favoritos_enviar',{n:FV.length});
-  window.open('https://wa.me/'+N+'?text='+encodeURIComponent(m.join('\n')),'_blank','noopener')});
+  window.open('https://wa.me/'+N+'?text='+encodeURIComponent(m.join('\n')),'_blank','noopener');window.petraHorAviso&&petraHorAviso()});
  petraFavPinta()})();
+(function(){var FE=["2026-01-01", "2026-01-12", "2026-03-23", "2026-04-02", "2026-04-03", "2026-05-01", "2026-05-18", "2026-06-08", "2026-06-15", "2026-06-29", "2026-07-20", "2026-08-07", "2026-08-17", "2026-10-12", "2026-11-02", "2026-11-16", "2026-12-08", "2026-12-25", "2027-01-01", "2027-01-11", "2027-03-22", "2027-03-25", "2027-03-26", "2027-05-01", "2027-05-10", "2027-05-31", "2027-06-07", "2027-07-05", "2027-07-20", "2027-08-07", "2027-08-16", "2027-10-18", "2027-11-01", "2027-11-15", "2027-12-08", "2027-12-25"];
+ function bog(t){var q={};new Intl.DateTimeFormat('en-CA',{timeZone:'America/Bogota',year:'numeric',month:'2-digit',day:'2-digit',hour:'numeric',hourCycle:'h23',weekday:'short'}).formatToParts(t).forEach(function(x){q[x.type]=x.value});return {f:q.year+'-'+q.month+'-'+q.day,h:+q.hour,d:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(q.weekday)}}
+ function habil(b){return b.d>=1&&b.d<=5&&FE.indexOf(b.f)<0}
+ window.petraHorario=function(){try{var a=bog(new Date());if(habil(a)&&a.h>=8&&a.h<17)return '';if(habil(a)&&a.h<8)return 'hoy';
+  for(var k=1;k<15;k++){var b=bog(new Date(Date.now()+k*864e5));if(habil(b))return k==1?'mañana':'el '+['domingo','lunes','martes','miércoles','jueves','viernes','sábado'][b.d]}}catch(e){}return ''};
+ var T=null,tm=0;function cerrar(){if(T){T.remove();T=null}}
+ function avisa(){var c=petraHorario(),H="lunes a viernes, de 8 a. m. a 5 p. m.";if(!c)return;cerrar();T=document.createElement('div');T.className='hor-t';T.setAttribute('role','status');
+  T.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>Estamos fuera de horario</b><span>Te respondemos '+c+' desde las 8&nbsp;a.&nbsp;m. Atendemos '+H+(H.slice(-1)=='.'?'':'.')+'</span></div><button type="button" aria-label="Cerrar aviso">×</button>';
+  T.querySelector('button').addEventListener('click',cerrar);document.body.appendChild(T);clearTimeout(tm);tm=setTimeout(cerrar,12000);window.gtag&&gtag('event','wa_fuera_horario',{tipo_pagina:document.body.dataset.pagina||''})}
+ window.petraHorAviso=avisa;
+ document.addEventListener('visibilitychange',function(){if(T&&!document.hidden){clearTimeout(tm);tm=setTimeout(cerrar,10000)}});
+ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a[href*="wa.me/"]');if(!a)return;var m=(a.getAttribute('href').match(/wa[.]me[/]([0-9]+)/)||[])[1];if(m==N)avisa()},true)})();
 document.querySelectorAll('a[href^="tel:"]').forEach(function(a){
   a.addEventListener('click',function(){gtag('event','telefono_click',{conjunto:a.dataset.conjunto||'',tipo_pagina:document.body.dataset.pagina||''});});
 });
