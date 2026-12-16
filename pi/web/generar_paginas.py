@@ -1285,6 +1285,7 @@ section.ret{border-top:none!important}.alb{display:flex;align-items:center;gap:1
 .m2c p{margin:0;font-size:14px;line-height:1.45;color:#2F443D}.m2c p small{display:block;color:#5B6B66;font-size:12px;margin-top:2px}
 .m2c-bajo{background:#EEF9F1;border-color:#BFE3CB}.m2c-bajo p>b{color:#157A55}
 @media (max-width:560px){.m2c{flex-direction:column;align-items:flex-start;gap:8px}.m2c-v{border-right:0;padding-right:0}}
+.bf-rp{display:inline-flex;align-items:center;gap:8px;margin:0 0 12px;padding:9px 16px;border-radius:999px;background:#EEF9F1;border:1.5px solid #BFE3CB;color:#0B3B2C;font-weight:700;font-size:14px;text-decoration:none}.bf-rp .ico{width:18px!important;height:18px!important;min-width:0!important}.bf-rp b{background:#0B3B2C;color:#C5F249;border-radius:99px;padding:1px 8px;font-size:12px}.bf-rp:hover{background:#DDF3E4}
 /* accesibilidad: contraste mínimo 4.5:1 en textos sobre naranja y verde */
 .btn.nar,.badge.venta,.ofc-b:not(.arriendo),.mas-of,.ed2c .mas-of,.fv-tag,.ot-b:not(.arriendo),.pill.nar,.agv,.ot-v:hover,#ofertas .ofc-b.venta{background:#B9531E!important;border-color:#B9531E}
 .ot-b.arriendo{background:#157A55!important}.ot-w{background:#178046!important}.mi .badge.arriendo{background:#157A55!important}
@@ -1612,7 +1613,7 @@ def encabezado(tipo=""):
 {HICONS}{boton_wa("Hola, vi PETRA {origen}. Quiero información.", "Contáctanos por WhatsApp", clase="btn wa-top")}
 {CAMPANA if tipo == "inicio" else ""}<button type="button" class="hmb" id="hmb" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-m"><span></span><span></span><span></span></button>
 </div>
-<nav class="menu-m" id="menu-m" aria-label="Menú" hidden><a href="/#buscar">Mapa</a><a href="/conjuntos/">Conjuntos</a><a href="/inmobiliaria/">Inmuebles disponibles hoy</a><a href="/#como-funciona">Cómo funciona</a><a href="/#propietarios">Propietarios</a><a href="/#agentes">Agentes PETRA</a>{boton_wa("Hola, vi PETRA {origen}. Quiero información.", "Escríbenos por WhatsApp", clase="btn wa menu-wa")}</nav>
+<nav class="menu-m" id="menu-m" aria-label="Menú" hidden><a href="/#buscar">Mapa</a><a href="/conjuntos/">Conjuntos</a><a href="/inmobiliaria/">Inmuebles disponibles hoy</a><a href="/recien-publicados/">Recién publicados</a><a href="/#como-funciona">Cómo funciona</a><a href="/#propietarios">Propietarios</a><a href="/#agentes">Agentes PETRA</a>{boton_wa("Hola, vi PETRA {origen}. Quiero información.", "Escríbenos por WhatsApp", clase="btn wa menu-wa")}</nav>
 {BUSCA_TOP if tipo == "inicio" else ""}</header>
 <nav class="tabbar" id="tabbar" aria-label="Menú principal"><a href="/#buscar" data-t="mapa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-5h4v5"/></svg><span>Mapa</span></a><a href="/conjuntos/" data-t="conj"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/><path d="M3 17.5l9 5 9-5"/></svg><span>Conjuntos</span></a><a href="/inmobiliaria/" data-t="inm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v16M14 9h5a1 1 0 0 1 1 1v11M3 21h18M8 8h2M8 12h2M8 16h2M17 13h0M17 17h0"/></svg><span>Inmuebles hoy</span></a><a href="/#como-funciona" data-t="como-funciona"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h0"/></svg><span>Cómo funciona</span></a><a href="/#propietarios" data-t="propietarios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.6"/><path d="M15.5 14.2c3 .1 5.5 2.6 5.5 5.8"/></svg><span>Propietarios</span></a><a href="/#agentes" data-t="agentes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><span>Agentes PETRA</span></a></nav>"""
 
@@ -1621,7 +1622,7 @@ def pie():
     ciudades_pie = "".join(f'<a href="/ciudades/{s}/">Inmuebles en {e(n)}</a>' for s, n in sorted({(c['ciudad_slug'], c['ciudad']) for c in conjuntos}))
     return f"""<footer class="pie"><div class="wrap">
 <div><img src="/img/logo-h.webp" alt="PETRA" width="115" height="20" loading="lazy"><p>Cada edificio, conectado. Toda la oferta inmobiliaria de tu conjunto en un solo canal: WhatsApp.</p></div>
-<div><b>Inmuebles</b><a href="/#buscar">Buscar inmueble</a><a href="/inmobiliaria/">Disponibles hoy</a><a href="/conjuntos/">Edificios conectados</a>{ciudades_pie}</div>
+<div><b>Inmuebles</b><a href="/#buscar">Buscar inmueble</a><a href="/inmobiliaria/">Disponibles hoy</a><a href="/recien-publicados/">Recién publicados</a><a href="/conjuntos/">Edificios conectados</a>{ciudades_pie}</div>
 <div><b>PETRA</b><a href="/#como-funciona">Cómo funciona</a><a href="/#propietarios">Propietarios</a><a href="/#agentes">Agentes PETRA</a><a href="/capacitacion/">Capacitación de Agentes</a><a href="/#preguntas">Preguntas frecuentes</a></div>
 <div><b>Contacto</b><span>WhatsApp {e(S['telefono_visible'])}</span><br><span>{e(cap(S['horario']))}</span></div>
 <p class="legal">© {HOY[:4]} PETRA Plataforma Inmobiliaria · Bogotá, Colombia</p>
@@ -3009,6 +3010,42 @@ for (cs, tipo, op), items in CTO.items():
            cuerpo, [ld, mig_ld], og_img=(f0["src"] if f0 else None), tipo_pagina="ciudad")
 
 
+# --- recién publicados (últimos DIAS_NUEVO días) y bajas de precio
+def _rp():
+    nuevos = sorted([(c, i) for c, i in todos_inm if es_nuevo(i)], key=lambda x: (str(x[1].get("publicado") or ""), -completitud(x[1])), reverse=True)
+    bajos = [(c, i) for c, i in todos_inm if i.get("precio_antes")]
+    ruta = "/recien-publicados/"
+    mig, mig_ld = migas([("Inicio", "/"), ("Recién publicados", ruta)])
+    n = len(nuevos)
+    na = sum(1 for _, i in nuevos if i["operacion"] == "arriendo")
+    nv = n - na
+    intro = (f"{n} inmueble{'s' if n != 1 else ''} publicado{'s' if n != 1 else ''} en los últimos {DIAS_NUEVO} días"
+             + (f": {na} en arriendo y {nv} en venta." if n else ".") + " Se actualiza todos los días.")
+    f0 = next((foto_inm(c, i) for c, i in nuevos if foto_inm(c, i)), None)
+    sec_bajo = (f'<section class="ivs" aria-labelledby="rp-b"><h2 id="rp-b">Bajaron de precio</h2><div class="ivl">{"".join(tarjeta_inv(c, i) for c, i in bajos)}</div></section>') if bajos else ""
+    lista = (f'{barra_inv(n)}<div class="ivl">{"".join(tarjeta_inv(c, i) for c, i in nuevos)}</div>' if nuevos else
+             f'<p>Esta semana no hay inmuebles nuevos. Mira <a href="/inmobiliaria/">todos los inmuebles disponibles</a> o activa una alerta y te avisamos.</p>')
+    cuerpo = f"""{mig}
+<div class="hero edh">
+<div class="edh-t"><span class="edh-ib">{icono('calendario')}</span>
+<div><h1><span class="edh-n">Recién <em>publicados</em><i class="rayos" aria-hidden="true"></i></span><span class="edh-pre">Lo nuevo de la semana en <b class="edh-pill">PETRA</b></span></h1>
+<p class="edh-l">{icono('casa')}{e(intro)}</p></div></div>
+<div class="edh-f">{('<img src="' + f0['src'] + '" alt="" fetchpriority="high">') if f0 else '<span class="edh-ph">' + icono('edificio') + '</span>'}</div>
+</div>
+{sec_bajo}
+<section class="ivs" aria-labelledby="rp-t"><h2 id="rp-t" class="sr">Inmuebles recién publicados</h2>{lista}
+{alerta_banner("cualquier zona")}</section>{JS_INV}
+<section><p><a href="/inmobiliaria/">Todos los inmuebles</a> · <a href="/conjuntos/">Edificios conectados</a> · <a href="/">Inicio</a></p></section>"""
+    ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Inmuebles recién publicados en PETRA", "url": url_abs(ruta),
+          "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": k + 1, "url": url_abs(i["url"])} for k, (c, i) in enumerate(nuevos)]}}
+    pagina(ruta, f"Recién publicados: {n} inmuebles nuevos esta semana | PETRA",
+           f"Apartamentos y casas en arriendo y venta publicados en los últimos {DIAS_NUEVO} días en conjuntos conectados a PETRA. {n} nuevos esta semana.",
+           cuerpo, [ld, mig_ld], og_img=(f0["src"] if f0 else None), tipo_pagina="ciudad")
+
+
+_rp()
+
+
 # --- ciudades
 ciudades = {}
 for c in conjuntos:
@@ -3091,6 +3128,7 @@ cuerpo_bio = f"""<div class="bio-hero">
 <label class="bf-ck"><input type="checkbox" class="bf-precio"><span>Con precio</span></label>
 <button type="button" class="bf-lim" hidden>Limpiar filtros</button>
 </div>
+{(f'<a class="bf-rp" href="/recien-publicados/">{icono("calendario")}Ver solo los recién publicados <b>{sum(1 for _c, _i in todos_inm if es_nuevo(_i))}</b></a>') if any(es_nuevo(_i) for _c, _i in todos_inm) else ''}
 <p class="bio-conteo" aria-live="polite"></p>
 <h2 class="sr">Inmuebles disponibles</h2><div class="bio-grid inv-bio">{''.join(tarjeta_inm(c, i, True) for c, i in inm_bio)}</div>
 <p class="bio-sin" hidden>No hay inmuebles con ese filtro ahora. {boton_wa("Hola, vi {origen} los inmuebles. ¿Qué tienen disponible?", 'Contáctanos', '', '', '')}</p>
