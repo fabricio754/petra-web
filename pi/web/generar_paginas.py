@@ -1192,6 +1192,26 @@ body.agv-on #nv-s{bottom:156px}}
 .fvd-wa{margin-top:16px;width:100%;display:flex;align-items:center;justify-content:center;gap:10px;padding:14px;border:0;border-radius:999px;background:#25D366;color:#fff;font:inherit;font-weight:800;font-size:16px;cursor:pointer;box-shadow:0 10px 24px rgba(37,211,102,.35)}
 .fvd-wa svg{width:22px;height:22px;fill:#fff}
 .fvd-b{display:block;margin:10px auto 0;border:0;background:none;font:inherit;font-size:13px;font-weight:700;color:#6B7C75;text-decoration:underline;cursor:pointer}
+.faq{background:#F7F5EE}
+.faq-in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:48px;align-items:start}
+.faq-h{position:sticky;top:110px}
+.faq-pill{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:#C5F249;color:#0B3B2C;font-weight:800;font-size:14px}
+.faq-pill .ico{width:18px!important;height:18px!important;min-width:0!important}
+.faq-h h2{margin:16px 0 10px;font-size:clamp(30px,3.2vw,46px);line-height:1.05;color:#0B3B2C}.faq-h h2 em{font-style:normal;color:#5E9E1F}
+.faq-h p{color:#4A5E57;font-size:17px;margin:0 0 20px}
+.faq-wa.btn{background:#25D366;border-color:#25D366;color:#fff}
+.faq-l{display:flex;flex-direction:column;gap:10px}
+.faq details{background:#fff;border-radius:18px;border:1px solid #E3ECE7;box-shadow:0 4px 14px rgba(0,21,16,.05);transition:box-shadow .2s}
+.faq details[open]{box-shadow:0 12px 28px rgba(0,21,16,.1);border-color:#C5F249}
+.faq summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 20px;font-weight:800;font-size:17px;color:#0B3B2C}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{flex:none;position:relative;width:30px;height:30px;border-radius:50%;background:#EEF6DA;transition:background .2s,transform .3s}
+.faq summary i:before,.faq summary i:after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2.5px;border-radius:2px;background:#0B3B2C;transform:translate(-50%,-50%)}
+.faq summary i:after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .3s}
+.faq details[open] summary i{background:#C5F249;transform:rotate(180deg)}.faq details[open] summary i:after{transform:translate(-50%,-50%) rotate(0)}
+.faq summary:hover{color:#1E7A3C}
+.faq details p{margin:0;padding:0 20px 18px;color:#3C4A44;font-size:16px;line-height:1.55}
+@media (max-width:900px){.faq-in{grid-template-columns:1fr;gap:24px}.faq-h{position:static}.faq summary{font-size:16px;padding:16px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 """
 
@@ -1336,11 +1356,11 @@ window.petraWA=function(r){(r||document).querySelectorAll('a[data-wa]').forEach(
  L.addEventListener('mouseleave',function(){L.classList.remove('pv')})})();
 (function(){var T=document.getElementById('tabbar');if(!T)return;var A=[].slice.call(T.querySelectorAll('a')),pg=location.pathname;function act(k){A.forEach(function(a){a.classList.toggle('act',a.dataset.t==k)})}
  if(pg.indexOf('/conjuntos')==0||pg.indexOf('/barrios')==0||pg.indexOf('/ciudades')==0){act('conj');return}if(pg.indexOf('/inmobiliaria')==0){act('inm');return}if(pg!='/'&&pg!='/index.html'){act('');return}
- var B=document.body,ids=['como-funciona','propietarios','agentes'],S=ids.map(function(i){return document.getElementById(i)}).filter(Boolean),mov=function(){return innerWidth<1080};B.classList.add('app');
+ var B=document.body,ids=['como-funciona','propietarios','agentes','preguntas'],S=ids.map(function(i){return document.getElementById(i)}).filter(Boolean),mov=function(){return innerWidth<1080};B.classList.add('app');
  function vista(id){var el=ids.indexOf(id)>-1&&document.getElementById(id);S.forEach(function(s){s.classList.toggle('sver',s==el)});B.classList.toggle('v-sec',!!el);B.classList.remove('hdr-oc','mapa-ac');scrollTo(0,0);act(el?id:'mapa');if(!el&&window.petraM)setTimeout(function(){petraM.invalidateSize()},60)}
  function spy(){if(mov())return;var y=scrollY+innerHeight*.45,k='mapa';S.forEach(function(s){if(s.offsetTop<=y)k=s.id});act(k)}addEventListener('scroll',spy,{passive:true});
  var h0=location.hash.slice(1);if(mov()&&ids.indexOf(h0)>-1)vista(h0);else if(mov())act('mapa');else spy();
- A.forEach(function(a){var h=a.getAttribute('href');if(h.indexOf('/#')!=0)return;a.addEventListener('click',function(ev){var id=h.slice(2),el=document.getElementById(id);if(!el)return;ev.preventDefault();if(mov())vista(id);else if(id=='buscar')scrollTo({top:0,behavior:'smooth'});else scrollTo({top:el.getBoundingClientRect().top+scrollY-8,behavior:'smooth'});history.replaceState(null,'',id=='buscar'?'/':'#'+id)})})})();
+ A.concat([].slice.call(document.querySelectorAll('.pie a[href^="/#"]'))).forEach(function(a){var h=a.getAttribute('href');if(h.indexOf('/#')!=0)return;a.addEventListener('click',function(ev){var id=h.slice(2),el=document.getElementById(id);if(!el)return;ev.preventDefault();if(mov())vista(id);else if(id=='buscar')scrollTo({top:0,behavior:'smooth'});else scrollTo({top:el.getBoundingClientRect().top+scrollY-8,behavior:'smooth'});history.replaceState(null,'',id=='buscar'?'/':'#'+id)})})})();
 window.petraVisto=function(sl){if(!sl)return;try{var V=JSON.parse(localStorage.getItem('petra_vistos')||'[]').filter(function(x){return x!=sl});V.unshift(sl);localStorage.setItem('petra_vistos',JSON.stringify(V.slice(0,12)))}catch(e){}};
 (function(){var v=document.getElementById('visto');v&&petraVisto(v.dataset.conj);
  if(v&&v.dataset.inm)try{var o=JSON.parse(v.dataset.inm),L=JSON.parse(localStorage.getItem('petra_vistos_inm')||'[]').filter(function(x){return x&&x.c!=o.c});L.unshift(o);localStorage.setItem('petra_vistos_inm',JSON.stringify(L.slice(0,10)))}catch(e){}
@@ -1478,7 +1498,7 @@ def pie():
     return f"""<footer class="pie"><div class="wrap">
 <div><img src="/img/logo.png" alt="PETRA" width="115" height="20" loading="lazy"><p>Cada edificio, conectado. Toda la oferta inmobiliaria de tu conjunto en un solo canal: WhatsApp.</p></div>
 <div><b>Inmuebles</b><a href="/#buscar">Buscar inmueble</a><a href="/inmobiliaria/">Disponibles hoy</a><a href="/conjuntos/">Edificios conectados</a>{ciudades_pie}</div>
-<div><b>PETRA</b><a href="/#como-funciona">Cómo funciona</a><a href="/#propietarios">Propietarios</a><a href="/#agentes">Agentes PETRA</a><a href="/capacitacion/">Capacitación de Agentes</a></div>
+<div><b>PETRA</b><a href="/#como-funciona">Cómo funciona</a><a href="/#propietarios">Propietarios</a><a href="/#agentes">Agentes PETRA</a><a href="/capacitacion/">Capacitación de Agentes</a><a href="/#preguntas">Preguntas frecuentes</a></div>
 <div><b>Contacto</b><span>WhatsApp {e(S['telefono_visible'])}</span><br><span>{e(cap(S['horario']))}</span></div>
 <p class="legal">© {HOY[:4]} PETRA Plataforma Inmobiliaria · Bogotá, Colombia</p>
 </div></footer>"""
@@ -2702,6 +2722,48 @@ def lista_txt(xs):
     return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " y " + xs[-1]
 
 
+def faq_datos():
+    """Preguntas frecuentes: solo con datos que ya publica la página."""
+    ciudades = sorted({c["ciudad"] for c in conjuntos})
+    horario = S["horario"]
+    return [
+        ("¿Cómo encuentro un inmueble con PETRA?",
+         "En cuatro pasos: escanea el código QR de tu edificio (en la portería o la cartelera) o búscalo en el mapa; recibe la oferta por WhatsApp; "
+         "agenda tu visita; y conoce el inmueble con un Agente PETRA."),
+        ("¿Cómo agendo una visita?",
+         "En la página de cada inmueble toca «Agendar visita». Se abre WhatsApp con el código del inmueble ya escrito y te respondemos con los horarios disponibles. "
+         f"Atendemos {horario}."),
+        ("¿Qué significa «Verificación PETRA»?",
+         "Son cuatro revisiones: que la información del inmueble esté verificada, que la disponibilidad esté confirmada, que las fotografías sean reales "
+         "y que tenga un agente responsable asignado. En cada inmueble ves cuáles ya están completas."),
+        ("¿Por qué algunos inmuebles dicen «Precio: consultar»?",
+         "Porque el precio todavía no está publicado. Escríbenos por WhatsApp con el código del inmueble y te lo confirmamos."),
+        ("¿Cuánto cobra PETRA a los propietarios?",
+         "Arriendo: comisión de un (1) canon. Administración: 8 % mensual. Venta: 3 % del valor de venta."),
+        ("¿Cómo publico mi inmueble?",
+         "Toca «Publica tu inmueble», llena el formulario corto (qué quieres hacer, tipo y conjunto) y envíalo por WhatsApp. Publicarlo es gratis."),
+        ("¿En qué ciudades está PETRA?",
+         f"Hoy tenemos {len(conjuntos)} conjuntos conectados en {ops_texto_ciudades(ciudades)}."),
+        ("¿Cómo me entero de inmuebles nuevos?",
+         "Toca la campana o «Crear alerta en WhatsApp» y te avisamos cuando haya inmuebles nuevos en la zona que te interesa. "
+         "En la página, los inmuebles publicados en los últimos 7 días llevan el sello «Nuevo»."),
+        ("¿Qué es un Agente PETRA y cómo me uno?",
+         "Es la persona que te acompaña a conocer el inmueble, normalmente alguien del mismo conjunto o de la zona. "
+         "Si quieres serlo, toca «Quiero ser Agente PETRA»: tienes ingresos por tus visitas, horario flexible y capacitación."),
+    ]
+
+
+FAQ = faq_datos()
+FAQ_LD = {"@context": "https://schema.org", "@type": "FAQPage",
+          "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}
+FAQ_HTML = (f'<section id="preguntas" class="faq" aria-labelledby="faq-t"><div class="wrap faq-in">'
+            f'<div class="faq-h"><span class="faq-pill">{icono("info")}Resolvemos tus dudas</span><h2 id="faq-t">Preguntas <em>frecuentes</em></h2>'
+            f'<p>¿No encuentras tu respuesta? Escríbenos y te ayudamos.</p>'
+            f'{boton_wa("Hola PETRA, tengo una pregunta ({origen}).", "Pregúntanos por WhatsApp", clase="btn faq-wa")}</div>'
+            '<div class="faq-l">' + "".join(f'<details{" open" if n == 0 else ""}><summary>{e(q)}<i aria-hidden="true"></i></summary><p>{e(a)}</p></details>' for n, (q, a) in enumerate(FAQ))
+            + '</div></div></section>')
+
+
 def landing():
     ciudades_l = sorted({c["ciudad"] for c in conjuntos})
     ciudades_txt = lista_txt(ciudades_l)
@@ -3066,11 +3128,12 @@ def landing():
 </div>
 </div>
 </section>
+{FAQ_HTML}
 </main>
 <style>{CSS_LANDING}</style>
 <script>{JS_LANDING}</script>
 {('<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" media="print" data-m="all" onload="this.media=this.dataset.m"><script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" onload="petraMapa()"></script>') if con_coord else ''}"""
-    doc = documento("/", titulo, desc, main, [web_ld, agente], tipo_pagina="inicio",
+    doc = documento("/", titulo, desc, main, [web_ld, agente, FAQ_LD], tipo_pagina="inicio",
                     head_extra='<meta name="facebook-domain-verification" content="h9w46ps079fdd50sn5f9nvfk4jfwzq">')
     assert doc.count("<h1") == 1, "la landing debe tener un solo H1"
     escribir("index.html", doc)
