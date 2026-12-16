@@ -1414,6 +1414,73 @@ def pie():
 </div></footer>"""
 
 
+def pub_form():
+    """Formulario «Publica tu inmueble»: arma el mensaje y lo abre en WhatsApp. No guarda datos."""
+    nombres = sorted({c["nombre"] for c in conjuntos}, key=lambda x: slug(x))
+    ops = "".join(f'<option value="{e(n)}">' for n in nombres)
+    return f"""<dialog id="pubf" aria-labelledby="pubf-t"><form method="dialog" class="pubf-c" novalidate>
+<button type="submit" value="x" class="pubf-x" aria-label="Cerrar" formnovalidate>×</button>
+<p class="pubf-k">Propietarios</p><h2 id="pubf-t">Publica tu inmueble con PETRA</h2>
+<p class="pubf-s">Llena lo que sepas y te escribimos por WhatsApp. Los campos con * son obligatorios.</p>
+<fieldset class="pubf-op"><legend>¿Qué quieres hacer? *</legend>
+<label><input type="radio" name="op" value="arrendar" required><span>Arrendar</span></label>
+<label><input type="radio" name="op" value="vender"><span>Vender</span></label>
+<label><input type="radio" name="op" value="que PETRA lo administre"><span>Que lo administren</span></label></fieldset>
+<div class="pubf-g">
+<label>Tipo de inmueble *<select name="tipo" required><option value="">Elige…</option><option>Apartamento</option><option>Casa</option><option>Apartaestudio</option><option>Local</option><option>Oficina</option><option>Parqueadero</option><option>Otro</option></select></label>
+<label>Conjunto o edificio *<input name="conj" list="pubf-l" required autocomplete="off" placeholder="Escribe el nombre"><datalist id="pubf-l">{ops}</datalist></label>
+<label>Precio que esperas<input name="precio" inputmode="numeric" autocomplete="off" placeholder="$ (opcional)"></label>
+<label>Área en m²<input name="m2" inputmode="numeric" autocomplete="off" placeholder="Opcional"></label>
+<label>Habitaciones<input name="hab" inputmode="numeric" autocomplete="off" placeholder="Opcional"></label>
+<label>Baños<input name="banos" inputmode="numeric" autocomplete="off" placeholder="Opcional"></label>
+<label class="pubf-w">Tu nombre<input name="nombre" autocomplete="given-name" placeholder="Opcional"></label>
+</div>
+<p class="pubf-e" role="alert" hidden>Falta elegir qué quieres hacer, el tipo y el conjunto.</p>
+<button type="button" class="pubf-ok">{WA_SVG}<span>Enviar por WhatsApp</span></button>
+<p class="pubf-n">No guardamos estos datos: solo arman el mensaje que tú envías.</p>
+</form></dialog>
+<style>
+#pubf{{border:0;padding:0;border-radius:26px;width:min(560px,calc(100% - 24px));max-height:calc(100dvh - 24px);box-shadow:0 30px 80px rgba(0,21,16,.45);color:#0F2A22}}
+#pubf::backdrop{{background:rgba(0,21,16,.6);backdrop-filter:blur(3px)}}
+.pubf-c{{position:relative;padding:28px 26px 22px;background:#F7F5EE}}
+.pubf-x{{position:absolute;top:12px;right:14px;width:38px;height:38px;border-radius:50%;border:0;background:#0B3B2C;color:#C5F249;font-size:24px;line-height:1;cursor:pointer}}
+.pubf-k{{display:inline-block;margin:0 0 8px;padding:4px 12px;border-radius:999px;background:#C5F249;color:#0B3B2C;font-weight:800;font-size:12px}}
+#pubf h2{{margin:0 0 6px;font-size:24px;line-height:1.15;color:#0B3B2C}}
+.pubf-s{{margin:0 0 16px;color:#4A5E57;font-size:14px}}
+.pubf-op{{border:0;margin:0 0 14px;padding:0;display:flex;flex-wrap:wrap;gap:8px}}
+.pubf-op legend{{font-weight:800;font-size:14px;margin-bottom:8px;padding:0}}
+.pubf-op label{{cursor:pointer}}.pubf-op input{{position:absolute;opacity:0;pointer-events:none}}
+.pubf-op span{{display:inline-block;padding:9px 16px;border-radius:999px;border:2px solid #0B3B2C;font-weight:700;font-size:14px;transition:background .2s,color .2s}}
+.pubf-op input:checked+span{{background:#0B3B2C;color:#C5F249}}.pubf-op input:focus-visible+span{{outline:3px solid #E87C48;outline-offset:2px}}
+.pubf-g{{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}}
+.pubf-g label{{display:flex;flex-direction:column;gap:5px;font-weight:700;font-size:13px}}
+.pubf-g label:nth-child(2),.pubf-w{{grid-column:1/-1}}
+.pubf-g input,.pubf-g select{{font:inherit;font-weight:500;font-size:15px;padding:11px 12px;border-radius:12px;border:1.5px solid #CFDCD5;background:#fff;color:#0F2A22;width:100%;box-sizing:border-box}}
+.pubf-g input:focus,.pubf-g select:focus{{outline:none;border-color:#0B3B2C;box-shadow:0 0 0 3px rgba(197,242,73,.6)}}
+.pubf-g .bad{{border-color:#D9692F;box-shadow:0 0 0 3px rgba(232,124,72,.25)}}
+.pubf-e{{margin:12px 0 0;color:#B4471A;font-weight:700;font-size:14px}}
+.pubf-ok{{margin-top:16px;width:100%;display:flex;align-items:center;justify-content:center;gap:10px;padding:15px;border:0;border-radius:999px;background:#25D366;color:#fff;font:inherit;font-weight:800;font-size:16px;cursor:pointer;box-shadow:0 10px 24px rgba(37,211,102,.35);transition:transform .2s}}
+.pubf-ok:hover{{transform:translateY(-2px)}}.pubf-ok svg{{width:22px;height:22px;fill:#fff}}
+.pubf-n{{margin:10px 0 0;text-align:center;font-size:12px;color:#6B7C75}}
+@media (max-width:480px){{.pubf-c{{padding:24px 18px 18px}}#pubf h2{{font-size:21px}}}}
+</style>
+<script>(function(){{var d=document.getElementById('pubf');if(!d||!d.showModal)return;var f=d.querySelector('form'),er=d.querySelector('.pubf-e');
+function num(v){{return (v||'').replace(/\\D/g,'')}}
+var pr=f.precio;pr.addEventListener('input',function(){{var n=num(pr.value);pr.value=n?'$'+(+n).toLocaleString('es-CO'):''}});
+document.querySelectorAll('[data-pubf]').forEach(function(a){{a.addEventListener('click',function(ev){{ev.preventDefault();ev.stopPropagation();er.hidden=true;d.showModal();window.gtag&&gtag('event','publicar_form_abrir',{{}})}},true)}});
+d.addEventListener('click',function(ev){{if(ev.target===d)d.close()}});
+d.querySelector('.pubf-ok').addEventListener('click',function(){{
+ var op=f.querySelector('input[name=op]:checked'),ok=true;[f.tipo,f.conj].forEach(function(x){{var b=!x.value.trim();x.classList.toggle('bad',b);if(b)ok=false}});
+ if(!op)ok=false;er.hidden=ok;if(!ok)return;
+ var L=['Hola PETRA, quiero '+op.value+' mi inmueble.','• Tipo: '+f.tipo.value,'• Conjunto: '+f.conj.value.trim()];
+ if(num(f.precio.value))L.push('• Precio que espero: '+f.precio.value);if(num(f.m2.value))L.push('• Área: '+num(f.m2.value)+' m²');
+ if(num(f.hab.value))L.push('• Habitaciones: '+num(f.hab.value));if(num(f.banos.value))L.push('• Baños: '+num(f.banos.value));
+ if(f.nombre.value.trim())L.push('• Mi nombre: '+f.nombre.value.trim());L.push('(Lo envío desde soypetra.com)');
+ window.gtag&&gtag('event','publicar_form_enviar',{{operacion:op.value,tipo:f.tipo.value}});
+ window.open('https://wa.me/{NUM_PETRA}?text='+encodeURIComponent(L.join('\\n')),'_blank','noopener');d.close()}});
+}})();</script>"""
+
+
 NAVIDAD = """<style>
 #nv-c{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1400}
 #nv-b{position:fixed;left:18px;bottom:18px;z-index:1450;width:48px;height:48px;border-radius:50%;border:0;background:#0B3B2C;color:#C5F249;display:none;place-items:center;cursor:pointer;box-shadow:0 10px 24px rgba(0,21,16,.3);transition:transform .3s cubic-bezier(.2,.8,.3,1.6),background .3s}
@@ -1522,6 +1589,7 @@ def documento(ruta, titulo, desc, main_html, ld=(), og_img=None, tipo_pagina="",
 {main_html}
 {pie()}
 {JS}
+{pub_form() if 'data-pubf' in main_html else ''}
 {NAVIDAD}
 </body>
 </html>
@@ -2779,7 +2847,7 @@ def landing():
 <li data-go="como-funciona" tabindex="0">{icono('calendario')}<span><b>Agenda tu visita</b><span>En el chat, fácil y rápido.</span></span></li>
 <li data-go="agentes" tabindex="0">{icono('personas')}<span><b>Te acompaña una Agente PETRA</b><span>Mamás del conjunto o cerca que te muestran el inmueble.</span></span></li>
 <li data-go="propietarios" tabindex="0">{icono('casa')}<span><b>También para propietarios</b><span>Arrienda, vende o administra tu inmueble con PETRA.</span></span></li>
-<li class="fb">{boton_wa("Hola PETRA, quiero publicar mi inmueble gratis (los encontré {origen}).", "Publica tu inmueble gratis en PETRA", clase="btn nar", num=NUM_PETRA)}</li>
+<li class="fb">{boton_wa("Hola PETRA, quiero publicar mi inmueble gratis (los encontré {origen}).", "Publica tu inmueble gratis en PETRA", clase="btn nar", num=NUM_PETRA).replace('<a ', '<a data-pubf ', 1)}</li>
 </ul>
 </div>
 </section>
@@ -2857,7 +2925,7 @@ def landing():
 <div class="pp4-tx"><span class="pp4-ib">{icono('casa')}</span><i class="pp4-ry" aria-hidden="true"></i>
 <h2 id="pp-t">¿Tienes un inmueble <em>en el conjunto?</em></h2>
 <p>Arriéndalo, véndelo o déjanos la administración con PETRA. Conectamos tu inmueble con personas que realmente quieren vivir en tu edificio.</p>
-<a class="pp4-btn" href="{wa_href("Hola PETRA, quiero publicar mi inmueble", NUM_PETRA)}" target="_blank" rel="noopener" data-wa="Hola PETRA, quiero publicar mi inmueble" data-conjunto="" data-inmueble="" data-op="" data-num="{NUM_PETRA}">{icono('edificio')}<span>Publica tu inmueble<br>con PETRA</span><svg class="fl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+<a class="pp4-btn" data-pubf href="{wa_href("Hola PETRA, quiero publicar mi inmueble", NUM_PETRA)}" target="_blank" rel="noopener" data-wa="Hola PETRA, quiero publicar mi inmueble" data-conjunto="" data-inmueble="" data-op="" data-num="{NUM_PETRA}">{icono('edificio')}<span>Publica tu inmueble<br>con PETRA</span><svg class="fl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
 <div class="pp4-foto"><img src="/img/agente_lobby.webp" alt="Agente PETRA en la portería de un edificio" loading="lazy" width="900" height="761"></div>
 </div>
 <div class="pp4-der">
