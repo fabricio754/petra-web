@@ -1159,6 +1159,20 @@ body.agv-on #nv-s{bottom:156px}}
 .bf-ck input:focus-visible+span{outline:3px solid var(--naranja);outline-offset:2px}
 .bf-lim{font:inherit;font-size:14px;font-weight:700;padding:10px 6px;border:0;background:none;color:var(--naranja2);text-decoration:underline;cursor:pointer}
 @media (max-width:640px){.bio-f2 select{flex:1 1 45%;min-width:0}.bf-ck{flex:1 1 40%}.bf-ck span{width:100%;justify-content:center}.bf-lim{flex-basis:100%;text-align:center}}
+.vrec{margin:26px auto;max-width:1200px;padding:0 0 4px}
+.vrec-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.vrec h2{display:flex;align-items:center;gap:10px;margin:0;font-size:22px;color:var(--bosque)}.vrec h2 em{font-style:normal;color:#5E9E1F}
+.vrec h2 .ico{width:26px!important;height:26px!important;min-width:0!important;color:var(--bosque)}
+.vrec-b{font:inherit;font-size:13px;font-weight:700;border:0;background:none;color:#6B7C75;text-decoration:underline;cursor:pointer}
+.vrec-l{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 10px;scrollbar-width:thin}
+.vrc{flex:0 0 220px;scroll-snap-align:start;display:flex;flex-direction:column;background:#fff;border-radius:18px;overflow:hidden;text-decoration:none;color:#0F2A22;box-shadow:0 6px 18px rgba(0,21,16,.08);border:1px solid #E3ECE7;transition:transform .2s,box-shadow .2s}
+.vrc:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(0,21,16,.14)}
+.vrc-f{position:relative;aspect-ratio:4/3;background:radial-gradient(circle at 30% 20%,#1A6B51,#0B3B2C 72%);display:grid;place-items:center}
+.vrc-f img{width:100%;height:100%;object-fit:cover}.vrc-f i{color:#C5F249;font-style:normal;font-weight:800;font-size:13px}
+.vrc-o{position:absolute;left:8px;top:8px;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:800;background:var(--naranja);color:#fff}.vrc-o.arriendo{background:var(--menta);color:var(--bosque)}
+.vrc-t{display:flex;flex-direction:column;gap:2px;padding:10px 12px 12px}.vrc-t b{font-size:16px}.vrc-t span{font-size:13px;color:#3C4A44;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.vrc-t small{font-size:11px;font-weight:700;color:#5E9E1F}
+.rec .vrec{margin:22px 0 0}
+@media (max-width:640px){.vrec{margin:18px 16px}.vrc{flex-basis:170px}.vrec h2{font-size:19px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 """
 
@@ -1309,7 +1323,13 @@ window.petraWA=function(r){(r||document).querySelectorAll('a[data-wa]').forEach(
  var h0=location.hash.slice(1);if(mov()&&ids.indexOf(h0)>-1)vista(h0);else if(mov())act('mapa');else spy();
  A.forEach(function(a){var h=a.getAttribute('href');if(h.indexOf('/#')!=0)return;a.addEventListener('click',function(ev){var id=h.slice(2),el=document.getElementById(id);if(!el)return;ev.preventDefault();if(mov())vista(id);else if(id=='buscar')scrollTo({top:0,behavior:'smooth'});else scrollTo({top:el.getBoundingClientRect().top+scrollY-8,behavior:'smooth'});history.replaceState(null,'',id=='buscar'?'/':'#'+id)})})})();
 window.petraVisto=function(sl){if(!sl)return;try{var V=JSON.parse(localStorage.getItem('petra_vistos')||'[]').filter(function(x){return x!=sl});V.unshift(sl);localStorage.setItem('petra_vistos',JSON.stringify(V.slice(0,12)))}catch(e){}};
-(function(){var v=document.getElementById('visto');v&&petraVisto(v.dataset.conj)})();
+(function(){var v=document.getElementById('visto');v&&petraVisto(v.dataset.conj);
+ if(v&&v.dataset.inm)try{var o=JSON.parse(v.dataset.inm),L=JSON.parse(localStorage.getItem('petra_vistos_inm')||'[]').filter(function(x){return x&&x.c!=o.c});L.unshift(o);localStorage.setItem('petra_vistos_inm',JSON.stringify(L.slice(0,10)))}catch(e){}
+ var R=document.querySelectorAll('.vrec');if(!R.length)return;var L=[];try{L=JSON.parse(localStorage.getItem('petra_vistos_inm')||'[]')}catch(e){}
+ function E(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+ R.forEach(function(r){var X=L.filter(function(x){return x&&x.u&&x.c!=r.dataset.excl});if(!X.length)return;
+  r.querySelector('.vrec-l').innerHTML=X.map(function(x){return '<a class="vrc" href="'+E(x.u)+'"><span class="vrc-f">'+(x.f?'<img src="'+E(x.f)+'" alt="" loading="lazy">':'<i>Fotos pronto</i>')+'<b class="vrc-o '+E(x.o)+'">'+E(x.o=='venta'?'Venta':'Arriendo')+'</b></span><span class="vrc-t"><b>'+E(x.p||'Precio: consultar')+'</b><span>'+E(x.t)+'</span><small>'+E(x.c)+'</small></span></a>'}).join('');
+  r.hidden=false;var b=r.querySelector('.vrec-b');b&&b.addEventListener('click',function(){try{localStorage.removeItem('petra_vistos_inm')}catch(e){}r.hidden=true})})})();
 (function(){var L=[].slice.call(document.querySelectorAll('.links a')),pg=document.body.dataset.pagina,mapa={bio:'portafolio',inmueble:'portafolio',edificio:'edificios',conjuntos:'edificios',barrio:'edificios',ciudad:'edificios'};var ULT='';function act(k){L.forEach(function(a){a.classList.toggle('act',a.dataset.s==k)});if(k==ULT)return;ULT=k;var a=L.filter(function(x){return x.dataset.s==k})[0],n=a&&a.parentNode;if(n&&n.scrollWidth>n.clientWidth)n.scrollTo({left:Math.max(0,a.offsetLeft-n.offsetLeft-16),behavior:'smooth'})}
 if(pg!='inicio'){act(mapa[pg]||'');return}var S=L.map(function(a){return document.getElementById(a.dataset.s)}).filter(Boolean);function spy(){var y=scrollY+120,k='buscar';S.forEach(function(s){if(s.offsetTop<=y)k=s.id});act(k)}addEventListener('scroll',spy,{passive:true});spy()})();
 var FV=[];try{FV=JSON.parse(localStorage.getItem('petra_favs')||'[]')}catch(e){}
@@ -1422,6 +1442,12 @@ def pie():
 <div><b>Contacto</b><span>WhatsApp {e(S['telefono_visible'])}</span><br><span>{e(cap(S['horario']))}</span></div>
 <p class="legal">© {HOY[:4]} PETRA Plataforma Inmobiliaria · Bogotá, Colombia</p>
 </div></footer>"""
+
+
+def vrec_html(excl=""):
+    """Fila «Vistos recientemente»: la llena el navegador con lo que la persona abrió (se guarda solo en su equipo)."""
+    return (f'<section class="vrec" hidden data-excl="{e(excl)}" aria-labelledby="vrec-t{e(excl)}"><div class="vrec-h"><h2 id="vrec-t{e(excl)}">{icono("historial")}Vistos <em>recientemente</em></h2>'
+            '<button type="button" class="vrec-b">Borrar</button></div><div class="vrec-l" tabindex="0" role="region" aria-label="Inmuebles vistos recientemente"></div></section>')
 
 
 def pub_form():
@@ -2204,7 +2230,10 @@ g.querySelectorAll('.cg-t[data-n]').forEach(function(t){{t.addEventListener('cli
                            "floorSize": {"@type": "QuantitativeValue", "value": i["m2"], "unitCode": "MTK"} if i.get("m2") else None,
                            "address": direccion_ld(c), "containedInPlace": {"@id": url_abs(ruta) + "#conjunto"}},
         })
-        pagina(r, i["titulo"] + " | PETRA", d, cuerpo + f'<i id="visto" hidden data-conj="{c["slug"]}"></i>', [listing, {"@context": "https://schema.org", **AGENTE_LD}, mig_ld],
+        f_v = foto_inm(c, i)
+        d_inm = json.dumps({"u": r, "c": i["codigo"], "o": i["operacion"], "p": precio_txt(i) or "", "f": f_v["src_s"] if f_v else "",
+                            "t": f'{i["tipo_txt"]} · {c["corto"]}'}, ensure_ascii=False)
+        pagina(r, i["titulo"] + " | PETRA", d, cuerpo + vrec_html(i["codigo"]) + f'<i id="visto" hidden data-conj="{c["slug"]}" data-inm="{e(d_inm)}"></i>', [listing, {"@context": "https://schema.org", **AGENTE_LD}, mig_ld],
                og_img=c["og"], tipo_pagina="inmueble")
 
 
@@ -2380,6 +2409,7 @@ cuerpo_bio = f"""<div class="bio-hero">
 <h1>Inmuebles disponibles <span>hoy</span></h1>
 <p class="lead">Apartamentos y casas en arriendo y venta en {e(ops_texto_ciudades(sorted({c["ciudad"] for c in conjuntos})))}. Toca «Contáctanos» y te respondemos por WhatsApp.</p>
 </div>
+{vrec_html()}
 <div class="bio-filtros" role="group" aria-label="Filtrar">
 <button type="button" data-op="" aria-pressed="true">Todos</button><button type="button" data-op="arriendo" aria-pressed="false">Arriendo</button><button type="button" data-op="venta" aria-pressed="false">Venta</button>
 <select aria-label="Conjunto"><option value="">Todos los conjuntos</option>{opciones_conj}</select>
@@ -2883,7 +2913,7 @@ def landing():
 <section id="recientes" class="rec" aria-labelledby="rec-t" hidden data-cj="{e(json.dumps(rec_data, ensure_ascii=False))}">
 <div class="wrap">
 <div class="rec-h"><span class="rec-ib">{icono('historial')}</span><div><h2 id="rec-t">Búsquedas <em>recientes</em><i class="rayos" aria-hidden="true"></i></h2><p>Retoma fácilmente los conjuntos e inmuebles que estuviste explorando.</p></div></div>
-<div class="rec-cin"><div class="rec-l" tabindex="0" role="region" aria-label="Conjuntos vistos recientemente"></div></div><div class="rec-nav"><button type="button" class="rec-fl izq" aria-label="Anteriores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="rec-pb" role="slider" tabindex="0" aria-label="Avance del carrusel" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div><div class="rec-dots" role="tablist" aria-label="Páginas de búsquedas recientes"></div><button type="button" class="rec-fl der" aria-label="Siguientes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
+<div class="rec-cin"><div class="rec-l" tabindex="0" role="region" aria-label="Conjuntos vistos recientemente"></div></div>{vrec_html()}<div class="rec-nav"><button type="button" class="rec-fl izq" aria-label="Anteriores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="rec-pb" role="slider" tabindex="0" aria-label="Avance del carrusel" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div><div class="rec-dots" role="tablist" aria-label="Páginas de búsquedas recientes"></div><button type="button" class="rec-fl der" aria-label="Siguientes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
 </div>
 </section>
 
