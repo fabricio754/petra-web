@@ -1225,7 +1225,7 @@ body.agv-on #nv-s{bottom:156px}}
 .fvd-tw .mej{background:#C5F249;border-radius:999px;padding:2px 8px}
 .fvd-tw tbody th:first-child,.fvd-tw thead th:first-child{position:sticky;left:0}
 .ret{max-width:760px;margin:48px auto 24px;text-align:center}.ret h1{font-size:clamp(28px,3.4vw,42px);margin:6px 0 14px}.ret p{font-size:17px;line-height:1.55;color:#3d4a45}.ret-k{display:inline-block;background:var(--menta);color:var(--bosque)!important;font-weight:700;font-size:14px!important;padding:6px 14px;border-radius:99px}.ret-b{margin:22px 0}.ret-l a{font-weight:600}
-section.ret{border-top:none!important}@media (max-width:700px){.ret{margin-top:8px}}
+section.ret{border-top:none!important}.e404 h2{font-size:22px;margin:30px 0 12px}.e404-c{justify-content:center}.e404-c a{text-decoration:none;font-weight:600}.e404-c small{opacity:.6;font-weight:500}.e404 .ret-b{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}@media (max-width:700px){.ret{margin-top:8px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 """
 
@@ -2465,6 +2465,29 @@ Escríbenos y te mostramos opciones parecidas.</p>
     doc = doc.replace('<meta name="robots" content="index,follow">', '<meta name="robots" content="noindex,follow">', 1)
     escribir(url.lstrip("/") + "index.html", doc)
     RETIRADAS.add(url.strip("/"))
+
+
+# --- página de error 404 (la sirve el hosting cuando una ruta no existe)
+cds = {}
+for c in conjuntos:
+    if c["inmuebles"]:
+        cds.setdefault((c["ciudad_slug"], c["ciudad"]), 0)
+        cds[(c["ciudad_slug"], c["ciudad"])] += len(c["inmuebles"])
+chips404 = "".join(f'<li><a href="/ciudades/{s}/">{e(n)} <small>{k}</small></a></li>' for (s, n), k in sorted(cds.items(), key=lambda x: -x[1]))
+cuerpo404 = f"""<section class="ret e404">
+<p class="ret-k">Error 404</p>
+<h1>No encontramos esta página</h1>
+<p>Puede que el enlace esté mal escrito o que la página ya no exista. Desde aquí puedes seguir buscando tu inmueble.</p>
+<p class="ret-b"><a class="btn" href="/inmobiliaria/">Ver inmuebles disponibles</a> {boton_wa("Hola, llegué a una página que no existe {origen}. ¿Me ayudan a encontrar un inmueble?", "Escríbenos por WhatsApp")}</p>
+<h2>Busca por ciudad</h2>
+<ul class="chips e404-c">{chips404}</ul>
+<p class="ret-l"><a href="/">Inicio</a> · <a href="/conjuntos/">Edificios conectados</a> · <a href="/#como-funciona">Cómo funciona</a> · <a href="/#preguntas">Preguntas frecuentes</a></p>
+</section>"""
+doc404 = documento("/404.html", "Página no encontrada | PETRA", "La página que buscas no existe. Mira los inmuebles disponibles en PETRA.",
+                   f'<main class="wrap">\n{cuerpo404}\n</main>', (), None, "error")
+doc404 = doc404.replace('<meta name="robots" content="index,follow">', '<meta name="robots" content="noindex,follow">', 1)
+doc404 = re.sub(r'<link rel="canonical" href="[^"]*">\n?', "", doc404, count=1)
+escribir("404.html", doc404)
 
 
 
