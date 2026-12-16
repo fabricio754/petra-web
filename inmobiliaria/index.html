@@ -19,7 +19,8 @@
 <meta name="theme-color" content="#001510">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="preconnect" href="https://unpkg.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" media="print" data-m="all" onload="this.media=this.dataset.m"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"></noscript>
 <style>
 :where(svg.i){fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 /* listas (ciudad, barrio, conjuntos): tarjetas de conjunto */
@@ -8095,7 +8096,7 @@ window.petraVisto=function(sl){if(!sl)return;try{var V=JSON.parse(localStorage.g
 (function(){var L=[].slice.call(document.querySelectorAll('.links a')),pg=document.body.dataset.pagina,mapa={bio:'portafolio',inmueble:'portafolio',edificio:'edificios',conjuntos:'edificios',barrio:'edificios',ciudad:'edificios'};var ULT='';function act(k){L.forEach(function(a){a.classList.toggle('act',a.dataset.s==k)});if(k==ULT)return;ULT=k;var a=L.filter(function(x){return x.dataset.s==k})[0],n=a&&a.parentNode;if(n&&n.scrollWidth>n.clientWidth)n.scrollTo({left:Math.max(0,a.offsetLeft-n.offsetLeft-16),behavior:'smooth'})}
 if(pg!='inicio'){act(mapa[pg]||'');return}var S=L.map(function(a){return document.getElementById(a.dataset.s)}).filter(Boolean);function spy(){var y=scrollY+120,k='buscar';S.forEach(function(s){if(s.offsetTop<=y)k=s.id});act(k)}addEventListener('scroll',spy,{passive:true});spy()})();
 var FV=[];try{FV=JSON.parse(localStorage.getItem('petra_favs')||'[]')}catch(e){}
-document.querySelectorAll('.fav').forEach(function(b){var k=b.dataset.cod;b.setAttribute('aria-pressed',FV.indexOf(k)>-1);b.addEventListener('click',function(){var i=FV.indexOf(k);i>-1?FV.splice(i,1):FV.push(k);b.setAttribute('aria-pressed',i<0);try{localStorage.setItem('petra_favs',JSON.stringify(FV))}catch(e){}})});
+window.petraFavBind=function(r){(r||document).querySelectorAll('.fav:not([data-fb])').forEach(function(b){b.dataset.fb=1;var k=b.dataset.cod;b.setAttribute('aria-pressed',FV.indexOf(k)>-1);b.addEventListener('click',function(){var i=FV.indexOf(k);i>-1?FV.splice(i,1):FV.push(k);b.setAttribute('aria-pressed',i<0);try{localStorage.setItem('petra_favs',JSON.stringify(FV))}catch(e){}})})};petraFavBind();
 document.querySelectorAll('a[href^="tel:"]').forEach(function(a){
   a.addEventListener('click',function(){gtag('event','telefono_click',{conjunto:a.dataset.conjunto||'',tipo_pagina:document.body.dataset.pagina||''});});
 });

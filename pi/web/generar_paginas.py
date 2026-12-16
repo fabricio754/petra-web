@@ -1271,7 +1271,7 @@ window.petraVisto=function(sl){if(!sl)return;try{var V=JSON.parse(localStorage.g
 (function(){var L=[].slice.call(document.querySelectorAll('.links a')),pg=document.body.dataset.pagina,mapa={bio:'portafolio',inmueble:'portafolio',edificio:'edificios',conjuntos:'edificios',barrio:'edificios',ciudad:'edificios'};var ULT='';function act(k){L.forEach(function(a){a.classList.toggle('act',a.dataset.s==k)});if(k==ULT)return;ULT=k;var a=L.filter(function(x){return x.dataset.s==k})[0],n=a&&a.parentNode;if(n&&n.scrollWidth>n.clientWidth)n.scrollTo({left:Math.max(0,a.offsetLeft-n.offsetLeft-16),behavior:'smooth'})}
 if(pg!='inicio'){act(mapa[pg]||'');return}var S=L.map(function(a){return document.getElementById(a.dataset.s)}).filter(Boolean);function spy(){var y=scrollY+120,k='buscar';S.forEach(function(s){if(s.offsetTop<=y)k=s.id});act(k)}addEventListener('scroll',spy,{passive:true});spy()})();
 var FV=[];try{FV=JSON.parse(localStorage.getItem('petra_favs')||'[]')}catch(e){}
-document.querySelectorAll('.fav').forEach(function(b){var k=b.dataset.cod;b.setAttribute('aria-pressed',FV.indexOf(k)>-1);b.addEventListener('click',function(){var i=FV.indexOf(k);i>-1?FV.splice(i,1):FV.push(k);b.setAttribute('aria-pressed',i<0);try{localStorage.setItem('petra_favs',JSON.stringify(FV))}catch(e){}})});
+window.petraFavBind=function(r){(r||document).querySelectorAll('.fav:not([data-fb])').forEach(function(b){b.dataset.fb=1;var k=b.dataset.cod;b.setAttribute('aria-pressed',FV.indexOf(k)>-1);b.addEventListener('click',function(){var i=FV.indexOf(k);i>-1?FV.splice(i,1):FV.push(k);b.setAttribute('aria-pressed',i<0);try{localStorage.setItem('petra_favs',JSON.stringify(FV))}catch(e){}})})};petraFavBind();
 document.querySelectorAll('a[href^="tel:"]').forEach(function(a){
   a.addEventListener('click',function(){gtag('event','telefono_click',{conjunto:a.dataset.conjunto||'',tipo_pagina:document.body.dataset.pagina||''});});
 });
@@ -1479,7 +1479,7 @@ def documento(ruta, titulo, desc, main_html, ld=(), og_img=None, tipo_pagina="",
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://unpkg.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"></noscript>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" media="print" data-m="all" onload="this.media=this.dataset.m"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"></noscript>
 <style>{CSS}</style>
 {ga_head()}
 {ld_html}
@@ -1664,6 +1664,20 @@ def tarjeta_inv(c, i):
             f'{boton_wa(msg_inm(c, i), "Consultar por WhatsApp", c["nombre"], i["codigo"], i["operacion"], clase="btn nar ivc-wa")}</div></div></article>')
 
 
+def invz_html():
+    """Tarjetas del inicio: el <article> (con sus datos para filtrar) va en el HTML y su
+    contenido se arma después en el navegador, para que la página cargue más rápido."""
+    cascaras, internos = [], []
+    for c, i in todos_inm:
+        t = tarjeta_mini(c, i)
+        k = t.index(">") + 1
+        assert t.endswith("</article>")
+        cascaras.append(t[:k] + "</article>")
+        internos.append(t[k:-len("</article>")])
+    datos = json.dumps(internos, ensure_ascii=False).replace("</", "<\\/")
+    return ("".join(cascaras), datos)
+
+
 def tarjeta_mini(c, i):
     f = foto_inm(c, i)
     foto = (f'<img src="{f["src_s"]}" alt="" loading="lazy" decoding="async" width="300" height="300">' if f else icono(tipo_icono(i["tipo"])))
@@ -1843,7 +1857,7 @@ var T=S.querySelector('.fv-tira');if(T){{if(T.scrollWidth<=T.clientWidth+4)S.que
 <div class="ub-b"><a class="btn nar" href="{e(llegar)}" target="_blank" rel="noopener">{icono('flecha2')}Cómo llegar {icono('flecha')}</a>{('<a class="btn ub-gm" href="' + e(c['mapa']) + '" target="_blank" rel="noopener">' + icono('mapa') + 'Ver en Google Maps ' + icono('externo') + '</a>') if c.get('mapa') else ''}</div>
 </div></div>
 </section>
-{('<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" media="print" onload="this.media='all'"><script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" onload="petraUb()"></script>') if c.get('lat') else ''}
+{('<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" media="print" data-m="all" onload="this.media=this.dataset.m"><script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" onload="petraUb()"></script>') if c.get('lat') else ''}
 <script>function petraUb(){{var el=document.getElementById('ubmapa');if(!el||!window.L)return;var ll=[+el.dataset.lat,+el.dataset.lng],m=L.map(el,{{scrollWheelZoom:false,zoomControl:false,doubleClickZoom:false}}).setView(ll,16);m.on('dblclick',function(ev){{m.flyTo(ev.latlng,Math.min(m.getZoom()+2,18),{{duration:.6}})}});L.control.zoom({{position:'bottomright'}}).addTo(m);
 L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{{z}}/{{y}}/{{x}}',{{maxZoom:19,attribution:'&copy; Esri, OpenStreetMap'}}).addTo(m);
 L.marker(ll,{{icon:L.divIcon({{className:'ub-pin',html:'<span class="ub-lb">'+el.dataset.n+'</span><span class="ub-pt"></span>',iconSize:[40,40],iconAnchor:[20,40]}})}}).addTo(m)}}
@@ -2611,6 +2625,7 @@ def landing():
     paso = lambda n, ic, t, d: f'<li class="paso"><span class="num">{n}</span>{icono(ic, "grande")}<h3>{t}</h3><p>{d}</p></li>'
     beneficio = lambda ic, t, d: f'<li>{icono(ic)}<span><b>{t}</b>{d}</span></li>'
 
+    INVZ = invz_html()
     main = f"""<main>
 <style>{CSS_HH2}</style>
 <section id="buscar" class="hh" aria-labelledby="h1">
@@ -2659,7 +2674,8 @@ def landing():
 <button type="submit" class="alz-go">{WA_SVG}Activar alerta por WhatsApp</button></form><p class="alz-listo" id="alz-listo" hidden></p></div>
 <div class="mis"><div class="eds">{''.join(fila_ed(c) for c in sorted(conjuntos, key=lambda c: -len(c["inmuebles"])))}</div>
 <script type="application/json" id="al-precios">{e(json.dumps({i["codigo"]: i.get("precio") or 0 for _, i in todos_inm}))}</script>
-<div class="inm-ocultos" id="invz" hidden>{''.join(tarjeta_mini(c, i) for c, i in todos_inm)}</div>
+<div class="inm-ocultos" id="invz" hidden>{INVZ[0]}</div><script type="application/json" id="invz-d">{INVZ[1]}</script>
+<script>(function(){{var hecho=0;window.petraInvLlenar=function(){{if(hecho)return;hecho=1;var z=document.getElementById('invz'),d=document.getElementById('invz-d');if(!z||!d)return;var D=JSON.parse(d.textContent),A=z.children;for(var i=0;i<A.length&&i<D.length;i++)A[i].innerHTML=D[i];d.remove();window.petraWA&&petraWA(z);window.petraFavBind&&petraFavBind(z)}};function ocio(){{(window.requestIdleCallback||function(f){{setTimeout(f,200)}})(petraInvLlenar,{{timeout:5000}})}}if(document.readyState=='complete')setTimeout(ocio,1500);else addEventListener('load',function(){{setTimeout(ocio,1500)}})}})();</script>
 <p class="sin" hidden>No encontramos inmuebles con esos filtros. {boton_wa("Hola, vi {origen} y estoy buscando un inmueble. ¿Me ayudas?", 'Cuéntanos qué buscas', '', '', '')}</p>
 <p class="sin-z" hidden>Aún no hay inmuebles publicados en esta zona. Escríbenos y te avisamos apenas haya uno. <a class="btn wa" id="wa-z" target="_blank" rel="noopener" data-wa="Hola, vi {{origen}} la zona. ¿Qué tienen disponible?" data-conjunto="" data-inmueble="" data-op="" href="#">{WA_SVG}Preguntar por WhatsApp</a></p></div>
 <a class="btn ver2" href="/conjuntos/" id="ver-todos"><span>Ver todos los edificios</span>{icono('flecha')}</a>
@@ -2789,7 +2805,7 @@ def landing():
 </main>
 <style>{CSS_LANDING}</style>
 <script>{JS_LANDING}</script>
-{('<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" media="print" onload="this.media='all'"><script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" onload="petraMapa()"></script>') if con_coord else ''}"""
+{('<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" media="print" data-m="all" onload="this.media=this.dataset.m"><script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" onload="petraMapa()"></script>') if con_coord else ''}"""
     doc = documento("/", titulo, desc, main, [web_ld, agente], tipo_pagina="inicio",
                     head_extra='<meta name="facebook-domain-verification" content="h9w46ps079fdd50sn5f9nvfk4jfwzq">')
     assert doc.count("<h1") == 1, "la landing debe tener un solo H1"
@@ -4554,7 +4570,7 @@ var sf=false;function go(){var FV=sf&&window.petraFavC?petraFavC():[],q=window.p
   var nb=r.querySelector('.ed3-n b');if(nb)nb.textContent=kk+(kk==1?' inmueble':' inmuebles');var kb=r.querySelector('.ed3-k');if(kb)kb.textContent=kk;var ks=r.querySelector('.ed3-ks');if(ks)ks.textContent=kk==1?' inmueble disponible':' inmuebles disponibles'});
  zc.textContent=sf?(ne?ne+(ne==1?' edificio guardado':' edificios guardados'):'Aún no tienes favoritos: toca el corazón de un edificio'):(ne?ne+(ne==1?' conjunto conectado':' conjuntos conectados'):'No hay edificios con esos filtros');
  sin.hidden=ne>0||sf;ver.hidden=false;ver.querySelector('span').textContent='Ver todos los edificios';
- var inv=!!(zsel||cj||auto);invz.hidden=!inv;edsw.hidden=inv;vb.hidden=!(zsel||cj);sinz.hidden=!inv||kz>0;
+ var inv=!!(zsel||cj||auto);if(inv)petraInvLlenar();invz.hidden=!inv;edsw.hidden=inv;vb.hidden=!(zsel||cj);sinz.hidden=!inv||kz>0;
  if(inv){if(cj&&UR[cj]){dt.innerHTML='<a href="'+UR[cj]+'">'+(NN[cj]||N[cj]).replace(/[<>&"]/g,'')+'</a>';df.href=UR[cj];df.hidden=false;var dv=document.getElementById('der-fav');if(dv){var fv=window.petraFavC&&petraFavC().indexOf(cj)>-1;dv.dataset.s=cj;dv.setAttribute('aria-pressed',!!fv);dv.setAttribute('aria-label',(fv?'Quitar de':'Guardar en')+' favoritos');dv.hidden=false}}else{var dv2=document.getElementById('der-fav');if(dv2)dv2.hidden=true;dt.textContent=zsel?'Inventario en '+zname:'Inmuebles en la zona';df.hidden=true}zc.textContent=kz+(kz==1?' inmueble disponible':' inmuebles disponibles')+(auto?' en '+nv+(nv==1?' edificio':' edificios'):'');sin.hidden=true;ver.hidden=!kz;ver.querySelector('span').textContent=kz==1?'Ver el inmueble':'Ver los '+kz+' inmuebles';window.petraAlz&&petraAlz(cj?(NN[cj]||N[cj]):(zsel?zname:'esta zona'),op)}else{dt.textContent=sf?'Mis favoritos':'Edificios de la zona';df.hidden=true;window.petraAlz&&petraAlz('')}
  var sk=inv?kz:(sf?ksf:k),se=inv?(cj?1:(auto?nv:ne)):ne,e1=document.getElementById('st-k');if(e1){hhCuenta(e1,sk);document.getElementById('st-kl').textContent=sk==1?'inmueble disponible':'inmuebles disponibles';hhCuenta(document.getElementById('st-e'),se);document.getElementById('st-el').textContent=(se==1?'edificio':'edificios')+(sf?' guardados':' en la zona')}
  var nf=0;[ti,a1||a2,p1||p2].forEach(function(x){if(x)nf++});var fb=document.getElementById('fbn');if(fb){fb.textContent=nf;fb.hidden=!nf}
@@ -4718,7 +4734,7 @@ document.querySelectorAll('.rec-h h2').forEach(function(h){var i=0;h.setAttribut
  window.petraMov=function(st){var on=!!(st.cj||st.zsel);A.hidden=!on;if(on)AT.textContent=st.nom||'Área seleccionada';
   var n=(st.op?1:0)+(st.ti?1:0)+(st.a?1:0)+(st.p?1:0);CN.textContent=n;CN.hidden=!n;
   if(!on){ult='';var zz=window.petraZoom||0,nv=document.querySelectorAll('.eds .ed3:not([hidden])').length;if(zz>=12||(zz>=10&&nv&&nv<=4))edif();else{cerrado=false;sh.hidden=true;firma=''}return}cerrado=false;
-  var ms=[].slice.call(document.querySelectorAll('#invz .mi')).filter(function(m){return !m.hidden}),fi=(st.cj||st.zsel)+'|'+ms.map(function(m){var f=m.querySelector('.fav');return f?f.dataset.cod:''}).join(',');
+  petraInvLlenar();var ms=[].slice.call(document.querySelectorAll('#invz .mi')).filter(function(m){return !m.hidden}),fi=(st.cj||st.zsel)+'|'+ms.map(function(m){var f=m.querySelector('.fav');return f?f.dataset.cod:''}).join(',');
   sh.hidden=false;if(fi!=firma)sh.classList.remove('min');sh.classList.remove('ed');uni=' inmueble';unis=' inmuebles';if(fi==firma)return;firma=fi;tot=ms.length;tr.innerHTML='';
   if(!tot){nn.textContent='0 inmuebles disponibles';var e=document.createElement('div');e.className='fs-v';e.innerHTML='<p>Aún no hay inmuebles publicados aquí. Escríbenos y te avisamos apenas haya uno.</p>';var wz=document.getElementById('wa-z').cloneNode(true);wz.removeAttribute('id');wz.removeAttribute('data-listo');e.appendChild(wz);tr.appendChild(e)}
   else{ms.forEach(function(m){tr.appendChild(tarjeta(m,st.nom))});tr.scrollLeft=0;cuenta()}

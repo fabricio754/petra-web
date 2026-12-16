@@ -19,7 +19,8 @@
 <meta name="theme-color" content="#001510">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="preconnect" href="https://unpkg.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" media="print" data-m="all" onload="this.media=this.dataset.m"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"></noscript>
 <style>
 :where(svg.i){fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 /* listas (ciudad, barrio, conjuntos): tarjetas de conjunto */
@@ -890,7 +891,7 @@ var T=S.querySelector('.fv-tira');if(T){if(T.scrollWidth<=T.clientWidth+4)S.quer
 <div class="ub-b"><a class="btn nar" href="https://www.google.com/maps/dir/?api=1&amp;destination=4.735204,-74.2821018" target="_blank" rel="noopener"><svg class="ico i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-flecha2"/></svg>Cómo llegar <svg class="ico i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-flecha"/></svg></a><a class="btn ub-gm" href="https://www.google.com/maps/search/?api=1&amp;query=4.735204,-74.2821018" target="_blank" rel="noopener"><svg class="ico i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mapa"/></svg>Ver en Google Maps <svg class="ico i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-externo"/></svg></a></div>
 </div></div>
 </section>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" onload="petraUb()"></script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" media="print" data-m="all" onload="this.media=this.dataset.m"><script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" onload="petraUb()"></script>
 <script>function petraUb(){var el=document.getElementById('ubmapa');if(!el||!window.L)return;var ll=[+el.dataset.lat,+el.dataset.lng],m=L.map(el,{scrollWheelZoom:false,zoomControl:false,doubleClickZoom:false}).setView(ll,16);m.on('dblclick',function(ev){m.flyTo(ev.latlng,Math.min(m.getZoom()+2,18),{duration:.6})});L.control.zoom({position:'bottomright'}).addTo(m);
 L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'&copy; Esri, OpenStreetMap'}).addTo(m);
 L.marker(ll,{icon:L.divIcon({className:'ub-pin',html:'<span class="ub-lb">'+el.dataset.n+'</span><span class="ub-pt"></span>',iconSize:[40,40],iconAnchor:[20,40]})}).addTo(m)}
@@ -980,7 +981,7 @@ window.petraVisto=function(sl){if(!sl)return;try{var V=JSON.parse(localStorage.g
 (function(){var L=[].slice.call(document.querySelectorAll('.links a')),pg=document.body.dataset.pagina,mapa={bio:'portafolio',inmueble:'portafolio',edificio:'edificios',conjuntos:'edificios',barrio:'edificios',ciudad:'edificios'};var ULT='';function act(k){L.forEach(function(a){a.classList.toggle('act',a.dataset.s==k)});if(k==ULT)return;ULT=k;var a=L.filter(function(x){return x.dataset.s==k})[0],n=a&&a.parentNode;if(n&&n.scrollWidth>n.clientWidth)n.scrollTo({left:Math.max(0,a.offsetLeft-n.offsetLeft-16),behavior:'smooth'})}
 if(pg!='inicio'){act(mapa[pg]||'');return}var S=L.map(function(a){return document.getElementById(a.dataset.s)}).filter(Boolean);function spy(){var y=scrollY+120,k='buscar';S.forEach(function(s){if(s.offsetTop<=y)k=s.id});act(k)}addEventListener('scroll',spy,{passive:true});spy()})();
 var FV=[];try{FV=JSON.parse(localStorage.getItem('petra_favs')||'[]')}catch(e){}
-document.querySelectorAll('.fav').forEach(function(b){var k=b.dataset.cod;b.setAttribute('aria-pressed',FV.indexOf(k)>-1);b.addEventListener('click',function(){var i=FV.indexOf(k);i>-1?FV.splice(i,1):FV.push(k);b.setAttribute('aria-pressed',i<0);try{localStorage.setItem('petra_favs',JSON.stringify(FV))}catch(e){}})});
+window.petraFavBind=function(r){(r||document).querySelectorAll('.fav:not([data-fb])').forEach(function(b){b.dataset.fb=1;var k=b.dataset.cod;b.setAttribute('aria-pressed',FV.indexOf(k)>-1);b.addEventListener('click',function(){var i=FV.indexOf(k);i>-1?FV.splice(i,1):FV.push(k);b.setAttribute('aria-pressed',i<0);try{localStorage.setItem('petra_favs',JSON.stringify(FV))}catch(e){}})})};petraFavBind();
 document.querySelectorAll('a[href^="tel:"]').forEach(function(a){
   a.addEventListener('click',function(){gtag('event','telefono_click',{conjunto:a.dataset.conjunto||'',tipo_pagina:document.body.dataset.pagina||''});});
 });
