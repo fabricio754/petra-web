@@ -1274,6 +1274,11 @@ section.ret{border-top:none!important}.alb{display:flex;align-items:center;gap:1
 .sim-r ul{list-style:none;margin:0;padding:12px 0 0;border-top:1px solid rgba(255,255,255,.15);display:grid;gap:8px}.sim-r li b{font-size:16px}
 @media (max-width:1079px){.sim-in{grid-template-columns:1fr;padding:20px}}@media (max-width:480px){.sim-f{grid-template-columns:1fr}}
 .par-s{margin:-6px 0 16px;color:#4A5E57}
+.hor-t{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:3000;display:flex;align-items:flex-start;gap:12px;width:min(440px,calc(100vw - 24px));background:#fff;color:#0B3B2C;border-radius:16px;padding:14px 12px 14px 16px;box-shadow:0 14px 36px rgba(0,21,16,.28);border:1px solid rgba(11,59,44,.1);animation:horin .25s ease-out}
+.hor-t svg{width:22px;height:22px;flex:none;fill:none;stroke:#B9531E;stroke-width:2.2;stroke-linecap:round;margin-top:1px}
+.hor-t div{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}.hor-t b{font-size:15px}.hor-t span{font-size:14px;line-height:1.4;color:#3D4F49}
+.hor-t button{flex:none;background:none;border:0;font-size:22px;line-height:1;color:#3D4F49;cursor:pointer;padding:0 4px;min-width:32px;min-height:32px}
+@keyframes horin{from{opacity:0;transform:translate(-50%,-10px)}to{opacity:1;transform:translate(-50%,0)}}
 /* accesibilidad: contraste mínimo 4.5:1 en textos sobre naranja y verde */
 .btn.nar,.badge.venta,.ofc-b:not(.arriendo),.mas-of,.ed2c .mas-of,.fv-tag,.ot-b:not(.arriendo),.pill.nar,.agv,.ot-v:hover,#ofertas .ofc-b.venta{background:#B9531E!important;border-color:#B9531E}
 .ot-b.arriendo{background:#157A55!important}.ot-w{background:#178046!important}.mi .badge.arriendo{background:#157A55!important}
@@ -1398,6 +1403,27 @@ def meta_head(titulo, desc, ruta, og_img, og_tipo="website", robots="index,follo
 
 
 # JS común: arma el mensaje de WhatsApp según ?fuente= y registra el clic en GA4.
+def festivos_co():
+    """Festivos de Colombia (Ley 51 de 1983) de este año y el siguiente, para el aviso de horario."""
+    def pascua(y):
+        a = y % 19; b, c = divmod(y, 100); d, e2 = divmod(b, 4); f = (b + 8) // 25; g = (b - f + 1) // 3
+        h = (19 * a + b - d - g + 15) % 30; i, k = divmod(c, 4); l = (32 + 2 * e2 + 2 * i - h - k) % 7
+        m = (a + 11 * h + 22 * l) // 451; mes = (h + l - 7 * m + 114) // 31; dia = (h + l - 7 * m + 114) % 31 + 1
+        return datetime.date(y, mes, dia)
+    def lunes(dd):
+        return dd + datetime.timedelta(days=(7 - dd.weekday()) % 7)
+    out = []
+    hoy = datetime.date.today()
+    for y in (hoy.year, hoy.year + 1):
+        D = datetime.date
+        fijos = [D(y, 1, 1), D(y, 5, 1), D(y, 7, 20), D(y, 8, 7), D(y, 12, 8), D(y, 12, 25)]
+        mov = [lunes(D(y, mm, dd)) for mm, dd in ((1, 6), (3, 19), (6, 29), (8, 15), (10, 12), (11, 1), (11, 11))]
+        p = pascua(y); td = datetime.timedelta
+        sem = [p - td(days=3), p - td(days=2), p + td(days=43), p + td(days=64), p + td(days=71)]
+        out += [x.isoformat() for x in fijos + mov + sem]
+    return sorted(set(out))
+
+
 JS = """<script>
 (function(){
 var F=%s,D=%s;
@@ -1470,8 +1496,20 @@ window.petraFavBind=function(r){(r||document).querySelectorAll('.fav[data-cod]:n
  D.querySelector('.fvd-wa').addEventListener('click',function(){var m=['Hola PETRA, me interesan estos inmuebles que guardé '+o+':'];
   FV.forEach(function(k,n){var d=FD[k]||{};m.push((n+1)+'. '+[d.t,d.cj,d.p].filter(Boolean).join(' · ')+' (código '+k+')'+(d.u?' '+'https://soypetra.com'+d.u:''))});
   m.push('¿Me ayudan a agendar las visitas?');window.gtag&&gtag('event','favoritos_enviar',{n:FV.length});
-  window.open('https://wa.me/'+N+'?text='+encodeURIComponent(m.join('\\n')),'_blank','noopener')});
+  window.open('https://wa.me/'+N+'?text='+encodeURIComponent(m.join('\\n')),'_blank','noopener');window.petraHorAviso&&petraHorAviso()});
  petraFavPinta()})();
+(function(){var FE=window.PETRA_FEST||[];
+ function bog(t){var q={};new Intl.DateTimeFormat('en-CA',{timeZone:'America/Bogota',year:'numeric',month:'2-digit',day:'2-digit',hour:'numeric',hourCycle:'h23',weekday:'short'}).formatToParts(t).forEach(function(x){q[x.type]=x.value});return {f:q.year+'-'+q.month+'-'+q.day,h:+q.hour,d:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(q.weekday)}}
+ function habil(b){return b.d>=1&&b.d<=5&&FE.indexOf(b.f)<0}
+ window.petraHorario=function(){try{var a=bog(new Date());if(habil(a)&&a.h>=8&&a.h<17)return '';if(habil(a)&&a.h<8)return 'hoy';
+  for(var k=1;k<15;k++){var b=bog(new Date(Date.now()+k*864e5));if(habil(b))return k==1?'mañana':'el '+['domingo','lunes','martes','miércoles','jueves','viernes','sábado'][b.d]}}catch(e){}return ''};
+ var T=null,tm=0;function cerrar(){if(T){T.remove();T=null}}
+ function avisa(){var c=petraHorario(),H=(window.PETRA_HOR||'');if(!c)return;cerrar();T=document.createElement('div');T.className='hor-t';T.setAttribute('role','status');
+  T.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>Estamos fuera de horario</b><span>Te respondemos '+c+' desde las 8&nbsp;a.&nbsp;m. Atendemos '+H+(H.slice(-1)=='.'?'':'.')+'</span></div><button type="button" aria-label="Cerrar aviso">×</button>';
+  T.querySelector('button').addEventListener('click',cerrar);document.body.appendChild(T);clearTimeout(tm);tm=setTimeout(cerrar,12000);window.gtag&&gtag('event','wa_fuera_horario',{tipo_pagina:document.body.dataset.pagina||''})}
+ window.petraHorAviso=avisa;
+ document.addEventListener('visibilitychange',function(){if(T&&!document.hidden){clearTimeout(tm);tm=setTimeout(cerrar,10000)}});
+ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a[href*="wa.me/"]');if(!a)return;var m=(a.getAttribute('href').match(/wa[.]me[/]([0-9]+)/)||[])[1];if(m==N)avisa()},true)})();
 document.querySelectorAll('a[href^="tel:"]').forEach(function(a){
   a.addEventListener('click',function(){gtag('event','telefono_click',{conjunto:a.dataset.conjunto||'',tipo_pagina:document.body.dataset.pagina||''});});
 });
@@ -1485,6 +1523,7 @@ document.querySelectorAll('button.video').forEach(function(b){
 });
 })();
 </script>""" % (json.dumps(FUENTES, ensure_ascii=False), json.dumps(ORIGEN_DEFECTO), S["whatsapp"])
+JS = JS.replace("window.PETRA_FEST||[]", json.dumps(festivos_co())).replace("(window.PETRA_HOR||'')", json.dumps(re.sub(r"(\d+) ([ap])\. m\.", "\\1\u00a0\\2.\u00a0m.", S["horario"]), ensure_ascii=False))
 JS = JS.replace("(window.WA_ICO||'')", json.dumps('<svg viewBox="0 0 24 24" aria-hidden="true">' + WA_PATH + '</svg>'))
 
 
@@ -3184,7 +3223,7 @@ def faq_datos():
          "agenda tu visita; y conoce el inmueble con un Agente PETRA."),
         ("¿Cómo agendo una visita?",
          "En la página de cada inmueble toca «Agendar visita». Se abre WhatsApp con el código del inmueble ya escrito y te respondemos con los horarios disponibles. "
-         f"Atendemos {horario}."),
+         f"Atendemos {horario.rstrip('.')}."),
         ("¿Qué significa «Verificación PETRA»?",
          "Son cuatro revisiones: que la información del inmueble esté verificada, que la disponibilidad esté confirmada, que las fotografías sean reales "
          "y que tenga un agente responsable asignado. En cada inmueble ves cuáles ya están completas."),
@@ -3239,6 +3278,37 @@ function sub(ev){if(skip){skip=false;return}var fm=ev.target,x=fm===F?Q:B;if(!x|
  if(D){var r=D[k(v)];if(!r)return;ev.preventDefault();ev.stopImmediatePropagation();window.gtag&&gtag('event','buscar_codigo',{codigo:r[1]});location.href=r[0];return}
  ev.preventDefault();ev.stopImmediatePropagation();buscar(v).then(function(r){if(r){window.gtag&&gtag('event','buscar_codigo',{codigo:r[1]});location.href=r[0]}else{skip=true;if(fm.requestSubmit)fm.requestSubmit();else fm.dispatchEvent(new Event('submit',{cancelable:true}))}})}
 F&&F.addEventListener('submit',sub,true);var BT=document.getElementById('btop');BT&&BT.addEventListener('submit',sub,true);
+})();</script>
+"""
+
+
+# --- «Sigue tu búsqueda»: guarda los filtros del inicio y ofrece retomarlos en la próxima visita
+SIGUE_HTML = """<div id="sigue" hidden role="region" aria-label="Sigue tu búsqueda"><span class="sg-t"><b>Sigue tu búsqueda</b><span></span></span><button type="button" class="sg-ok">Retomar</button><button type="button" class="sg-x" aria-label="Descartar">×</button></div>
+<style>#sigue{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:1500;display:flex;align-items:center;gap:12px;max-width:calc(100% - 24px);padding:10px 10px 10px 18px;border-radius:999px;background:var(--bosque);color:#fff;box-shadow:0 14px 34px rgba(0,21,16,.35);animation:sg .3s ease-out}
+#sigue[hidden]{display:none}.sg-t{display:flex;flex-direction:column;min-width:0;line-height:1.25}.sg-t b{color:var(--menta);font-size:13px}.sg-t span{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sg-ok{flex:none;border:0;border-radius:999px;background:var(--menta);color:var(--bosque);font:inherit;font-weight:800;padding:10px 18px;cursor:pointer}.sg-x{flex:none;width:34px;height:34px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:20px;line-height:1;cursor:pointer}
+body.app #sigue{bottom:96px}@keyframes sg{from{opacity:0;transform:translate(-50%,10px)}}</style>
+<script>(function(){var f=document.querySelector('form.filtros'),S=document.getElementById('sigue');if(!f||!S)return;var K='petra_busqueda',D=30*864e5,quieto=0,tg;
+var C=['q','tipo','pmin','pmax','m2min','m2max'];function segs(){return [].slice.call(f.querySelectorAll('[data-op][aria-pressed]'))}
+function leer(){var o={};C.forEach(function(k){var x=f.elements[k];if(x&&x.value&&String(x.value).trim())o[k]=String(x.value).trim()});var b=segs().filter(function(b){return b.getAttribute('aria-pressed')=='true'})[0];if(b)o.op=b.dataset.op;return o}
+function guardar(){if(quieto)return;var o=leer();try{if(Object.keys(o).length){o.t=Date.now();localStorage.setItem(K,JSON.stringify(o))}else localStorage.removeItem(K)}catch(e){}}
+function luego(){clearTimeout(tg);tg=setTimeout(guardar,900)}
+f.addEventListener('input',luego);f.addEventListener('change',luego);segs().forEach(function(b){b.addEventListener('click',luego)});
+var g=null;try{g=JSON.parse(localStorage.getItem(K)||'null')}catch(e){}
+if(!g||!g.t||Date.now()-g.t>D||location.search||location.hash)return;
+var tx=f.elements.tipo,tt='';if(g.tipo&&tx&&tx.options){[].forEach.call(tx.options,function(o){if(o.value==g.tipo)tt=o.text})}
+var P=[g.op?(g.op=='venta'?'Venta':'Arriendo'):'',g.q||'',tt,g.pmin?'desde '+g.pmin:'',g.pmax?'hasta '+g.pmax:'',g.m2min?'desde '+g.m2min+' m²':'',g.m2max?'hasta '+g.m2max+' m²':''].filter(Boolean);
+if(!P.length)return;S.querySelector('.sg-t span').textContent=P.join(' · ');
+setTimeout(function(){if(!Object.keys(leer()).length)S.hidden=false},1200);
+S.querySelector('.sg-x').addEventListener('click',function(){S.hidden=true;try{localStorage.removeItem(K)}catch(e){}});
+S.querySelector('.sg-ok').addEventListener('click',function(){S.hidden=true;quieto=1;
+ C.forEach(function(k){var x=f.elements[k];if(x&&g[k]!=null)x.value=g[k]});
+ if(g.op){var b=segs().filter(function(b){return b.dataset.op==g.op})[0];if(b&&b.getAttribute('aria-pressed')!='true')b.click()}
+ f.dispatchEvent(new Event('input',{bubbles:true}));f.dispatchEvent(new Event('change',{bubbles:true}));
+ var bt=document.getElementById('btop-in');if(bt&&g.q)bt.value=g.q;
+ if(g.q){if(f.requestSubmit)f.requestSubmit();else f.dispatchEvent(new Event('submit',{cancelable:true}))}
+ window.gtag&&gtag('event','retomar_busqueda',{});setTimeout(function(){quieto=0},1500)});
+setTimeout(function(){S.hidden=true},20000);
 })();</script>
 """
 
@@ -3611,6 +3681,7 @@ function ocio(){{traer();(window.requestIdleCallback||function(f){{setTimeout(f,
 </div>
 </section>
 {COD_HTML}
+{SIGUE_HTML}
 {FAQ_HTML}
 </main>
 <style>{CSS_LANDING}</style>
