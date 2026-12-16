@@ -1273,6 +1273,7 @@ section.ret{border-top:none!important}.alb{display:flex;align-items:center;gap:1
 .sim-c small,.sim-r li small{display:block;color:#9CFBD7;font-size:12.5px}.sim-c b{display:block;font-size:30px;line-height:1.1;margin:2px 0 12px}
 .sim-r ul{list-style:none;margin:0;padding:12px 0 0;border-top:1px solid rgba(255,255,255,.15);display:grid;gap:8px}.sim-r li b{font-size:16px}
 @media (max-width:1079px){.sim-in{grid-template-columns:1fr;padding:20px}}@media (max-width:480px){.sim-f{grid-template-columns:1fr}}
+.par-s{margin:-6px 0 16px;color:#4A5E57}
 /* accesibilidad: contraste mínimo 4.5:1 en textos sobre naranja y verde */
 .btn.nar,.badge.venta,.ofc-b:not(.arriendo),.mas-of,.ed2c .mas-of,.fv-tag,.ot-b:not(.arriendo),.pill.nar,.agv,.ot-v:hover,#ofertas .ofc-b.venta{background:#B9531E!important;border-color:#B9531E}
 .ot-b.arriendo{background:#157A55!important}.ot-w{background:#178046!important}.mi .badge.arriendo{background:#157A55!important}
@@ -1924,6 +1925,44 @@ function calc(){{var P=n(f.precio.value),ini=d(f.ini.value),t=d(f.tasa.value),m=
 f.addEventListener('input',calc);f.addEventListener('change',calc);f.addEventListener('submit',function(e){{e.preventDefault()}});calc()}})();</script>"""
 
 
+def parecidos_html(c, i, n=6):
+    """«También te puede interesar»: inmuebles de OTROS conjuntos de la misma ciudad, misma operación y tipo."""
+    cand = []
+    for c2 in conjuntos:
+        if c2 is c or c2["ciudad_slug"] != c["ciudad_slug"]:
+            continue
+        for x in c2["inmuebles"]:
+            if x["operacion"] != i["operacion"] or x["tipo"] != i["tipo"]:
+                continue
+            p = 0.0
+            if i.get("habitaciones") and x.get("habitaciones"):
+                p += abs(int(i["habitaciones"]) - int(x["habitaciones"]))
+            elif i.get("habitaciones") or x.get("habitaciones"):
+                p += 1
+            if i.get("precio") and x.get("precio"):
+                p += min(abs(x["precio"] - i["precio"]) / i["precio"], 1) * 3
+            else:
+                p += 2
+            if c.get("barrio_slug") and c2.get("barrio_slug") == c.get("barrio_slug"):
+                p -= 0.5
+            if not foto_inm(c2, x):
+                p += 1
+            cand.append((p, completitud(x), c2["slug"], x["codigo"], c2, x))
+    if not cand:
+        return ""
+    cand.sort(key=lambda t: t[:4])
+    vistos, sel = {}, []
+    for t in cand:  # máximo 2 por conjunto, para que haya variedad
+        if vistos.get(t[2], 0) < 2:
+            vistos[t[2]] = vistos.get(t[2], 0) + 1
+            sel.append(t)
+        if len(sel) == n:
+            break
+    return ('<section class="ots par" aria-labelledby="par-t"><h2 id="par-t">También te puede interesar en ' + e(c["ciudad"]) + '</h2>'
+            '<p class="par-s">' + e(f'{(TIPOS.get(i["tipo"]) or (0, i["tipo_txt"] + "s"))[1]} en {i["operacion"]} en otros conjuntos con PETRA.') + '</p>'
+            '<div class="ot-l">' + "".join(tarjeta_ot(c2, x) for *_, c2, x in sel) + '</div></section>')
+
+
 def msg_visita(c, i):
     ub = f", {i['ubic']}" if i["ubic"] else ""
     return (f"Hola, vi {{origen}} el {i['tipo_txt'].lower()} en {i['operacion']} de "
@@ -2559,6 +2598,7 @@ g.querySelectorAll('.cg-t[data-n]').forEach(function(t){{t.addEventListener('cli
 </div>
 {conj_html}
 {('<section class="ots" id="otros" aria-labelledby="otros-t"><h2 id="otros-t">Otros inmuebles en ' + e(c['nombre']) + '</h2><div class="ot-l">' + ''.join(tarjeta_ot(c, x) for x in hermanos[:6]) + '</div>' + (f'<p class="ot-mas"><a href="{ruta}#inventario">Ver los {len(hermanos) + 1} inmuebles de {e(c["corto"])} {icono("flecha")}</a></p>' if len(hermanos) > 6 else '') + '</section>') if hermanos else ''}
+{parecidos_html(c, i)}
 <section><p>{f'<a href="/barrios/{c["barrio_slug"]}/">Inmuebles en {e(c["barrio"])}</a> · ' if c.get('barrio') else ''}<a href="/ciudades/{c['ciudad_slug']}/">Inmuebles en {e(c['ciudad'])}</a> · <a href="/">Inicio</a></p></section>"""
         oferta = limpiar({"@type": "Offer", "businessFunction": "http://purl.org/goodrelations/v1#" + ("LeaseOut" if i["operacion"] == "arriendo" else "Sell"),
                           "priceCurrency": "COP", "price": i.get("precio"), "availability": "https://schema.org/InStock",
