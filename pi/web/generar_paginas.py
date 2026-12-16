@@ -1224,6 +1224,8 @@ body.agv-on #nv-s{bottom:156px}}
 .fvd-tw td{font-weight:700;color:#0F2A22}.fvd-tw .cs{color:#B4471A;font-weight:600}
 .fvd-tw .mej{background:#C5F249;border-radius:999px;padding:2px 8px}
 .fvd-tw tbody th:first-child,.fvd-tw thead th:first-child{position:sticky;left:0}
+.ret{max-width:760px;margin:48px auto 24px;text-align:center}.ret h1{font-size:clamp(28px,3.4vw,42px);margin:6px 0 14px}.ret p{font-size:17px;line-height:1.55;color:#3d4a45}.ret-k{display:inline-block;background:var(--menta);color:var(--bosque)!important;font-weight:700;font-size:14px!important;padding:6px 14px;border-radius:99px}.ret-b{margin:22px 0}.ret-l a{font-weight:600}
+section.ret{border-top:none!important}@media (max-width:700px){.ret{margin-top:8px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 """
 
@@ -2410,6 +2412,60 @@ g.querySelectorAll('.cg-t[data-n]').forEach(function(t){{t.addEventListener('cli
 
 
 og_limpiar()
+
+# --- inmuebles retirados: el enlace viejo sigue funcionando y muestra alternativas
+REG_PUB = os.path.join(RAIZ, "pi", "web", "publicados.json")
+try:
+    with open(REG_PUB, encoding="utf-8") as fh:
+        registro = json.load(fh)
+except (OSError, ValueError):
+    registro = {}
+publicadas = set()
+for c in conjuntos:
+    for i in c["inmuebles"]:
+        publicadas.add(i["url"])
+        registro[i["url"]] = {"cj": c["slug"], "c": i["codigo"], "t": i["titulo"], "op": i["operacion"], "tipo": i["tipo_txt"]}
+with open(REG_PUB, "w", encoding="utf-8") as fh:
+    json.dump(dict(sorted(registro.items())), fh, ensure_ascii=False, indent=1)
+    fh.write("\n")
+viejas = {"/" + v.strip("/") + "/" for v in D.get("redirecciones", {})}
+por_slug = {c["slug"]: c for c in conjuntos}
+RETIRADAS = set()
+for url, x in sorted(registro.items()):
+    if url in publicadas or url in viejas:
+        continue
+    c = por_slug.get(x["cj"])
+    lugar = c["corto"] if c else "este conjunto"
+    msg = (f"Hola, vi {{origen}} el {x['tipo'].lower()} en {x['op']} de {lugar} (código {x['c']}), "
+           f"pero ya no está disponible. ¿Tienen algo parecido?")
+    if c and c["inmuebles"]:
+        otros = sorted(c["inmuebles"], key=lambda i: (i["operacion"] != x["op"], completitud(i)))
+        alt = (f'<section class="ots" aria-labelledby="otros-t"><h2 id="otros-t">Disponibles en {e(c["nombre"])}</h2>'
+               f'<div class="ot-l">{"".join(tarjeta_ot(c, i) for i in otros[:6])}</div>'
+               + (f'<p class="ot-mas"><a href="{c["url"]}#inventario">Ver los {len(otros)} inmuebles de {e(c["corto"])} {icono("flecha")}</a></p>' if len(otros) > 6 else "")
+               + "</section>")
+    else:
+        alt = ""
+    enlaces = []
+    if c:
+        enlaces.append(f'<a href="{c["url"]}">Ver {e(c["corto"])}</a>')
+        enlaces.append(f'<a href="/ciudades/{c["ciudad_slug"]}/">Inmuebles en {e(c["ciudad"])}</a>')
+    enlaces += ['<a href="/inmobiliaria/">Todos los inmuebles</a>', '<a href="/">Inicio</a>']
+    cuerpo = f"""<section class="ret">
+<p class="ret-k">Código {e(x['c'])}</p>
+<h1>Este inmueble ya no está disponible</h1>
+<p>El {e(x['tipo'].lower())} en {e(x['op'])} de {e(lugar)} ya no está publicado. Puede que ya se haya {'arrendado' if x['op'] == 'arriendo' else 'vendido'}.
+Escríbenos y te mostramos opciones parecidas.</p>
+<p class="ret-b">{boton_wa(msg, "Buscar algo parecido por WhatsApp", c["corto"] if c else "", x["c"], x["op"])}</p>
+<p class="ret-l">{" · ".join(enlaces)}</p>
+</section>
+{alt}"""
+    doc = documento(url, x["t"] + " · No disponible | PETRA", f"Este inmueble ya no está disponible. Mira otros inmuebles en {lugar} con PETRA.",
+                    f'<main class="wrap">\n{cuerpo}\n</main>', (), c["og"] if c else None, "retirado")
+    doc = doc.replace('<meta name="robots" content="index,follow">', '<meta name="robots" content="noindex,follow">', 1)
+    escribir(url.lstrip("/") + "index.html", doc)
+    RETIRADAS.add(url.strip("/"))
+
 
 
 GRID_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>'
@@ -5354,7 +5410,7 @@ for conj, cosa, que in FALTA:
 escribir("pi/web/FALTANTES.md", "\n".join(lineas) + "\n")
 
 # borra páginas de inmuebles, conjuntos, barrios y ciudades que ya no existen (vendidos, arrendados, retirados)
-generadas = {r.strip("/") for r, _, _ in PAGINAS}
+generadas = {r.strip("/") for r, _, _ in PAGINAS} | RETIRADAS
 borradas = 0
 for carpeta in ("conjuntos", "barrios", "ciudades"):
     for dirpath, _, archivos in sorted(os.walk(os.path.join(RAIZ, carpeta)), reverse=True):
