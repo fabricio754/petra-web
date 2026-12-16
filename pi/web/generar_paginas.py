@@ -1696,7 +1696,6 @@ def documento(ruta, titulo, desc, main_html, ld=(), og_img=None, tipo_pagina="",
 <meta name="theme-color" content="#001510">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://unpkg.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" media="print" data-m="all" onload="this.media=this.dataset.m"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"></noscript>
 <style>{CSS}</style>
 {ga_head()}
@@ -2207,7 +2206,7 @@ var T=S.querySelector('.fv-tira');if(T){{if(T.scrollWidth<=T.clientWidth+4)S.que
 <div class="ub-b"><a class="btn nar" href="{e(llegar)}" target="_blank" rel="noopener">{icono('flecha2')}Cómo llegar {icono('flecha')}</a>{('<a class="btn ub-gm" href="' + e(c['mapa']) + '" target="_blank" rel="noopener">' + icono('mapa') + 'Ver en Google Maps ' + icono('externo') + '</a>') if c.get('mapa') else ''}</div>
 </div></div>
 </section>
-{('<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" media="print" data-m="all" onload="this.media=this.dataset.m"><script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" onload="petraUb()"></script>') if c.get('lat') else ''}
+{('<link rel="stylesheet" href="/vendor/leaflet-1.9.4/leaflet.css" media="print" data-m="all" onload="this.media=this.dataset.m"><script defer src="/vendor/leaflet-1.9.4/leaflet.js" onload="petraUb()"></script>') if c.get('lat') else ''}
 <script>function petraUb(){{var el=document.getElementById('ubmapa');if(!el||!window.L)return;var ll=[+el.dataset.lat,+el.dataset.lng],m=L.map(el,{{scrollWheelZoom:false,zoomControl:false,doubleClickZoom:false}}).setView(ll,16);m.on('dblclick',function(ev){{m.flyTo(ev.latlng,Math.min(m.getZoom()+2,18),{{duration:.6}})}});L.control.zoom({{position:'bottomright'}}).addTo(m);
 L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{{z}}/{{y}}/{{x}}',{{maxZoom:19,attribution:'&copy; Esri, OpenStreetMap'}}).addTo(m);
 L.marker(ll,{{icon:L.divIcon({{className:'ub-pin',html:'<span class="ub-lb">'+el.dataset.n+'</span><span class="ub-pt"></span>',iconSize:[40,40],iconAnchor:[20,40]}})}}).addTo(m)}}
@@ -3243,7 +3242,7 @@ def landing():
 </main>
 <style>{CSS_LANDING}</style>
 <script>{JS_LANDING}</script>
-{('<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" media="print" data-m="all" onload="this.media=this.dataset.m"><script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" onload="petraMapa()"></script>') if con_coord else ''}"""
+{('<link rel="stylesheet" href="/vendor/leaflet-1.9.4/leaflet.css" media="print" data-m="all" onload="this.media=this.dataset.m"><script defer src="/vendor/leaflet-1.9.4/leaflet.js" onload="petraMapa()"></script>') if con_coord else ''}"""
     doc = documento("/", titulo, desc, main, [web_ld, agente, FAQ_LD], tipo_pagina="inicio",
                     head_extra='<meta name="facebook-domain-verification" content="h9w46ps079fdd50sn5f9nvfk4jfwzq">')
     assert doc.count("<h1") == 1, "la landing debe tener un solo H1"
