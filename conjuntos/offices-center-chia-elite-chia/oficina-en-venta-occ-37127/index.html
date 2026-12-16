@@ -959,6 +959,7 @@ section.ret{border-top:none!important}.alb{display:flex;align-items:center;gap:1
 .sim-c small,.sim-r li small{display:block;color:#9CFBD7;font-size:12.5px}.sim-c b{display:block;font-size:30px;line-height:1.1;margin:2px 0 12px}
 .sim-r ul{list-style:none;margin:0;padding:12px 0 0;border-top:1px solid rgba(255,255,255,.15);display:grid;gap:8px}.sim-r li b{font-size:16px}
 @media (max-width:1079px){.sim-in{grid-template-columns:1fr;padding:20px}}@media (max-width:480px){.sim-f{grid-template-columns:1fr}}
+.par-s{margin:-6px 0 16px;color:#4A5E57}
 /* accesibilidad: contraste mínimo 4.5:1 en textos sobre naranja y verde */
 .btn.nar,.badge.venta,.ofc-b:not(.arriendo),.mas-of,.ed2c .mas-of,.fv-tag,.ot-b:not(.arriendo),.pill.nar,.agv,.ot-v:hover,#ofertas .ofc-b.venta{background:#B9531E!important;border-color:#B9531E}
 .ot-b.arriendo{background:#157A55!important}.ot-w{background:#178046!important}.mi .badge.arriendo{background:#157A55!important}
@@ -1040,6 +1041,7 @@ var g=S.querySelector('.cg');if(!g)return;var L=JSON.parse(g.dataset.g),k=0,im=g
 function ir(x){k=(x+L.length)%L.length;im.style.opacity=0;setTimeout(function(){im.src=L[k];im.style.opacity=1},150);n.textContent=k+1;g.querySelectorAll('.cg-t[data-n]').forEach(function(t){t.classList.toggle('on',+t.dataset.n==k)})}
 g.querySelectorAll('.cg-ar').forEach(function(b){b.addEventListener('click',function(){ir(k+(b.classList.contains('der')?1:-1))})});
 g.querySelectorAll('.cg-t[data-n]').forEach(function(t){t.addEventListener('click',function(){ir(+t.dataset.n)})})})();</script>
+
 
 <section><p><a href="/barrios/tranquilandia-chia/">Inmuebles en Tranquilandia</a> · <a href="/ciudades/chia/">Inmuebles en Chía</a> · <a href="/">Inicio</a></p></section><section class="vrec" hidden data-excl="OCC-37127" aria-labelledby="vrec-tOCC-37127"><div class="vrec-h"><h2 id="vrec-tOCC-37127"><svg class="ico i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-historial"/></svg>Vistos <em>recientemente</em></h2><button type="button" class="vrec-b">Borrar</button></div><div class="vrec-l" tabindex="0" role="region" aria-label="Inmuebles vistos recientemente"></div></section><i id="visto" hidden data-conj="offices-center-chia-elite-chia" data-inm="{&quot;u&quot;: &quot;/conjuntos/offices-center-chia-elite-chia/oficina-en-venta-occ-37127/&quot;, &quot;c&quot;: &quot;OCC-37127&quot;, &quot;o&quot;: &quot;venta&quot;, &quot;p&quot;: &quot;$200.000.000&quot;, &quot;f&quot;: &quot;/img/conjuntos/offices-center-chia-elite-chia/1-600.webp&quot;, &quot;t&quot;: &quot;Oficina · Offices Center Chía Elite&quot;}"></i>
 </main>
