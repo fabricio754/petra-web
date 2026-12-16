@@ -1167,9 +1167,18 @@ body.agv-on #nv-s{bottom:156px}}
 .mi-f .nuevo{left:6px;bottom:6px;padding:4px 8px 4px 7px;font-size:10.5px}
 .nuevo.bajo{background:#E87C48;color:#fff}.nuevo.bajo:before{background:#fff}s.antes,s.ic-antes{color:#8A9690;font-weight:600;font-size:.8em;text-decoration-thickness:1.5px}s.ic-antes{display:block;margin-top:4px;font-size:14px}
 .nuevo.nuevo-k{position:static;margin-left:12px;font-size:13px;vertical-align:middle;box-shadow:none}
-.cmp{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;border:2px solid var(--bosque);color:var(--bosque);font-weight:800;font-size:15px;text-decoration:none;background:#fff;transition:background .2s,color .2s,transform .2s}
-.cmp svg{width:18px;height:18px}
-.cmp:hover{background:var(--bosque);color:#C5F249;transform:translateY(-2px)}
+.fpr{font:inherit;cursor:pointer}@media (max-width:1079px){.fpr{display:none!important}}
+.ficha[hidden]{display:none}
+@media print{html.fimp body>*:not(#ficha){display:none!important}html.fimp #ficha{display:block!important}html.fimp body{background:#fff!important;padding:0!important;margin:0!important}
+@page{size:letter;margin:12mm}
+#ficha{color:#0F2A22;font-family:Inter,Arial,sans-serif}.fi-h{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #0B3B2C;padding-bottom:10px;margin-bottom:14px}.fi-h img{height:34px;width:auto}.fi-h span{font-weight:800;color:#0B3B2C;font-size:16px}
+.fi-f img{width:100%;height:330px;object-fit:cover;border-radius:12px;display:block}.fi-op{display:inline-block;margin:16px 0 4px;padding:4px 12px;border-radius:99px;background:#0B3B2C;color:#fff!important;font-weight:800;font-size:13px;text-transform:uppercase;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#ficha h2{font-size:26px;margin:6px 0;line-height:1.15}.fi-pr{font-size:34px;font-weight:800;margin:4px 0 12px;color:#0B3B2C}
+.fi-d{list-style:none;display:flex;gap:10px;padding:0;margin:0 0 10px}.fi-d li{flex:1;border:1.5px solid #CFDCD5;border-radius:10px;padding:8px 10px}.fi-d small{display:block;color:#5B6B65;font-size:12px}.fi-d b{font-size:17px}
+.fi-u{margin:6px 0 14px;font-size:15px}.fi-q{display:flex;gap:18px;align-items:center;border-top:2px dashed #CFDCD5;padding-top:14px}.fi-qr{width:130px;height:130px;flex:none}.fi-qr svg{width:100%;height:100%}.fi-q p{margin:0;display:flex;flex-direction:column;gap:4px;font-size:14px}.fi-q b{font-size:18px}}
+.cmp,.fpr{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;border:2px solid var(--bosque);color:var(--bosque);font-weight:800;font-size:15px;text-decoration:none;background:#fff;transition:background .2s,color .2s,transform .2s}
+.cmp svg,.fpr svg{width:18px;height:18px}
+.cmp:hover,.fpr:hover{background:var(--bosque);color:#C5F249;transform:translateY(-2px)}
 @media (max-width:1079px){.agv-w .cmp{flex:1;justify-content:center}.agv-w .agv{flex:2}.agv-w small{flex-basis:100%}}
 .bio-f2{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:-4px 0 14px}
 .bio-f2 select{font:inherit;font-size:14px;font-weight:600;padding:10px 34px 10px 14px;border-radius:999px;border:1.5px solid #CFDCD5;background:#fff;color:#0F2A22;cursor:pointer}
@@ -1834,6 +1843,36 @@ def msg_inm(c, i):
             f"{c['corto']}{ub} (código {i['codigo']}). ¿Me das más información?")
 
 
+def ficha_html(c, i, url_c, num):
+    """Ficha para imprimir (volante con QR). Oculta en pantalla; el botón la imprime."""
+    f = foto_inm(c, i)
+    n = re.sub(r"\D", "", num or S["whatsapp"])
+    n = n[2:] if n.startswith("57") and len(n) == 12 else n
+    tel = f"{n[:3]} {n[3:6]} {n[6:]}" if len(n) == 10 else n
+    datos = [(t, v) for t, v in (("Área", f'{i["m2"]} m²' if i.get("m2") else ""), ("Habitaciones", i.get("habitaciones")),
+                                  ("Baños", i.get("banos")), ("Código", i["codigo"])) if v]
+    ubic = ", ".join(x for x in [c.get("direccion"), c.get("barrio"), c["ciudad"]] if x)
+    pr = precio_txt(i) or "Precio: consultar"
+    return (f'<button type="button" class="fpr" id="fpr" data-cod="{e(i["codigo"])}" aria-label="Imprimir ficha del inmueble">'
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6z"/></svg><span>Imprimir ficha</span></button>'
+            f'<div id="ficha" class="ficha" hidden data-u="{e(url_c)}">'
+            f'<div class="fi-h"><img src="/img/logo-dark.png" alt="PETRA" width="180" height="31"><span>soypetra.com</span></div>'
+            + (f'<div class="fi-f"><img data-src="{f["src"]}" alt=""></div>' if f else "")
+            + f'<p class="fi-op">En {e(i["operacion"])}</p><h2>{e(i["tipo_txt"])} en {e(i["operacion"])} en {e(c["nombre"])}</h2>'
+            f'<p class="fi-pr">{e(pr)}</p>'
+            f'<ul class="fi-d">{"".join(f"<li><small>{t}</small><b>{e(v)}</b></li>" for t, v in datos)}</ul>'
+            + (f'<p class="fi-u">{e(ubic)}</p>' if ubic else "")
+            + f'<div class="fi-q"><div class="fi-qr"></div><p><b>Escanea para ver las fotos y agendar tu visita</b><span>{e(url_c)}</span>'
+            f'<span>WhatsApp {e(tel)}</span></p></div></div>'
+            """<script>(function(){var b=document.getElementById('fpr'),F=document.getElementById('ficha');if(!b||!F)return;
+function qr(){return window.qrcode?Promise.resolve():new Promise(function(ok,no){var s=document.createElement('script');s.src='/vendor/qrcode-generator-1.4.4/qrcode.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+function foto(){var im=F.querySelector('img[data-src]');if(!im)return Promise.resolve();return new Promise(function(ok){if(im.complete&&im.src){ok();return}im.onload=im.onerror=ok;im.src=im.dataset.src;im.removeAttribute('data-src')})}
+b.addEventListener('click',function(){b.disabled=true;Promise.all([qr(),foto()]).then(function(){var q=F.querySelector('.fi-qr');if(!q.innerHTML){var c=qrcode(0,'M');c.addData(F.dataset.u);c.make();q.innerHTML=c.createSvgTag({cellSize:4,margin:0,scalable:true})}
+ document.body.appendChild(F);document.documentElement.classList.add('fimp');window.gtag&&gtag('event','imprimir_ficha',{inmueble:b.dataset.cod});setTimeout(function(){window.print()},50)}).catch(function(){window.print()}).then(function(){b.disabled=false})});
+addEventListener('afterprint',function(){document.documentElement.classList.remove('fimp')});
+})();</script>""")
+
+
 def msg_visita(c, i):
     ub = f", {i['ubic']}" if i["ubic"] else ""
     return (f"Hola, vi {{origen}} el {i['tipo_txt'].lower()} en {i['operacion']} de "
@@ -2406,7 +2445,7 @@ document.querySelectorAll('.ivv button').forEach(function(b){{b.addEventListener
                      '<script>(function(){document.querySelectorAll(".cmp").forEach(function(a){a.addEventListener("click",function(ev){'
                      'window.gtag&&gtag("event","compartir",{inmueble:a.dataset.cod,metodo:navigator.share?"nativo":"whatsapp"});'
                      'if(navigator.share){ev.preventDefault();navigator.share({title:document.title,text:a.dataset.t,url:a.dataset.u}).catch(function(){})}})})})();</script>')
-        agendar = (f'<div class="agv-w"><a class="agv" id="agv" {datos_v}>{icono("calendario")}<span>Agendar visita</span></a>{compartir}'
+        agendar = (f'<div class="agv-w"><a class="agv" id="agv" {datos_v}>{icono("calendario")}<span>Agendar visita</span></a>{compartir}{ficha_html(c, i, url_c, num_an)}'
                    f'<small>Te respondemos por WhatsApp con los horarios disponibles.</small></div>'
                    f'<div class="agv-bar" id="agv-bar" hidden><div><small>{e(i["tipo_txt"])} · {e(i["codigo"])}</small>'
                    f'<b>{e(pv_txt) if pv_txt else "Precio: consultar"}</b></div>'
