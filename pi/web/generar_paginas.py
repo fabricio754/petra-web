@@ -1295,6 +1295,7 @@ section.ret{border-top:none!important}.alb{display:flex;align-items:center;gap:1
 .appi-x{flex:none;border:0;background:none;font-size:22px;line-height:1;color:#4A5E57;cursor:pointer;min-width:32px;min-height:32px}
 article[data-pz]:empty{min-height:340px;background:linear-gradient(90deg,#EEF3F0,#F6F9F7,#EEF3F0);border-radius:22px}.ivl.lista article[data-pz]:empty{min-height:150px}
 #fvr h2{padding-right:46px}.fvd-sh{display:flex;align-items:center;justify-content:center;gap:8px}.fvd-sh svg{width:18px;height:18px}.fvr-g:disabled{opacity:.8;cursor:default}
+.inm-ant{display:flex;align-items:center;gap:8px;margin:-4px 0 14px;font-size:14px;color:#3D4F49}.inm-ant .ico{width:18px!important;height:18px!important;min-width:0!important;color:#157A55;flex:none}.ant-b{color:#157A55}
 /* accesibilidad: contraste mínimo 4.5:1 en textos sobre naranja y verde */
 .btn.nar,.badge.venta,.ofc-b:not(.arriendo),.mas-of,.ed2c .mas-of,.fv-tag,.ot-b:not(.arriendo),.pill.nar,.agv,.ot-v:hover,#ofertas .ofc-b.venta{background:#B9531E!important;border-color:#B9531E}
 .ot-b.arriendo{background:#157A55!important}.ot-w{background:#178046!important}.mi .badge.arriendo{background:#157A55!important}
@@ -2490,6 +2491,35 @@ def og_inmueble(c, i):
     return "/" + rel
 
 
+MESES_ES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
+
+
+def fecha_es(iso):
+    try:
+        d = datetime.date.fromisoformat(str(iso)[:10])
+    except ValueError:
+        return None, ""
+    hoy = datetime.date.fromisoformat(HOY)
+    return d, f"{d.day} de {MESES_ES[d.month - 1]}" + (f" de {d.year}" if d.year != hoy.year else "")
+
+
+def antig_html(i):
+    """«Publicado hace N días» (con la fecha real) y, si aplica, cuánto bajó el precio y cuándo."""
+    d, txt = fecha_es(i.get("publicado"))
+    if not d:
+        return ""
+    baja = ""
+    if i.get("precio_antes") and i.get("precio") and i.get("bajo"):
+        db, tb = fecha_es(i["bajo"])
+        dif = int(i["precio_antes"]) - int(i["precio"])
+        if db and dif > 0:
+            baja = f' · <b class="ant-b">Bajó {e(pesos(dif))} el <time datetime="{db.isoformat()}">{e(tb)}</time></b>'
+    return (f'<p class="inm-ant">{icono("calendario")}<span>Publicado <time class="ant-p" datetime="{d.isoformat()}" title="{e(txt)}">el {e(txt)}</time>{baja}</span></p>'
+            "<script>(function(){var t=document.querySelector('.ant-p');if(!t)return;try{var h=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Bogota'}).format(new Date()),"
+            "n=Math.round((Date.parse(h)-Date.parse(t.getAttribute('datetime')))/864e5);if(n<0||isNaN(n))return;"
+            "t.textContent=n==0?'hoy':n==1?'ayer':n<30?'hace '+n+' días':n<60?'hace 1 mes':'hace '+Math.floor(n/30)+' meses'}catch(e){}})();</script>")
+
+
 def m2_comparar(c, i):
     """Precio por m² frente al promedio de inmuebles parecidos publicados (mismo tipo y operación).
     Usa el conjunto, si no el barrio, si no la ciudad; solo con 3 o más comparables reales con precio y área."""
@@ -2840,7 +2870,7 @@ g.querySelectorAll('.cg-t[data-n]').forEach(function(t){{t.addEventListener('cli
 <div class="inm-d">
 <h1>{e(i['tipo_txt'])} en {e(i['operacion'])} en {e(sector)}, {e(c['ciudad'])}</h1>
 <p class="inm-intro">{e(intro)}</p>
-<div class="inm-c">{cards}</div>
+{antig_html(i)}<div class="inm-c">{cards}</div>
 {m2_comparar(c, i)}
 {agendar}
 </div></div>
