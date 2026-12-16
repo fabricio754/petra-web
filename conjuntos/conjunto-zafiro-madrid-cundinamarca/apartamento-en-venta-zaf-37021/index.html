@@ -949,6 +949,16 @@ body.agv-on #nv-s{bottom:156px}}
 .fvd-tw tbody th:first-child,.fvd-tw thead th:first-child{position:sticky;left:0}
 .ret{max-width:760px;margin:48px auto 24px;text-align:center}.ret h1{font-size:clamp(28px,3.4vw,42px);margin:6px 0 14px}.ret p{font-size:17px;line-height:1.55;color:#3d4a45}.ret-k{display:inline-block;background:var(--menta);color:var(--bosque)!important;font-weight:700;font-size:14px!important;padding:6px 14px;border-radius:99px}.ret-b{margin:22px 0}.ret-l a{font-weight:600}
 section.ret{border-top:none!important}.alb{display:flex;align-items:center;gap:16px;margin:22px 0 4px;padding:18px 22px;border-radius:20px;background:linear-gradient(135deg,#0B3B2C,#14523F);color:#fff}.alb-i{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:rgba(156,251,215,.15);color:var(--menta)}.alb-i .ico{width:24px;height:24px}.alb p{margin:0;flex:1;display:flex;flex-direction:column;gap:3px;font-size:15px;color:#cfe3da}.alb p b{color:#fff;font-size:17px}.alb-b{flex:none;display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border:0;border-radius:999px;background:var(--menta);color:var(--bosque);font:inherit;font-weight:800;font-size:15px;cursor:pointer;transition:transform .2s}.alb-b:hover{transform:translateY(-2px)}.alb-b .ico{width:18px;height:18px}@media (max-width:640px){.alb{flex-wrap:wrap;padding:16px}.alb-i{display:none}.alb-b{width:100%;justify-content:center}}.e404 h2{font-size:22px;margin:30px 0 12px}.e404-c{justify-content:center}.e404-c a{text-decoration:none;font-weight:600}.e404-c small{opacity:.6;font-weight:500}.e404 .ret-b{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}@media (max-width:700px){.ret{margin-top:8px}}
+.sim{margin:28px 0;padding:0!important;border-top:none!important}.sim-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,.9fr);gap:24px;align-items:start;background:#fff;border-radius:24px;padding:26px;box-shadow:0 8px 24px rgba(0,21,16,.08)}
+.sim-k{display:inline-flex;align-items:center;gap:6px;margin:0 0 8px;padding:4px 12px;border-radius:999px;background:#C5F249;color:#0B3B2C;font-weight:800;font-size:13px}.sim-k .ico{width:16px;height:16px}
+.sim-h h2{margin:0 0 8px;font-size:24px}.sim-h p{margin:0;color:#4A5E57;font-size:14.5px}
+.sim-f{display:grid;grid-template-columns:1fr 1fr;gap:12px}.sim-f label{display:flex;flex-direction:column;gap:5px;font-weight:700;font-size:13px}.sim-f small{font-weight:500;color:#6B7C75;font-size:12px}
+.sim-f input,.sim-f select{font:inherit;font-size:16px;padding:11px 12px;border-radius:12px;border:1.5px solid #CFDCD5;background:#fff;color:#0F2A22;width:100%;box-sizing:border-box}
+.sim-f input:focus,.sim-f select:focus{outline:none;border-color:#0B3B2C;box-shadow:0 0 0 3px rgba(197,242,73,.6)}
+.sim-r{background:#0B3B2C;color:#fff;border-radius:18px;padding:18px;min-height:120px}.sim-m{margin:0;color:#CFE3DA}
+.sim-c small,.sim-r li small{display:block;color:#9CFBD7;font-size:12.5px}.sim-c b{display:block;font-size:30px;line-height:1.1;margin:2px 0 12px}
+.sim-r ul{list-style:none;margin:0;padding:12px 0 0;border-top:1px solid rgba(255,255,255,.15);display:grid;gap:8px}.sim-r li b{font-size:16px}
+@media (max-width:1079px){.sim-in{grid-template-columns:1fr;padding:20px}}@media (max-width:480px){.sim-f{grid-template-columns:1fr}}
 /* accesibilidad: contraste mínimo 4.5:1 en textos sobre naranja y verde */
 .btn.nar,.badge.venta,.ofc-b:not(.arriendo),.mas-of,.ed2c .mas-of,.fv-tag,.ot-b:not(.arriendo),.pill.nar,.agv,.ot-v:hover,#ofertas .ofc-b.venta{background:#B9531E!important;border-color:#B9531E}
 .ot-b.arriendo{background:#157A55!important}.ot-w{background:#178046!important}.mi .badge.arriendo{background:#157A55!important}
@@ -995,6 +1005,27 @@ addEventListener('afterprint',function(){document.documentElement.classList.remo
 <p>Inmueble disponible para la venta. Consulta la información sobre habitaciones, baños, ubicación y condiciones de la negociación directamente con el agente inmobiliario.</p>
 </section>
 </div>
+<section class="sim" aria-labelledby="sim-t"><div class="sim-in">
+<div class="sim-h"><p class="sim-k">Simulador de crédito</p><h2 id="sim-t">¿Cuánto pagarías al mes?</h2>
+<p>Pon la tasa que te ofrece tu banco y calcula una cuota aproximada. Es solo una guía: no incluye seguros ni gastos y la aprobación depende del banco.</p></div>
+<form class="sim-f" novalidate>
+<label>Precio del inmueble<input name="precio" inputmode="numeric" autocomplete="off" value="" placeholder="$"></label>
+<label>Cuota inicial (%)<input name="ini" inputmode="decimal" autocomplete="off" value="30"><small>Valor de ejemplo: cámbialo.</small></label>
+<label>Tasa efectiva anual (%)<input name="tasa" inputmode="decimal" autocomplete="off" placeholder="La de tu banco"></label>
+<label>Plazo<select name="anos"><option value="5">5 años</option><option value="10">10 años</option><option value="15">15 años</option><option value="20" selected>20 años</option><option value="25">25 años</option><option value="30">30 años</option></select></label>
+</form>
+<div class="sim-r" aria-live="polite"><p class="sim-m">Escribe la tasa de tu banco para ver la cuota.</p></div>
+</div></section>
+<script>(function(){var f=document.querySelector('.sim-f');if(!f)return;var R=document.querySelector('.sim-r'),ya=0;
+function n(v){return +((v||'').replace(/[^0-9]/g,''))||0}function d(v){return parseFloat((v||'').replace(',','.'))}
+function cop(x){return '$'+Math.round(x).toLocaleString('es-CO')}
+f.precio.addEventListener('input',function(){var v=n(f.precio.value);f.precio.value=v?'$'+v.toLocaleString('es-CO'):''});
+function calc(){var P=n(f.precio.value),ini=d(f.ini.value),t=d(f.tasa.value),m=(+f.anos.value)*12;
+ if(!P||!(t>0)||!(ini>=0&&ini<100)){R.innerHTML='<p class="sim-m">'+(!P?'Escribe el precio del inmueble.':!(t>0)?'Escribe la tasa de tu banco para ver la cuota.':'La cuota inicial debe estar entre 0 y 99 %.')+'</p>';return}
+ var cr=P*(1-ini/100),i=Math.pow(1+t/100,1/12)-1,c=cr*i/(1-Math.pow(1+i,-m));
+ R.innerHTML='<div class="sim-c"><small>Cuota mensual aproximada</small><b>'+cop(c)+'</b></div><ul><li><small>Cuota inicial</small><b>'+cop(P-cr)+'</b></li><li><small>Crédito</small><b>'+cop(cr)+'</b></li><li><small>Total pagado al banco</small><b>'+cop(c*m)+'</b></li></ul>';
+ if(!ya){ya=1;window.gtag&&gtag('event','simulador_credito',{})}}
+f.addEventListener('input',calc);f.addEventListener('change',calc);f.addEventListener('submit',function(e){e.preventDefault()});calc()})();</script>
 <a class="inm-ct" href="https://wa.me/573006881096?text=Hola%2C%20vi%20en%20soypetra.com%20el%20apartamento%20en%20venta%20de%20Conjunto%20Zafiro%20%28c%C3%B3digo%20ZAF-37021%29.%20%C2%BFMe%20das%20m%C3%A1s%20informaci%C3%B3n%3F" target="_blank" rel="noopener" data-wa="Hola, vi {origen} el apartamento en venta de Conjunto Zafiro (código ZAF-37021). ¿Me das más información?" data-num="573006881096" data-conjunto="Conjunto Zafiro" data-inmueble="ZAF-37021" data-op="venta"><span class="inm-ct-i"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg></span><span><b>Contacto:</b> Comunícate con nuestro equipo para conocer más detalles y agendar una visita.</span><svg class="ico i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-flecha"/></svg></a>
 </div>
 <section class="cj" aria-labelledby="conj-t">
