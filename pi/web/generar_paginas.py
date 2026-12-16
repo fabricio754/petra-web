@@ -5500,8 +5500,14 @@ if dup_t or dup_d:
     sys.exit(f"Títulos o descripciones repetidos: {dup_t | dup_d}")
 
 prioridad = lambda r: "1.0" if r == "/" else "0.9" if r.count("/") == 3 and r.startswith("/conjuntos/") else "0.8"
-escribir("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-         + "".join(f"  <url><loc>{url_abs(r)}</loc><lastmod>{HOY}</lastmod><priority>{prioridad(r)}</priority></url>\n" for r, _, _ in PAGINAS)
+FOTOS_SM = {}
+for c in conjuntos:
+    FOTOS_SM[c["url"]] = [f["src"] for f in c.get("fotos_ok") or []]
+    for i in c["inmuebles"]:
+        FOTOS_SM[i["url"]] = [f["src"] for f in i.get("fotos_ok") or []] or FOTOS_SM[c["url"]][:1]
+img_sm = lambda r: "".join(f"<image:image><image:loc>{e(url_abs(x))}</image:loc></image:image>" for x in dict.fromkeys(FOTOS_SM.get(r, [])))
+escribir("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
+         + "".join(f"  <url><loc>{url_abs(r)}</loc><lastmod>{HOY}</lastmod><priority>{prioridad(r)}</priority>{img_sm(r)}</url>\n" for r, _, _ in PAGINAS)
          + "</urlset>\n")
 escribir("robots.txt", f"User-agent: *\nAllow: /\nDisallow: /pi/\n\nSitemap: {DOM}/sitemap.xml\n")
 
