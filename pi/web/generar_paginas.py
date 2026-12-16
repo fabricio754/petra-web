@@ -1117,6 +1117,14 @@ main.wrap{padding-bottom:48px}
 .zc-vacio,.fv-vacio{transition:box-shadow .3s}
 .zc-vacio:hover,.fv-vacio:hover{box-shadow:0 12px 28px rgba(0,21,16,.1)}
 .pie img{transition:transform .3s}.pie img:hover{transform:scale(1.06)}
+.phx{position:absolute!important;inset:0;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:auto!important;background:radial-gradient(circle at 30% 20%,#1A6B51,#0B3B2C 72%);color:#C5F249!important;container-type:size;text-align:center;overflow:hidden}
+.phx:after{content:"";position:absolute;inset:8px;border:1.5px dashed rgba(197,242,73,.28);border-radius:10px;pointer-events:none}
+*:has(>.phx){position:relative}
+.phx .ico{width:30%!important;height:auto!important;max-width:64px!important;min-width:0!important;opacity:1!important;color:#C5F249!important;stroke-width:1.5}
+.phx b{color:#fff;font-size:13px;font-weight:700;letter-spacing:.2px;line-height:1.1}
+.phx small{color:#C5F249;font-size:10px;font-weight:800;letter-spacing:2.5px;opacity:.75}
+@container (max-height:130px){.phx b{font-size:10px}.phx small{display:none}.phx:after{inset:4px}}
+@container (max-height:80px){.phx b{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 """
 
@@ -1559,6 +1567,11 @@ def orden_vitrina(lista):
     return sorted(lista, key=k)
 
 
+def ph_foto(nombre, clase="ph"):
+    """Cuadro de marca para inmuebles o conjuntos que aún no tienen foto."""
+    return f'<span class="{clase} phx">{icono(nombre)}<b>Fotos pronto</b><small>PETRA</small></span>'
+
+
 def tipo_icono(tipo):
     return "casa" if tipo in ("casa", "lote") else "edificio"
 
@@ -1619,7 +1632,7 @@ def tarjeta_inm(c, i, con_conjunto=False):
                f'data-hab="{i.get("habitaciones") or ""}" data-q="{e(slug(" ".join([c["nombre"], c.get("barrio") or "", c.get("localidad") or "", c["ciudad"], i["tipo_txt"], i["operacion"], i["codigo"]])).replace("-", " "))}"')
     f = foto_inm(c, i)
     dentro = (f'<img src="{f["src_s"]}" alt="" loading="lazy" decoding="async" width="600" height="450">' if f
-              else f'<span class="ph">{icono(tipo_icono(i["tipo"]))}</span>')
+              else f'{ph_foto(tipo_icono(i["tipo"]))}')
     precio = e(pr) if pr else '<span class="consultar">Precio: consultar</span>'
     titulo = f"{i['tipo_txt']} en {i['operacion']}" + (f" · {i['m2']} m²" if i.get("m2") else "")
     return f"""<article class="card inm" {filtros}>
@@ -1638,7 +1651,7 @@ def tarjeta_inm(c, i, con_conjunto=False):
 def tarjeta_ot(c, i):
     f = foto_inm(c, i)
     img = (f'<img src="{f["src_s"]}" alt="" loading="lazy" decoding="async" width="600" height="450">' if f
-           else f'<span class="ph">{icono(tipo_icono(i["tipo"]))}</span>')
+           else f'{ph_foto(tipo_icono(i["tipo"]))}')
     pr = e(pesos(i["precio"])) + ('<small> / mes</small>' if i["operacion"] == "arriendo" else '') if i.get("precio") else '<span class="consultar">Precio: consultar</span>'
     det = "".join(x for x in [f'<span>{icono("cama")}{i["habitaciones"]}</span>' if i.get("habitaciones") else "",
                               f'<span>{icono("bano")}{i["banos"]}</span>' if i.get("banos") else ""])
@@ -1655,7 +1668,7 @@ def tarjeta_ot(c, i):
 def tarjeta_inv(c, i):
     f = foto_inm(c, i)
     foto = (f'<img src="{f["src_s"]}" alt="{e(i["tipo_txt"])} en {e(i["operacion"])} en {e(c["corto"])}" loading="lazy" decoding="async" width="600" height="450">' if f
-            else f'<span class="ph">{icono(tipo_icono(i["tipo"]))}</span>')
+            else f'{ph_foto(tipo_icono(i["tipo"]))}')
     det = [(icono("area"), f'{i["m2"]} m²' if i.get("m2") else "m²: consultar"), (icono("cama"), f'{i["habitaciones"]} hab.' if i.get("habitaciones") else "Hab: consultar")]
     if i.get("banos"):
         det.append((icono("bano"), f'{i["banos"]} baños'))
@@ -1689,7 +1702,7 @@ def invz_html():
 
 def tarjeta_mini(c, i):
     f = foto_inm(c, i)
-    foto = (f'<img src="{f["src_s"]}" alt="" loading="lazy" decoding="async" width="300" height="300">' if f else icono(tipo_icono(i["tipo"])))
+    foto = (f'<img src="{f["src_s"]}" alt="" loading="lazy" decoding="async" width="300" height="300">' if f else ph_foto(tipo_icono(i["tipo"])))
     det = []
     if i.get("habitaciones"):
         det.append(f"<span>{icono('cama')}{i['habitaciones']}</span>")
@@ -1722,7 +1735,7 @@ def tarjeta_conj(c):
     lugar = ", ".join(x for x in [c.get("barrio"), c["ciudad"]] if x)
     f = (c.get("fotos_ok") or [None])[0]
     dentro = (f'<img src="{f["src_s"]}" alt="{e(f["alt"])}" loading="lazy" decoding="async" width="600" height="450">' if f
-              else f'<span class="ph">{icono("casa" if c.get("tipo_conjunto") == "casas" else "edificio")}</span>')
+              else f'{ph_foto("casa" if c.get("tipo_conjunto") == "casas" else "edificio")}')
     badge = f"{n} inmueble{'s' if n != 1 else ''}" if n else "Conectado"
     ops = " | ".join(x for x in [f"{a} en arriendo" if a else "", f"{v} en venta" if v else ""] if x) or "0 inmuebles"
     return f"""<article class="card conj" data-ciudad="{c['ciudad_slug']}" data-tipo="{slug(c['tipo_plural'])}">
@@ -1969,7 +1982,7 @@ document.querySelectorAll('.ivv button').forEach(function(b){{b.addEventListener
         vp = "".join(f'<li class="{k}">{icono(n)}<span>{t}</span></li>' for k, n, t in filas)
         f1 = foto_inm(c, i)
         foto1 = (f'<img src="{f1["src"]}" alt="{e(i["tipo_txt"])} en {e(i["operacion"])} en {e(c["corto"])}" fetchpriority="high" width="960" height="720">' if f1
-                 else f'<span class="ph">{icono(tipo_icono(i["tipo"]))}</span>')
+                 else f'{ph_foto(tipo_icono(i["tipo"]))}')
         msg = msg_inm(c, i)
         num_an = i.get("wa_anunciante")
         contacto = (f'<a class="inm-ct" href="{wa_href(msg, num_an)}" target="_blank" rel="noopener" data-wa="{e(msg)}"{(' data-num="' + e(num_an) + '"') if num_an else ''} data-conjunto="{e(c["nombre"])}" '
@@ -2095,7 +2108,7 @@ def tarjeta_ed2(c, top=False):
     n = len(c["inmuebles"]); a, v = conteo_ops(c)
     f = (c.get("fotos_ok") or [None])[0]
     foto = (f'<img src="{f["src_s"]}" alt="{e(f["alt"])}" loading="lazy" width="600" height="450">' if f
-            else f'<span class="ph">{icono("casa" if c.get("tipo_conjunto") == "casas" else "edificio")}</span>')
+            else f'{ph_foto("casa" if c.get("tipo_conjunto") == "casas" else "edificio")}')
     lugar = ", ".join(x for x in [c.get("barrio"), c["ciudad"]] if x)
     det = " | ".join(x for x in [f"{a} Arriendo" if a else "", f"{v} Venta" if v else ""] if x)
     num = f"{n} inmueble{'s' if n != 1 else ''}" if n else "Conectado"
@@ -2500,7 +2513,7 @@ def landing():
     def fila_ed(c):
         k = len(c["inmuebles"]); a, v = conteo_ops(c)
         f = (c.get("fotos_ok") or [None])[0]
-        foto = f'<img src="{f["src_s"]}" alt="" loading="lazy" width="300" height="300">' if f else icono("casa" if c.get("tipo_conjunto") == "casas" else "edificio")
+        foto = f'<img src="{f["src_s"]}" alt="" loading="lazy" width="300" height="300">' if f else ph_foto("casa" if c.get("tipo_conjunto") == "casas" else "edificio")
         lugar = (c.get("barrio") or c.get("localidad") or c["ciudad"]) if c["ciudad_slug"] == "bogota" else c["ciudad"]
         det = " | ".join(x for x in [f"{a} Arriendo" if a else "", f"{v} Venta" if v else ""] if x)
         from collections import Counter as _Cn
@@ -2517,7 +2530,7 @@ def landing():
                             "f": (c.get("fotos_ok") or [{}])[0].get("src", "")} for c in conjuntos}
     def oferta(c, i):
         f = foto_inm(c, i)
-        foto = f'<img src="{f["src_s"]}" alt="{e(i["tipo_txt"])} en {e(i["operacion"])} en {e(c["corto"])}" loading="lazy">' if f else f'<span class="of-ph">{icono(tipo_icono(i["tipo"]))}</span>'
+        foto = f'<img src="{f["src_s"]}" alt="{e(i["tipo_txt"])} en {e(i["operacion"])} en {e(c["corto"])}" loading="lazy">' if f else f'{ph_foto(tipo_icono(i["tipo"]), "of-ph")}'
         dep = {"bogota": "Cundinamarca", "zipaquira": "Cundinamarca", "chia": "Cundinamarca"}.get(c["ciudad_slug"], "")
         lugar = c.get("barrio") or c["corto"]
         titulo_of = f'{i["tipo_txt"]} en {lugar}' + (f' - {c["corto"]}' if c.get("barrio") and sin_tildes_web(c["corto"]) not in sin_tildes_web(lugar) else "")
@@ -2586,7 +2599,7 @@ def landing():
     cf_zona = (cf_top[0].get("barrio") or cf_top[0]["corto"]) if cf_top else "Tu zona"
     def cf_fila(c):
         f = (c.get("fotos_ok") or [None])[0]
-        foto = f'<img src="{f["src_s"]}" alt="" loading="lazy" width="120" height="90">' if f else icono("edificio")
+        foto = f'<img src="{f["src_s"]}" alt="" loading="lazy" width="120" height="90">' if f else ph_foto("edificio")
         k = len(c["inmuebles"])
         return f'<li><a href="{c["url"]}"><span class="cf-f">{foto}</span><span><b>{e(c["corto"])}</b><small>{k} inmueble{"s" if k != 1 else ""} disponible{"s" if k != 1 else ""}</small></span>{icono("derecha")}</a></li>'
     cf_conj = "".join(cf_fila(c) for c in cf_top)
@@ -2604,7 +2617,7 @@ def landing():
     def fila_zona(c):
         k = len(c["inmuebles"])
         f = (c.get("fotos_ok") or [None])[0]
-        foto = f'<img src="{f["src_s"]}" alt="" loading="lazy" width="96" height="72">' if f else icono("casa" if c.get("tipo_conjunto") == "casas" else "edificio")
+        foto = f'<img src="{f["src_s"]}" alt="" loading="lazy" width="96" height="72">' if f else ph_foto("casa" if c.get("tipo_conjunto") == "casas" else "edificio")
         zona = c.get("barrio_slug") or c["ciudad_slug"]
         return (f'<li><button type="button" class="zr" data-conj="{c["slug"]}" data-zona="{zona}" data-zn="{e(c.get("barrio") or c["ciudad"])}" '
                 f'data-ciu="{e(c["ciudad"])}" data-nom="{e(slug(" ".join([c["nombre"], c.get("barrio") or "", c.get("localidad") or "", c["ciudad"], c.get("direccion") or ""])).replace("-", " "))}" data-k="{k}" aria-pressed="false">'
@@ -2617,7 +2630,7 @@ def landing():
         n = len(c["inmuebles"]); a, v = conteo_ops(c)
         f = (c.get("fotos_ok") or [None])[0]
         foto = (f'<img src="{f["src_s"]}" alt="{e(f["alt"])}" loading="lazy" width="600" height="450">' if f
-                else f'<span class="ph">{icono("casa" if c.get("tipo_conjunto") == "casas" else "edificio")}</span>')
+                else f'{ph_foto("casa" if c.get("tipo_conjunto") == "casas" else "edificio")}')
         lugar = ", ".join(x for x in [c.get("barrio"), c["ciudad"]] if x)
         det = " | ".join(x for x in [f"{a} Arriendo" if a else "", f"{v} Venta" if v else ""] if x) if (a and v) else "Disponible"
         num = f"{n} inmueble{'s' if n != 1 else ''}" if n else "Conectado"
