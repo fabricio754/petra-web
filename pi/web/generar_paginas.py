@@ -3243,6 +3243,37 @@ F&&F.addEventListener('submit',sub,true);var BT=document.getElementById('btop');
 """
 
 
+# --- «Sigue tu búsqueda»: guarda los filtros del inicio y ofrece retomarlos en la próxima visita
+SIGUE_HTML = """<div id="sigue" hidden role="region" aria-label="Sigue tu búsqueda"><span class="sg-t"><b>Sigue tu búsqueda</b><span></span></span><button type="button" class="sg-ok">Retomar</button><button type="button" class="sg-x" aria-label="Descartar">×</button></div>
+<style>#sigue{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:1500;display:flex;align-items:center;gap:12px;max-width:calc(100% - 24px);padding:10px 10px 10px 18px;border-radius:999px;background:var(--bosque);color:#fff;box-shadow:0 14px 34px rgba(0,21,16,.35);animation:sg .3s ease-out}
+#sigue[hidden]{display:none}.sg-t{display:flex;flex-direction:column;min-width:0;line-height:1.25}.sg-t b{color:var(--menta);font-size:13px}.sg-t span{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sg-ok{flex:none;border:0;border-radius:999px;background:var(--menta);color:var(--bosque);font:inherit;font-weight:800;padding:10px 18px;cursor:pointer}.sg-x{flex:none;width:34px;height:34px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:20px;line-height:1;cursor:pointer}
+body.app #sigue{bottom:96px}@keyframes sg{from{opacity:0;transform:translate(-50%,10px)}}</style>
+<script>(function(){var f=document.querySelector('form.filtros'),S=document.getElementById('sigue');if(!f||!S)return;var K='petra_busqueda',D=30*864e5,quieto=0,tg;
+var C=['q','tipo','pmin','pmax','m2min','m2max'];function segs(){return [].slice.call(f.querySelectorAll('[data-op][aria-pressed]'))}
+function leer(){var o={};C.forEach(function(k){var x=f.elements[k];if(x&&x.value&&String(x.value).trim())o[k]=String(x.value).trim()});var b=segs().filter(function(b){return b.getAttribute('aria-pressed')=='true'})[0];if(b)o.op=b.dataset.op;return o}
+function guardar(){if(quieto)return;var o=leer();try{if(Object.keys(o).length){o.t=Date.now();localStorage.setItem(K,JSON.stringify(o))}else localStorage.removeItem(K)}catch(e){}}
+function luego(){clearTimeout(tg);tg=setTimeout(guardar,900)}
+f.addEventListener('input',luego);f.addEventListener('change',luego);segs().forEach(function(b){b.addEventListener('click',luego)});
+var g=null;try{g=JSON.parse(localStorage.getItem(K)||'null')}catch(e){}
+if(!g||!g.t||Date.now()-g.t>D||location.search||location.hash)return;
+var tx=f.elements.tipo,tt='';if(g.tipo&&tx&&tx.options){[].forEach.call(tx.options,function(o){if(o.value==g.tipo)tt=o.text})}
+var P=[g.op?(g.op=='venta'?'Venta':'Arriendo'):'',g.q||'',tt,g.pmin?'desde '+g.pmin:'',g.pmax?'hasta '+g.pmax:'',g.m2min?'desde '+g.m2min+' m²':'',g.m2max?'hasta '+g.m2max+' m²':''].filter(Boolean);
+if(!P.length)return;S.querySelector('.sg-t span').textContent=P.join(' · ');
+setTimeout(function(){if(!Object.keys(leer()).length)S.hidden=false},1200);
+S.querySelector('.sg-x').addEventListener('click',function(){S.hidden=true;try{localStorage.removeItem(K)}catch(e){}});
+S.querySelector('.sg-ok').addEventListener('click',function(){S.hidden=true;quieto=1;
+ C.forEach(function(k){var x=f.elements[k];if(x&&g[k]!=null)x.value=g[k]});
+ if(g.op){var b=segs().filter(function(b){return b.dataset.op==g.op})[0];if(b&&b.getAttribute('aria-pressed')!='true')b.click()}
+ f.dispatchEvent(new Event('input',{bubbles:true}));f.dispatchEvent(new Event('change',{bubbles:true}));
+ var bt=document.getElementById('btop-in');if(bt&&g.q)bt.value=g.q;
+ if(g.q){if(f.requestSubmit)f.requestSubmit();else f.dispatchEvent(new Event('submit',{cancelable:true}))}
+ window.gtag&&gtag('event','retomar_busqueda',{});setTimeout(function(){quieto=0},1500)});
+setTimeout(function(){S.hidden=true},20000);
+})();</script>
+"""
+
+
 def landing():
     ciudades_l = sorted({c["ciudad"] for c in conjuntos})
     ciudades_txt = lista_txt(ciudades_l)
@@ -3611,6 +3642,7 @@ function ocio(){{traer();(window.requestIdleCallback||function(f){{setTimeout(f,
 </div>
 </section>
 {COD_HTML}
+{SIGUE_HTML}
 {FAQ_HTML}
 </main>
 <style>{CSS_LANDING}</style>
