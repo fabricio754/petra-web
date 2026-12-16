@@ -971,5 +971,47 @@ document.querySelectorAll('button.video').forEach(function(b){
 });
 })();
 </script>
+<style>
+#nv-c{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1400}
+#nv-b{position:fixed;left:18px;bottom:18px;z-index:1450;width:48px;height:48px;border-radius:50%;border:0;background:#0B3B2C;color:#C5F249;display:none;place-items:center;cursor:pointer;box-shadow:0 10px 24px rgba(0,21,16,.3);transition:transform .3s cubic-bezier(.2,.8,.3,1.6),background .3s}
+#nv-b svg{width:26px;height:26px}
+#nv-b:hover{transform:rotate(30deg) scale(1.1);background:#12543F}
+#nv-b[aria-pressed=false]{color:#8FA39A;background:#1C2B25}
+@media (min-width:1080px){#nv-b.si{display:grid}}
+</style>
+<script>
+(function(){
+ var d=new Date(),m=d.getMonth(),dia=d.getDate();
+ if(!((m==11&&dia>=1)||(m==0&&dia<=6)))return;
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ var cv=document.createElement('canvas');cv.id='nv-c';cv.setAttribute('aria-hidden','true');document.body.appendChild(cv);
+ var b=document.createElement('button');b.id='nv-b';b.type='button';b.className='si';b.title='Efecto de Navidad';b.setAttribute('aria-label','Encender o apagar el efecto de Navidad');
+ b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 2 3-2M9 20l3-2 3 2M4.5 10.2l.9-3.5 3.4.7M19.5 13.8l-.9 3.5-3.4-.7M4.5 13.8l.9 3.5 3.4-.7M19.5 10.2l-.9-3.5-3.4.7"/></svg>';
+ document.body.appendChild(b);
+ var on=localStorage.getItem('petraNavidad')!=='0',x=cv.getContext('2d'),W=0,H=0,R=1,P=[],mx=-999,my=-999,raf=0,t0=0;
+ var movil=!matchMedia('(min-width:1080px)').matches,N=movil?16:36;
+ var TIPOS=['copo','copo','copo','copo','estrella','estrella','regalo','regalo','bola'];
+ var COL={copo:['#9EC5E8','#B9D7F0','#C5F249'],estrella:['#F2C40F','#FFD84A'],regalo:['#E0262B','#1E9A2E','#EE6A3C','#0B3B2C'],bola:['#E0262B','#F2C40F','#1E9A2E','#7C3AED']};
+ function nueva(p,arriba){var t=TIPOS[Math.random()*TIPOS.length|0],c=COL[t];p=p||{};p.t=t;p.c=c[Math.random()*c.length|0];p.z=((t=='copo'?9:15)+Math.random()*(t=='copo'?11:13))*(movil?.8:1);p.x=Math.random()*W;p.y=arriba?-30-Math.random()*H*.3:Math.random()*H;p.v=.35+Math.random()*.75;p.a=Math.random()*6.28;p.va=(Math.random()-.5)*.02;p.s=Math.random()*6.28;p.vs=.008+Math.random()*.012;p.dx=0;p.al=.55+Math.random()*.4;return p}
+ function med(){R=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*R;cv.height=H*R;x.setTransform(R,0,0,R,0,0)}
+ function copo(z){x.lineWidth=Math.max(1.4,z/8);x.lineCap='round';for(var i=0;i<6;i++){x.rotate(1.047);x.beginPath();x.moveTo(0,0);x.lineTo(0,-z/2);x.moveTo(0,-z/3.2);x.lineTo(z/7,-z/2.4);x.moveTo(0,-z/3.2);x.lineTo(-z/7,-z/2.4);x.stroke()}}
+ function estrella(z){x.beginPath();for(var i=0;i<10;i++){var r=i%2?z/4.4:z/2,a=i*.628-1.571;x.lineTo(Math.cos(a)*r,Math.sin(a)*r)}x.closePath();x.fill()}
+ function regalo(z,c){var h=z/2;x.fillStyle=c;x.fillRect(-h,-h*.6,z,z*.8);x.fillRect(-h*1.1,-h*.85,z*1.1,z*.28);x.fillStyle=c=='#0B3B2C'||c=='#1E9A2E'?'#C5F249':'#FFD84A';x.fillRect(-z*.08,-h*.85,z*.16,z*1.05);x.beginPath();x.ellipse(-z*.16,-h*.95,z*.16,z*.09,-.5,0,6.28);x.ellipse(z*.16,-h*.95,z*.16,z*.09,.5,0,6.28);x.fill()}
+ function bola(z,c){var r=z/2.3;x.fillStyle=c;x.beginPath();x.arc(0,0,r,0,6.28);x.fill();x.fillStyle='rgba(255,255,255,.55)';x.beginPath();x.arc(-r*.35,-r*.35,r*.28,0,6.28);x.fill();x.fillStyle='#C9A227';x.fillRect(-r*.3,-r*1.25,r*.6,r*.35)}
+ function paso(t){raf=requestAnimationFrame(paso);var dt=Math.min(3,(t-(t0||t))/16.7);t0=t;x.clearRect(0,0,W,H);
+  for(var i=0;i<P.length;i++){var p=P[i];p.s+=p.vs*dt;p.a+=p.va*dt;var ex=p.x-mx,ey=p.y-my,dd=ex*ex+ey*ey;if(dd<8100){var f=(1-Math.sqrt(dd)/90)*2.4;p.dx+=ex/(Math.sqrt(dd)+1)*f}p.dx*=.94;p.x+=(Math.sin(p.s)*.5+p.dx)*dt;p.y+=p.v*dt;if(p.y>H+30||p.x<-40||p.x>W+40)nueva(p,true);
+   x.save();x.globalAlpha=p.al;x.translate(p.x,p.y);x.rotate(p.t=='copo'||p.t=='estrella'?p.a:Math.sin(p.s)*.35);x.fillStyle=p.c;x.strokeStyle=p.c;
+   if(p.t=='copo')copo(p.z);else if(p.t=='estrella'){x.shadowColor=p.c;x.shadowBlur=8;estrella(p.z)}else if(p.t=='regalo')regalo(p.z,p.c);else bola(p.z,p.c);x.restore()}}
+ function inicia(){if(raf)return;med();if(!P.length)for(var i=0;i<N;i++)P.push(nueva(null,false));cv.style.display='';t0=0;raf=requestAnimationFrame(paso)}
+ function para(){cancelAnimationFrame(raf);raf=0;x.clearRect(0,0,W,H);cv.style.display='none'}
+ function pinta(){b.setAttribute('aria-pressed',on);if(on&&!document.hidden)inicia();else para()}
+ b.addEventListener('click',function(){on=!on;localStorage.setItem('petraNavidad',on?'1':'0');pinta()});
+ addEventListener('resize',function(){if(raf)med()});
+ addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY},{passive:true});
+ document.addEventListener('mouseleave',function(){mx=my=-999});
+ document.addEventListener('visibilitychange',pinta);
+ pinta();
+})();
+</script>
 </body>
 </html>
