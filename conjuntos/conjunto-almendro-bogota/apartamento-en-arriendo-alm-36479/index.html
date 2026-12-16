@@ -1175,7 +1175,7 @@ window.petraFavBind=function(r){(r||document).querySelectorAll('.fav[data-cod]:n
   m.push('¿Me ayudan a agendar las visitas?');window.gtag&&gtag('event','favoritos_enviar',{n:FV.length});
   window.open('https://wa.me/'+N+'?text='+encodeURIComponent(m.join('\n')),'_blank','noopener');window.petraHorAviso&&petraHorAviso()});
  petraFavPinta()})();
-(function(){var FE=["2026-01-01", "2026-01-12", "2026-03-23", "2026-04-02", "2026-04-03", "2026-05-01", "2026-05-18", "2026-06-08", "2026-06-15", "2026-06-29", "2026-07-20", "2026-08-07", "2026-08-17", "2026-10-12", "2026-11-02", "2026-11-16", "2026-12-08", "2026-12-25", "2027-01-01", "2027-01-11", "2027-03-22", "2027-03-25", "2027-03-26", "2027-05-01", "2027-05-10", "2027-05-31", "2027-06-07", "2027-07-05", "2027-07-20", "2027-08-07", "2027-08-16", "2027-10-18", "2027-11-01", "2027-11-15", "2027-12-08", "2027-12-25"];
+(function(){var FE=window.petraFest=["2026-01-01", "2026-01-12", "2026-03-23", "2026-04-02", "2026-04-03", "2026-05-01", "2026-05-18", "2026-06-08", "2026-06-15", "2026-06-29", "2026-07-20", "2026-08-07", "2026-08-17", "2026-10-12", "2026-11-02", "2026-11-16", "2026-12-08", "2026-12-25", "2027-01-01", "2027-01-11", "2027-03-22", "2027-03-25", "2027-03-26", "2027-05-01", "2027-05-10", "2027-05-31", "2027-06-07", "2027-07-05", "2027-07-20", "2027-08-07", "2027-08-16", "2027-10-18", "2027-11-01", "2027-11-15", "2027-12-08", "2027-12-25"];
  function bog(t){var q={};new Intl.DateTimeFormat('en-CA',{timeZone:'America/Bogota',year:'numeric',month:'2-digit',day:'2-digit',hour:'numeric',hourCycle:'h23',weekday:'short'}).formatToParts(t).forEach(function(x){q[x.type]=x.value});return {f:q.year+'-'+q.month+'-'+q.day,h:+q.hour,d:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(q.weekday)}}
  function habil(b){return b.d>=1&&b.d<=5&&FE.indexOf(b.f)<0}
  window.petraHorario=function(){try{var a=bog(new Date());if(habil(a)&&a.h>=8&&a.h<17)return '';if(habil(a)&&a.h<8)return 'hoy';
@@ -1202,6 +1202,69 @@ document.querySelectorAll('button.video').forEach(function(b){
 </script>
 
 
+<dialog id="agf" aria-labelledby="agf-t"><form method="dialog" class="pubf-c" novalidate>
+<button type="submit" value="x" class="pubf-x" aria-label="Cerrar" formnovalidate>×</button>
+<p class="pubf-k">Agendar visita</p><h2 id="agf-t">¿Cuándo te gustaría ir?</h2>
+<p class="pubf-s">Elige el día y la franja que prefieres. Te confirmamos por WhatsApp si se puede.</p>
+<fieldset class="pubf-op agf-d"><legend>Día *</legend></fieldset>
+<fieldset class="pubf-op"><legend>Franja</legend>
+<label><input type="radio" name="fr" value="en la mañana"><span>Mañana</span></label>
+<label><input type="radio" name="fr" value="en la tarde"><span>Tarde</span></label>
+<label><input type="radio" name="fr" value="" checked><span>Cualquier hora</span></label></fieldset>
+<div class="pubf-g"><label class="pubf-w">Tu nombre<input name="nombre" autocomplete="given-name" placeholder="Opcional"></label></div>
+<p class="pubf-e" role="alert" hidden>Falta elegir el día.</p>
+<button type="button" class="pubf-ok"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span>Enviar por WhatsApp</span></button>
+<button type="button" class="agf-sin">Prefiero que me propongan horarios</button>
+<p class="pubf-n">No guardamos estos datos: solo arman el mensaje que tú envías.</p>
+</form></dialog>
+<style>
+#agf{border:0;padding:0;border-radius:26px;width:min(520px,calc(100% - 24px));max-height:calc(100dvh - 24px);box-shadow:0 30px 80px rgba(0,21,16,.45);color:#0F2A22}
+#agf::backdrop{background:rgba(0,21,16,.6);backdrop-filter:blur(3px)}
+#agf h2{margin:0 0 6px;font-size:23px;line-height:1.15;color:#0B3B2C}
+.pubf-c{position:relative;padding:28px 26px 22px;background:#F7F5EE}
+.pubf-x{position:absolute;top:12px;right:14px;width:38px;height:38px;border-radius:50%;border:0;background:#0B3B2C;color:#C5F249;font-size:24px;line-height:1;cursor:pointer}
+.pubf-k{display:inline-block;margin:0 0 8px;padding:4px 12px;border-radius:999px;background:#C5F249;color:#0B3B2C;font-weight:800;font-size:12px}
+.pubf-s{margin:0 0 16px;color:#4A5E57;font-size:14px}
+.pubf-op{border:0;margin:0 0 14px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.pubf-op legend{font-weight:800;font-size:14px;margin-bottom:8px;padding:0}
+.pubf-op label{cursor:pointer}.pubf-op input{position:absolute;opacity:0;pointer-events:none}
+.pubf-op span{display:inline-block;padding:9px 16px;border-radius:999px;border:2px solid #0B3B2C;font-weight:700;font-size:14px;transition:background .2s,color .2s}
+.pubf-op input:checked+span{background:#0B3B2C;color:#C5F249}.pubf-op input:focus-visible+span{outline:3px solid #E87C48;outline-offset:2px}
+.pubf-g{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}
+.pubf-g label{display:flex;flex-direction:column;gap:5px;font-weight:700;font-size:13px}
+.pubf-g label:nth-child(2),.pubf-w{grid-column:1/-1}
+.pubf-g input,.pubf-g select{font:inherit;font-weight:500;font-size:15px;padding:11px 12px;border-radius:12px;border:1.5px solid #CFDCD5;background:#fff;color:#0F2A22;width:100%;box-sizing:border-box}
+.pubf-g input:focus,.pubf-g select:focus{outline:none;border-color:#0B3B2C;box-shadow:0 0 0 3px rgba(197,242,73,.6)}
+.pubf-g .bad{border-color:#D9692F;box-shadow:0 0 0 3px rgba(232,124,72,.25)}
+.pubf-e{margin:12px 0 0;color:#B4471A;font-weight:700;font-size:14px}
+.pubf-ok{margin-top:16px;width:100%;display:flex;align-items:center;justify-content:center;gap:10px;padding:15px;border:0;border-radius:999px;background:#25D366;color:#fff;font:inherit;font-weight:800;font-size:16px;cursor:pointer;box-shadow:0 10px 24px rgba(37,211,102,.35);transition:transform .2s}
+.pubf-ok:hover{transform:translateY(-2px)}.pubf-ok svg{width:22px;height:22px;fill:#fff}
+.pubf-n{margin:10px 0 0;text-align:center;font-size:12px;color:#6B7C75}
+@media (max-width:480px){.pubf-c{padding:24px 18px 18px}#pubf h2{font-size:21px}}
+.agf-d span{text-align:center;min-width:64px}.agf-d small{display:block;font-size:11px;font-weight:600;opacity:.8}
+.agf-sin{display:block;margin:10px auto 0;background:none;border:0;font:inherit;font-weight:700;font-size:14px;color:#0B3B2C;text-decoration:underline;cursor:pointer;padding:6px}
+@media (max-width:480px){#agf h2{font-size:20px}#agf .pubf-s{margin-bottom:12px}.agf-d{display:grid!important;grid-template-columns:repeat(4,1fr);gap:6px!important}.agf-d span{display:block;padding:7px 4px;min-width:0;font-size:13px;border-width:1.5px;border-radius:14px;white-space:nowrap}#agf .pubf-op{margin-bottom:10px}#agf .pubf-op span{padding:7px 12px}}
+</style>
+<script>(function(){var d=document.getElementById('agf');if(!d||!d.showModal)return;var f=d.querySelector('form'),er=d.querySelector('.pubf-e'),A=null,DS=d.querySelector('.agf-d');
+var fu=(new URLSearchParams(location.search).get('fuente')||'').toLowerCase();
+function bog(t,o){return new Intl.DateTimeFormat('es-CO',Object.assign({timeZone:'America/Bogota'},o)).format(t)}
+function dias(){var h=+bog(new Date(),{hour:'numeric',hourCycle:'h23'}),k0=h<15?0:1,html='<legend>Día *</legend>';
+ for(var k=k0;k<k0+7;k++){var t=new Date(Date.now()+k*864e5),wd=bog(t,{weekday:'long'}),dm=bog(t,{day:'numeric',month:'long'}),et=k==0?'Hoy':k==1?'Mañana':wd.charAt(0).toUpperCase()+wd.slice(1,3);
+  html+='<label><input type="radio" name="dia" value="'+(k==0?'hoy, ':k==1?'mañana, ':'el ')+wd+' '+dm+'"><span>'+et+'<small>'+((window.petraFest||[]).indexOf(new Intl.DateTimeFormat('en-CA',{timeZone:'America/Bogota'}).format(t))>-1?'Festivo':bog(t,{day:'numeric',month:'short'}).replace('.','').replace(' de ',' '))+'</small></span></label>'}
+ DS.innerHTML=html}
+function texto(){try{return new URL(A.href).searchParams.get('text')||''}catch(e){return ''}}
+function num(){var m=A.href.match(/wa[.]me[/]([0-9]+)/);return m?m[1]:'573001215868'}
+function ir(msg,dia,fr){window.gtag&&gtag('event','whatsapp_click',{conjunto:A.dataset.conjunto||'',inmueble:A.dataset.inmueble||'',operacion:A.dataset.op||'',tipo_pagina:document.body.dataset.pagina||'',fuente:fu||'web',transport_type:'beacon'});
+ window.gtag&&gtag('event','agendar_visita',{inmueble:A.dataset.inmueble||'',con_dia:dia?'si':'no',franja:fr||'cualquiera'});
+ window.open('https://wa.me/'+num()+'?text='+encodeURIComponent(msg),'_blank','noopener');d.close()}
+document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a.agv');if(!a)return;ev.preventDefault();ev.stopPropagation();A=a;dias();er.hidden=true;d.showModal();window.gtag&&gtag('event','agendar_abrir',{inmueble:a.dataset.inmueble||''})},true);
+d.addEventListener('click',function(ev){if(ev.target===d)d.close()});f.addEventListener('change',function(){if(f.querySelector('input[name=dia]:checked'))er.hidden=true});
+d.querySelector('.pubf-ok').addEventListener('click',function(){var di=f.querySelector('input[name=dia]:checked');er.hidden=!!di;if(!di)return;
+ var fr=f.querySelector('input[name=fr]:checked').value,t=texto(),p='Me gustaría ir '+di.value+(fr?' '+fr:', a cualquier hora')+'. ¿Me confirman si se puede?';
+ t=t.indexOf('¿Qué días y horas tienen disponibles?')>-1?t.replace('¿Qué días y horas tienen disponibles?',p):t+' '+p;
+ var n=f.nombre.value.trim();if(n)t+=' Mi nombre es '+n+'.';ir(t,true,fr)});
+d.querySelector('.agf-sin').addEventListener('click',function(){var t=texto(),n=f.nombre.value.trim();if(n)t+=' Mi nombre es '+n+'.';ir(t,false,'')});
+})();</script>
 <style>
 #nv-c{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1400}
 #nv-b{position:fixed;left:18px;bottom:18px;z-index:1450;width:48px;height:48px;border-radius:50%;border:0;background:#0B3B2C;color:#C5F249;display:none;place-items:center;cursor:pointer;box-shadow:0 10px 24px rgba(0,21,16,.3);transition:transform .3s cubic-bezier(.2,.8,.3,1.6),background .3s}
