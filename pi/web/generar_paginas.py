@@ -1286,6 +1286,9 @@ section.ret{border-top:none!important}.alb{display:flex;align-items:center;gap:1
 .m2c-bajo{background:#EEF9F1;border-color:#BFE3CB}.m2c-bajo p>b{color:#157A55}
 @media (max-width:560px){.m2c{flex-direction:column;align-items:flex-start;gap:8px}.m2c-v{border-right:0;padding-right:0}}
 .bf-rp{display:inline-flex;align-items:center;gap:8px;margin:0 0 12px;padding:9px 16px;border-radius:999px;background:#EEF9F1;border:1.5px solid #BFE3CB;color:#0B3B2C;font-weight:700;font-size:14px;text-decoration:none}.bf-rp .ico{width:18px!important;height:18px!important;min-width:0!important}.bf-rp b{background:#0B3B2C;color:#C5F249;border-radius:99px;padding:1px 8px;font-size:12px}.bf-rp:hover{background:#DDF3E4}
+.fv-st{font-style:normal;font-size:12px;font-weight:800;border-radius:8px;padding:2px 8px;align-self:flex-start;margin:2px 0}.fv-st.bajo{background:#E3F6EA;color:#157A55}.fv-st.sube{background:#F1EEE4;color:#5B4A2F}.fv-st.no{background:#FBE9E0;color:#9A3F14}
+.fvd-l li.fv-no a b{text-decoration:line-through;text-decoration-thickness:1.5px;color:#5B6B66}
+#fvb.fv-al::after{content:"";position:absolute;top:6px;right:6px;width:11px;height:11px;border-radius:50%;background:#E8794A;border:2px solid #fff}
 /* accesibilidad: contraste mínimo 4.5:1 en textos sobre naranja y verde */
 .btn.nar,.badge.venta,.ofc-b:not(.arriendo),.mas-of,.ed2c .mas-of,.fv-tag,.ot-b:not(.arriendo),.pill.nar,.agv,.ot-v:hover,#ofertas .ofc-b.venta{background:#B9531E!important;border-color:#B9531E}
 .ot-b.arriendo{background:#157A55!important}.ot-w{background:#178046!important}.mi .badge.arriendo{background:#157A55!important}
@@ -1431,6 +1434,11 @@ def festivos_co():
     return sorted(set(out))
 
 
+FAV_JSON = json.dumps({i["codigo"]: int(i["precio"]) if i.get("precio") else 0 for _c, i in todos_inm}, ensure_ascii=False, separators=(",", ":"))
+FAV_V = hashlib.md5(FAV_JSON.encode()).hexdigest()[:8]
+escribir("datos/fav.json", FAV_JSON)
+
+
 JS = """<script>
 (function(){
 var F=%s,D=%s;
@@ -1482,10 +1490,17 @@ window.petraFavBind=function(r){(r||document).querySelectorAll('.fav[data-cod]:n
  B.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-8-4.9-8-10.6A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.9c0 5.7-8 10.6-8 10.6z"/></svg><span>Mis favoritos</span><b></b>';document.body.appendChild(B);
  var D=document.createElement('dialog');D.id='fvd';D.setAttribute('aria-labelledby','fvd-t');
  D.innerHTML='<div class="fvd-c"><button type="button" class="fvd-x" aria-label="Cerrar">×</button><h2 id="fvd-t">Mis inmuebles favoritos</h2><p class="fvd-s">Envíalos en un solo mensaje y te ayudamos a agendar las visitas.</p><ol class="fvd-l"></ol><div class="fvd-cmp" hidden></div><button type="button" class="fvd-ct" hidden>Comparar lado a lado</button><button type="button" class="fvd-wa"></button><button type="button" class="fvd-b">Borrar todos</button></div>';document.body.appendChild(D);
- var L=D.querySelector('.fvd-l');function E(t){return String(t||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+ var L=D.querySelector('.fvd-l'),ST={},STV=0;function $m(n){return '$'+(+n).toLocaleString('es-CO')}
+ function estado(k){var d=FD[k]||{};if(!STV)return '';if(!(k in ST))return 'no';var c=+ST[k],a=+d.pr;if(c>0&&a>0&&c<a)return 'bajo';if(c>0&&a>0&&c>a)return 'sube';return ''}
+ function cargarST(){if(!FV.length||STV)return;fetch('/datos/fav.json?v=__FAVV__').then(function(r){return r.json()}).then(function(j){ST=j;STV=1;petraFavPinta();var n=FV.filter(function(k){var e=estado(k);return e=='bajo'||e=='no'}).length;if(n)window.gtag&&gtag('event','favoritos_aviso',{n:n})}).catch(function(){})}
+ function E(t){return String(t||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
  window.petraFavPinta=function(){B.hidden=!FV.length;B.querySelector('b').textContent=FV.length;
-  L.innerHTML=FV.map(function(k){var d=FD[k]||{};return '<li><a href="'+E(d.u||'#')+'"><b>'+E(d.t||'Inmueble')+'</b><span>'+E([d.p,d.cj].filter(Boolean).join(' · '))+'</span><small>'+E(k)+'</small></a><button type="button" data-k="'+E(k)+'" aria-label="Quitar '+E(k)+'">×</button></li>'}).join('');
-  CT.hidden=FV.length<2;if(enC)vistaC(true);D.querySelector('.fvd-wa').innerHTML=(window.WA_ICO||'')+'<span>Enviar '+(FV.length==1?'mi favorito':'mis '+FV.length+' favoritos')+' por WhatsApp</span>';if(!FV.length&&D.open)D.close()};
+  var nal=0;L.innerHTML=FV.map(function(k){var d=FD[k]||{},es=estado(k),c=ST[k],pt=d.p,av='';
+   if(es=='bajo'){nal++;pt=$m(c)+(d.op=='arriendo'?' / mes':'');av='<em class="fv-st bajo">Bajó de precio: antes '+$m(d.pr)+'</em>'}
+   else if(es=='sube'){pt=$m(c)+(d.op=='arriendo'?' / mes':'');av='<em class="fv-st sube">Cambió de precio: antes '+$m(d.pr)+'</em>'}
+   else if(es=='no'){nal++;av='<em class="fv-st no">Ya no está disponible · toca para ver parecidos</em>'}
+   return '<li'+(es=='no'?' class="fv-no"':'')+'><a href="'+E(d.u||'#')+'"><b>'+E(d.t||'Inmueble')+'</b><span>'+E([pt,d.cj].filter(Boolean).join(' · '))+'</span>'+av+'<small>'+E(k)+'</small></a><button type="button" data-k="'+E(k)+'" aria-label="Quitar '+E(k)+'">×</button></li>'}).join('');
+  B.classList.toggle('fv-al',nal>0);B.setAttribute('aria-label','Mis favoritos'+(nal?' ('+nal+' con novedades)':''));CT.hidden=FV.length<2;if(enC)vistaC(true);D.querySelector('.fvd-wa').innerHTML=(window.WA_ICO||'')+'<span>Enviar '+(FV.length==1?'mi favorito':'mis '+FV.length+' favoritos')+' por WhatsApp</span>';if(!FV.length&&D.open)D.close()};
  var CM=D.querySelector('.fvd-cmp'),CT=D.querySelector('.fvd-ct'),enC=false;
  function tabla(){var X=FV.map(function(k){var d=FD[k]||{};d.k=k;return d});var MN={},CN={};X.forEach(function(d){var q=+d.pr/(+d.m2||0);if(+d.pr>0&&isFinite(q)&&q>0){CN[d.op]=(CN[d.op]||0)+1;if(!MN[d.op]||q<MN[d.op])MN[d.op]=q}});
   function fila(et,f){return '<tr><th scope="row">'+et+'</th>'+X.map(function(d){return '<td>'+f(d)+'</td>'}).join('')+'</tr>'}
@@ -1501,10 +1516,10 @@ window.petraFavBind=function(r){(r||document).querySelectorAll('.fav[data-cod]:n
  D.querySelector('.fvd-x').addEventListener('click',function(){D.close()});D.addEventListener('click',function(ev){if(ev.target===D)D.close()});
  D.querySelector('.fvd-b').addEventListener('click',function(){FV.forEach(function(k){document.querySelectorAll('.fav[data-cod="'+k+'"]').forEach(function(f){f.setAttribute('aria-pressed',false)})});FV.length=0;FD={};favGuardar()});
  D.querySelector('.fvd-wa').addEventListener('click',function(){var m=['Hola PETRA, me interesan estos inmuebles que guardé '+o+':'];
-  FV.forEach(function(k,n){var d=FD[k]||{};m.push((n+1)+'. '+[d.t,d.cj,d.p].filter(Boolean).join(' · ')+' (código '+k+')'+(d.u?' '+'https://soypetra.com'+d.u:''))});
+  FV.forEach(function(k,n){var d=FD[k]||{};var es=estado(k);m.push((n+1)+'. '+[d.t,d.cj,(es=='bajo'||es=='sube')?$m(ST[k]):d.p].filter(Boolean).join(' · ')+' (código '+k+')'+(es=='no'?' [ya no aparece disponible]':'')+(d.u?' '+'https://soypetra.com'+d.u:''))});
   m.push('¿Me ayudan a agendar las visitas?');window.gtag&&gtag('event','favoritos_enviar',{n:FV.length});
   window.open('https://wa.me/'+N+'?text='+encodeURIComponent(m.join('\\n')),'_blank','noopener');window.petraHorAviso&&petraHorAviso()});
- petraFavPinta()})();
+ petraFavPinta();if('requestIdleCallback' in window)requestIdleCallback(cargarST);else setTimeout(cargarST,1500)})();
 (function(){var FE=window.petraFest=window.PETRA_FEST||[];
  function bog(t){var q={};new Intl.DateTimeFormat('en-CA',{timeZone:'America/Bogota',year:'numeric',month:'2-digit',day:'2-digit',hour:'numeric',hourCycle:'h23',weekday:'short'}).formatToParts(t).forEach(function(x){q[x.type]=x.value});return {f:q.year+'-'+q.month+'-'+q.day,h:+q.hour,d:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(q.weekday)}}
  function habil(b){return b.d>=1&&b.d<=5&&FE.indexOf(b.f)<0}
@@ -1530,6 +1545,7 @@ document.querySelectorAll('button.video').forEach(function(b){
 });
 })();
 </script>""" % (json.dumps(FUENTES, ensure_ascii=False), json.dumps(ORIGEN_DEFECTO), S["whatsapp"])
+JS = JS.replace("__FAVV__", FAV_V)
 JS = JS.replace("window.PETRA_FEST||[]", json.dumps(festivos_co())).replace("(window.PETRA_HOR||'')", json.dumps(re.sub(r"(\d+) ([ap])\. m\.", "\\1\u00a0\\2.\u00a0m.", S["horario"]), ensure_ascii=False))
 JS = JS.replace("(window.WA_ICO||'')", json.dumps('<svg viewBox="0 0 24 24" aria-hidden="true">' + WA_PATH + '</svg>'))
 
