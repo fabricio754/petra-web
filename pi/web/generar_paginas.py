@@ -961,7 +961,7 @@ main.wrap{padding-bottom:48px}
 .cj-tabs .ico{width:30px;height:30px;stroke-width:1.8;transition:transform .25s}
 .cj-tabs>*:hover{color:#1E8F5F;background:#F1FBF6}
 .cj-tabs>*:hover .ico{transform:translateY(-3px) scale(1.1)}
-.cj-tabs [aria-selected=true]{color:#1E8F5F;font-weight:700;border-bottom-color:#1E8F5F}
+.cj-tabs [aria-pressed=true]{color:#157A55;font-weight:700;border-bottom-color:#157A55}
 .cg{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1.25fr);gap:10px}
 .cg-m{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/2.05;background:var(--bosque2)}
 .cg-m img{width:100%;height:100%;object-fit:cover;transition:opacity .15s,transform .6s}
@@ -1263,6 +1263,13 @@ body.agv-on #nv-s{bottom:156px}}
 .fvd-tw tbody th:first-child,.fvd-tw thead th:first-child{position:sticky;left:0}
 .ret{max-width:760px;margin:48px auto 24px;text-align:center}.ret h1{font-size:clamp(28px,3.4vw,42px);margin:6px 0 14px}.ret p{font-size:17px;line-height:1.55;color:#3d4a45}.ret-k{display:inline-block;background:var(--menta);color:var(--bosque)!important;font-weight:700;font-size:14px!important;padding:6px 14px;border-radius:99px}.ret-b{margin:22px 0}.ret-l a{font-weight:600}
 section.ret{border-top:none!important}.alb{display:flex;align-items:center;gap:16px;margin:22px 0 4px;padding:18px 22px;border-radius:20px;background:linear-gradient(135deg,#0B3B2C,#14523F);color:#fff}.alb-i{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:rgba(156,251,215,.15);color:var(--menta)}.alb-i .ico{width:24px;height:24px}.alb p{margin:0;flex:1;display:flex;flex-direction:column;gap:3px;font-size:15px;color:#cfe3da}.alb p b{color:#fff;font-size:17px}.alb-b{flex:none;display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border:0;border-radius:999px;background:var(--menta);color:var(--bosque);font:inherit;font-weight:800;font-size:15px;cursor:pointer;transition:transform .2s}.alb-b:hover{transform:translateY(-2px)}.alb-b .ico{width:18px;height:18px}@media (max-width:640px){.alb{flex-wrap:wrap;padding:16px}.alb-i{display:none}.alb-b{width:100%;justify-content:center}}.e404 h2{font-size:22px;margin:30px 0 12px}.e404-c{justify-content:center}.e404-c a{text-decoration:none;font-weight:600}.e404-c small{opacity:.6;font-weight:500}.e404 .ret-b{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}@media (max-width:700px){.ret{margin-top:8px}}
+/* accesibilidad: contraste mínimo 4.5:1 en textos sobre naranja y verde */
+.btn.nar,.badge.venta,.ofc-b:not(.arriendo),.mas-of,.ed2c .mas-of,.fv-tag,.ot-b:not(.arriendo),.pill.nar,.agv,.ot-v:hover,#ofertas .ofc-b.venta{background:#B9531E!important;border-color:#B9531E}
+.ot-b.arriendo{background:#157A55!important}.ot-w{background:#178046!important}.mi .badge.arriendo{background:#157A55!important}
+.card.inm .btn.det,.ot-v,.ic .ic-op,.rg em{color:#B9531E!important}
+.cj-tabs>*:hover{color:#157A55}
+.leaflet-control-attribution a{color:#1A5F7A!important;text-decoration:underline!important}
+.leaflet-control-attribution{opacity:1!important}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 """
 
@@ -2263,7 +2270,7 @@ for c in conjuntos:
                      f'<span class="fv-tag">{icono("camara")}Video del conjunto</span><span class="fv-play"></span></button>')
         lado = media[:2]
     elif media:
-        principal = (f'<button type="button" class="fv-main" data-i="0" aria-label="Ver foto en grande"><img src="{media[0]["src"]}" alt="{e(media[0]["alt"])}" loading="lazy">'
+        principal = (f'<button type="button" class="fv-main" data-i="0" title="Ver foto en grande"><img src="{media[0]["src"]}" alt="{e(media[0]["alt"])}" loading="lazy">'
                      f'<span class="fv-tag">{icono("camara")}Fotos del conjunto</span>{exp}</button>')
         lado = media[1:3]
     else:
@@ -2482,11 +2489,11 @@ document.querySelectorAll('.ivv button').forEach(function(b){{b.addEventListener
              f'{boton_wa("Hola, vi " + c["corto"] + " {origen}. ¿Me envían un video del conjunto?", "Pide un video por WhatsApp", c["nombre"], i["codigo"], i["operacion"])}</div>')
         conj_html = f"""<section class="cj" aria-labelledby="conj-t">
 <h2 id="conj-t" class="inm-k"><span class="inm-ki">{icono('casa')}</span>El conjunto: {e(c['nombre'])}</h2>
-<div class="cj-tabs" role="tablist"><button type="button" role="tab" data-tab="fotos" aria-selected="true">{icono('imagen')}Fotos</button><button type="button" role="tab" data-tab="videos" aria-selected="false">{icono('play')}Videos</button><a href="{'#otros' if hermanos else ruta + '#inventario'}">{icono('listado')}Inventario</a><a href="{ruta}#ubicacion">{icono('pin')}Mapa</a><a href="{ruta}#zonas">{icono('personas')}Zonas comunes</a></div>
+<div class="cj-tabs" role="group" aria-label="Secciones"><button type="button" data-tab="fotos" aria-pressed="true">{icono('imagen')}Fotos</button><button type="button" data-tab="videos" aria-pressed="false">{icono('play')}Videos</button><a href="{'#otros' if hermanos else ruta + '#inventario'}">{icono('listado')}Inventario</a><a href="{ruta}#ubicacion">{icono('pin')}Mapa</a><a href="{ruta}#zonas">{icono('personas')}Zonas comunes</a></div>
 <div class="cj-p" data-p="fotos">{p_fotos}</div><div class="cj-p" data-p="videos" hidden>{p_vids}</div>
 </section>
 <script>(function(){{var S=document.querySelector('.cj');if(!S)return;
-function tab(t){{S.querySelectorAll('[role=tab]').forEach(function(b){{b.setAttribute('aria-selected',b.dataset.tab==t)}});S.querySelectorAll('.cj-p').forEach(function(p){{p.hidden=p.dataset.p!=t}})}}
+function tab(t){{S.querySelectorAll('.cj-tabs [data-tab]').forEach(function(b){{b.setAttribute('aria-pressed',b.dataset.tab==t)}});S.querySelectorAll('.cj-p').forEach(function(p){{p.hidden=p.dataset.p!=t}})}}
 S.querySelectorAll('[data-tab]').forEach(function(b){{b.addEventListener('click',function(){{tab(b.dataset.tab)}})}});
 var g=S.querySelector('.cg');if(!g)return;var L=JSON.parse(g.dataset.g),k=0,im=g.querySelector('.cg-m img'),n=g.querySelector('.cg-n b');
 function ir(x){{k=(x+L.length)%L.length;im.style.opacity=0;setTimeout(function(){{im.src=L[k];im.style.opacity=1}},150);n.textContent=k+1;g.querySelectorAll('.cg-t[data-n]').forEach(function(t){{t.classList.toggle('on',+t.dataset.n==k)}})}}
@@ -2803,7 +2810,7 @@ cuerpo_bio = f"""<div class="bio-hero">
 <button type="button" class="bf-lim" hidden>Limpiar filtros</button>
 </div>
 <p class="bio-conteo" aria-live="polite"></p>
-<div class="bio-grid inv-bio">{''.join(tarjeta_inm(c, i, True) for c, i in inm_bio)}</div>
+<h2 class="sr">Inmuebles disponibles</h2><div class="bio-grid inv-bio">{''.join(tarjeta_inm(c, i, True) for c, i in inm_bio)}</div>
 <p class="bio-sin" hidden>No hay inmuebles con ese filtro ahora. {boton_wa("Hola, vi {origen} los inmuebles. ¿Qué tienen disponible?", 'Contáctanos', '', '', '')}</p>
 {('<section aria-labelledby="mas-t"><h2 id="mas-t">Más conjuntos</h2><div class="bio-grid">' + ''.join(tarjeta_conj_bio(c) for c in sin_inv) + '</div></section>') if sin_inv else ''}
 <style>{CSS_BIO}</style>
