@@ -1730,7 +1730,7 @@ def pie():
     ciudades_pie = "".join(f'<a href="/ciudades/{s}/">Inmuebles en {e(n)}</a>' for s, n in sorted({(c['ciudad_slug'], c['ciudad']) for c in conjuntos}))
     return f"""<footer class="pie"><div class="wrap">
 <div><img src="/img/logo-h.webp" alt="PETRA" width="115" height="20" loading="lazy"><p>Cada edificio, conectado. Toda la oferta inmobiliaria de tu conjunto en un solo canal: WhatsApp.</p></div>
-<div><b>Inmuebles</b><a href="/#buscar">Buscar inmueble</a><a href="/inmobiliaria/">Disponibles hoy</a><a href="/recien-publicados/">Recién publicados</a><a href="/conjuntos/">Edificios conectados</a>{ciudades_pie}</div>
+<div><b>Inmuebles</b><a href="/#buscar">Buscar inmueble</a><a href="/inmobiliaria/">Disponibles hoy</a><a href="/recien-publicados/">Recién publicados</a><a href="/cuanto-cuesta/">Cuánto cuesta</a><a href="/conjuntos/">Edificios conectados</a>{ciudades_pie}</div>
 <div><b>PETRA</b><a href="/#como-funciona">Cómo funciona</a><a href="/#propietarios">Propietarios</a><a href="/#agentes">Agentes PETRA</a><a href="/capacitacion/">Capacitación de Agentes</a><a href="/#preguntas">Preguntas frecuentes</a></div>
 <div><b>Contacto</b><span>WhatsApp {e(S['telefono_visible'])}</span><br><span>{e(cap(S['horario']))}</span></div>
 <p class="legal">© {HOY[:4]} PETRA Plataforma Inmobiliaria · Bogotá, Colombia</p>
@@ -3469,6 +3469,76 @@ def _rp():
 
 _rp()
 
+# --- cuánto cuesta arrendar o comprar por zona (solo con precios reales publicados)
+def _cc():
+    VIV = ("apartamento", "apartaestudio", "penthouse", "casa")
+    MIN = 3
+    ruta = "/cuanto-cuesta/"
+    mig, mig_ld = migas([("Inicio", "/"), ("Cuánto cuesta", ruta)])
+    ciud = {}
+    for c in conjuntos:
+        I = [i for i in c["inmuebles"] if i["tipo"] in VIV]
+        if not I:
+            continue
+        d = ciud.setdefault(c["ciudad_slug"], {"n": c["ciudad"], "I": [], "z": {}})
+        d["I"] += I
+        if c["zona_slug"]:
+            z = d["z"].setdefault(c["zona_slug"], {"n": c["zona"], "I": []})
+            z["I"] += I
+    con_rango = []
+    def celda(I, op, q):
+        nom = "Arriendo" if op == "arriendo" else "Venta"
+        L = [i for i in I if i["operacion"] == op]
+        if not L:
+            return f'<div class="cc-c cc-0"><span class="cc-op">{nom}</span><span>Sin inmuebles publicados</span></div>'
+        pr = sorted(int(i["precio"]) for i in L if i.get("precio"))
+        suf = " /mes" if op == "arriendo" else ""
+        enl = f'<a href="/inmobiliaria/?op={op}&amp;{q}">Ver los de {op} ›</a>'
+        if len(pr) >= MIN:
+            con_rango.append(1)
+            med = pr[(len(pr) - 1) // 2]
+            return (f'<div class="cc-c"><span class="cc-op">{nom}</span>'
+                    f'<b>{precio_corto(pr[0])} – {precio_corto(pr[-1])}{suf}</b>'
+                    f'<small>La mitad cuesta {precio_corto(med)}{suf} o menos · {len(pr)} de {len(L)} con precio</small>{enl}</div>')
+        return (f'<div class="cc-c"><span class="cc-op">{nom}</span><b class="cc-cs">Consultar</b>'
+                f'<small>{len(pr)} de {len(L)} con precio publicado</small>{enl}</div>')
+    def fila(nombre, I, q, cls=""):
+        return (f'<div class="cc-z{cls}"><h3>{e(nombre)} <small>{len(I)} inmueble{"s" if len(I) != 1 else ""}</small></h3>'
+                f'{celda(I, "arriendo", q)}{celda(I, "venta", q)}</div>')
+    bloques = []
+    for cs, d in sorted(ciud.items(), key=lambda x: -len(x[1]["I"])):
+        zs = sorted(d["z"].items(), key=lambda x: -len(x[1]["I"]))
+        solo_una = len(zs) == 1 and len(zs[0][1]["I"]) == len(d["I"])
+        h = fila(f"Toda {d['n']}" if zs and not solo_una else d["n"], d["I"], f"ciudad={cs}", " cc-t")
+        if not solo_una:
+            h += "".join(fila(z["n"], z["I"], f"zona={k}") for k, z in zs)
+        bloques.append(f'<section class="cc-s" aria-labelledby="cc-{cs}"><h2 id="cc-{cs}">{e(d["n"])}</h2>{h}</section>')
+    tot = sum(len(d["I"]) for d in ciud.values())
+    npr = sum(1 for d in ciud.values() for i in d["I"] if i.get("precio"))
+    cuerpo = f"""{mig}
+<section class="cc">
+<h1>¿Cuánto cuesta arrendar o comprar?</h1>
+<p class="lead">Precios de los apartamentos y casas publicados hoy en PETRA, por ciudad y zona. Actualizado el {fecha_es(HOY)[1]}.</p>
+<p class="cc-nota">Mostramos el rango solo donde hay al menos {MIN} inmuebles con precio publicado. Donde hay menos, dice «Consultar» y te damos el precio por WhatsApp. Hoy {npr} de {tot} tienen precio publicado. Son los precios de los inmuebles de PETRA, no de todo el mercado.</p>
+{"".join(bloques)}
+{alerta_banner("cualquier zona")}
+<p><a href="/inmobiliaria/">Todos los inmuebles</a> · <a href="/recien-publicados/">Recién publicados</a> · <a href="/">Inicio</a></p>
+</section>
+<style>.cc{{max-width:980px;margin:0 auto;padding:10px 0 40px}}.cc h1{{margin:8px 0}}.cc-nota{{font-size:14px;color:#3D5249;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}}
+.cc-s{{margin:26px 0}}.cc-s h2{{margin:0 0 10px}}.cc-z{{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:10px;align-items:stretch;background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px;margin-bottom:10px}}.cc-z.cc-t{{border-color:#0B3B2C;border-width:1.5px}}
+.cc-z h3{{margin:0;font-size:17px;align-self:center}}.cc-z h3 small{{display:block;font-size:13px;font-weight:500;color:#3D5249;margin-top:2px}}
+.cc-c{{display:flex;flex-direction:column;gap:3px;background:#F4F8F5;border-radius:14px;padding:10px 12px}}.cc-op{{font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#1A5F7A}}.cc-c b{{font-size:17px;color:#0B3B2C}}.cc-c b.cc-cs{{color:#B4471A}}.cc-c small{{font-size:13px;color:#3D5249}}.cc-c a{{font-size:13px;font-weight:700;color:#0B3B2C;margin-top:2px}}.cc-0{{opacity:.75}}.cc-0 span:last-child{{font-size:13px;color:#3D5249}}
+@media (max-width:700px){{.cc-z{{grid-template-columns:1fr 1fr}}.cc-z h3{{grid-column:1/-1}}}}@media (max-width:520px){{.cc-z{{grid-template-columns:1fr}}}}</style>"""
+    ld = {"@context": "https://schema.org", "@type": "WebPage", "name": "¿Cuánto cuesta arrendar o comprar? Precios por zona en PETRA", "url": url_abs(ruta),
+          "dateModified": HOY, "description": "Rangos de precio de apartamentos y casas publicados en PETRA, por ciudad y zona."}
+    pagina(ruta, "¿Cuánto cuesta arrendar o comprar? Precios por zona | PETRA",
+           "Rangos de precio reales de los apartamentos y casas en arriendo y venta publicados hoy en PETRA, por ciudad y zona. Donde hay pocos datos dice «Consultar».",
+           cuerpo, [ld, mig_ld], tipo_pagina="ciudad")
+    return len(con_rango)
+
+
+CC_N = _cc()
+
 
 # --- ciudades
 ciudades = {}
@@ -3568,6 +3638,7 @@ cuerpo_bio = f"""<div class="bio-hero">
 <button type="button" class="bf-lim" hidden>Limpiar filtros</button>
 </div>
 {(f'<a class="bf-rp" href="/recien-publicados/">{icono("calendario")}Ver solo los recién publicados <b>{sum(1 for _c, _i in todos_inm if es_nuevo(_i))}</b></a>') if any(es_nuevo(_i) for _c, _i in todos_inm) else ''}
+<a class="bf-rp" href="/cuanto-cuesta/">{icono("etiqueta")}¿Cuánto cuesta en cada zona?</a>
 <button type="button" class="bf-asb" data-asb>{icono('lupa')}¿No sabes por dónde empezar? <b>Te ayudamos en 3 pasos</b></button>
 <div class="bio-ch"><p class="bio-conteo" id="resultados-asb" aria-live="polite"></p><button type="button" class="bf-sh" hidden><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Compartir esta búsqueda</button><button type="button" class="bf-sh bf-al" data-alerta="" data-al-origen="filtros" hidden>{icono('campana')}Avísame cuando llegue algo así</button><button type="button" class="bf-sh bf-mapa" aria-expanded="false" hidden><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg><span>Ver en mapa</span></button><button type="button" class="bf-sh bf-gs" aria-pressed="false" hidden><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg><span>Guardar búsqueda</span></button></div>
 <div class="bio-mapa" hidden><div class="bm-m" role="region" aria-label="Mapa de los conjuntos con inmuebles"></div><p class="bm-n"></p></div>
