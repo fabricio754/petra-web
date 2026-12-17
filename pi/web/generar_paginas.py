@@ -2337,7 +2337,7 @@ def tarjeta_inm(c, i, con_conjunto=False):
     hab = f"{i['habitaciones']} hab" if i.get("habitaciones") else "Hab: consultar"
     m2 = f"{i['m2']} m²" if i.get("m2") else "m²: consultar"
     lugar = " · ".join(x for x in [c["corto"] if con_conjunto else "", c.get("barrio") if con_conjunto else "", cap(i["ubic"]) if i["ubic"] else ""] if x)
-    filtros = (f'data-op="{i["operacion"]}" data-tipo="{i["tipo"]}" data-ciudad="{c["ciudad_slug"]}" data-zona="{c["zona_slug"]}" data-conj="{c["slug"]}" '
+    filtros = (f'data-op="{i["operacion"]}" data-tipo="{i["tipo"]}" data-ciudad="{c["ciudad_slug"]}" data-zona="{c["zona_slug"]}" data-conj="{c["slug"]}" data-baja="{1 if i.get("bajo") else ""}" '
                f'data-hab="{i.get("habitaciones") or ""}" data-precio="{i.get("precio") or ""}" data-foto="{1 if foto_inm(c, i) else ""}" data-q="{e(slug(" ".join([c["nombre"], c.get("barrio") or "", c.get("localidad") or "", c["ciudad"], i["tipo_txt"], i["operacion"], i["codigo"]])).replace("-", " "))}"')
     f = foto_inm(c, i)
     dentro = (f'<img src="{f["src_s"]}" alt="" loading="lazy" decoding="async" width="600" height="450">' if f
@@ -3466,7 +3466,7 @@ cuerpo_bio = f"""<div class="bio-hero">
 <select aria-label="Conjunto"><option value="">Todos los conjuntos</option>{opciones_conj}</select>
 </div>
 <div class="bio-f2" role="group" aria-label="Más filtros">
-<select class="bf-tp" aria-label="Tipo de inmueble"><option value="">Tipo de inmueble</option>{"".join(f'<option value="{k}">{TIPOS[k][1]}</option>' for k in TIPOS if any(_i["tipo"] == k for _c, _i in todos_inm))}</select>
+<select class="bf-tp" aria-label="Tipo de inmueble"><option value="">Tipo</option>{"".join(f'<option value="{k}">{TIPOS[k][1]}</option>' for k in TIPOS if any(_i["tipo"] == k for _c, _i in todos_inm))}</select>
 <select class="bf-zn" aria-label="Ciudad o zona"><option value="">Ciudad o zona</option>{opciones_zona}</select>
 <select class="bf-pr" aria-label="Precio máximo"><option value="">Precio</option>
 <optgroup label="Arriendo (por mes)"><option value="arriendo:1000000">Arriendo hasta $1.000.000</option><option value="arriendo:1500000">Arriendo hasta $1.500.000</option><option value="arriendo:2000000">Arriendo hasta $2.000.000</option><option value="arriendo:3000000">Arriendo hasta $3.000.000</option></optgroup>
@@ -3474,6 +3474,7 @@ cuerpo_bio = f"""<div class="bio-hero">
 <select class="bf-hab" aria-label="Habitaciones"><option value="">Habitaciones</option><option value="1">1 o más</option><option value="2">2 o más</option><option value="3">3 o más</option><option value="4">4 o más</option></select>
 <label class="bf-ck"><input type="checkbox" class="bf-foto"><span>Con foto</span></label>
 <label class="bf-ck"><input type="checkbox" class="bf-precio"><span>Con precio</span></label>
+{(f'<label class="bf-ck"><input type="checkbox" class="bf-baja"><span>Bajaron de precio ({sum(1 for _c, _i in todos_inm if _i.get("bajo"))})</span></label>') if any(_i.get("bajo") for _c, _i in todos_inm) else '<input type="checkbox" class="bf-baja" hidden>'}
 <button type="button" class="bf-cerca" aria-pressed="false">{icono('objetivo')}<span>Más cerca de mí</span></button>
 <button type="button" class="bf-lim" hidden>Limpiar filtros</button>
 </div>
@@ -3490,17 +3491,17 @@ var CN={json.dumps({k: v for k, v in sorted({(c["ciudad_slug"], c["ciudad"]) for
 var q=new URLSearchParams(location.search),op=q.get('op')||'',cj=q.get('conjunto')||'',tp=q.get('tipo')||'',ci=q.get('ciudad')||'',zn=q.get('zona')||'',ZN={json.dumps(ZONAS_BIO, ensure_ascii=False)},TPG={{apartamento:['apartamento','apartaestudio','penthouse']}};
 var bs=[].slice.call(document.querySelectorAll('.bio-filtros button')),sel=document.querySelector('.bio-filtros select');
 var cards=[].slice.call(document.querySelectorAll('.inv-bio .card')),out=document.querySelector('.bio-conteo'),sin=document.querySelector('.bio-sin');
-var F2=document.querySelector('.bio-f2'),fpr=F2.querySelector('.bf-pr'),fhb=F2.querySelector('.bf-hab'),ffo=F2.querySelector('.bf-foto'),fpe=F2.querySelector('.bf-precio'),lim=F2.querySelector('.bf-lim'),fzn=F2.querySelector('.bf-zn'),ftp=F2.querySelector('.bf-tp');
-var mx=+(q.get('max')||0),hb=+(q.get('hab')||0);if(mx&&op)fpr.value=op+':'+mx;if(hb)fhb.value=String(Math.min(hb,4));if(q.get('foto')=='1')ffo.checked=true;if(q.get('conprecio')=='1')fpe.checked=true;
+var F2=document.querySelector('.bio-f2'),fpr=F2.querySelector('.bf-pr'),fhb=F2.querySelector('.bf-hab'),ffo=F2.querySelector('.bf-foto'),fpe=F2.querySelector('.bf-precio'),lim=F2.querySelector('.bf-lim'),fzn=F2.querySelector('.bf-zn'),ftp=F2.querySelector('.bf-tp'),fbj=F2.querySelector('.bf-baja');
+var mx=+(q.get('max')||0),hb=+(q.get('hab')||0);if(mx&&op)fpr.value=op+':'+mx;if(hb)fhb.value=String(Math.min(hb,4));if(q.get('foto')=='1')ffo.checked=true;if(q.get('conprecio')=='1')fpe.checked=true;if(q.get('baja')=='1'&&!fbj.hidden)fbj.checked=true;
 var CERCA=0,SH=document.querySelector('.bf-sh:not(.bf-al)'),AL=document.querySelector('.bf-al'),AL2=document.querySelector('.bf-al2'),K=0,TPN={json.dumps({k: v[1].lower() for k, v in TIPOS.items()}, ensure_ascii=False)};
-function url(){{var u=new URLSearchParams(location.search),pv=fpr.value.split(':');[['op',op],['ciudad',ci],['zona',zn],['conjunto',cj],['tipo',tp],['max',pv[1]||''],['hab',fhb.value],['foto',ffo.checked?'1':''],['conprecio',fpe.checked?'1':'']].forEach(function(x){{if(x[1])u.set(x[0],x[1]);else u.delete(x[0])}});u.delete('favs');var t=u.toString();return location.pathname+(t?'?'+t:'')}}
+function url(){{var u=new URLSearchParams(location.search),pv=fpr.value.split(':');[['op',op],['ciudad',ci],['zona',zn],['conjunto',cj],['tipo',tp],['max',pv[1]||''],['hab',fhb.value],['foto',ffo.checked?'1':''],['conprecio',fpe.checked?'1':''],['baja',fbj.checked?'1':'']].forEach(function(x){{if(x[1])u.set(x[0],x[1]);else u.delete(x[0])}});u.delete('favs');var t=u.toString();return location.pathname+(t?'?'+t:'')}}
 function desc(){{var pv=fpr.value.split(':'),t=(tp&&TPN[tp])||'inmuebles';t+=op?' en '+op:'';if(cj&&sel.selectedIndex>0)t+=' en '+sel.options[sel.selectedIndex].text;else if(zn&&ZN[zn])t+=' en '+ZN[zn];else if(ci&&CN[ci])t+=' en '+CN[ci];
- if(+pv[1])t+=' hasta $'+String(pv[1]).replace(/[0-9](?=([0-9]{{3}})+$)/g,'$&.');if(+fhb.value)t+=', '+fhb.value+' o más habitaciones';if(ffo.checked)t+=', con foto';if(fpe.checked)t+=', con precio';return t}}
+ if(+pv[1])t+=' hasta $'+String(pv[1]).replace(/[0-9](?=([0-9]{{3}})+$)/g,'$&.');if(+fhb.value)t+=', '+fhb.value+' o más habitaciones';if(ffo.checked)t+=', con foto';if(fpe.checked)t+=', con precio';if(fbj.checked)t+=', que bajaron de precio';return t}}
 function go(){{var k=0;bs.forEach(function(b){{b.setAttribute('aria-pressed',b.dataset.op==op)}});sel.value=cj;fzn.value=zn||(ci?'c:'+ci:'');ftp.value=tp;
 var pv=fpr.value.split(':'),pmax=+pv[1]||0,hmin=+fhb.value||0;if(pmax&&op&&pv[0]!=op){{fpr.value='';pmax=0}}
 cards.forEach(function(c){{var d=c.dataset,pr=+d.precio||0,h=+d.hab||0;var ok=(!op||d.op==op)&&(!cj||d.conj==cj)&&(!ci||d.ciudad==ci)&&(!zn||d.zona==zn)&&(!tp||(TPG[tp]||[tp]).indexOf(d.tipo)>-1)
- &&(!pmax||(pr&&pr<=pmax))&&(!hmin||h>=hmin)&&(!ffo.checked||d.foto)&&(!fpe.checked||pr);c.hidden=!ok;if(ok)k++}});
-lim.hidden=!(pmax||hmin||ffo.checked||fpe.checked||op||cj||ci||tp||zn);
+ &&(!pmax||(pr&&pr<=pmax))&&(!hmin||h>=hmin)&&(!ffo.checked||d.foto)&&(!fbj.checked||d.baja)&&(!fpe.checked||pr);c.hidden=!ok;if(ok)k++}});
+lim.hidden=!(pmax||hmin||ffo.checked||fpe.checked||fbj.checked||op||cj||ci||tp||zn);
 out.textContent=k+(k==1?' inmueble':' inmuebles')+(zn&&ZN[zn]?' en '+ZN[zn]:ci&&CN[ci]?' en '+CN[ci]:'')+(CERCA?' · del más cercano al más lejano':'');sin.hidden=k>0;K=k;
 SH.hidden=!(k&&!lim.hidden);try{{if(!lim.hidden&&k)sessionStorage.setItem('petraBusq',JSON.stringify({{u:url(),n:out.textContent.split(' · ')[0],t:Date.now()}}));else sessionStorage.removeItem('petraBusq')}}catch(e){{}}AL.hidden=lim.hidden||!k;var pv2=fpr.value.split(':'),lug=cj&&sel.selectedIndex>0?sel.options[sel.selectedIndex].text:zn&&ZN[zn]?ZN[zn]:ci&&CN[ci]?CN[ci]:'cualquier zona';
 [AL,AL2].forEach(function(b){{b.dataset.alerta=lug;b.dataset.alOp=op=='venta'?'compra':op=='arriendo'?'arriendo':'';b.dataset.alTipo=tp?(tp=='habitacion'?'':tp.charAt(0).toUpperCase()+tp.slice(1)):'';b.dataset.alHab=+fhb.value>=3?'3 o más':(fhb.value||'');b.dataset.alMax=+pv2[1]||''}});try{{history.replaceState(history.state,'',url()+location.hash)}}catch(e){{}}}}
@@ -3509,8 +3510,8 @@ SH.addEventListener('click',function(){{var u='{DOM}'+url().replace(/([?&])(fuen
  if(navigator.share)navigator.share({{title:'Inmuebles en PETRA',text:t,url:u}}).catch(function(){{}});else window.open('https://wa.me/?text='+encodeURIComponent(t+u),'_blank','noopener')}});
 fpr.addEventListener('change',function(){{var v=fpr.value.split(':')[0];if(v)op=v;go();window.gtag&&gtag('event','filtro_inmuebles',{{filtro:'precio',valor:fpr.value}})}});
 fhb.addEventListener('change',function(){{go();window.gtag&&gtag('event','filtro_inmuebles',{{filtro:'habitaciones',valor:fhb.value}})}});
-[ffo,fpe].forEach(function(x){{x.addEventListener('change',go)}});
-lim.addEventListener('click',function(){{op='';cj='';ci='';tp='';zn='';fpr.value='';fhb.value='';ffo.checked=fpe.checked=false;go()}});
+[ffo,fpe,fbj].forEach(function(x){{x.addEventListener('change',go)}});
+lim.addEventListener('click',function(){{op='';cj='';ci='';tp='';zn='';fpr.value='';fhb.value='';ffo.checked=fpe.checked=fbj.checked=false;go()}});
 bs.forEach(function(b){{b.addEventListener('click',function(){{op=b.dataset.op;go()}})}});
 sel.addEventListener('change',function(){{cj=sel.value;if(cj){{ci='';zn=''}}go()}});
 ftp.addEventListener('change',function(){{tp=ftp.value;go();window.gtag&&gtag('event','filtro_inmuebles',{{filtro:'tipo',valor:tp}})}});
