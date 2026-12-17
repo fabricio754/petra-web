@@ -6,6 +6,14 @@
     "whatsapp_nombre": "Sofía",
     "telefono_visible": "300 121 5868",
     "horario": "lunes a viernes, de 8 a. m. a 5 p. m.",
+    "legal": {
+      "razon_social": "Soy Petra S.A.S.",
+      "nit": "902.122.514-1",
+      "correo": "fabricio@petrasecondaries.com",
+      "domicilio": "Zipaquirá (Cundinamarca), Colombia",
+      "direccion": "Carrera 4 # 8-62",
+      "vigencia": "2026-12-17"
+    },
     "ga4_id": "G-8K37R515DW",
     "google_site_verification": "",
     "og_imagen_defecto": "img/chat.jpg",

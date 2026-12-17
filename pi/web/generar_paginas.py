@@ -906,6 +906,8 @@ main.wrap{padding-bottom:48px}
 .pie a{display:block;text-decoration:none;padding:3px 0}
 .pie a:hover{color:var(--menta)}
 .pie .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding-top:16px;font-size:13px;color:#8FB3A5}
+.pie .legal p{margin:0 0 6px}.pie .legal a{display:inline;padding:0;color:#C9DDD4;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}.pie .legal a[href^="https://wa.me"]{white-space:nowrap}
+.lg-f{background:#FCE7A6;color:#5B3B00;padding:0 4px;border-radius:4px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 
 /* === ficha de inmueble (diseño Kit) === */
@@ -1825,6 +1827,34 @@ def encabezado(tipo=""):
 <nav class="tabbar" id="tabbar" aria-label="Menú principal"><a href="/#buscar" data-t="mapa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-5h4v5"/></svg><span>Mapa</span></a><a href="/conjuntos/" data-t="conj"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/><path d="M3 17.5l9 5 9-5"/></svg><span>Conjuntos</span></a><a href="/inmobiliaria/" data-t="inm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v16M14 9h5a1 1 0 0 1 1 1v11M3 21h18M8 8h2M8 12h2M8 16h2M17 13h0M17 17h0"/></svg><span>Inmuebles hoy</span></a><a href="/#como-funciona" data-t="como-funciona"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h0"/></svg><span>Cómo funciona</span></a><a href="/#propietarios" data-t="propietarios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.6"/><path d="M15.5 14.2c3 .1 5.5 2.6 5.5 5.8"/></svg><span>Propietarios</span></a><a href="/#agentes" data-t="agentes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><span>Agentes PETRA</span></a></nav>"""
 
 
+# --- datos legales de la empresa (conjuntos.json → sitio.legal). Si falta el NIT o el correo, se marca «pendiente» y no se inventa.
+LEG = S.get("legal", {})
+LEG_FALTA = [k for k in ("nit", "correo") if not LEG.get(k)]
+if LEG_FALTA:
+    print("AVISO: faltan datos legales en conjuntos.json (sitio.legal): " + ", ".join(LEG_FALTA))
+
+
+def leg(k, falta):
+    v = LEG.get(k)
+    return e(v) if v else f'<mark class="lg-f">{falta}</mark>'
+
+
+def leg_correo():
+    v = LEG.get("correo")
+    return f'<a href="mailto:{e(v)}">{e(v)}</a>' if v else leg("correo", "correo pendiente")
+
+
+def leg_fecha():
+    a, m, d = (int(x) for x in LEG.get("vigencia", HOY).split("-"))
+    return f"{d} de {['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'][m - 1]} de {a}"
+
+
+def pie_legal():
+    return (f'<div class="legal"><p>© {HOY[:4]} {leg("razon_social", "razón social pendiente")} · NIT {leg("nit", "NIT pendiente")} · Colombia</p>'
+            f'<p>Correo: {leg_correo()} · WhatsApp: <a href="https://wa.me/{S["whatsapp"]}" target="_blank" rel="noopener">{e(S["telefono_visible"])}</a></p>'
+            '<p><a href="/privacidad/">Política de privacidad</a> · <a href="/terminos/">Términos y condiciones</a></p></div>')
+
+
 def pie():
     ciudades_pie = "".join(f'<a href="/ciudades/{s}/">Inmuebles en {e(n)}</a>' for s, n in sorted({(c['ciudad_slug'], c['ciudad']) for c in conjuntos}))
     return f"""<footer class="pie"><div class="wrap">
@@ -1832,7 +1862,7 @@ def pie():
 <div><b>Inmuebles</b><a href="/#buscar">Buscar inmueble</a><a href="/inmobiliaria/">Disponibles hoy</a><a href="/recien-publicados/">Recién publicados</a><a href="/cuanto-cuesta/">Cuánto cuesta</a><a href="/conjuntos/">Edificios conectados</a>{ciudades_pie}</div>
 <div><b>PETRA</b><a href="/#como-funciona">Cómo funciona</a><a href="/#propietarios">Propietarios</a><a href="/#agentes">Agentes PETRA</a><a href="/capacitacion/">Capacitación de Agentes</a><a href="/#preguntas">Preguntas frecuentes</a></div>
 <div><b>Contacto</b><span>WhatsApp {e(S['telefono_visible'])}</span><br><span>{e(cap(S['horario']))}</span></div>
-<p class="legal">© {HOY[:4]} PETRA Plataforma Inmobiliaria · Bogotá, Colombia <a href="/inmobiliaria/privacidad/">Política de privacidad</a></p>
+{pie_legal()}
 </div></footer>"""
 
 
@@ -6710,6 +6740,69 @@ pagina("/inmobiliaria/privacidad/", "Política de privacidad · Petra Inmobiliar
        + PRIV_TXT.replace("{TEL}", e(S["telefono_visible"])) + '</article>'
        + '<style>.priv{max-width:760px;margin:0 auto 40px;line-height:1.6}.priv h1{font-size:clamp(26px,4vw,34px);margin:8px 0 4px}.priv h2{font-size:19px;margin:28px 0 6px}.priv-f{color:#4A5C55;font-size:14px}</style>',
        [migas([("Inicio", "/"), ("Inmuebles", "/inmobiliaria/"), ("Privacidad", "/inmobiliaria/privacidad/")])[1]], tipo_pagina="privacidad")
+
+
+# --- /privacidad/ y /terminos/ (Soy Petra SAS). Texto base; conviene que lo revise un abogado.
+LEG_CSS = ('<style>.lgp{max-width:760px;margin:0 auto 48px;line-height:1.65}.lgp h1{font-size:clamp(26px,4vw,34px);line-height:1.2;margin:8px 0 6px}'
+           '.lgp h2{font-size:19px;margin:30px 0 6px}.lgp ul{padding-left:22px}.lgp li{margin:4px 0}.lgp-f{color:#4A5C55;font-size:14px}'
+           '.lgp a{overflow-wrap:anywhere}</style>')
+_rs, _nit, _dom = leg("razon_social", "razón social pendiente"), leg("nit", "NIT pendiente"), leg("domicilio", "Colombia")
+_wa = f'<a href="https://wa.me/{S["whatsapp"]}" target="_blank" rel="noopener">{e(S["telefono_visible"])}</a>'
+PRIV2 = f"""<article class="lgp"><h1>Política de tratamiento de datos personales</h1>
+<p class="lgp-f">{_rs} · NIT {_nit} · Vigente desde el {leg_fecha()}</p>
+<p>Esta política explica cómo {_rs} trata los datos personales de quienes usan soypetra.com o nos escriben, de acuerdo con la Ley 1581 de 2012 y el Decreto 1377 de 2013 (compilado en el Decreto 1074 de 2015).</p>
+<h2>1. Responsable del tratamiento</h2>
+<ul><li><b>Razón social:</b> {_rs}</li><li><b>NIT:</b> {_nit}</li><li><b>Domicilio:</b> {(e(LEG["direccion"]) + ", ") if LEG.get("direccion") else ""}{_dom}</li><li><b>Correo para consultas y reclamos:</b> {leg_correo()}</li><li><b>WhatsApp:</b> {_wa}</li></ul>
+<h2>2. Qué datos recogemos</h2>
+<p>Nombre, número de teléfono y correo electrónico, además de lo que nos cuentes sobre el inmueble que buscas (por ejemplo, zona, presupuesto o cuándo quieres visitarlo). Nos llegan por:</p>
+<ul><li>Los formularios y botones de WhatsApp de soypetra.com.</li><li>Los formularios de anuncios en redes sociales, como TikTok y Meta (Facebook e Instagram).</li><li>Los mensajes que nos envías por WhatsApp.</li></ul>
+<p>No pedimos datos sensibles ni datos de menores de edad.</p>
+<h2>3. Para qué los usamos</h2>
+<ul><li>Responder a quien nos pidió información.</li><li>Contactarte por WhatsApp o por teléfono sobre el inmueble o la zona que te interesa.</li><li>Agendar visitas a los inmuebles.</li><li>Hacer seguimiento a tu solicitud hasta que encuentres lo que buscas o nos pidas no contactarte más.</li></ul>
+<h2>4. Con quién los compartimos</h2>
+<p>No vendemos ni compartimos tus datos con terceros. Solo los usan los proveedores necesarios para operar el servicio, como la plataforma de mensajería y el alojamiento del sitio, que los tratan por cuenta nuestra y únicamente para esas finalidades.</p>
+<h2>5. Cuánto tiempo los guardamos</h2>
+<p>Mientras sigas interesado en un inmueble y durante el tiempo necesario para cumplir las finalidades anteriores, o hasta que pidas que los borremos, salvo que la ley nos obligue a conservarlos.</p>
+<h2>6. Tus derechos</h2>
+<p>Como titular de los datos puedes:</p>
+<ul><li>Conocer los datos que tenemos sobre ti.</li><li>Actualizarlos y rectificarlos.</li><li>Pedir prueba de la autorización que nos diste.</li><li>Saber para qué los hemos usado.</li><li>Pedir que los suprimamos y revocar tu autorización, cuando no exista un deber legal de conservarlos.</li><li>Presentar quejas ante la Superintendencia de Industria y Comercio, después de haber hecho la consulta o el reclamo ante nosotros.</li></ul>
+<h2>7. Cómo ejercer tus derechos</h2>
+<p>Escríbenos a {leg_correo()} con tu nombre, tu número de teléfono y lo que pides. Plazos de la ley:</p>
+<ul><li><b>Consultas:</b> respondemos en máximo 10 días hábiles. Si no es posible, te avisamos el motivo y respondemos en máximo 5 días hábiles más.</li>
+<li><b>Reclamos</b> (corregir, actualizar, suprimir o revocar): respondemos en máximo 15 días hábiles. Si no es posible, te avisamos el motivo y respondemos en máximo 8 días hábiles más.</li></ul>
+<h2>8. Autorización</h2>
+<p>Al enviarnos tus datos por un formulario, un anuncio o WhatsApp, nos autorizas a tratarlos según esta política.</p>
+<h2>9. Vigencia y cambios</h2>
+<p>Esta política rige desde el {leg_fecha()}. Si la cambiamos, publicaremos la nueva versión en esta página con su fecha.</p>
+</article>"""
+TERM = f"""<article class="lgp"><h1>Términos y condiciones de uso</h1>
+<p class="lgp-f">{_rs} · NIT {_nit} · Vigentes desde el {leg_fecha()}</p>
+<p>Estos términos regulan el uso de soypetra.com (el «sitio»), operado por {_rs}. Al usar el sitio aceptas estos términos.</p>
+<h2>1. Qué es el sitio</h2>
+<p>Un canal para conocer inmuebles en arriendo y venta en conjuntos residenciales conectados a PETRA y comunicarte con nosotros por WhatsApp. El sitio no es una oferta comercial vinculante.</p>
+<h2>2. Información de los inmuebles</h2>
+<p>Publicamos la información que nos entregan propietarios y administraciones. Precios, áreas y disponibilidad pueden cambiar sin aviso y deben confirmarse con nosotros antes de cualquier negocio. Cuando un dato no está confirmado, lo mostramos como «Consultar».</p>
+<h2>3. Uso permitido</h2>
+<p>Puedes usar el sitio para buscar inmuebles y contactarnos. No está permitido copiar el contenido de forma masiva, usarlo con fines ilícitos ni intentar afectar el funcionamiento del sitio.</p>
+<h2>4. Propiedad intelectual</h2>
+<p>La marca PETRA, los textos, el diseño y las fotos del sitio pertenecen a {_rs} o a sus autores, y no pueden usarse sin autorización.</p>
+<h2>5. Enlaces a otros servicios</h2>
+<p>El sitio enlaza a servicios de terceros, como WhatsApp, Google Maps, YouTube y redes sociales. Su uso se rige por las condiciones de cada uno.</p>
+<h2>6. Datos personales</h2>
+<p>El tratamiento de tus datos se rige por nuestra <a href="/privacidad/">Política de tratamiento de datos personales</a>.</p>
+<h2>7. Responsabilidad</h2>
+<p>Hacemos lo posible para que la información sea correcta y el sitio esté disponible, pero no garantizamos que siempre lo esté. Las decisiones de arriendo o compra se toman con la información confirmada directamente con nosotros.</p>
+<h2>8. Cambios y ley aplicable</h2>
+<p>Podemos actualizar estos términos y publicaremos la nueva versión en esta página. Se rigen por las leyes de la República de Colombia.</p>
+<h2>9. Contacto</h2>
+<p>Correo: {leg_correo()} · WhatsApp: {_wa}</p>
+</article>"""
+for _r, _t, _d, _h, _x in (("/privacidad/", "Política de tratamiento de datos personales | PETRA",
+                            "Cómo Soy Petra SAS trata tus datos personales según la Ley 1581 de 2012: qué datos recogemos, para qué, tus derechos y cómo ejercerlos.", "Privacidad", PRIV2),
+                           ("/terminos/", "Términos y condiciones de uso | PETRA",
+                            "Términos y condiciones de uso de soypetra.com: información de los inmuebles, uso permitido, propiedad intelectual y contacto.", "Términos", TERM)):
+    _m, _mld = migas([("Inicio", "/"), (_h, _r)])
+    pagina(_r, _t, _d, _m + _x + LEG_CSS, [_mld], tipo_pagina="legal")
 
 
 # ------------------------------------------------- sitemap, robots, faltantes
