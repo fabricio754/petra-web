@@ -1420,6 +1420,14 @@ def ga_head():
             f"<script>{base}gtag('js',new Date());gtag('config','{e(gid)}');</script>")
 
 
+def t70(*cands):
+    """Primer título de la lista que cabe en 70 caracteres (lo que Google muestra); si ninguno cabe, el último."""
+    for t in cands:
+        if len(t) <= 70:
+            return t
+    return cands[-1]
+
+
 def meta_head(titulo, desc, ruta, og_img, og_tipo="website", robots="index,follow"):
     canon = url_abs(ruta)
     img = url_abs(og_img if og_img.startswith("/") else "/" + og_img)
@@ -2901,7 +2909,10 @@ AGENTE_LD = {"@type": "RealEstateAgent", "@id": DOM + "/#petra", "name": "PETRA 
 for c in conjuntos:
     ruta = c["url"]
     lugar = ", ".join(x for x in [c.get("barrio"), c["ciudad"]] if x)
-    titulo = f"{c['tipo_plural']} en {c['ops']} en {c['nombre']}, {lugar} | PETRA"
+    titulo = t70(f"{c['tipo_plural']} en {c['ops']} en {c['nombre']}, {lugar} | PETRA",
+                 f"{c['tipo_plural']} en {c['ops']} en {c['nombre']}, {c['ciudad']} | PETRA",
+                 f"{c['tipo_plural']} en {c['ops']} en {c['corto']}, {c['ciudad']} | PETRA",
+                 f"{c['tipo_plural']} en {c['ops']} en {c['corto']} | PETRA")
     n = len(c["inmuebles"])
     desc = (f"{c['tipo_plural']} en {c['ops']} en el conjunto {c['nombre']}"
             + (f", barrio {c['barrio']}" if c.get("barrio") else "") + (f" ({c['localidad']})" if c.get("localidad") else "")
@@ -3049,7 +3060,7 @@ document.querySelectorAll('.ivv button').forEach(function(b){{b.addEventListener
         "containedInPlace": {"@type": "Place", "name": ", ".join(x for x in [c.get("barrio"), c["ciudad"]] if x)},
         "image": [url_abs(f["src"]) for f in fotos],
         "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": z, "value": True} for z in c.get("zonas_comunes", [])],
-        "numberOfAvailableAccommodationUnits": n or None,
+        "numberOfAvailableAccommodationUnits": (n or None) if c.get("tipo_conjunto") != "casas" else None,
         "containsPlace": [{"@type": i["schema_tipo"], "name": i["titulo"], "url": url_abs(i["url"])} for i in c["inmuebles"]],
     })
     pagina(ruta, titulo, desc, cuerpo + f'<i id="visto" hidden data-conj="{c["slug"]}"></i>', [complejo, mig_ld, faq_c_ld], og_img=c["og"], tipo_pagina="edificio")
@@ -3207,7 +3218,9 @@ g.querySelectorAll('.cg-t[data-n]').forEach(function(t){{t.addEventListener('cli
         f_v = foto_inm(c, i)
         d_inm = json.dumps({"u": r, "c": i["codigo"], "o": i["operacion"], "p": precio_txt(i) or "", "f": f_v["src_s"] if f_v else "",
                             "t": f'{i["tipo_txt"]} · {c["corto"]}'}, ensure_ascii=False)
-        pagina(r, i["titulo"] + " | PETRA", d, cuerpo + vrec_html(i["codigo"]) + f'<i id="visto" hidden data-conj="{c["slug"]}" data-inm="{e(d_inm)}"></i>', [listing, {"@context": "https://schema.org", **AGENTE_LD}, mig_ld],
+        _b = f"{i['tipo_txt']} en {i['operacion']} en {c['corto']}"
+        pagina(r, t70(f"{_b}, {c['ciudad']} · {i['codigo']} | PETRA", f"{_b} · {i['codigo']} | PETRA",
+                      f"{i['tipo_txt']} en {i['operacion']} · {i['codigo']} | PETRA"), d, cuerpo + vrec_html(i["codigo"]) + f'<i id="visto" hidden data-conj="{c["slug"]}" data-inm="{e(d_inm)}"></i>', [listing, {"@context": "https://schema.org", **AGENTE_LD}, mig_ld],
                og_img=og_inmueble(c, i), tipo_pagina="inmueble")
 
 
@@ -3490,7 +3503,10 @@ for bs, cs in barrios.items():
     ops = ops_texto({i["operacion"] for c in cs for i in c["inmuebles"]})
     n = sum(len(c["inmuebles"]) for c in cs)
     pagina_lista(f"/barrios/{bs}/", f"{tipos} en {ops} en {c0['barrio']}, {c0['ciudad']}",
-                 f"{tipos} en {ops} en {c0['barrio']}, {c0['ciudad']} | PETRA",
+                 t70(f"{tipos} en {ops} en el barrio {c0['barrio']}, {c0['ciudad']} | PETRA",
+                     f"{tipos} en {ops} en el barrio {c0['barrio']}, {c0['ciudad']}",
+                     f"Inmuebles en {ops} en el barrio {c0['barrio']}, {c0['ciudad']}",
+                     f"Inmuebles en {ops} en {c0['barrio']}, {c0['ciudad']}"),
                  f"{tipos} en {ops} en el barrio {c0['barrio']}" + (f" ({c0['localidad']})" if c0.get("localidad") else "") + f", {c0['ciudad']}: "
                  + ", ".join(c["nombre"] for c in cs) + (f". {n} inmuebles publicados" if n else "") + ". Escríbenos por WhatsApp.",
                  cs, [("Inicio", "/"), (c0["ciudad"], f"/ciudades/{c0['ciudad_slug']}/"), (c0["barrio"], f"/barrios/{bs}/")],
@@ -3666,7 +3682,8 @@ for cs_slug, cs in ciudades.items():
     extra = cto_chips(cs_slug) + extra
     n = sum(len(c["inmuebles"]) for c in cs)
     pagina_lista(f"/ciudades/{cs_slug}/", f"Apartamentos y casas en venta y arriendo en {ciudad}",
-                 f"Apartamentos y casas en venta y arriendo en {ciudad} | Conjuntos conectados | PETRA",
+                 t70(f"Apartamentos y casas en venta y arriendo en {ciudad} | PETRA",
+                     f"Apartamentos y casas en venta y arriendo en {ciudad}"),
                  f"Apartamentos y casas en venta y arriendo en {ciudad}, conjunto por conjunto: " + ", ".join(b for _, b in bl)
                  + (f". {n} inmuebles publicados" if n else "") + ". Escríbenos por WhatsApp y agenda tu visita.",
                  cs, [("Inicio", "/"), (ciudad, f"/ciudades/{cs_slug}/")],
@@ -3675,7 +3692,7 @@ for cs_slug, cs in ciudades.items():
 
 # --- índice de edificios
 pagina_lista("/conjuntos/", "Edificios y conjuntos conectados a PETRA",
-             "Edificios y conjuntos conectados: apartamentos y casas en venta y arriendo | PETRA",
+             "Edificios y conjuntos conectados: apartamentos y casas | PETRA",
              "Todos los edificios y conjuntos conectados a PETRA con su inventario de apartamentos y casas en venta y arriendo. "
              + ", ".join(c["nombre"] for c in conjuntos) + ".",
              conjuntos, [("Inicio", "/"), ("Edificios", "/conjuntos/")],
@@ -3842,7 +3859,7 @@ FC.addEventListener('click',function(){{if(CERCA){{CERCA=0;FC.setAttribute('aria
 }})();
 </script>"""
 pagina("/inmobiliaria/",
-       "Inmuebles en arriendo y venta hoy: " + ", ".join(c["corto"] for c in conjuntos) + " | PETRA",
+       "Inmuebles disponibles hoy en arriendo y venta | PETRA",
        "Apartamentos y casas disponibles hoy en arriendo y venta en los conjuntos conectados a PETRA, con foto, precio y código. "
        "Toca «Contáctanos» y te respondemos por WhatsApp.",
        cuerpo_bio, [{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Inmuebles disponibles", "url": url_abs("/inmobiliaria/")}],
@@ -4152,7 +4169,7 @@ def landing():
     ciudades_l = sorted({c["ciudad"] for c in conjuntos})
     ciudades_txt = lista_txt(ciudades_l)
     n_conj, n_inm = len(conjuntos), len(todos_inm)
-    titulo = f"Apartamentos y casas en arriendo y venta en {ciudades_txt} | PETRA Plataforma Inmobiliaria"
+    titulo = "Apartamentos y casas en arriendo y venta por conjunto | PETRA"
     desc = (f"Encuentra apartamentos y casas en arriendo y venta por zona o conjunto en {ciudades_txt}: "
             + ", ".join(c["corto"] for c in conjuntos[:6]) + ". Inventario real, visitas por WhatsApp con una Agente PETRA.")
     web_ld = {"@context": "https://schema.org", "@type": "WebSite", "name": "PETRA Plataforma Inmobiliaria", "url": DOM + "/", "inLanguage": "es-CO"}
