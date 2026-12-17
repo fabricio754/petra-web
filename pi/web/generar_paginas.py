@@ -1312,6 +1312,7 @@ a.chip[data-asb]{text-decoration:none}a.chip[data-asb] svg{width:17px;height:17p
 .ret-p{margin:4px 0 14px;color:#4A5E57}.ret-p b{color:#0B3B2C}
 .bio-ch{display:flex;align-items:center;justify-content:flex-start;gap:10px;flex-wrap:wrap;margin:4px 2px 12px}.bio-ch .bio-conteo{margin:0 auto 0 0}
 .bf-sh{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;border:1.5px solid #0B3B2C;background:#fff;color:#0B3B2C;font:inherit;font-weight:700;font-size:14px;cursor:pointer}.bf-sh[hidden]{display:none}.bf-cerca{display:inline-flex;align-items:center;gap:7px;padding:10px 14px;border-radius:999px;border:1.5px solid #CFDCD5;background:#fff;color:#0F2A22;font:inherit;font-size:14px;font-weight:600;cursor:pointer}.bf-cerca .ico{width:17px!important;height:17px!important;min-width:0!important}.bf-cerca[aria-pressed=true]{background:#0B3B2C;border-color:#0B3B2C;color:#C5F249}.bf-cerca:disabled{opacity:.7;cursor:wait}#resultados-asb{scroll-margin-top:110px}.bf-al .ico,.bf-al2 .ico{color:#E87C48}.bio-sin .bf-al2{margin:8px 8px 8px 0}.bf-sh .ico{width:16px!important;height:16px!important;min-width:0!important}.bf-sh:hover{background:#F2FAE0}
+.inv-bio .card[data-km]{position:relative}.inv-bio .card[data-km]::after{content:attr(data-km);position:absolute;top:16px;left:50%;transform:translateX(-50%);z-index:3;padding:5px 11px;border-radius:999px;background:rgba(0,21,16,.82);color:#C5F249;font-size:12.5px;font-weight:800;white-space:nowrap;pointer-events:none;backdrop-filter:blur(4px)}
 /* accesibilidad: contraste mínimo 4.5:1 en textos sobre naranja y verde */
 .btn.nar,.badge.venta,.ofc-b:not(.arriendo),.mas-of,.ed2c .mas-of,.fv-tag,.ot-b:not(.arriendo),.pill.nar,.agv,.ot-v:hover,#ofertas .ofc-b.venta{background:#B9531E!important;border-color:#B9531E}
 .ot-b.arriendo{background:#157A55!important}.ot-w{background:#178046!important}.mi .badge.arriendo{background:#157A55!important}
@@ -3518,11 +3519,12 @@ if(!sel.querySelector('option[value="'+cj+'"]'))cj='';if(!CN[ci])ci='';if(!ZN[zn
 var FC=F2.querySelector('.bf-cerca'),GR=document.querySelector('.inv-bio'),ORIG=cards.slice(),GEO={json.dumps({c["slug"]: [c["lat"], c["lng"]] for c in conjuntos if c.get("lat") and c.get("lng")})};
 function km(a,b){{var R=6371,r=Math.PI/180,dl=(b[0]-a[0])*r,dn=(b[1]-a[1])*r,x=Math.sin(dl/2)*Math.sin(dl/2)+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(dn/2)*Math.sin(dn/2);return 2*R*Math.asin(Math.sqrt(x))}}
 function poner(L){{L.forEach(function(c){{GR.appendChild(c)}})}}
-FC.addEventListener('click',function(){{if(CERCA){{CERCA=0;FC.setAttribute('aria-pressed','false');FC.lastChild.textContent='Más cerca de mí';poner(ORIG);go();return}}
+function dist(d){{return d<1?'a '+Math.max(100,Math.round(d*10)*100)+' m':'a '+(d<10?d.toFixed(1).replace('.',','):Math.round(d))+' km'}}
+FC.addEventListener('click',function(){{if(CERCA){{CERCA=0;FC.setAttribute('aria-pressed','false');FC.lastChild.textContent='Más cerca de mí';ORIG.forEach(function(c){{c.removeAttribute('data-km')}});poner(ORIG);go();return}}
  if(!navigator.geolocation){{FC.lastChild.textContent='Tu navegador no comparte la ubicación';return}}
  FC.lastChild.textContent='Buscando tu ubicación…';FC.disabled=true;
  navigator.geolocation.getCurrentPosition(function(p){{var yo=[p.coords.latitude,p.coords.longitude];FC.disabled=false;CERCA=1;FC.setAttribute('aria-pressed','true');FC.lastChild.textContent='Más cerca de mí ✓';
-  poner(ORIG.map(function(c,n){{var g=GEO[c.dataset.conj];return [g?km(yo,g):1e9,n,c]}}).sort(function(a,b){{return a[0]-b[0]||a[1]-b[1]}}).map(function(x){{return x[2]}}));go();
+  poner(ORIG.map(function(c,n){{var g=GEO[c.dataset.conj],d=g?km(yo,g):1e9;if(g)c.setAttribute('data-km',dist(d));else c.removeAttribute('data-km');return [d,n,c]}}).sort(function(a,b){{return a[0]-b[0]||a[1]-b[1]}}).map(function(x){{return x[2]}}));go();
   window.gtag&&gtag('event','orden_cercania',{{}});(out.scrollIntoView&&out.scrollIntoView({{behavior:'smooth',block:'start'}}))}},
  function(){{FC.disabled=false;FC.lastChild.textContent='No pudimos ver tu ubicación';setTimeout(function(){{if(!CERCA)FC.lastChild.textContent='Más cerca de mí'}},3500)}},{{enableHighAccuracy:false,timeout:10000,maximumAge:600000}})}});
 }})();
