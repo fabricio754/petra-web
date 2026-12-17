@@ -1321,6 +1321,12 @@ a.chip[data-asb]{text-decoration:none}a.chip[data-asb] svg{width:17px;height:17p
 .ic-pr .ppr{display:flex;align-items:center;gap:6px;margin-top:8px;padding:7px 12px;border-radius:999px;background:#E9F8EE;color:#0B6B3A;font-size:13px;font-weight:700;text-decoration:none;width:max-content}
 .ic-pr .ppr svg{width:16px;height:16px}
 .ic-pr .ppr:hover{background:#D6F1DF}
+.bf-lf{margin:10px 0 4px;padding:14px;border:1.5px solid #CFDCD5;border-radius:16px;background:#F8FAF9}.bf-lf[hidden],.bf-ls[hidden]{display:none}
+.bf-lf label{display:block;font-weight:700;font-size:14px;margin-bottom:8px;color:#0F2A22}.bf-lf div{display:flex;gap:8px;flex-wrap:wrap}
+.bf-lf input{flex:1 1 220px;min-width:0;padding:10px 12px;border:1.5px solid #CFDCD5;border-radius:12px;font:inherit;font-size:15px}
+.bf-lf button{padding:10px 16px;border-radius:999px;border:1.5px solid #0B3B2C;background:#0B3B2C;color:#fff;font:inherit;font-weight:700;cursor:pointer}.bf-lf .bf-lx{background:#fff;color:#0B3B2C}
+.bf-lf small{display:block;color:#4A5C55;font-size:12.5px}.bf-lm{margin:6px 0 2px;font-size:13.5px;color:#B4471A;min-height:1em}
+.bf-ls{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:8px 0;font-size:14px;color:#0F2A22}.bf-ls button{border:0;background:none;padding:0;color:#0B6B3A;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
 /* accesibilidad: contraste mínimo 4.5:1 en textos sobre naranja y verde */
 .btn.nar,.badge.venta,.ofc-b:not(.arriendo),.mas-of,.ed2c .mas-of,.fv-tag,.ot-b:not(.arriendo),.pill.nar,.agv,.ot-v:hover,#ofertas .ofc-b.venta{background:#B9531E!important;border-color:#B9531E}
 .ot-b.arriendo{background:#157A55!important}.ot-w{background:#178046!important}.mi .badge.arriendo{background:#157A55!important}
@@ -1346,6 +1352,7 @@ ICONOS = {
     "llave": '<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/>',
     "monedas": '<ellipse cx="9" cy="7" rx="6" ry="3"/><path d="M3 7v4c0 1.7 2.7 3 6 3s6-1.3 6-3V7M3 11v4c0 1.7 2.7 3 6 3 1 0 2-.1 2.8-.4"/><ellipse cx="17" cy="15" rx="4" ry="2"/><path d="M13 15v3c0 1.1 1.8 2 4 2s4-.9 4-2v-3"/>',
     "manos": '<path d="M2 12l4-4 4 2 4-4 4 2 4 4M6 8v6l4 4 2-2M18 10l-4 4-2-2"/>',
+    "maletin": '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>',
     "objetivo": '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
     "campana": '<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0"/>',
     "camara": '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
@@ -3786,8 +3793,13 @@ cuerpo_bio = f"""<div class="bio-hero">
 {(f'<label class="bf-ck"><input type="checkbox" class="bf-baja"><span>Bajaron de precio ({sum(1 for _c, _i in todos_inm if _i.get("bajo"))})</span></label>') if any(_i.get("bajo") for _c, _i in todos_inm) else '<input type="checkbox" class="bf-baja" hidden>'}
 <select class="bf-ord" aria-label="Ordenar por"><option value="">Ordenar: recomendados</option><option value="rec">Más recientes</option><option value="pa">Menor precio</option><option value="pd">Mayor precio</option><option value="m2">Mayor área</option></select>
 <button type="button" class="bf-cerca" aria-pressed="false">{icono('objetivo')}<span>Más cerca de mí</span></button>
+<button type="button" class="bf-cerca bf-lug" aria-pressed="false" aria-expanded="false">{icono('maletin')}<span>Cerca de mi trabajo</span></button>
 <button type="button" class="bf-lim" hidden>Limpiar filtros</button>
 </div>
+<form class="bf-lf" hidden><label for="bf-lq">¿Dónde trabajas o estudias? Ordenamos los inmuebles por cercanía a ese lugar.</label>
+<div><input id="bf-lq" name="q" autocomplete="street-address" placeholder="Ej.: Calle 26 # 68-35, Bogotá o Centro de Chía" required><button type="submit">Buscar</button><button type="button" class="bf-lx">Cancelar</button></div>
+<p class="bf-lm" role="status"></p><small>El lugar se guarda solo en este celular o computador.</small></form>
+<p class="bf-ls" hidden role="status"></p>
 {(f'<a class="bf-rp" href="/recien-publicados/">{icono("calendario")}Ver solo los recién publicados <b>{sum(1 for _c, _i in todos_inm if es_nuevo(_i))}</b></a>') if any(es_nuevo(_i) for _c, _i in todos_inm) else ''}
 <a class="bf-rp" href="/cuanto-cuesta/">{icono("etiqueta")}¿Cuánto cuesta en cada zona?</a>
 <button type="button" class="bf-asb" data-asb>{icono('lupa')}¿No sabes por dónde empezar? <b>Te ayudamos en 3 pasos</b></button>
@@ -3840,7 +3852,7 @@ function ordenar(v){{if(!v){{poner(ORIG);return}}var L=ORIG.map(function(c,n){{r
   else if(v=='pd')r=(+b.precio||-1)-(+a.precio||-1);
   else if(v=='m2')r=(+b.m2||-1)-(+a.m2||-1);
   return r||A[1]-B[1]}});poner(L.map(function(x){{return x[0]}}))}}
-function sinCerca(){{if(!CERCA)return;CERCA=0;FC.setAttribute('aria-pressed','false');FC.lastChild.textContent='Más cerca de mí';ORIG.forEach(function(c){{c.removeAttribute('data-km')}})}}
+function sinCerca(){{if(!CERCA)return;CERCA=0;lugOff();FC.setAttribute('aria-pressed','false');FC.lastChild.textContent='Más cerca de mí';ORIG.forEach(function(c){{c.removeAttribute('data-km')}})}}
 FO.addEventListener('change',function(){{sinCerca();ordenar(FO.value);go();window.gtag&&gtag('event','orden_inmuebles',{{orden:FO.value||'recomendados'}})}});
 var o0=q.get('orden');if(o0&&FO.querySelector('option[value="'+o0+'"]')){{FO.value=o0;ordenar(o0);go()}}
 var BM=document.querySelector('.bf-mapa'),BX=document.querySelector('.bio-mapa'),BMM=BX.querySelector('.bm-m'),BMN=BX.querySelector('.bm-n'),NOM={json.dumps({c["slug"]: c["corto"] for c in conjuntos if c["inmuebles"]}, ensure_ascii=False)},MP=null,CAPA=null;
@@ -3868,11 +3880,30 @@ GS.addEventListener('click',function(){{var u=uLimpia(),L=petraBQl(),i=-1;L.forE
  try{{localStorage.setItem('petra_busq',JSON.stringify(L))}}catch(e){{}}GSS();window.petraFavPinta&&petraFavPinta();
  if(i<0){{var x=document.getElementById('fvb');if(x){{x.classList.remove('pop');void x.offsetWidth;x.classList.add('pop')}}}}
  window.gtag&&gtag('event',i<0?'guardar_busqueda':'quitar_busqueda',{{n:K}})}});GSS();
+var FL=F2.querySelector('.bf-lug'),LF=document.querySelector('.bf-lf'),LS=document.querySelector('.bf-ls'),LQ=LF.querySelector('input'),LM=LF.querySelector('.bf-lm');
+function lugG(){{try{{return JSON.parse(localStorage.getItem('petra_lugar')||'null')}}catch(e){{return null}}}}
+function porDist(yo,suf){{poner(ORIG.map(function(c,n){{var g=GEO[c.dataset.conj],d=g?km(yo,g):1e9;if(g)c.setAttribute('data-km',dist(d)+suf);else c.removeAttribute('data-km');return [d,n,c]}}).sort(function(a,b){{return a[0]-b[0]||a[1]-b[1]}}).map(function(x){{return x[2]}}));go()}}
+function lugOff(){{FL.setAttribute('aria-pressed','false');LS.hidden=true}}
+function lugForm(on){{LF.hidden=!on;FL.setAttribute('aria-expanded',on);if(on){{var g=lugG();LQ.value=g?g.q:'';LM.textContent='';LQ.focus()}}}}
+function lugOn(g){{CERCA=2;FO.value='';FC.setAttribute('aria-pressed','false');FC.lastChild.textContent='Más cerca de mí';FL.setAttribute('aria-pressed','true');lugForm(false);
+ LS.innerHTML='';var s=document.createElement('span');s.textContent='Ordenado por cercanía a «'+g.n+'» (distancia en línea recta).';var b=document.createElement('button');b.type='button';b.textContent='Cambiar lugar';
+ b.addEventListener('click',function(){{lugForm(true)}});LS.appendChild(s);LS.appendChild(b);LS.hidden=false;
+ porDist([g.lat,g.lng],' de tu lugar');(out.scrollIntoView&&out.scrollIntoView({{behavior:'smooth',block:'start'}}))}}
+FL.addEventListener('click',function(){{if(CERCA==2){{CERCA=0;lugOff();ORIG.forEach(function(c){{c.removeAttribute('data-km')}});poner(ORIG);go();return}}
+ var g=lugG();if(g){{lugOn(g);window.gtag&&gtag('event','orden_lugar',{{guardado:1}})}}else lugForm(LF.hidden)}});
+LF.querySelector('.bf-lx').addEventListener('click',function(){{lugForm(false)}});
+LF.addEventListener('submit',function(ev){{ev.preventDefault();var q=LQ.value.trim();if(q.length<3){{LM.textContent='Escribe una dirección, un barrio o un lugar.';return}}
+ LM.textContent='Buscando…';
+ fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=co&accept-language=es&viewbox=-75.6,5.2,-73.8,4.4&q='+encodeURIComponent(q)).then(function(r){{return r.json()}}).then(function(a){{
+  if(!a||!a[0]){{LM.textContent='No encontramos ese lugar. Prueba con la dirección o el barrio, y la ciudad.';return}}
+  var n=(a[0].display_name||q).split(',').slice(0,2).join(',').trim(),g={{q:q,n:n,lat:+(+a[0].lat).toFixed(5),lng:+(+a[0].lon).toFixed(5)}};
+  try{{localStorage.setItem('petra_lugar',JSON.stringify(g))}}catch(e){{}}lugOn(g);window.gtag&&gtag('event','orden_lugar',{{guardado:0}})}})
+ .catch(function(){{LM.textContent='No pudimos buscar ahora. Intenta de nuevo.'}})}});
 function dist(d){{return d<1?'a '+Math.max(100,Math.round(d*10)*100)+' m':'a '+(d<10?d.toFixed(1).replace('.',','):Math.round(d))+' km'}}
-FC.addEventListener('click',function(){{if(CERCA){{CERCA=0;FC.setAttribute('aria-pressed','false');FC.lastChild.textContent='Más cerca de mí';ORIG.forEach(function(c){{c.removeAttribute('data-km')}});poner(ORIG);go();return}}
+FC.addEventListener('click',function(){{if(CERCA==1){{CERCA=0;FC.setAttribute('aria-pressed','false');FC.lastChild.textContent='Más cerca de mí';ORIG.forEach(function(c){{c.removeAttribute('data-km')}});poner(ORIG);go();return}}
  if(!navigator.geolocation){{FC.lastChild.textContent='Tu navegador no comparte la ubicación';return}}
  FC.lastChild.textContent='Buscando tu ubicación…';FC.disabled=true;
- navigator.geolocation.getCurrentPosition(function(p){{var yo=[p.coords.latitude,p.coords.longitude];FC.disabled=false;CERCA=1;FO.value='';FC.setAttribute('aria-pressed','true');FC.lastChild.textContent='Más cerca de mí ✓';
+ navigator.geolocation.getCurrentPosition(function(p){{var yo=[p.coords.latitude,p.coords.longitude];FC.disabled=false;CERCA=1;lugOff();FO.value='';FC.setAttribute('aria-pressed','true');FC.lastChild.textContent='Más cerca de mí ✓';
   poner(ORIG.map(function(c,n){{var g=GEO[c.dataset.conj],d=g?km(yo,g):1e9;if(g)c.setAttribute('data-km',dist(d));else c.removeAttribute('data-km');return [d,n,c]}}).sort(function(a,b){{return a[0]-b[0]||a[1]-b[1]}}).map(function(x){{return x[2]}}));go();
   window.gtag&&gtag('event','orden_cercania',{{}});(out.scrollIntoView&&out.scrollIntoView({{behavior:'smooth',block:'start'}}))}},
  function(){{FC.disabled=false;FC.lastChild.textContent='No pudimos ver tu ubicación';setTimeout(function(){{if(!CERCA)FC.lastChild.textContent='Más cerca de mí'}},3500)}},{{enableHighAccuracy:false,timeout:10000,maximumAge:600000}})}});
