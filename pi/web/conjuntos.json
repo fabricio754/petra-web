@@ -1458,24 +1458,6 @@
       "texto": [],
       "inmuebles": [
         {
-          "ref": "CSE-36445",
-          "codigo": "CSE-36445",
-          "id_db": 36445,
-          "tipo": "apartamento",
-          "operacion": "venta",
-          "publicado": "2026-12-02",
-          "wa_anunciante": "573002040236"
-        },
-        {
-          "ref": "CSE-36446",
-          "codigo": "CSE-36446",
-          "id_db": 36446,
-          "tipo": "apartamento",
-          "operacion": "arriendo",
-          "publicado": "2026-12-02",
-          "wa_anunciante": "573002040236"
-        },
-        {
           "ref": "CSE-36447",
           "codigo": "CSE-36447",
           "id_db": 36447,
@@ -5402,15 +5384,6 @@
           "wa_anunciante": "573044612034"
         },
         {
-          "ref": "TBE-36807",
-          "codigo": "TBE-36807",
-          "id_db": 36807,
-          "tipo": "apartamento",
-          "operacion": "arriendo",
-          "publicado": "2026-12-04",
-          "wa_anunciante": "573143573628"
-        },
-        {
           "ref": "TBE-36808",
           "codigo": "TBE-36808",
           "id_db": 36808,
@@ -7732,16 +7705,6 @@
           "wa_anunciante": "573204450708"
         },
         {
-          "ref": "SOL-37079",
-          "codigo": "SOL-37079",
-          "id_db": 37079,
-          "tipo": "apartamento",
-          "operacion": "arriendo",
-          "precio": 1200000,
-          "publicado": "2026-12-10",
-          "wa_anunciante": "573059466496"
-        },
-        {
           "ref": "SOL-37080",
           "codigo": "SOL-37080",
           "id_db": 37080,
@@ -7749,15 +7712,6 @@
           "operacion": "venta",
           "publicado": "2026-12-10",
           "wa_anunciante": "573508967133"
-        },
-        {
-          "ref": "SOL-37081",
-          "codigo": "SOL-37081",
-          "id_db": 37081,
-          "tipo": "apartamento",
-          "operacion": "venta",
-          "publicado": "2026-12-10",
-          "wa_anunciante": "573215619436"
         },
         {
           "ref": "SOL-37082",
