@@ -1832,7 +1832,7 @@ def pie():
 <div><b>Inmuebles</b><a href="/#buscar">Buscar inmueble</a><a href="/inmobiliaria/">Disponibles hoy</a><a href="/recien-publicados/">Recién publicados</a><a href="/cuanto-cuesta/">Cuánto cuesta</a><a href="/conjuntos/">Edificios conectados</a>{ciudades_pie}</div>
 <div><b>PETRA</b><a href="/#como-funciona">Cómo funciona</a><a href="/#propietarios">Propietarios</a><a href="/#agentes">Agentes PETRA</a><a href="/capacitacion/">Capacitación de Agentes</a><a href="/#preguntas">Preguntas frecuentes</a></div>
 <div><b>Contacto</b><span>WhatsApp {e(S['telefono_visible'])}</span><br><span>{e(cap(S['horario']))}</span></div>
-<p class="legal">© {HOY[:4]} PETRA Plataforma Inmobiliaria · Bogotá, Colombia</p>
+<p class="legal">© {HOY[:4]} PETRA Plataforma Inmobiliaria · Bogotá, Colombia <a href="/inmobiliaria/privacidad/">Política de privacidad</a></p>
 </div></footer>"""
 
 
@@ -6699,6 +6699,18 @@ function petraMapa(){var el=document.getElementById('mapa');if(!el||!window.L)re
 
 
 landing()
+
+# --- política de privacidad de Petra Inmobiliaria (la enlazan los formularios de anuncios). El texto legal no cambia aquí sin aprobación.
+PRIV_FECHA = 'Petra Inmobiliaria · Última actualización: 11 de diciembre de 2026'
+PRIV_TXT = '<h2>1. Quién trata tus datos</h2>\n<p>Petra Inmobiliaria es responsable de los datos que nos entregas cuando te interesas por un inmueble (por ejemplo, en un formulario de un anuncio o por WhatsApp). Contacto: WhatsApp {TEL}.</p>\n\n<h2>2. Qué datos recogemos</h2>\n<p>Tu nombre, tu número de celular y las respuestas que nos des sobre el inmueble que te interesa (por ejemplo, cuándo quieres visitarlo).</p>\n\n<h2>3. Para qué los usamos</h2>\n<p>Solo para contactarte sobre el inmueble por el que preguntaste, coordinar visitas y enviarte información de inmuebles parecidos si nos lo pides. No vendemos ni regalamos tus datos.</p>\n\n<h2>4. Con quién los compartimos</h2>\n<p>Únicamente con la asesora de Petra Inmobiliaria que atiende ese inmueble. Los datos pueden pasar por las plataformas que usamos para recibirlos (por ejemplo, TikTok, Meta o WhatsApp), según sus propias políticas.</p>\n\n<h2>5. Cuánto tiempo los guardamos</h2>\n<p>Mientras dure tu interés en el inmueble y hasta 12 meses después, salvo que pidas borrarlos antes.</p>\n\n<h2>6. Tus derechos</h2>\n<p>De acuerdo con la Ley 1581 de 2012 y sus decretos, puedes conocer, actualizar, corregir o pedir que borremos tus datos, y revocar tu autorización en cualquier momento. Escríbenos al WhatsApp {TEL} y respondemos en un máximo de 15 días hábiles.</p>\n\n<h2>7. Autorización</h2>\n<p>Al enviar tus datos en un formulario o escribirnos, autorizas a Petra Inmobiliaria a tratarlos según esta política.</p>'
+pagina("/inmobiliaria/privacidad/", "Política de privacidad · Petra Inmobiliaria | PETRA",
+       "Cómo Petra Inmobiliaria trata los datos que entregas al interesarte por un inmueble: para qué los usamos, cuánto tiempo los guardamos y cómo pedir que los borremos.",
+       migas([("Inicio", "/"), ("Inmuebles", "/inmobiliaria/"), ("Privacidad", "/inmobiliaria/privacidad/")])[0]
+       + '<article class="priv"><h1>Política de tratamiento de datos personales</h1><p class="priv-f">' + e(PRIV_FECHA) + '</p>'
+       + PRIV_TXT.replace("{TEL}", e(S["telefono_visible"])) + '</article>'
+       + '<style>.priv{max-width:760px;margin:0 auto 40px;line-height:1.6}.priv h1{font-size:clamp(26px,4vw,34px);margin:8px 0 4px}.priv h2{font-size:19px;margin:28px 0 6px}.priv-f{color:#4A5C55;font-size:14px}</style>',
+       [migas([("Inicio", "/"), ("Inmuebles", "/inmobiliaria/"), ("Privacidad", "/inmobiliaria/privacidad/")])[1]], tipo_pagina="privacidad")
+
 
 # ------------------------------------------------- sitemap, robots, faltantes
 
