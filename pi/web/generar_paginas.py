@@ -1313,6 +1313,7 @@ a.chip[data-asb]{text-decoration:none}a.chip[data-asb] svg{width:17px;height:17p
 .bio-ch{display:flex;align-items:center;justify-content:flex-start;gap:10px;flex-wrap:wrap;margin:4px 2px 12px}.bio-ch .bio-conteo{margin:0 auto 0 0}
 .bf-sh{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;border:1.5px solid #0B3B2C;background:#fff;color:#0B3B2C;font:inherit;font-weight:700;font-size:14px;cursor:pointer}.bf-sh[hidden]{display:none}.bf-cerca{display:inline-flex;align-items:center;gap:7px;padding:10px 14px;border-radius:999px;border:1.5px solid #CFDCD5;background:#fff;color:#0F2A22;font:inherit;font-size:14px;font-weight:600;cursor:pointer}.bf-cerca .ico{width:17px!important;height:17px!important;min-width:0!important}.bf-cerca[aria-pressed=true]{background:#0B3B2C;border-color:#0B3B2C;color:#C5F249}.bf-cerca:disabled{opacity:.7;cursor:wait}#resultados-asb{scroll-margin-top:110px}.bf-al .ico,.bf-al2 .ico{color:#E87C48}.bio-sin .bf-al2{margin:8px 8px 8px 0}.bf-sh .ico{width:16px!important;height:16px!important;min-width:0!important}.bf-sh:hover{background:#F2FAE0}
 .inv-bio .card[data-km]{position:relative}.inv-bio .card[data-km]::after{content:attr(data-km);position:absolute;top:16px;left:50%;transform:translateX(-50%);z-index:3;padding:5px 11px;border-radius:999px;background:rgba(0,21,16,.82);color:#C5F249;font-size:12.5px;font-weight:800;white-space:nowrap;pointer-events:none;backdrop-filter:blur(4px)}
+.bio-mapa{margin:0 0 18px}.bio-mapa[hidden]{display:none}.bm-m{height:380px;border-radius:18px;overflow:hidden;border:1px solid #CFDCD5;background:#EEF3EF}.bm-n{margin:8px 2px 0;font-size:14px;color:#3D5249}.bm-n:empty{display:none}.leaflet-marker-icon.bm-pin{display:flex;box-sizing:border-box;line-height:1;align-items:center;justify-content:center;border-radius:50%;background:#0B3B2C;border:3px solid #fff;box-shadow:0 3px 10px rgba(0,21,16,.35);color:#C5F249;font:800 14px Inter,sans-serif;cursor:pointer}.bm-pin:hover,.bm-pin:focus{background:#E87C48;color:#fff}.bf-mapa .ico{width:16px!important;height:16px!important}@media (max-width:640px){.bm-m{height:320px}}
 /* accesibilidad: contraste mínimo 4.5:1 en textos sobre naranja y verde */
 .btn.nar,.badge.venta,.ofc-b:not(.arriendo),.mas-of,.ed2c .mas-of,.fv-tag,.ot-b:not(.arriendo),.pill.nar,.agv,.ot-v:hover,#ofertas .ofc-b.venta{background:#B9531E!important;border-color:#B9531E}
 .ot-b.arriendo{background:#157A55!important}.ot-w{background:#178046!important}.mi .badge.arriendo{background:#157A55!important}
@@ -2337,7 +2338,7 @@ def tarjeta_inm(c, i, con_conjunto=False):
     hab = f"{i['habitaciones']} hab" if i.get("habitaciones") else "Hab: consultar"
     m2 = f"{i['m2']} m²" if i.get("m2") else "m²: consultar"
     lugar = " · ".join(x for x in [c["corto"] if con_conjunto else "", c.get("barrio") if con_conjunto else "", cap(i["ubic"]) if i["ubic"] else ""] if x)
-    filtros = (f'data-op="{i["operacion"]}" data-tipo="{i["tipo"]}" data-ciudad="{c["ciudad_slug"]}" data-zona="{c["zona_slug"]}" data-conj="{c["slug"]}" data-baja="{1 if i.get("bajo") else ""}" '
+    filtros = (f'data-op="{i["operacion"]}" data-tipo="{i["tipo"]}" data-ciudad="{c["ciudad_slug"]}" data-zona="{c["zona_slug"]}" data-conj="{c["slug"]}" data-baja="{1 if i.get("bajo") else ""}" data-pub="{e(i.get("publicado") or "")}" data-m2="{i.get("m2") or ""}" '
                f'data-hab="{i.get("habitaciones") or ""}" data-precio="{i.get("precio") or ""}" data-foto="{1 if foto_inm(c, i) else ""}" data-q="{e(slug(" ".join([c["nombre"], c.get("barrio") or "", c.get("localidad") or "", c["ciudad"], i["tipo_txt"], i["operacion"], i["codigo"]])).replace("-", " "))}"')
     f = foto_inm(c, i)
     dentro = (f'<img src="{f["src_s"]}" alt="" loading="lazy" decoding="async" width="600" height="450">' if f
@@ -3534,12 +3535,14 @@ cuerpo_bio = f"""<div class="bio-hero">
 <label class="bf-ck"><input type="checkbox" class="bf-foto"><span>Con foto</span></label>
 <label class="bf-ck"><input type="checkbox" class="bf-precio"><span>Con precio</span></label>
 {(f'<label class="bf-ck"><input type="checkbox" class="bf-baja"><span>Bajaron de precio ({sum(1 for _c, _i in todos_inm if _i.get("bajo"))})</span></label>') if any(_i.get("bajo") for _c, _i in todos_inm) else '<input type="checkbox" class="bf-baja" hidden>'}
+<select class="bf-ord" aria-label="Ordenar por"><option value="">Ordenar: recomendados</option><option value="rec">Más recientes</option><option value="pa">Menor precio</option><option value="pd">Mayor precio</option><option value="m2">Mayor área</option></select>
 <button type="button" class="bf-cerca" aria-pressed="false">{icono('objetivo')}<span>Más cerca de mí</span></button>
 <button type="button" class="bf-lim" hidden>Limpiar filtros</button>
 </div>
 {(f'<a class="bf-rp" href="/recien-publicados/">{icono("calendario")}Ver solo los recién publicados <b>{sum(1 for _c, _i in todos_inm if es_nuevo(_i))}</b></a>') if any(es_nuevo(_i) for _c, _i in todos_inm) else ''}
 <button type="button" class="bf-asb" data-asb>{icono('lupa')}¿No sabes por dónde empezar? <b>Te ayudamos en 3 pasos</b></button>
-<div class="bio-ch"><p class="bio-conteo" id="resultados-asb" aria-live="polite"></p><button type="button" class="bf-sh" hidden><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Compartir esta búsqueda</button><button type="button" class="bf-sh bf-al" data-alerta="" data-al-origen="filtros" hidden>{icono('campana')}Avísame cuando llegue algo así</button></div>
+<div class="bio-ch"><p class="bio-conteo" id="resultados-asb" aria-live="polite"></p><button type="button" class="bf-sh" hidden><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Compartir esta búsqueda</button><button type="button" class="bf-sh bf-al" data-alerta="" data-al-origen="filtros" hidden>{icono('campana')}Avísame cuando llegue algo así</button><button type="button" class="bf-sh bf-mapa" aria-expanded="false" hidden><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg><span>Ver en mapa</span></button></div>
+<div class="bio-mapa" hidden><div class="bm-m" role="region" aria-label="Mapa de los conjuntos con inmuebles"></div><p class="bm-n"></p></div>
 <h2 class="sr">Inmuebles disponibles</h2><div class="bio-grid inv-bio">{lista_pz(inm_bio, "inm")}</div>
 <p class="bio-sin" hidden>No hay inmuebles con ese filtro ahora. <button type="button" class="bf-sh bf-al2" data-alerta="" data-al-origen="sin_resultados">{icono('campana')}Avísame cuando llegue algo así</button> {boton_wa("Hola, vi {origen} los inmuebles. ¿Qué tienen disponible?", 'Contáctanos', '', '', '')}</p>
 {('<section aria-labelledby="mas-t"><h2 id="mas-t">Más conjuntos</h2><div class="bio-grid">' + ''.join(tarjeta_conj_bio(c) for c in sin_inv) + '</div></section>') if sin_inv else ''}
@@ -3552,8 +3555,8 @@ var bs=[].slice.call(document.querySelectorAll('.bio-filtros button')),sel=docum
 var cards=[].slice.call(document.querySelectorAll('.inv-bio .card')),out=document.querySelector('.bio-conteo'),sin=document.querySelector('.bio-sin');
 var F2=document.querySelector('.bio-f2'),fpr=F2.querySelector('.bf-pr'),fhb=F2.querySelector('.bf-hab'),ffo=F2.querySelector('.bf-foto'),fpe=F2.querySelector('.bf-precio'),lim=F2.querySelector('.bf-lim'),fzn=F2.querySelector('.bf-zn'),ftp=F2.querySelector('.bf-tp'),fbj=F2.querySelector('.bf-baja');
 var mx=+(q.get('max')||0),hb=+(q.get('hab')||0);if(mx&&op)fpr.value=op+':'+mx;if(hb)fhb.value=String(Math.min(hb,4));if(q.get('foto')=='1')ffo.checked=true;if(q.get('conprecio')=='1')fpe.checked=true;if(q.get('baja')=='1'&&!fbj.hidden)fbj.checked=true;
-var CERCA=0,SH=document.querySelector('.bf-sh:not(.bf-al)'),AL=document.querySelector('.bf-al'),AL2=document.querySelector('.bf-al2'),K=0,TPN={json.dumps({k: v[1].lower() for k, v in TIPOS.items()}, ensure_ascii=False)};
-function url(){{var u=new URLSearchParams(location.search),pv=fpr.value.split(':');[['op',op],['ciudad',ci],['zona',zn],['conjunto',cj],['tipo',tp],['max',pv[1]||''],['hab',fhb.value],['foto',ffo.checked?'1':''],['conprecio',fpe.checked?'1':''],['baja',fbj.checked?'1':'']].forEach(function(x){{if(x[1])u.set(x[0],x[1]);else u.delete(x[0])}});u.delete('favs');var t=u.toString();return location.pathname+(t?'?'+t:'')}}
+var MUPD=null,CERCA=0,SH=document.querySelector('.bf-sh:not(.bf-al)'),AL=document.querySelector('.bf-al'),AL2=document.querySelector('.bf-al2'),K=0,TPN={json.dumps({k: v[1].lower() for k, v in TIPOS.items()}, ensure_ascii=False)};
+function url(){{var u=new URLSearchParams(location.search),pv=fpr.value.split(':');[['op',op],['ciudad',ci],['zona',zn],['conjunto',cj],['tipo',tp],['max',pv[1]||''],['hab',fhb.value],['foto',ffo.checked?'1':''],['conprecio',fpe.checked?'1':''],['baja',fbj.checked?'1':''],['orden',(document.querySelector('.bf-ord')||{{}}).value||'']].forEach(function(x){{if(x[1])u.set(x[0],x[1]);else u.delete(x[0])}});u.delete('favs');var t=u.toString();return location.pathname+(t?'?'+t:'')}}
 function desc(){{var pv=fpr.value.split(':'),t=(tp&&TPN[tp])||'inmuebles';t+=op?' en '+op:'';if(cj&&sel.selectedIndex>0)t+=' en '+sel.options[sel.selectedIndex].text;else if(zn&&ZN[zn])t+=' en '+ZN[zn];else if(ci&&CN[ci])t+=' en '+CN[ci];
  if(+pv[1])t+=' hasta $'+String(pv[1]).replace(/[0-9](?=([0-9]{{3}})+$)/g,'$&.');if(+fhb.value)t+=', '+fhb.value+' o más habitaciones';if(ffo.checked)t+=', con foto';if(fpe.checked)t+=', con precio';if(fbj.checked)t+=', que bajaron de precio';return t}}
 function go(){{var k=0;bs.forEach(function(b){{b.setAttribute('aria-pressed',b.dataset.op==op)}});sel.value=cj;fzn.value=zn||(ci?'c:'+ci:'');ftp.value=tp;
@@ -3563,7 +3566,7 @@ cards.forEach(function(c){{var d=c.dataset,pr=+d.precio||0,h=+d.hab||0;var ok=(!
 lim.hidden=!(pmax||hmin||ffo.checked||fpe.checked||fbj.checked||op||cj||ci||tp||zn);
 out.textContent=k+(k==1?' inmueble':' inmuebles')+(zn&&ZN[zn]?' en '+ZN[zn]:ci&&CN[ci]?' en '+CN[ci]:'')+(CERCA?' · del más cercano al más lejano':'');sin.hidden=k>0;K=k;
 SH.hidden=!(k&&!lim.hidden);try{{if(!lim.hidden&&k)sessionStorage.setItem('petraBusq',JSON.stringify({{u:url(),n:out.textContent.split(' · ')[0],t:Date.now()}}));else sessionStorage.removeItem('petraBusq')}}catch(e){{}}AL.hidden=lim.hidden||!k;var pv2=fpr.value.split(':'),lug=cj&&sel.selectedIndex>0?sel.options[sel.selectedIndex].text:zn&&ZN[zn]?ZN[zn]:ci&&CN[ci]?CN[ci]:'cualquier zona';
-[AL,AL2].forEach(function(b){{b.dataset.alerta=lug;b.dataset.alOp=op=='venta'?'compra':op=='arriendo'?'arriendo':'';b.dataset.alTipo=tp?(tp=='habitacion'?'':tp.charAt(0).toUpperCase()+tp.slice(1)):'';b.dataset.alHab=+fhb.value>=3?'3 o más':(fhb.value||'');b.dataset.alMax=+pv2[1]||''}});try{{history.replaceState(history.state,'',url()+location.hash)}}catch(e){{}}}}
+MUPD&&MUPD();[AL,AL2].forEach(function(b){{b.dataset.alerta=lug;b.dataset.alOp=op=='venta'?'compra':op=='arriendo'?'arriendo':'';b.dataset.alTipo=tp?(tp=='habitacion'?'':tp.charAt(0).toUpperCase()+tp.slice(1)):'';b.dataset.alHab=+fhb.value>=3?'3 o más':(fhb.value||'');b.dataset.alMax=+pv2[1]||''}});try{{history.replaceState(history.state,'',url()+location.hash)}}catch(e){{}}}}
 SH.addEventListener('click',function(){{var u='{DOM}'+url().replace(/([?&])(fuente|utm_[a-z]+|fbclid|gclid)=[^&]*/g,'$1').replace(/[?&]+$/,'').replace(/&&+/g,'&').replace('?&','?'),t='Mira '+(K==1?'este inmueble':'estos '+K+' '+desc().replace(/^inmuebles/,'inmuebles'))+' en PETRA: ';
  window.gtag&&gtag('event','compartir_busqueda',{{n:K,operacion:op||'todas',ciudad:ci||'',transport_type:'beacon'}});
  if(navigator.share)navigator.share({{title:'Inmuebles en PETRA',text:t,url:u}}).catch(function(){{}});else window.open('https://wa.me/?text='+encodeURIComponent(t+u),'_blank','noopener')}});
@@ -3579,11 +3582,39 @@ if(!sel.querySelector('option[value="'+cj+'"]'))cj='';if(!CN[ci])ci='';if(!ZN[zn
 var FC=F2.querySelector('.bf-cerca'),GR=document.querySelector('.inv-bio'),ORIG=cards.slice(),GEO={json.dumps({c["slug"]: [c["lat"], c["lng"]] for c in conjuntos if c.get("lat") and c.get("lng")})};
 function km(a,b){{var R=6371,r=Math.PI/180,dl=(b[0]-a[0])*r,dn=(b[1]-a[1])*r,x=Math.sin(dl/2)*Math.sin(dl/2)+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(dn/2)*Math.sin(dn/2);return 2*R*Math.asin(Math.sqrt(x))}}
 function poner(L){{L.forEach(function(c){{GR.appendChild(c)}})}}
+var FO=F2.querySelector('.bf-ord');
+function ordenar(v){{if(!v){{poner(ORIG);return}}var L=ORIG.map(function(c,n){{return [c,n]}});
+ L.sort(function(A,B){{var a=A[0].dataset,b=B[0].dataset,r=0;
+  if(v=='rec')r=(b.pub||'').localeCompare(a.pub||'');
+  else if(v=='pa')r=(+a.precio||9e15)-(+b.precio||9e15);
+  else if(v=='pd')r=(+b.precio||-1)-(+a.precio||-1);
+  else if(v=='m2')r=(+b.m2||-1)-(+a.m2||-1);
+  return r||A[1]-B[1]}});poner(L.map(function(x){{return x[0]}}))}}
+function sinCerca(){{if(!CERCA)return;CERCA=0;FC.setAttribute('aria-pressed','false');FC.lastChild.textContent='Más cerca de mí';ORIG.forEach(function(c){{c.removeAttribute('data-km')}})}}
+FO.addEventListener('change',function(){{sinCerca();ordenar(FO.value);go();window.gtag&&gtag('event','orden_inmuebles',{{orden:FO.value||'recomendados'}})}});
+var o0=q.get('orden');if(o0&&FO.querySelector('option[value="'+o0+'"]')){{FO.value=o0;ordenar(o0);go()}}
+var BM=document.querySelector('.bf-mapa'),BX=document.querySelector('.bio-mapa'),BMM=BX.querySelector('.bm-m'),BMN=BX.querySelector('.bm-n'),NOM={json.dumps({c["slug"]: c["corto"] for c in conjuntos if c["inmuebles"]}, ensure_ascii=False)},MP=null,CAPA=null;
+function grupos(){{var G={{}},s=0;cards.forEach(function(c){{if(c.hidden)return;var j=c.dataset.conj;if(GEO[j])G[j]=(G[j]||0)+1;else s++}});return [G,s]}}
+function pintar(){{if(!MP)return;var g=grupos(),G=g[0],B=[];CAPA.clearLayers();Object.keys(G).forEach(function(j){{var n=G[j],ll=GEO[j];B.push(ll);
+ var mk=L.marker(ll,{{icon:L.divIcon({{className:'bm-pin',html:'<span>'+n+'</span>',iconSize:[38,38],iconAnchor:[19,19]}}),title:NOM[j]||j,keyboard:true}}).addTo(CAPA);
+ mk.bindTooltip((NOM[j]||j)+' · '+n+(n==1?' inmueble':' inmuebles'),{{direction:'top',offset:[0,-18]}});
+ mk.on('click',function(){{cj=j;ci='';zn='';go();window.gtag&&gtag('event','mapa_inmuebles',{{conjunto:j,n:n}});(out.scrollIntoView&&out.scrollIntoView({{behavior:'smooth',block:'start'}}))}})}});
+ if(B.length==1)MP.setView(B[0],15);else if(B.length)MP.fitBounds(B,{{padding:[30,30],maxZoom:15}});
+ BMN.textContent=(B.length?'Toca un punto para ver sus inmuebles.':'')+(g[1]?' '+g[1]+(g[1]==1?' inmueble no aparece':' inmuebles no aparecen')+' porque su conjunto aún no tiene ubicación.':'')}}
+MUPD=function(){{var g=grupos();BM.hidden=!Object.keys(g[0]).length;if(BM.hidden&&!BX.hidden)cerrar();pintar()}};
+function cerrar(){{BX.hidden=true;BM.setAttribute('aria-expanded','false');BM.lastChild.textContent='Ver en mapa'}}
+function crear(){{MP=L.map(BMM,{{scrollWheelZoom:false,zoomControl:false}});L.control.zoom({{position:'bottomright'}}).addTo(MP);
+ L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{{z}}/{{y}}/{{x}}',{{maxZoom:19,attribution:'&copy; Esri, OpenStreetMap'}}).addTo(MP);CAPA=L.layerGroup().addTo(MP);pintar()}}
+BM.addEventListener('click',function(){{if(!BX.hidden){{cerrar();return}}BX.hidden=false;BM.setAttribute('aria-expanded','true');BM.lastChild.textContent='Ocultar mapa';window.gtag&&gtag('event','ver_mapa_inmuebles',{{}});
+ if(MP){{MP.invalidateSize();pintar();return}}if(window.L&&L.map){{crear();return}}
+ var k=document.createElement('link');k.rel='stylesheet';k.href='/vendor/leaflet-1.9.4/leaflet.css';document.head.appendChild(k);
+ var sc=document.createElement('script');sc.src='/vendor/leaflet-1.9.4/leaflet.js';sc.onload=crear;sc.onerror=function(){{BMN.textContent='No pudimos cargar el mapa. Intenta de nuevo.'}};document.head.appendChild(sc)}});
+MUPD();
 function dist(d){{return d<1?'a '+Math.max(100,Math.round(d*10)*100)+' m':'a '+(d<10?d.toFixed(1).replace('.',','):Math.round(d))+' km'}}
 FC.addEventListener('click',function(){{if(CERCA){{CERCA=0;FC.setAttribute('aria-pressed','false');FC.lastChild.textContent='Más cerca de mí';ORIG.forEach(function(c){{c.removeAttribute('data-km')}});poner(ORIG);go();return}}
  if(!navigator.geolocation){{FC.lastChild.textContent='Tu navegador no comparte la ubicación';return}}
  FC.lastChild.textContent='Buscando tu ubicación…';FC.disabled=true;
- navigator.geolocation.getCurrentPosition(function(p){{var yo=[p.coords.latitude,p.coords.longitude];FC.disabled=false;CERCA=1;FC.setAttribute('aria-pressed','true');FC.lastChild.textContent='Más cerca de mí ✓';
+ navigator.geolocation.getCurrentPosition(function(p){{var yo=[p.coords.latitude,p.coords.longitude];FC.disabled=false;CERCA=1;FO.value='';FC.setAttribute('aria-pressed','true');FC.lastChild.textContent='Más cerca de mí ✓';
   poner(ORIG.map(function(c,n){{var g=GEO[c.dataset.conj],d=g?km(yo,g):1e9;if(g)c.setAttribute('data-km',dist(d));else c.removeAttribute('data-km');return [d,n,c]}}).sort(function(a,b){{return a[0]-b[0]||a[1]-b[1]}}).map(function(x){{return x[2]}}));go();
   window.gtag&&gtag('event','orden_cercania',{{}});(out.scrollIntoView&&out.scrollIntoView({{behavior:'smooth',block:'start'}}))}},
  function(){{FC.disabled=false;FC.lastChild.textContent='No pudimos ver tu ubicación';setTimeout(function(){{if(!CERCA)FC.lastChild.textContent='Más cerca de mí'}},3500)}},{{enableHighAccuracy:false,timeout:10000,maximumAge:600000}})}});
