@@ -1500,15 +1500,6 @@
       "texto": [],
       "inmuebles": [
         {
-          "ref": "CSE-36444",
-          "codigo": "CSE-36444",
-          "id_db": 36444,
-          "tipo": "apartamento",
-          "operacion": "arriendo",
-          "publicado": "2026-12-02",
-          "wa_anunciante": "573204036999"
-        },
-        {
           "ref": "CSE-36445",
           "codigo": "CSE-36445",
           "id_db": 36445,
@@ -2874,16 +2865,6 @@
           "banos": 1,
           "publicado": "2026-12-03",
           "wa_anunciante": "573213436129"
-        },
-        {
-          "ref": "CTE-36578",
-          "codigo": "CTE-36578",
-          "id_db": 36578,
-          "tipo": "apartamento",
-          "operacion": "arriendo",
-          "habitaciones": 3,
-          "publicado": "2026-12-03",
-          "wa_anunciante": "573508559692"
         }
       ],
       "origen": "massi-db",
@@ -3174,18 +3155,6 @@
           "banos": 2,
           "publicado": "2026-12-03",
           "wa_anunciante": "573162571619"
-        },
-        {
-          "ref": "AA-36595",
-          "codigo": "AA-36595",
-          "id_db": 36595,
-          "tipo": "apartamento",
-          "operacion": "arriendo",
-          "precio": 1550000,
-          "habitaciones": 3,
-          "banos": 2,
-          "publicado": "2026-12-03",
-          "wa_anunciante": "573143516702"
         }
       ],
       "origen": "massi-db",
@@ -4267,16 +4236,6 @@
           "wa_anunciante": "573003416857"
         },
         {
-          "ref": "ST-36650",
-          "codigo": "ST-36650",
-          "id_db": 36650,
-          "tipo": "apartamento",
-          "operacion": "venta",
-          "m2": 74,
-          "publicado": "2026-12-04",
-          "wa_anunciante": "573212331142"
-        },
-        {
           "ref": "ST-36651",
           "codigo": "ST-36651",
           "id_db": 36651,
@@ -4568,16 +4527,6 @@
           "wa_anunciante": "573103144430"
         },
         {
-          "ref": "ATU-36681",
-          "codigo": "ATU-36681",
-          "id_db": 36681,
-          "tipo": "apartamento",
-          "operacion": "arriendo",
-          "precio": 1000000,
-          "publicado": "2026-12-04",
-          "wa_anunciante": "573167279377"
-        },
-        {
           "ref": "ATU-36682",
           "codigo": "ATU-36682",
           "id_db": 36682,
@@ -4717,15 +4666,6 @@
           "precio": 1390000,
           "publicado": "2026-12-04",
           "wa_anunciante": "573202690923"
-        },
-        {
-          "ref": "ATU-36698",
-          "codigo": "ATU-36698",
-          "id_db": 36698,
-          "tipo": "apartamento",
-          "operacion": "venta",
-          "publicado": "2026-12-04",
-          "wa_anunciante": "573001994555"
         },
         {
           "ref": "ATU-36699",
@@ -5083,18 +5023,6 @@
           "wa_anunciante": "573134590647"
         },
         {
-          "ref": "LT-36746",
-          "codigo": "LT-36746",
-          "id_db": 36746,
-          "tipo": "apartamento",
-          "operacion": "arriendo",
-          "m2": 63,
-          "habitaciones": 3,
-          "banos": 2,
-          "publicado": "2026-12-04",
-          "wa_anunciante": "573151817073"
-        },
-        {
           "ref": "LT-36747",
           "codigo": "LT-36747",
           "id_db": 36747,
@@ -5139,15 +5067,6 @@
           "operacion": "arriendo",
           "publicado": "2026-12-04",
           "wa_anunciante": "573164599533"
-        },
-        {
-          "ref": "LT-37138",
-          "codigo": "LT-37138",
-          "id_db": 37138,
-          "tipo": "apartamento",
-          "operacion": "arriendo",
-          "publicado": "2026-12-14",
-          "wa_anunciante": "573166951021"
         }
       ],
       "origen": "massi-db",
