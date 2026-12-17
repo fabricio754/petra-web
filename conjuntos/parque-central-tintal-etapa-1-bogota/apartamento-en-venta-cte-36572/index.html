@@ -610,7 +610,7 @@ main.wrap{padding-bottom:48px}
 .ic .ic-p{display:block;font-size:clamp(24px,2.2vw,32px);font-weight:800}
 .ic-pr span{display:block}
 .ic .ic-op{color:#C4561F;font-weight:700}
-.ic .consultar{color:var(--naranja)}
+.ic .consultar{color:#B4471A}
 .inm-bx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.4vw,32px);margin:34px 0 26px}
 .inm-vp,.inm-in{border-radius:20px;padding:24px 30px;margin:0;transition:transform .25s,box-shadow .25s}
 .inm-vp{background:#E9F7F0}
@@ -695,7 +695,7 @@ main.wrap{padding-bottom:48px}
 .ot-f .ph .ico{width:44px;height:44px;opacity:.6}
 .ot-p{margin:0;font-size:clamp(21px,1.8vw,27px);font-weight:800;color:var(--ink);line-height:1.1}
 .ot-p small{font-size:15px;font-weight:600}
-.ot-p .consultar{font-size:18px;color:var(--naranja)}
+.ot-p .consultar{font-size:18px;color:#B4471A}
 .ot h3{margin:4px 0 8px;font-size:17px;font-weight:500}
 .ot h3 a{color:var(--ink);text-decoration:none}
 .ot h3 a:hover{color:#1E8F5F}
@@ -1037,7 +1037,7 @@ b.addEventListener('click',function(){b.disabled=true;Promise.all([qr(),foto()])
 addEventListener('afterprint',function(){document.documentElement.classList.remove('fimp')});
 })();</script><button type="button" class="fpr eim" data-f="/img/conjuntos/parque-central-tintal-etapa-1-bogota/1-1200.webp" data-t="Apartamento en venta" data-op="venta" data-l="Parque Central Tintal Etapa 1 · Kennedy, Bogotá" data-p="" data-d="" data-cod="CTE-36572" data-u="https://soypetra.com/conjuntos/parque-central-tintal-etapa-1-bogota/apartamento-en-venta-cte-36572/" data-tx="Mira este apartamento en venta en Parque Central Tintal Etapa 1 en PETRA:" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><circle cx="12" cy="10" r="3"/><path d="M9 17h6"/></svg><span>Imagen para estados</span></button><dialog class="eim-d" aria-labelledby="eim-t"><div class="eim-c"><button type="button" class="fvd-x eim-x" aria-label="Cerrar">×</button><h2 id="eim-t">Imagen para estados</h2>
 <p class="eim-s">Lista para WhatsApp e Instagram. Tiene el código y un QR que lleva a este inmueble.</p><div class="eim-v"><span>Creando la imagen…</span></div>
-<div class="eim-b"><button type="button" class="eim-sh" hidden>Compartir imagen</button><a class="eim-dl" download hidden>Descargar imagen</a></div></div></dialog>
+<div class="eim-b"><button type="button" class="eim-sh" hidden>Compartir imagen</button><button type="button" class="eim-dl" hidden>Descargar imagen</button></div></div></dialog>
 <script>(function(){var b=document.querySelector('.eim'),D=document.querySelector('.eim-d');if(!b||!D)return;var V=D.querySelector('.eim-v'),SH=D.querySelector('.eim-sh'),DL=D.querySelector('.eim-dl'),FILE=null,hecho=0;
 function carga(src){return new Promise(function(ok){if(!src){ok(null);return}var im=new Image();im.onload=function(){ok(im)};im.onerror=function(){ok(null)};im.src=src})}
 function qrlib(){return window.qrcode?Promise.resolve():new Promise(function(ok){var s=document.createElement('script');s.src='/vendor/qrcode-generator-1.4.4/qrcode.js';s.onload=ok;s.onerror=ok;document.head.appendChild(s)})}
@@ -1064,10 +1064,10 @@ function cerrar(){D.close?D.close():D.removeAttribute('open')}
 D.querySelector('.eim-x').addEventListener('click',cerrar);D.addEventListener('click',function(ev){if(ev.target===D)cerrar()});
 b.addEventListener('click',function(){D.showModal?D.showModal():D.setAttribute('open','');window.gtag&&gtag('event','imagen_estados',{inmueble:b.dataset.cod});if(hecho)return;hecho=1;
  armar().then(function(R){var bl=R[1];if(!bl){V.innerHTML='<span>No pudimos crear la imagen.</span>';hecho=0;return}var u=URL.createObjectURL(bl),nm='petra-'+b.dataset.cod+'.png';
-  V.innerHTML='';var im=new Image();im.src=u;im.alt='Imagen del inmueble '+b.dataset.cod+' para estados';V.appendChild(im);DL.href=u;DL.download=nm;DL.hidden=false;
+  V.innerHTML='';var im=new Image();im.src=u;im.alt='Imagen del inmueble '+b.dataset.cod+' para estados';V.appendChild(im);DL.dataset.u=u;DL.dataset.n=nm;DL.hidden=false;
   try{FILE=new File([bl],nm,{type:'image/png'})}catch(e){FILE=null}SH.hidden=!(FILE&&navigator.canShare&&navigator.canShare({files:[FILE]}))}).catch(function(){V.innerHTML='<span>No pudimos crear la imagen.</span>';hecho=0})});
 SH.addEventListener('click',function(){window.gtag&&gtag('event','imagen_estados_compartir',{inmueble:b.dataset.cod});navigator.share({files:[FILE],text:b.dataset.tx+' '+b.dataset.u}).catch(function(){})});
-DL.addEventListener('click',function(){window.gtag&&gtag('event','imagen_estados_descargar',{inmueble:b.dataset.cod})});
+DL.addEventListener('click',function(){var a=document.createElement('a');a.href=DL.dataset.u;a.download=DL.dataset.n;document.body.appendChild(a);a.click();a.remove();window.gtag&&gtag('event','imagen_estados_descargar',{inmueble:b.dataset.cod})});
 })();</script><small>Te respondemos por WhatsApp con los horarios disponibles.</small></div><div class="agv-bar" id="agv-bar" hidden><div><small>Apartamento · CTE-36572</small><b>Precio: consultar</b></div><a class="agv" href="https://wa.me/573123288826?text=Hola%2C%20vi%20en%20soypetra.com%20el%20apartamento%20en%20venta%20de%20Parque%20Central%20Tintal%20Etapa%201%20%28c%C3%B3digo%20CTE-36572%29.%20Quiero%20agendar%20una%20visita.%20%C2%BFQu%C3%A9%20d%C3%ADas%20y%20horas%20tienen%20disponibles%3F" target="_blank" rel="noopener" data-wa="Hola, vi {origen} el apartamento en venta de Parque Central Tintal Etapa 1 (código CTE-36572). Quiero agendar una visita. ¿Qué días y horas tienen disponibles?" data-num="573123288826" data-conjunto="Parque Central Tintal Etapa 1" data-inmueble="CTE-36572" data-op="venta"><svg class="ico i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-calendario"/></svg><span>Agendar visita</span></a></div><script>(function(){var a=document.getElementById("agv"),b=document.getElementById("agv-bar");if(!a||!b||!window.IntersectionObserver)return;new IntersectionObserver(function(x){var v=!x[0].isIntersecting;b.hidden=!v;document.body.classList.toggle("agv-on",v)}).observe(a)})();</script>
 </div></div>
 <div class="inm-bx">
