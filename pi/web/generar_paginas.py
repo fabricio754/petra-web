@@ -2337,7 +2337,7 @@ def tarjeta_inm(c, i, con_conjunto=False):
     hab = f"{i['habitaciones']} hab" if i.get("habitaciones") else "Hab: consultar"
     m2 = f"{i['m2']} m²" if i.get("m2") else "m²: consultar"
     lugar = " · ".join(x for x in [c["corto"] if con_conjunto else "", c.get("barrio") if con_conjunto else "", cap(i["ubic"]) if i["ubic"] else ""] if x)
-    filtros = (f'data-op="{i["operacion"]}" data-tipo="{i["tipo"]}" data-ciudad="{c["ciudad_slug"]}" data-zona="{c["zona_slug"]}" data-conj="{c["slug"]}" data-baja="{1 if i.get("bajo") else ""}" '
+    filtros = (f'data-op="{i["operacion"]}" data-tipo="{i["tipo"]}" data-ciudad="{c["ciudad_slug"]}" data-zona="{c["zona_slug"]}" data-conj="{c["slug"]}" data-baja="{1 if i.get("bajo") else ""}" data-pub="{e(i.get("publicado") or "")}" data-m2="{i.get("m2") or ""}" '
                f'data-hab="{i.get("habitaciones") or ""}" data-precio="{i.get("precio") or ""}" data-foto="{1 if foto_inm(c, i) else ""}" data-q="{e(slug(" ".join([c["nombre"], c.get("barrio") or "", c.get("localidad") or "", c["ciudad"], i["tipo_txt"], i["operacion"], i["codigo"]])).replace("-", " "))}"')
     f = foto_inm(c, i)
     dentro = (f'<img src="{f["src_s"]}" alt="" loading="lazy" decoding="async" width="600" height="450">' if f
@@ -3534,6 +3534,7 @@ cuerpo_bio = f"""<div class="bio-hero">
 <label class="bf-ck"><input type="checkbox" class="bf-foto"><span>Con foto</span></label>
 <label class="bf-ck"><input type="checkbox" class="bf-precio"><span>Con precio</span></label>
 {(f'<label class="bf-ck"><input type="checkbox" class="bf-baja"><span>Bajaron de precio ({sum(1 for _c, _i in todos_inm if _i.get("bajo"))})</span></label>') if any(_i.get("bajo") for _c, _i in todos_inm) else '<input type="checkbox" class="bf-baja" hidden>'}
+<select class="bf-ord" aria-label="Ordenar por"><option value="">Ordenar: recomendados</option><option value="rec">Más recientes</option><option value="pa">Menor precio</option><option value="pd">Mayor precio</option><option value="m2">Mayor área</option></select>
 <button type="button" class="bf-cerca" aria-pressed="false">{icono('objetivo')}<span>Más cerca de mí</span></button>
 <button type="button" class="bf-lim" hidden>Limpiar filtros</button>
 </div>
@@ -3553,7 +3554,7 @@ var cards=[].slice.call(document.querySelectorAll('.inv-bio .card')),out=documen
 var F2=document.querySelector('.bio-f2'),fpr=F2.querySelector('.bf-pr'),fhb=F2.querySelector('.bf-hab'),ffo=F2.querySelector('.bf-foto'),fpe=F2.querySelector('.bf-precio'),lim=F2.querySelector('.bf-lim'),fzn=F2.querySelector('.bf-zn'),ftp=F2.querySelector('.bf-tp'),fbj=F2.querySelector('.bf-baja');
 var mx=+(q.get('max')||0),hb=+(q.get('hab')||0);if(mx&&op)fpr.value=op+':'+mx;if(hb)fhb.value=String(Math.min(hb,4));if(q.get('foto')=='1')ffo.checked=true;if(q.get('conprecio')=='1')fpe.checked=true;if(q.get('baja')=='1'&&!fbj.hidden)fbj.checked=true;
 var CERCA=0,SH=document.querySelector('.bf-sh:not(.bf-al)'),AL=document.querySelector('.bf-al'),AL2=document.querySelector('.bf-al2'),K=0,TPN={json.dumps({k: v[1].lower() for k, v in TIPOS.items()}, ensure_ascii=False)};
-function url(){{var u=new URLSearchParams(location.search),pv=fpr.value.split(':');[['op',op],['ciudad',ci],['zona',zn],['conjunto',cj],['tipo',tp],['max',pv[1]||''],['hab',fhb.value],['foto',ffo.checked?'1':''],['conprecio',fpe.checked?'1':''],['baja',fbj.checked?'1':'']].forEach(function(x){{if(x[1])u.set(x[0],x[1]);else u.delete(x[0])}});u.delete('favs');var t=u.toString();return location.pathname+(t?'?'+t:'')}}
+function url(){{var u=new URLSearchParams(location.search),pv=fpr.value.split(':');[['op',op],['ciudad',ci],['zona',zn],['conjunto',cj],['tipo',tp],['max',pv[1]||''],['hab',fhb.value],['foto',ffo.checked?'1':''],['conprecio',fpe.checked?'1':''],['baja',fbj.checked?'1':''],['orden',(document.querySelector('.bf-ord')||{{}}).value||'']].forEach(function(x){{if(x[1])u.set(x[0],x[1]);else u.delete(x[0])}});u.delete('favs');var t=u.toString();return location.pathname+(t?'?'+t:'')}}
 function desc(){{var pv=fpr.value.split(':'),t=(tp&&TPN[tp])||'inmuebles';t+=op?' en '+op:'';if(cj&&sel.selectedIndex>0)t+=' en '+sel.options[sel.selectedIndex].text;else if(zn&&ZN[zn])t+=' en '+ZN[zn];else if(ci&&CN[ci])t+=' en '+CN[ci];
  if(+pv[1])t+=' hasta $'+String(pv[1]).replace(/[0-9](?=([0-9]{{3}})+$)/g,'$&.');if(+fhb.value)t+=', '+fhb.value+' o más habitaciones';if(ffo.checked)t+=', con foto';if(fpe.checked)t+=', con precio';if(fbj.checked)t+=', que bajaron de precio';return t}}
 function go(){{var k=0;bs.forEach(function(b){{b.setAttribute('aria-pressed',b.dataset.op==op)}});sel.value=cj;fzn.value=zn||(ci?'c:'+ci:'');ftp.value=tp;
@@ -3579,11 +3580,22 @@ if(!sel.querySelector('option[value="'+cj+'"]'))cj='';if(!CN[ci])ci='';if(!ZN[zn
 var FC=F2.querySelector('.bf-cerca'),GR=document.querySelector('.inv-bio'),ORIG=cards.slice(),GEO={json.dumps({c["slug"]: [c["lat"], c["lng"]] for c in conjuntos if c.get("lat") and c.get("lng")})};
 function km(a,b){{var R=6371,r=Math.PI/180,dl=(b[0]-a[0])*r,dn=(b[1]-a[1])*r,x=Math.sin(dl/2)*Math.sin(dl/2)+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(dn/2)*Math.sin(dn/2);return 2*R*Math.asin(Math.sqrt(x))}}
 function poner(L){{L.forEach(function(c){{GR.appendChild(c)}})}}
+var FO=F2.querySelector('.bf-ord');
+function ordenar(v){{if(!v){{poner(ORIG);return}}var L=ORIG.map(function(c,n){{return [c,n]}});
+ L.sort(function(A,B){{var a=A[0].dataset,b=B[0].dataset,r=0;
+  if(v=='rec')r=(b.pub||'').localeCompare(a.pub||'');
+  else if(v=='pa')r=(+a.precio||9e15)-(+b.precio||9e15);
+  else if(v=='pd')r=(+b.precio||-1)-(+a.precio||-1);
+  else if(v=='m2')r=(+b.m2||-1)-(+a.m2||-1);
+  return r||A[1]-B[1]}});poner(L.map(function(x){{return x[0]}}))}}
+function sinCerca(){{if(!CERCA)return;CERCA=0;FC.setAttribute('aria-pressed','false');FC.lastChild.textContent='Más cerca de mí';ORIG.forEach(function(c){{c.removeAttribute('data-km')}})}}
+FO.addEventListener('change',function(){{sinCerca();ordenar(FO.value);go();window.gtag&&gtag('event','orden_inmuebles',{{orden:FO.value||'recomendados'}})}});
+var o0=q.get('orden');if(o0&&FO.querySelector('option[value="'+o0+'"]')){{FO.value=o0;ordenar(o0);go()}}
 function dist(d){{return d<1?'a '+Math.max(100,Math.round(d*10)*100)+' m':'a '+(d<10?d.toFixed(1).replace('.',','):Math.round(d))+' km'}}
 FC.addEventListener('click',function(){{if(CERCA){{CERCA=0;FC.setAttribute('aria-pressed','false');FC.lastChild.textContent='Más cerca de mí';ORIG.forEach(function(c){{c.removeAttribute('data-km')}});poner(ORIG);go();return}}
  if(!navigator.geolocation){{FC.lastChild.textContent='Tu navegador no comparte la ubicación';return}}
  FC.lastChild.textContent='Buscando tu ubicación…';FC.disabled=true;
- navigator.geolocation.getCurrentPosition(function(p){{var yo=[p.coords.latitude,p.coords.longitude];FC.disabled=false;CERCA=1;FC.setAttribute('aria-pressed','true');FC.lastChild.textContent='Más cerca de mí ✓';
+ navigator.geolocation.getCurrentPosition(function(p){{var yo=[p.coords.latitude,p.coords.longitude];FC.disabled=false;CERCA=1;FO.value='';FC.setAttribute('aria-pressed','true');FC.lastChild.textContent='Más cerca de mí ✓';
   poner(ORIG.map(function(c,n){{var g=GEO[c.dataset.conj],d=g?km(yo,g):1e9;if(g)c.setAttribute('data-km',dist(d));else c.removeAttribute('data-km');return [d,n,c]}}).sort(function(a,b){{return a[0]-b[0]||a[1]-b[1]}}).map(function(x){{return x[2]}}));go();
   window.gtag&&gtag('event','orden_cercania',{{}});(out.scrollIntoView&&out.scrollIntoView({{behavior:'smooth',block:'start'}}))}},
  function(){{FC.disabled=false;FC.lastChild.textContent='No pudimos ver tu ubicación';setTimeout(function(){{if(!CERCA)FC.lastChild.textContent='Más cerca de mí'}},3500)}},{{enableHighAccuracy:false,timeout:10000,maximumAge:600000}})}});
