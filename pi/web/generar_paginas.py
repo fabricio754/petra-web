@@ -1310,8 +1310,8 @@ article[data-pz]:empty{min-height:340px;background:linear-gradient(90deg,#EEF3F0
 .faq-cj{border-radius:28px;padding:clamp(22px,3vw,40px)!important;margin:28px 0}.faq-cj .faq-h h2{font-size:clamp(26px,2.6vw,38px)}
 a.chip[data-asb]{text-decoration:none}a.chip[data-asb] svg{width:17px;height:17px;color:#4E9A1C}
 .ret-p{margin:4px 0 14px;color:#4A5E57}.ret-p b{color:#0B3B2C}
-.bio-ch{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:4px 2px 12px}.bio-ch .bio-conteo{margin:0}
-.bf-sh{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;border:1.5px solid #0B3B2C;background:#fff;color:#0B3B2C;font:inherit;font-weight:700;font-size:14px;cursor:pointer}.bf-sh[hidden]{display:none}.bf-sh .ico{width:16px!important;height:16px!important;min-width:0!important}.bf-sh:hover{background:#F2FAE0}
+.bio-ch{display:flex;align-items:center;justify-content:flex-start;gap:10px;flex-wrap:wrap;margin:4px 2px 12px}.bio-ch .bio-conteo{margin:0 auto 0 0}
+.bf-sh{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;border:1.5px solid #0B3B2C;background:#fff;color:#0B3B2C;font:inherit;font-weight:700;font-size:14px;cursor:pointer}.bf-sh[hidden]{display:none}.bf-al .ico,.bf-al2 .ico{color:#E87C48}.bio-sin .bf-al2{margin:8px 8px 8px 0}.bf-sh .ico{width:16px!important;height:16px!important;min-width:0!important}.bf-sh:hover{background:#F2FAE0}
 /* accesibilidad: contraste mínimo 4.5:1 en textos sobre naranja y verde */
 .btn.nar,.badge.venta,.ofc-b:not(.arriendo),.mas-of,.ed2c .mas-of,.fv-tag,.ot-b:not(.arriendo),.pill.nar,.agv,.ot-v:hover,#ofertas .ofc-b.venta{background:#B9531E!important;border-color:#B9531E}
 .ot-b.arriendo{background:#157A55!important}.ot-w{background:#178046!important}.mi .badge.arriendo{background:#157A55!important}
@@ -1870,7 +1870,9 @@ def alerta_form():
 <script>(function(){{var d=document.getElementById('alf');if(!d||!d.showModal)return;var f=d.querySelector('form'),er=d.querySelector('.pubf-e'),lg='';
 function num(v){{return (v||'').replace(/\\D/g,'')}}
 var pr=f.precio;pr.addEventListener('input',function(){{var n=num(pr.value);pr.value=n?'$'+(+n).toLocaleString('es-CO'):''}});
-document.querySelectorAll('[data-alerta]').forEach(function(a){{a.addEventListener('click',function(ev){{ev.preventDefault();lg=a.dataset.alerta;d.querySelector('.alf-l').textContent=lg;er.hidden=true;d.showModal();window.gtag&&gtag('event','alerta_abrir',{{lugar:lg}})}})}});
+document.addEventListener('click',function(ev){{var a=ev.target.closest&&ev.target.closest('[data-alerta]');if(!a)return;ev.preventDefault();lg=a.dataset.alerta;d.querySelector('.alf-l').textContent=lg;er.hidden=true;
+ var D=a.dataset;if(D.alOp!==undefined){{f.querySelectorAll('input[name=op]').forEach(function(x){{x.checked=x.value==D.alOp}});f.tipo.value=D.alTipo||'';f.hab.value=D.alHab||'';pr.value=D.alMax?'$'+(+D.alMax).toLocaleString('es-CO'):''}}
+ d.showModal();window.gtag&&gtag('event','alerta_abrir',{{lugar:lg,origen:D.alOrigen||''}})}});
 d.addEventListener('click',function(ev){{if(ev.target===d)d.close()}});f.addEventListener('change',function(){{if(f.querySelector('input[name=op]:checked'))er.hidden=true}});
 d.querySelector('.pubf-ok').addEventListener('click',function(){{
  var op=f.querySelector('input[name=op]:checked');er.hidden=!!op;if(!op)return;
@@ -3464,9 +3466,9 @@ cuerpo_bio = f"""<div class="bio-hero">
 </div>
 {(f'<a class="bf-rp" href="/recien-publicados/">{icono("calendario")}Ver solo los recién publicados <b>{sum(1 for _c, _i in todos_inm if es_nuevo(_i))}</b></a>') if any(es_nuevo(_i) for _c, _i in todos_inm) else ''}
 <button type="button" class="bf-asb" data-asb>{icono('lupa')}¿No sabes por dónde empezar? <b>Te ayudamos en 3 pasos</b></button>
-<div class="bio-ch"><p class="bio-conteo" id="resultados-asb" aria-live="polite"></p><button type="button" class="bf-sh" hidden><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Compartir esta búsqueda</button></div>
+<div class="bio-ch"><p class="bio-conteo" id="resultados-asb" aria-live="polite"></p><button type="button" class="bf-sh" hidden><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Compartir esta búsqueda</button><button type="button" class="bf-sh bf-al" data-alerta="" data-al-origen="filtros" hidden>{icono('campana')}Avísame cuando llegue algo así</button></div>
 <h2 class="sr">Inmuebles disponibles</h2><div class="bio-grid inv-bio">{lista_pz(inm_bio, "inm")}</div>
-<p class="bio-sin" hidden>No hay inmuebles con ese filtro ahora. {boton_wa("Hola, vi {origen} los inmuebles. ¿Qué tienen disponible?", 'Contáctanos', '', '', '')}</p>
+<p class="bio-sin" hidden>No hay inmuebles con ese filtro ahora. <button type="button" class="bf-sh bf-al2" data-alerta="" data-al-origen="sin_resultados">{icono('campana')}Avísame cuando llegue algo así</button> {boton_wa("Hola, vi {origen} los inmuebles. ¿Qué tienen disponible?", 'Contáctanos', '', '', '')}</p>
 {('<section aria-labelledby="mas-t"><h2 id="mas-t">Más conjuntos</h2><div class="bio-grid">' + ''.join(tarjeta_conj_bio(c) for c in sin_inv) + '</div></section>') if sin_inv else ''}
 <style>{CSS_BIO}</style>
 <script>
@@ -3477,7 +3479,7 @@ var bs=[].slice.call(document.querySelectorAll('.bio-filtros button')),sel=docum
 var cards=[].slice.call(document.querySelectorAll('.inv-bio .card')),out=document.querySelector('.bio-conteo'),sin=document.querySelector('.bio-sin');
 var F2=document.querySelector('.bio-f2'),fpr=F2.querySelector('.bf-pr'),fhb=F2.querySelector('.bf-hab'),ffo=F2.querySelector('.bf-foto'),fpe=F2.querySelector('.bf-precio'),lim=F2.querySelector('.bf-lim'),fzn=F2.querySelector('.bf-zn');
 var mx=+(q.get('max')||0),hb=+(q.get('hab')||0);if(mx&&op)fpr.value=op+':'+mx;if(hb)fhb.value=String(Math.min(hb,4));if(q.get('foto')=='1')ffo.checked=true;if(q.get('conprecio')=='1')fpe.checked=true;
-var SH=document.querySelector('.bf-sh'),K=0,TPN={json.dumps({k: v[1].lower() for k, v in TIPOS.items()}, ensure_ascii=False)};
+var SH=document.querySelector('.bf-sh:not(.bf-al)'),AL=document.querySelector('.bf-al'),AL2=document.querySelector('.bf-al2'),K=0,TPN={json.dumps({k: v[1].lower() for k, v in TIPOS.items()}, ensure_ascii=False)};
 function url(){{var u=new URLSearchParams(location.search),pv=fpr.value.split(':');[['op',op],['ciudad',ci],['zona',zn],['conjunto',cj],['tipo',tp],['max',pv[1]||''],['hab',fhb.value],['foto',ffo.checked?'1':''],['conprecio',fpe.checked?'1':'']].forEach(function(x){{if(x[1])u.set(x[0],x[1]);else u.delete(x[0])}});u.delete('favs');var t=u.toString();return location.pathname+(t?'?'+t:'')}}
 function desc(){{var pv=fpr.value.split(':'),t=(tp&&TPN[tp])||'inmuebles';t+=op?' en '+op:'';if(cj&&sel.selectedIndex>0)t+=' en '+sel.options[sel.selectedIndex].text;else if(zn&&ZN[zn])t+=' en '+ZN[zn];else if(ci&&CN[ci])t+=' en '+CN[ci];
  if(+pv[1])t+=' hasta $'+String(pv[1]).replace(/[0-9](?=([0-9]{{3}})+$)/g,'$&.');if(+fhb.value)t+=', '+fhb.value+' o más habitaciones';if(ffo.checked)t+=', con foto';if(fpe.checked)t+=', con precio';return t}}
@@ -3487,7 +3489,8 @@ cards.forEach(function(c){{var d=c.dataset,pr=+d.precio||0,h=+d.hab||0;var ok=(!
  &&(!pmax||(pr&&pr<=pmax))&&(!hmin||h>=hmin)&&(!ffo.checked||d.foto)&&(!fpe.checked||pr);c.hidden=!ok;if(ok)k++}});
 lim.hidden=!(pmax||hmin||ffo.checked||fpe.checked||op||cj||ci||tp||zn);
 out.textContent=k+(k==1?' inmueble':' inmuebles')+(zn&&ZN[zn]?' en '+ZN[zn]:ci&&CN[ci]?' en '+CN[ci]:'');sin.hidden=k>0;K=k;
-SH.hidden=!(k&&!lim.hidden);try{{history.replaceState(history.state,'',url()+location.hash)}}catch(e){{}}}}
+SH.hidden=!(k&&!lim.hidden);AL.hidden=lim.hidden||!k;var pv2=fpr.value.split(':'),lug=cj&&sel.selectedIndex>0?sel.options[sel.selectedIndex].text:zn&&ZN[zn]?ZN[zn]:ci&&CN[ci]?CN[ci]:'cualquier zona';
+[AL,AL2].forEach(function(b){{b.dataset.alerta=lug;b.dataset.alOp=op=='venta'?'compra':op=='arriendo'?'arriendo':'';b.dataset.alTipo=tp?(tp=='habitacion'?'':tp.charAt(0).toUpperCase()+tp.slice(1)):'';b.dataset.alHab=+fhb.value>=3?'3 o más':(fhb.value||'');b.dataset.alMax=+pv2[1]||''}});try{{history.replaceState(history.state,'',url()+location.hash)}}catch(e){{}}}}
 SH.addEventListener('click',function(){{var u='{DOM}'+url().replace(/([?&])(fuente|utm_[a-z]+|fbclid|gclid)=[^&]*/g,'$1').replace(/[?&]+$/,'').replace(/&&+/g,'&').replace('?&','?'),t='Mira '+(K==1?'este inmueble':'estos '+K+' '+desc().replace(/^inmuebles/,'inmuebles'))+' en PETRA: ';
  window.gtag&&gtag('event','compartir_busqueda',{{n:K,operacion:op||'todas',ciudad:ci||'',transport_type:'beacon'}});
  if(navigator.share)navigator.share({{title:'Inmuebles en PETRA',text:t,url:u}}).catch(function(){{}});else window.open('https://wa.me/?text='+encodeURIComponent(t+u),'_blank','noopener')}});
