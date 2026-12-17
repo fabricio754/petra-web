@@ -3623,17 +3623,21 @@ d.querySelector('.pubf-ok').addEventListener('click',function(){
 <script>(function(){var d=document.getElementById('asb');if(!d||!d.showModal)return;
 var O=d.querySelector('.asb-o'),T=d.querySelector('#asb-t'),S=d.querySelector('.asb-s'),N=d.querySelector('.asb-n'),B=d.querySelector('.asb-bar i'),NT=d.querySelector('.asb-nota'),AT=d.querySelector('.asb-at'),D=null,P=null,st={},paso=1;
 var TOP={1:[1e6,15e5,2e6,3e6],0:[2e8,3e8,5e8,8e8]};
-function traer(){return P||(P=fetch('/datos/asb.json?v=de36a3a3').then(function(r){return r.json()}).then(function(j){D=j;return j}).catch(function(){P=null;return null}))}
+function traer(){return P||(P=fetch('/datos/asb.json?v=24a1d570').then(function(r){return r.json()}).then(function(j){D=j;return j}).catch(function(){P=null;return null}))}
 function mil(v){return v>=1e8?'$'+Math.round(v/1e6)+' millones':'$'+String(v).replace(/[0-9](?=([0-9]{3})+$)/g,'$&.')}
-function lista(){return D.i.filter(function(x){return x[0]==st.o&&(st.c<0||x[1]==st.c)})}
+function lista(){return D.i.filter(function(x){return x[0]==st.o&&(st.c<0||x[1]==st.c)&&(!(st.z>=0)||x[3]==st.z)})}
 function bt(txt,n,fn,cl){var b=document.createElement('button');b.type='button';if(cl)b.className=cl;b.innerHTML='<span></span><b></b>';b.firstChild.textContent=txt;b.lastChild.textContent=n+(n==1?' inmueble':' inmuebles');b.addEventListener('click',fn);O.appendChild(b)}
-function pinta(){O.innerHTML='';NT.hidden=true;AT.hidden=paso==1;N.textContent='Paso '+paso+' de 3';B.style.width=(paso*33.34)+'%';
+function pinta(){O.innerHTML='';NT.hidden=true;AT.hidden=paso==1;N.textContent='Paso '+Math.floor(paso)+' de 3';B.style.width=(paso*33.34)+'%';
  if(paso==1){T.textContent='¿Arriendo o compra?';S.textContent='Te mostramos solo lo que está disponible hoy.';
   [[1,'Quiero arrendar'],[0,'Quiero comprar']].forEach(function(o){var n=D.i.filter(function(x){return x[0]==o[0]}).length;if(n)bt(o[1],n,function(){st.o=o[0];paso=2;pinta();ga('operacion',o[0]?'arriendo':'venta')})})}
  else if(paso==2){T.textContent='¿Dónde?';S.textContent=st.o?'Ciudades con inmuebles en arriendo hoy.':'Ciudades con inmuebles en venta hoy.';
   var k={};D.i.forEach(function(x){if(x[0]==st.o)k[x[1]]=(k[x[1]]||0)+1});
-  Object.keys(k).sort(function(a,b){return k[b]-k[a]}).forEach(function(ci){bt(D.c[ci][1],k[ci],function(){st.c=+ci;paso=3;pinta();ga('ciudad',D.c[ci][0])})});
-  var t=0;for(var z in k)t+=k[z];if(Object.keys(k).length>1)bt('Cualquier ciudad',t,function(){st.c=-1;paso=3;pinta();ga('ciudad','todas')},'asb-t')}
+  Object.keys(k).sort(function(a,b){return k[b]-k[a]}).forEach(function(ci){bt(D.c[ci][1],k[ci],function(){st.c=+ci;st.z=-1;ga('ciudad',D.c[ci][0]);
+   var zk={};D.i.forEach(function(x){if(x[0]==st.o&&x[1]==st.c&&x[3]>=0)zk[x[3]]=(zk[x[3]]||0)+1});st.p25=Object.keys(zk).length>1;if(st.p25){st.zk=zk;paso=2.5}else paso=3;pinta()})});
+  var t=0;for(var z in k)t+=k[z];if(Object.keys(k).length>1)bt('Cualquier ciudad',t,function(){st.c=-1;st.z=-1;st.p25=0;paso=3;pinta();ga('ciudad','todas')},'asb-t')}
+ else if(paso==2.5){T.textContent='¿En qué zona de '+D.c[st.c][1]+'?';S.textContent='Zonas con inmuebles '+(st.o?'en arriendo':'en venta')+' hoy.';
+  var tc=D.i.filter(function(x){return x[0]==st.o&&x[1]==st.c}).length;bt('Toda '+D.c[st.c][1],tc,function(){st.z=-1;paso=3;pinta();ga('zona','toda')},'asb-t');
+  Object.keys(st.zk).sort(function(a,b){return st.zk[b]-st.zk[a]}).forEach(function(zi){bt(D.z[zi][1],st.zk[zi],function(){st.z=+zi;paso=3;pinta();ga('zona',D.z[zi][0])})})}
  else{T.textContent='¿Cuál es tu presupuesto?';S.textContent=st.o?'Valor máximo del arriendo al mes.':'Valor máximo de compra.';
   var L=lista(),cp=L.filter(function(x){return x[2]}),vistos=-1;
   TOP[st.o].forEach(function(m){var n=cp.filter(function(x){return x[2]<=m}).length;if(n&&n>vistos){vistos=n;bt('Hasta '+mil(m),n,function(){ir(m)})}});
@@ -3641,10 +3645,10 @@ function pinta(){O.innerHTML='';NT.hidden=true;AT.hidden=paso==1;N.textContent='
   var sp=L.length-cp.length;if(sp&&cp.length){NT.hidden=false;NT.textContent=sp+(sp==1?' inmueble tiene':' inmuebles tienen')+' precio por consultar: los ves si eliges «No tengo un tope».'}}
  T.focus()}
 function ga(p,v){window.gtag&&gtag('event','asistente_paso',{paso:p,valor:String(v)})}
-function ir(m){var q=new URLSearchParams();q.set('op',st.o?'arriendo':'venta');if(st.c>=0)q.set('ciudad',D.c[st.c][0]);if(m)q.set('max',m);
- window.gtag&&gtag('event','asistente_ver',{operacion:st.o?'arriendo':'venta',ciudad:st.c>=0?D.c[st.c][0]:'todas',max:m||0,transport_type:'beacon'});
+function ir(m){var q=new URLSearchParams();q.set('op',st.o?'arriendo':'venta');if(st.z>=0)q.set('zona',D.z[st.z][0]);else if(st.c>=0)q.set('ciudad',D.c[st.c][0]);if(m)q.set('max',m);
+ window.gtag&&gtag('event','asistente_ver',{operacion:st.o?'arriendo':'venta',ciudad:st.c>=0?D.c[st.c][0]:'todas',zona:st.z>=0?D.z[st.z][0]:'',max:m||0,transport_type:'beacon'});
  location.href='/inmobiliaria/?'+q.toString()+'#resultados-asb'}
-AT.addEventListener('click',function(){paso--;pinta()});
+AT.addEventListener('click',function(){paso=paso==3&&st.p25?2.5:paso==2.5?2:paso-1;pinta()});
 d.addEventListener('click',function(ev){if(ev.target===d)d.close()});
 function abrir(){st={};paso=1;var m=document.getElementById('menu-m');if(m&&!m.hidden){var t=document.querySelector('[aria-controls="menu-m"]');t?t.click():m.hidden=true}
  O.innerHTML='<p class="asb-nota">Cargando…</p>';if(!d.open)d.showModal();window.gtag&&gtag('event','asistente_abrir',{tipo_pagina:document.body.dataset.pagina||''});
