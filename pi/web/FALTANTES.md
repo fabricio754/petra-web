@@ -1,6 +1,6 @@
 # Datos que faltan
 
-Generado el 2026-12-16 por `pi/web/generar_paginas.py`. Mientras falten, la web muestra «Consultar».
+Generado el 2026-12-17 por `pi/web/generar_paginas.py`. Mientras falten, la web muestra «Consultar».
 
 
 ## Torres de Sevilla II
@@ -445,10 +445,6 @@ Generado el 2026-12-16 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - conjunto: faltan videos (YouTube)
 - conjunto: faltan zonas comunes
 - conjunto: falta texto propio (~300 palabras; hoy 0)
-- CSE-36444: falta precio
-- CSE-36444: falta m²
-- CSE-36444: falta habitaciones
-- CSE-36444: falta baños
 - CSE-36445: falta precio
 - CSE-36445: falta m²
 - CSE-36445: falta habitaciones
@@ -834,9 +830,6 @@ Generado el 2026-12-16 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - CTE-36575: falta baños
 - CTE-36577: falta precio
 - CTE-36577: falta m²
-- CTE-36578: falta precio
-- CTE-36578: falta m²
-- CTE-36578: falta baños
 
 ## Gerona del Porvenir
 - conjunto: falta localidad
@@ -918,7 +911,6 @@ Generado el 2026-12-16 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - AA-36593: falta habitaciones
 - AA-36593: falta baños
 - AA-36594: falta m²
-- AA-36595: falta m²
 
 ## Conjunto Residencial Sauce 3
 - conjunto: falta localidad
@@ -1264,9 +1256,6 @@ Generado el 2026-12-16 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - ST-36649: falta precio
 - ST-36649: falta habitaciones
 - ST-36649: falta baños
-- ST-36650: falta precio
-- ST-36650: falta habitaciones
-- ST-36650: falta baños
 - ST-36651: falta precio
 - ST-36651: falta habitaciones
 - ST-36651: falta baños
@@ -1368,9 +1357,6 @@ Generado el 2026-12-16 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - ATU-36680: falta m²
 - ATU-36680: falta habitaciones
 - ATU-36680: falta baños
-- ATU-36681: falta m²
-- ATU-36681: falta habitaciones
-- ATU-36681: falta baños
 - ATU-36682: falta precio
 - ATU-36682: falta m²
 - ATU-36682: falta habitaciones
@@ -1425,10 +1411,6 @@ Generado el 2026-12-16 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - ATU-36697: falta m²
 - ATU-36697: falta habitaciones
 - ATU-36697: falta baños
-- ATU-36698: falta precio
-- ATU-36698: falta m²
-- ATU-36698: falta habitaciones
-- ATU-36698: falta baños
 - ATU-36699: falta precio
 - ATU-36699: falta m²
 - ATU-36699: falta habitaciones
@@ -1546,7 +1528,6 @@ Generado el 2026-12-16 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - LT-36745: falta m²
 - LT-36745: falta habitaciones
 - LT-36745: falta baños
-- LT-36746: falta precio
 - LT-36747: falta m²
 - LT-36747: falta habitaciones
 - LT-36747: falta baños
@@ -1566,10 +1547,6 @@ Generado el 2026-12-16 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - LT-36752: falta m²
 - LT-36752: falta habitaciones
 - LT-36752: falta baños
-- LT-37138: falta precio
-- LT-37138: falta m²
-- LT-37138: falta habitaciones
-- LT-37138: falta baños
 
 ## Conjunto Residencial Bellavista 2
 - conjunto: falta localidad
