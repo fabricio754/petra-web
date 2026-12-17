@@ -932,7 +932,7 @@ main.wrap{padding-bottom:48px}
 .ic .ic-p{display:block;font-size:clamp(24px,2.2vw,32px);font-weight:800}
 .ic-pr span{display:block}
 .ic .ic-op{color:#C4561F;font-weight:700}
-.ic .consultar{color:var(--naranja)}
+.ic .consultar{color:#B4471A}
 .inm-bx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.4vw,32px);margin:34px 0 26px}
 .inm-vp,.inm-in{border-radius:20px;padding:24px 30px;margin:0;transition:transform .25s,box-shadow .25s}
 .inm-vp{background:#E9F7F0}
@@ -1017,7 +1017,7 @@ main.wrap{padding-bottom:48px}
 .ot-f .ph .ico{width:44px;height:44px;opacity:.6}
 .ot-p{margin:0;font-size:clamp(21px,1.8vw,27px);font-weight:800;color:var(--ink);line-height:1.1}
 .ot-p small{font-size:15px;font-weight:600}
-.ot-p .consultar{font-size:18px;color:var(--naranja)}
+.ot-p .consultar{font-size:18px;color:#B4471A}
 .ot h3{margin:4px 0 8px;font-size:17px;font-weight:500}
 .ot h3 a{color:var(--ink);text-decoration:none}
 .ot h3 a:hover{color:#1E8F5F}
@@ -2145,7 +2145,7 @@ NAVIDAD = """<style>
 </script>"""
 
 
-def documento(ruta, titulo, desc, main_html, ld=(), og_img=None, tipo_pagina="", og_tipo="website", head_extra=""):
+def documento(ruta, titulo, desc, main_html, ld=(), og_img=None, tipo_pagina="", og_tipo="website", head_extra="", css_extra=""):
     ld_html = "".join(jsonld(x) for x in ld)
     return f"""<!doctype html>
 <html lang="es-CO">
@@ -2159,11 +2159,11 @@ def documento(ruta, titulo, desc, main_html, ld=(), og_img=None, tipo_pagina="",
 <link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="PETRA">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" media="print" data-m="all" onload="this.media=this.dataset.m"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"></noscript>
-<style>{CSS}</style>
+<style>{CSS}</style>{css_extra}
 {ga_head()}
 {ld_html}
 </head>
-<body data-pagina="{tipo_pagina}">
+<body data-pagina="{tipo_pagina}"{' class="app"' if tipo_pagina == "inicio" else ""}>
 {encabezado(tipo_pagina)}
 {main_html}
 {pie()}
@@ -2236,7 +2236,7 @@ def estado_img_html(c, i, url_c, txt_c):
             '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><circle cx="12" cy="10" r="3"/><path d="M9 17h6"/></svg><span>Imagen para estados</span></button>'
             """<dialog class="eim-d" aria-labelledby="eim-t"><div class="eim-c"><button type="button" class="fvd-x eim-x" aria-label="Cerrar">×</button><h2 id="eim-t">Imagen para estados</h2>
 <p class="eim-s">Lista para WhatsApp e Instagram. Tiene el código y un QR que lleva a este inmueble.</p><div class="eim-v"><span>Creando la imagen…</span></div>
-<div class="eim-b"><button type="button" class="eim-sh" hidden>Compartir imagen</button><a class="eim-dl" download hidden>Descargar imagen</a></div></div></dialog>
+<div class="eim-b"><button type="button" class="eim-sh" hidden>Compartir imagen</button><button type="button" class="eim-dl" hidden>Descargar imagen</button></div></div></dialog>
 <script>(function(){var b=document.querySelector('.eim'),D=document.querySelector('.eim-d');if(!b||!D)return;var V=D.querySelector('.eim-v'),SH=D.querySelector('.eim-sh'),DL=D.querySelector('.eim-dl'),FILE=null,hecho=0;
 function carga(src){return new Promise(function(ok){if(!src){ok(null);return}var im=new Image();im.onload=function(){ok(im)};im.onerror=function(){ok(null)};im.src=src})}
 function qrlib(){return window.qrcode?Promise.resolve():new Promise(function(ok){var s=document.createElement('script');s.src='/vendor/qrcode-generator-1.4.4/qrcode.js';s.onload=ok;s.onerror=ok;document.head.appendChild(s)})}
@@ -2263,10 +2263,10 @@ function cerrar(){D.close?D.close():D.removeAttribute('open')}
 D.querySelector('.eim-x').addEventListener('click',cerrar);D.addEventListener('click',function(ev){if(ev.target===D)cerrar()});
 b.addEventListener('click',function(){D.showModal?D.showModal():D.setAttribute('open','');window.gtag&&gtag('event','imagen_estados',{inmueble:b.dataset.cod});if(hecho)return;hecho=1;
  armar().then(function(R){var bl=R[1];if(!bl){V.innerHTML='<span>No pudimos crear la imagen.</span>';hecho=0;return}var u=URL.createObjectURL(bl),nm='petra-'+b.dataset.cod+'.png';
-  V.innerHTML='';var im=new Image();im.src=u;im.alt='Imagen del inmueble '+b.dataset.cod+' para estados';V.appendChild(im);DL.href=u;DL.download=nm;DL.hidden=false;
+  V.innerHTML='';var im=new Image();im.src=u;im.alt='Imagen del inmueble '+b.dataset.cod+' para estados';V.appendChild(im);DL.dataset.u=u;DL.dataset.n=nm;DL.hidden=false;
   try{FILE=new File([bl],nm,{type:'image/png'})}catch(e){FILE=null}SH.hidden=!(FILE&&navigator.canShare&&navigator.canShare({files:[FILE]}))}).catch(function(){V.innerHTML='<span>No pudimos crear la imagen.</span>';hecho=0})});
 SH.addEventListener('click',function(){window.gtag&&gtag('event','imagen_estados_compartir',{inmueble:b.dataset.cod});navigator.share({files:[FILE],text:b.dataset.tx+' '+b.dataset.u}).catch(function(){})});
-DL.addEventListener('click',function(){window.gtag&&gtag('event','imagen_estados_descargar',{inmueble:b.dataset.cod})});
+DL.addEventListener('click',function(){var a=document.createElement('a');a.href=DL.dataset.u;a.download=DL.dataset.n;document.body.appendChild(a);a.click();a.remove();window.gtag&&gtag('event','imagen_estados_descargar',{inmueble:b.dataset.cod})});
 })();</script>""")
 
 
@@ -3641,7 +3641,7 @@ def _cc():
 <style>.cc{{max-width:980px;margin:0 auto;padding:10px 0 40px}}.cc h1{{margin:8px 0}}.cc-nota{{font-size:14px;color:#3D5249;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}}
 .cc-s{{margin:26px 0}}.cc-s h2{{margin:0 0 10px}}.cc-z{{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:10px;align-items:stretch;background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px;margin-bottom:10px}}.cc-z.cc-t{{border-color:#0B3B2C;border-width:1.5px}}
 .cc-z h3{{margin:0;font-size:17px;align-self:center}}.cc-z h3 small{{display:block;font-size:13px;font-weight:500;color:#3D5249;margin-top:2px}}
-.cc-c{{display:flex;flex-direction:column;gap:3px;background:#F4F8F5;border-radius:14px;padding:10px 12px}}.cc-op{{font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#1A5F7A}}.cc-c b{{font-size:17px;color:#0B3B2C}}.cc-c b.cc-cs{{color:#B4471A}}.cc-c small{{font-size:13px;color:#3D5249}}.cc-c a{{font-size:13px;font-weight:700;color:#0B3B2C;margin-top:2px}}.cc-0{{opacity:.75}}.cc-0 span:last-child{{font-size:13px;color:#3D5249}}
+.cc-c{{display:flex;flex-direction:column;gap:3px;background:#F4F8F5;border-radius:14px;padding:10px 12px}}.cc-op{{font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#1A5F7A}}.cc-c b{{font-size:17px;color:#0B3B2C}}.cc-c b.cc-cs{{color:#B4471A}}.cc-c small{{font-size:13px;color:#3D5249}}.cc-c a{{font-size:13px;font-weight:700;color:#0B3B2C;margin-top:2px}}.cc-0{{background:#F8FAF9}}.cc-0 span:last-child{{font-size:13px;color:#3D5249}}
 @media (max-width:700px){{.cc-z{{grid-template-columns:1fr 1fr}}.cc-z h3{{grid-column:1/-1}}}}@media (max-width:520px){{.cc-z{{grid-template-columns:1fr}}}}</style>"""
     ld = {"@context": "https://schema.org", "@type": "WebPage", "name": "¿Cuánto cuesta arrendar o comprar? Precios por zona en PETRA", "url": url_abs(ruta),
           "dateModified": HOY, "description": "Rangos de precio de apartamentos y casas publicados en PETRA, por ciudad y zona."}
@@ -4337,7 +4337,6 @@ def landing():
 
     INVZ = invz_html()
     main = f"""<main>
-<style>{CSS_HH2}</style>
 <section id="buscar" class="hh" aria-labelledby="h1">
 <div class="wrap">
 <div class="hh-box">
@@ -4520,10 +4519,9 @@ function ocio(){{traer();(window.requestIdleCallback||function(f){{setTimeout(f,
 {SIGUE_HTML}
 {FAQ_HTML}
 </main>
-<style>{CSS_LANDING}</style>
 <script>{JS_LANDING}</script>
 {('<link rel="stylesheet" href="/vendor/leaflet-1.9.4/leaflet.css" media="print" data-m="all" onload="this.media=this.dataset.m"><script defer src="/vendor/leaflet-1.9.4/leaflet.js" onload="petraMapa()"></script>') if con_coord else ''}"""
-    doc = documento("/", titulo, desc, main, [web_ld, agente, FAQ_LD], tipo_pagina="inicio",
+    doc = documento("/", titulo, desc, main, [web_ld, agente, FAQ_LD], tipo_pagina="inicio", css_extra=f"<style>{CSS_HH2}</style><style>{CSS_LANDING}</style>",
                     head_extra='<meta name="facebook-domain-verification" content="h9w46ps079fdd50sn5f9nvfk4jfwzq">')
     assert doc.count("<h1") == 1, "la landing debe tener un solo H1"
     escribir("index.html", doc)
