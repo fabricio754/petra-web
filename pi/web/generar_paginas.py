@@ -3166,6 +3166,65 @@ doc_off = documento("/sin-conexion.html", "Sin conexión | PETRA", "No hay conex
 doc_off = doc_off.replace('<meta name="robots" content="index,follow">', '<meta name="robots" content="noindex,nofollow">', 1)
 doc_off = re.sub(r'<link rel="canonical" href="[^"]*">\n?', "", doc_off, count=1)
 escribir("sin-conexion.html", doc_off)
+
+# --- página interna de datos faltantes (no se indexa ni va al sitemap)
+def _df():
+    filas, tot = [], {"inm": 0, "precio": 0, "foto": 0, "m2": 0, "hab": 0}
+    for c in conjuntos:
+        I = c["inmuebles"]
+        f = {"precio": [i["codigo"] for i in I if not i.get("precio")], "foto": [i["codigo"] for i in I if not foto_inm(c, i)],
+             "m2": [i["codigo"] for i in I if not i.get("m2")], "hab": [i["codigo"] for i in I if not i.get("habitaciones") and i["tipo"] not in ("parqueadero", "local", "oficina", "lote")]}
+        cj = [t for t, ok in (("foto de fachada", c.get("fotos_ok")), ("coordenadas", c.get("lat") and c.get("lng")), ("barrio", c.get("barrio")), ("dirección", c.get("direccion"))) if not ok]
+        tot["inm"] += len(I)
+        for k in f:
+            tot[k] += len(f[k])
+        peso = len(f["precio"]) * 3 + len(f["foto"]) * 2 + len(f["m2"]) + len(f["hab"]) + len(cj) * 4
+        if peso:
+            filas.append((peso, c, f, cj))
+    filas.sort(key=lambda x: (-x[0], x[1]["nombre"]))
+    ocultos = [(n, q) for n, cosa, q in FALTA if cosa == "conjunto sin publicar"]
+    nom = {"precio": "precio", "foto": "foto", "m2": "m²", "hab": "habitaciones"}
+    def bloque(peso, c, f, cj):
+        I = len(c["inmuebles"])
+        txt = [f"{c['nombre']} ({c['ciudad']}) — datos que faltan:"]
+        if cj:
+            txt.append("• Conjunto: " + ", ".join(cj))
+        for k in ("precio", "foto", "m2", "hab"):
+            if f[k]:
+                txt.append(f"• Sin {nom[k]} ({len(f[k])}): " + ", ".join(f[k]))
+        chips = "".join(f'<span class="df-c{" df-0" if not f[k] else ""}">Sin {nom[k]} <b>{len(f[k])}</b></span>' for k in ("precio", "foto", "m2", "hab") if I)
+        cjh = (f'<p class="df-cj">Conjunto: falta {e(", ".join(cj))}</p>') if cj else ""
+        det = "".join(f'<p><b>Sin {nom[k]}:</b> {e(", ".join(f[k]))}</p>' for k in ("precio", "foto", "m2", "hab") if f[k])
+        return (f'<article class="df-f"><div class="df-h"><h2><a href="{c["url"]}">{e(c["nombre"])}</a></h2><small>{e(c["ciudad"])} · {I} inmueble{"s" if I != 1 else ""}</small></div>'
+                f'{cjh}<div class="df-cs">{chips}</div>'
+                + (f'<details><summary>Ver códigos</summary>{det}</details>' if det else "")
+                + f'<button type="button" class="df-cp" data-t="{e(chr(10).join(txt))}">Copiar lista</button></article>')
+    pct = lambda k: round(100 * tot[k] / tot["inm"]) if tot["inm"] else 0
+    resumen = "".join(f'<li><b>{tot[k]}</b><span>sin {nom[k]} ({pct(k)} %)</span></li>' for k in ("precio", "foto", "m2", "hab"))
+    cuerpo = f"""<section class="df">
+<p class="ret-k">Uso interno · no aparece en Google</p>
+<h1>Datos que faltan</h1>
+<p>Actualizado el {fecha_es(HOY)[1]} con el inventario publicado ({tot["inm"]} inmuebles en {len(conjuntos)} conjuntos). Mientras falte un dato, la web muestra «Consultar». Arriba están los conjuntos donde más falta.</p>
+<ul class="df-r">{resumen}</ul>
+<div class="df-l">{"".join(bloque(*x) for x in filas)}</div>
+{('<h2 class="df-t2">Conjuntos sin publicar</h2><ul class="df-o">' + "".join(f"<li><b>{e(n)}</b> — {e(q)}</li>" for n, q in ocultos) + "</ul>") if ocultos else ""}
+</section>
+<style>.df{{max-width:980px;margin:0 auto;padding:30px 0 50px}}.df h1{{margin:6px 0 8px}}
+.df-r{{list-style:none;padding:0;margin:18px 0 24px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}}.df-r li{{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px}}.df-r b{{display:block;font-size:28px;color:#B4471A}}.df-r span{{font-size:13px;color:var(--muted)}}
+.df-l{{display:grid;gap:12px}}.df-f{{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px}}.df-h{{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}}.df-h h2{{font-size:18px;margin:0}}.df-h a{{color:#0B3B2C}}.df-h small{{color:var(--muted)}}
+.df-cj{{margin:8px 0 0;color:#B4471A;font-weight:700;font-size:14px}}.df-cs{{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}}.df-c{{font-size:13px;padding:4px 10px;border-radius:999px;background:#FDEBDD;color:#8A3410}}.df-c.df-0{{background:#E6F4EA;color:#1E6B3A}}
+.df details{{font-size:13px;color:#33453F}}.df summary{{cursor:pointer;font-weight:700;color:#0B3B2C}}.df details p{{margin:6px 0;word-break:break-word}}
+.df-cp{{margin-top:10px;padding:8px 14px;border-radius:999px;border:1.5px solid #0B3B2C;background:#fff;font:inherit;font-weight:700;font-size:13px;cursor:pointer}}.df-t2{{margin:34px 0 10px}}.df-o{{padding-left:18px}}
+@media (max-width:640px){{.df-r{{grid-template-columns:1fr 1fr}}}}</style>
+<script>document.addEventListener('click',function(ev){{var b=ev.target.closest&&ev.target.closest('.df-cp');if(!b)return;var t=b.dataset.t;
+function ok(){{b.textContent='Copiado ✓';setTimeout(function(){{b.textContent='Copiar lista'}},2000)}}
+if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,function(){{prompt('Copia la lista:',t)}});else prompt('Copia la lista:',t)}});</script>"""
+    doc = documento("/datos-faltantes/", "Datos que faltan | PETRA", "Uso interno.", f'<main class="wrap">\n{cuerpo}\n</main>', (), None, "interno")
+    doc = doc.replace('<meta name="robots" content="index,follow">', '<meta name="robots" content="noindex,nofollow">', 1)
+    doc = re.sub(r'<link rel="canonical" href="[^"]*">\n?', "", doc, count=1)
+    escribir("datos-faltantes/index.html", doc)
+    return tot
+DF_TOT = _df()
 escribir("manifest.webmanifest", json.dumps({
     "name": "PETRA · Plataforma inmobiliaria", "short_name": "PETRA", "lang": "es-CO", "dir": "ltr",
     "description": "Apartamentos y casas en arriendo y venta en conjuntos conectados.",
