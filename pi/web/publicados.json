@@ -791,7 +791,7 @@
  "/conjuntos/ciudadela-tierra-buena-2-bogota/apartamento-en-venta-ctb-36597/": {
   "cj": "ciudadela-tierra-buena-2-bogota",
   "c": "CTB-36597",
-  "t": "Apartamento en venta en Ciudadela Tierra Buena 2, Kennedy, Bogotá · Código CTB-36597",
+  "t": "Apartamento en venta en Ciudadela Tierra Buena 2, Kennedy, Bogotá",
   "op": "venta",
   "tipo": "Apartamento"
  },
@@ -1753,7 +1753,7 @@
  "/conjuntos/conjunto-residencial-ambar-madrid-cundinamarca/apartamento-en-venta-amb-36912/": {
   "cj": "conjunto-residencial-ambar-madrid-cundinamarca",
   "c": "AMB-36912",
-  "t": "Apartamento en venta en Conjunto Residencial Ámbar, La Prosperidad, Madrid (Cundinamarca) · 61 m² · Código AMB-36912",
+  "t": "Apartamento en venta en Conjunto Residencial Ámbar, La Prosperidad, Madrid (Cundinamarca) · 61 m²",
   "op": "venta",
   "tipo": "Apartamento"
  },
@@ -2200,7 +2200,7 @@
  "/conjuntos/conjunto-residencial-toscana-apartamentos-p-h-madrid-cundinamarca/apartamento-en-arriendo-tap-36430/": {
   "cj": "conjunto-residencial-toscana-apartamentos-p-h-madrid-cundinamarca",
   "c": "TAP-36430",
-  "t": "Apartamento en arriendo en Conjunto Residencial Toscana Apartamentos P.H., Vía variante Madrid–Facatativá, Madrid (Cundinamarca) · 3 hab · Código TAP-36430",
+  "t": "Apartamento en arriendo en Conjunto Residencial Toscana Apartamentos P.H., Vía variante Madrid–Facatativá, Madrid (Cundinamarca) · 3 hab",
   "op": "arriendo",
   "tipo": "Apartamento"
  },
