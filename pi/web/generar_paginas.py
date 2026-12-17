@@ -1318,6 +1318,9 @@ a.chip[data-asb]{text-decoration:none}a.chip[data-asb] svg{width:17px;height:17p
 .nov-b{margin:0 0 12px;padding:10px 14px;border-radius:14px;background:#F2FAE0;border:1px solid #C5F249;color:#0B3B2C;font-weight:700;font-size:15px}.ivc.nov-c{position:relative;box-shadow:0 0 0 2px #C5F249}.ivc.nov-c .ivc-f{position:relative;display:block}.nov-t{position:absolute;bottom:10px;left:10px;z-index:3;background:#0B3B2C;color:#C5F249;font:800 12px Inter,sans-serif;padding:5px 9px;border-radius:999px;pointer-events:none}.fvd-nv{margin-top:18px}.fvd-nv h3{font-size:17px;margin:0 0 8px}.fvd-nv h3[hidden]{display:none}.pp-nv{margin:4px 0 6px;font-size:13px;font-weight:700;color:#0B3B2C;background:#F2FAE0;border-radius:10px;padding:5px 9px;display:inline-block}
 @media (max-width:1079px){.fpr.eim{display:inline-flex!important}}.eim-d{border:0;border-radius:26px;padding:0;max-width:min(440px,94vw);width:100%;background:#F7F4EE}.eim-d::backdrop{background:rgba(0,21,16,.6)}.eim-c{position:relative;padding:22px 20px 20px}.eim-c h2{margin:0 50px 6px 0;font-size:22px}.eim-s{margin:0 0 12px;font-size:14px;color:#3D5249}.eim-v{display:flex;align-items:center;justify-content:center;min-height:200px;background:#0B3B2C;border-radius:18px;overflow:hidden;color:#CFE3D9;font-size:14px}.eim-v img{display:block;width:100%;height:auto;max-height:62vh;object-fit:contain}.eim-b{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.eim-b>*{flex:1 1 45%;display:inline-flex;align-items:center;justify-content:center;padding:12px 14px;border-radius:999px;font:inherit;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer}.eim-b [hidden]{display:none}.eim-sh{background:#0B3B2C;color:#C5F249;border:0}.eim-dl{background:#fff;color:#0B3B2C;border:1.5px solid #0B3B2C}.eim-x{position:absolute;top:14px;right:14px}
 #fvd.pl-on .fvd-s:not(.fvd-plan .fvd-s),#fvd.pl-on .fvd-wa:not(.pl-wa),#fvd.pl-on .fvd-sh,#fvd.pl-on .fvd-b,#fvd.pl-on .fvd-ct:not(.fvd-pv){display:none}.fvd-plan .pl-yo{display:inline-flex;margin:0 0 10px;padding:8px 14px;border-radius:999px;border:1.5px solid #CFDCD5;background:#fff;font:inherit;font-size:14px;font-weight:700;cursor:pointer}.fvd-plan .pl-yo[aria-pressed=true]{background:#0B3B2C;color:#C5F249;border-color:#0B3B2C}.pl-m{height:230px;border-radius:16px;overflow:hidden;margin:0 0 10px;background:#EEF3EF}.pl-l{list-style:none;margin:0;padding:0;display:grid;gap:8px}.pl-l li{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid #CFDCD5;border-radius:14px;padding:10px 12px}.pl-n{flex:none;width:30px;height:30px;border-radius:50%;background:#0B3B2C;color:#C5F249;display:flex;align-items:center;justify-content:center;font-weight:800}.pl-l a{color:inherit;text-decoration:none}.pl-l small{display:block;color:#1A5F7A;font-weight:700;font-size:13px}.pl-l span:not(.pl-n){display:block;font-size:13px;color:#3D5249;margin-top:2px}.pl-sin{font-size:13px;color:#3D5249}.pl-gm{display:block;text-align:center;margin:10px 0 4px;font-weight:700;color:#0B3B2C}
+.ic-pr .ppr{display:flex;align-items:center;gap:6px;margin-top:8px;padding:7px 12px;border-radius:999px;background:#E9F8EE;color:#0B6B3A;font-size:13px;font-weight:700;text-decoration:none;width:max-content}
+.ic-pr .ppr svg{width:16px;height:16px}
+.ic-pr .ppr:hover{background:#D6F1DF}
 /* accesibilidad: contraste mínimo 4.5:1 en textos sobre naranja y verde */
 .btn.nar,.badge.venta,.ofc-b:not(.arriendo),.mas-of,.ed2c .mas-of,.fv-tag,.ot-b:not(.arriendo),.pill.nar,.agv,.ot-v:hover,#ofertas .ofc-b.venta{background:#B9531E!important;border-color:#B9531E}
 .ot-b.arriendo{background:#157A55!important}.ot-w{background:#178046!important}.mi .badge.arriendo{background:#157A55!important}
@@ -1517,6 +1520,7 @@ window.petraWA=function(r){(r||document).querySelectorAll('a[data-wa]').forEach(
   a.href='https://wa.me/'+(a.dataset.num||N)+'?text='+encodeURIComponent(m);
   a.addEventListener('click',function(){
     gtag('event','whatsapp_click',{conjunto:a.dataset.conjunto||'',inmueble:a.dataset.inmueble||'',operacion:a.dataset.op||'',tipo_pagina:document.body.dataset.pagina||'',fuente:f||'web',transport_type:'beacon'});
+    if(a.dataset.ev)gtag('event',a.dataset.ev,{conjunto:a.dataset.conjunto||'',inmueble:a.dataset.inmueble||'',operacion:a.dataset.op||'',tipo_pagina:document.body.dataset.pagina||'',transport_type:'beacon'});
   });
 })};petraWA();
 (function(){var b=document.getElementById('hmb'),m=document.getElementById('menu-m');if(!b||!m)return;function t(o){m.hidden=!o;b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Cerrar menú':'Abrir menú');if(o)m.style.top=b.closest('.nav').offsetHeight+'px'}
@@ -1722,8 +1726,8 @@ def wa_href(msg, num=None):
     return f"https://wa.me/{num or S['whatsapp']}?text=" + urllib.parse.quote(msg.replace("{origen}", ORIGEN_DEFECTO))
 
 
-def boton_wa(msg, texto, conjunto="", inmueble="", op="", clase="btn wa", num=None):
-    extra = f' data-num="{e(num)}"' if num else ""
+def boton_wa(msg, texto, conjunto="", inmueble="", op="", clase="btn wa", num=None, ev=""):
+    extra = (f' data-num="{e(num)}"' if num else "") + (f' data-ev="{e(ev)}"' if ev else "")
     return (f'<a class="{clase}" href="{wa_href(msg, num)}" target="_blank" rel="noopener" data-wa="{e(msg)}" '
             f'data-conjunto="{e(conjunto)}" data-inmueble="{e(inmueble)}" data-op="{e(op)}"{extra}>{WA_SVG}{e(texto)}</a>')
 
@@ -2233,6 +2237,21 @@ def msg_inm(c, i):
             f"{c['corto']}{ub} (código {i['codigo']}). ¿Me das más información?")
 
 
+def msg_precio(c, i):
+    """Mensaje de WhatsApp para pedir el precio de un inmueble que no lo tiene publicado."""
+    ub = f", {i['ubic']}" if i["ubic"] else ""
+    q = "¿Cuál es el valor del arriendo?" if i["operacion"] == "arriendo" else "¿Cuál es el precio de venta?"
+    return (f"Hola, vi {{origen}} el {i['tipo_txt'].lower()} en {i['operacion']} de "
+            f"{c['corto']}{ub} (código {i['codigo']}). {q}")
+
+
+def boton_wa_inm(c, i, clase="btn wa", num=None):
+    """Botón de WhatsApp de una tarjeta: si el inmueble no tiene precio publicado, pide el precio en un toque."""
+    if i.get("precio"):
+        return boton_wa(msg_inm(c, i), "Consultar por WhatsApp", c["nombre"], i["codigo"], i["operacion"], clase=clase, num=num)
+    return boton_wa(msg_precio(c, i), "Pedir precio por WhatsApp", c["nombre"], i["codigo"], i["operacion"], clase=clase, num=num, ev="pedir_precio")
+
+
 def estado_img_html(c, i, url_c, txt_c):
     """Botón que arma en el navegador una imagen vertical (1080×1920) para estados de WhatsApp e Instagram, solo con datos reales."""
     f = foto_inm(c, i)
@@ -2503,7 +2522,7 @@ def tarjeta_inm(c, i, con_conjunto=False):
 <h3><a href="{i['url']}">{e(titulo)}</a></h3>
 {f'<p class="meta">{icono("pin")}{e(lugar)}</p>' if lugar else ''}
 <div class="fila"><span class="codigo">{e(i['codigo'])}</span><span>{icono('cama')}{e(hab)}</span><span class="sep" aria-hidden="true"></span><span>{icono('area')}{e(m2)}</span></div>
-<div class="btns">{boton_wa(msg_inm(c, i), 'Consultar por WhatsApp', c['nombre'], i['codigo'], i['operacion'])}<a class="btn det" href="{i['url']}">Ver detalle {icono('flecha')}</a></div>
+<div class="btns">{boton_wa_inm(c, i)}<a class="btn det" href="{i['url']}">Ver detalle {icono('flecha')}</a></div>
 </div>
 </article>"""
 
@@ -2521,7 +2540,7 @@ def tarjeta_ot(c, i):
 <div class="ot-m"><a class="ot-f" href="{i['url']}" tabindex="-1" aria-hidden="true">{img}{sello_nuevo(i)}</a>
 <div class="ot-t"><p class="ot-p">{pr}</p><h3><a href="{i['url']}">{e(i['tipo_txt'])} en {e(i['operacion'])}{' · ' + str(i['m2']) + ' m²' if i.get('m2') else ''}</a></h3>
 <span class="ot-c">{e(c['corto'])}</span>{('<p class="ot-d">' + det + '</p>') if det else ''}</div></div>
-<div class="ot-btn"><a class="ot-v" href="{i['url']}">Ver detalles {icono('chevron')}</a>{boton_wa(msg_inm(c, i), 'Consultar por WhatsApp', c['nombre'], i['codigo'], i['operacion'], clase='ot-w')}</div>
+<div class="ot-btn"><a class="ot-v" href="{i['url']}">Ver detalles {icono('chevron')}</a>{boton_wa_inm(c, i, clase='ot-w')}</div>
 </article>"""
 
 
@@ -2596,7 +2615,7 @@ def tarjeta_inv(c, i):
             f'<p class="ivc-m"><small>{e(i["codigo"])}</small><span class="ivc-v">{icono("escudo")}{"Verificado PETRA" if len(verificacion(c, i)) == 4 else "Verificación PETRA"}</span></p><p class="ofc-d">{"".join(f"<span>{ic}{e(t)}</span>" for ic, t in det)}</p>'
             f'<p class="ivc-p"><b>{e(precio)}</b></p>'
             f'<div class="ivc-b"><a class="btn ivc-det" href="{i["url"]}">Ver detalle {icono("flecha")}</a>'
-            f'{boton_wa(msg_inm(c, i), "Consultar por WhatsApp", c["nombre"], i["codigo"], i["operacion"], clase="btn nar ivc-wa")}</div></div></article>')
+            f'{boton_wa_inm(c, i, clase="btn nar ivc-wa")}</div></div></article>')
 
 
 def invz_html():
@@ -3102,7 +3121,8 @@ document.querySelectorAll('.ivv button').forEach(function(b){{b.addEventListener
         def ic(etq, val, cls=""):
             return f'<div class="ic{cls}"><small>{etq}</small>{val if val else "<b class=consultar>Consultar</b>"}</div>'
         cards = "".join([
-            ic("Canon de arrendamiento" if arr else "Precio de venta", (f'<b class="ic-p">{e(pesos(i["precio"]))}</b>' + ('<span>mensuales</span>' if arr else '') + (f'<s class="ic-antes">Antes {e(pesos(i["precio_antes"]))}</s>' if i.get("precio_antes") else '')) if i.get("precio") else "", " ic-pr"),
+            ic("Canon de arrendamiento" if arr else "Precio de venta", (f'<b class="ic-p">{e(pesos(i["precio"]))}</b>' + ('<span>mensuales</span>' if arr else '') + (f'<s class="ic-antes">Antes {e(pesos(i["precio_antes"]))}</s>' if i.get("precio_antes") else '')) if i.get("precio")
+               else '<b class=consultar>Consultar</b>' + boton_wa(msg_precio(c, i), "Pedir precio", c["nombre"], i["codigo"], i["operacion"], clase="ppr", num=i.get("wa_anunciante"), ev="pedir_precio"), " ic-pr"),
             ic("Área", f"<b>{i['m2']} m²</b>" if i.get("m2") else ""),
             ic("Habitaciones", f"<b>{i['habitaciones']}</b>") if i.get("habitaciones") else "",
             ic("Baños", f"<b>{i['banos']}</b>") if i.get("banos") else "",
