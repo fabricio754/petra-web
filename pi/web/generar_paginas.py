@@ -1850,7 +1850,7 @@ def leg_fecha():
 
 
 def pie_legal():
-    return (f'<div class="legal"><p>© {HOY[:4]} {leg("razon_social", "razón social pendiente")} · NIT {leg("nit", "NIT pendiente")} · {leg("domicilio", "Colombia")}</p>'
+    return (f'<div class="legal"><p>© {HOY[:4]} {leg("razon_social", "razón social pendiente")} · NIT {leg("nit", "NIT pendiente")} · Colombia</p>'
             f'<p>Correo: {leg_correo()} · WhatsApp: <a href="https://wa.me/{S["whatsapp"]}" target="_blank" rel="noopener">{e(S["telefono_visible"])}</a></p>'
             '<p><a href="/privacidad/">Política de privacidad</a> · <a href="/terminos/">Términos y condiciones</a></p></div>')
 
@@ -6752,7 +6752,7 @@ PRIV2 = f"""<article class="lgp"><h1>Política de tratamiento de datos personale
 <p class="lgp-f">{_rs} · NIT {_nit} · Vigente desde el {leg_fecha()}</p>
 <p>Esta política explica cómo {_rs} trata los datos personales de quienes usan soypetra.com o nos escriben, de acuerdo con la Ley 1581 de 2012 y el Decreto 1377 de 2013 (compilado en el Decreto 1074 de 2015).</p>
 <h2>1. Responsable del tratamiento</h2>
-<ul><li><b>Razón social:</b> {_rs}</li><li><b>NIT:</b> {_nit}</li><li><b>Domicilio:</b> {_dom}</li><li><b>Correo para consultas y reclamos:</b> {leg_correo()}</li><li><b>WhatsApp:</b> {_wa}</li></ul>
+<ul><li><b>Razón social:</b> {_rs}</li><li><b>NIT:</b> {_nit}</li><li><b>Domicilio:</b> {(e(LEG["direccion"]) + ", ") if LEG.get("direccion") else ""}{_dom}</li><li><b>Correo para consultas y reclamos:</b> {leg_correo()}</li><li><b>WhatsApp:</b> {_wa}</li></ul>
 <h2>2. Qué datos recogemos</h2>
 <p>Nombre, número de teléfono y correo electrónico, además de lo que nos cuentes sobre el inmueble que buscas (por ejemplo, zona, presupuesto o cuándo quieres visitarlo). Nos llegan por:</p>
 <ul><li>Los formularios y botones de WhatsApp de soypetra.com.</li><li>Los formularios de anuncios en redes sociales, como TikTok y Meta (Facebook e Instagram).</li><li>Los mensajes que nos envías por WhatsApp.</li></ul>
