@@ -1300,6 +1300,7 @@ article[data-pz]:empty{min-height:340px;background:linear-gradient(90deg,#EEF3F0
 .inm-ant{display:flex;align-items:center;gap:8px;margin:-4px 0 14px;font-size:14px;color:#3D4F49}.inm-ant .ico{width:18px!important;height:18px!important;min-width:0!important;color:#157A55;flex:none}.ant-b{color:#157A55}
 .faq-cj{border-radius:28px;padding:clamp(22px,3vw,40px)!important;margin:28px 0}.faq-cj .faq-h h2{font-size:clamp(26px,2.6vw,38px)}
 a.chip[data-asb]{text-decoration:none}a.chip[data-asb] svg{width:17px;height:17px;color:#4E9A1C}
+.ret-p{margin:4px 0 14px;color:#4A5E57}.ret-p b{color:#0B3B2C}
 /* accesibilidad: contraste mínimo 4.5:1 en textos sobre naranja y verde */
 .btn.nar,.badge.venta,.ofc-b:not(.arriendo),.mas-of,.ed2c .mas-of,.fv-tag,.ot-b:not(.arriendo),.pill.nar,.agv,.ot-v:hover,#ofertas .ofc-b.venta{background:#B9531E!important;border-color:#B9531E}
 .ot-b.arriendo{background:#157A55!important}.ot-w{background:#178046!important}.mi .badge.arriendo{background:#157A55!important}
@@ -3064,14 +3065,22 @@ for url, x in sorted(registro.items()):
     lugar = c["corto"] if c else "este conjunto"
     msg = (f"Hola, vi {{origen}} el {x['tipo'].lower()} en {x['op']} de {lugar} (código {x['c']}), "
            f"pero ya no está disponible. ¿Tienen algo parecido?")
+    tipo_k = next((k for k, v in TIPOS.items() if v[0] == x["tipo"]), "")
+    def _cerca(i):
+        if x.get("p") and i.get("precio"):
+            return min(abs(i["precio"] - x["p"]) / x["p"], 1)
+        return 1.5
     if c and c["inmuebles"]:
-        otros = sorted(c["inmuebles"], key=lambda i: (i["operacion"] != x["op"], completitud(i)))
+        otros = sorted(c["inmuebles"], key=lambda i: (i["operacion"] != x["op"], i["tipo"] != tipo_k, _cerca(i), completitud(i)))
         alt = (f'<section class="ots" aria-labelledby="otros-t"><h2 id="otros-t">Disponibles en {e(c["nombre"])}</h2>'
                f'<div class="ot-l">{"".join(tarjeta_ot(c, i) for i in otros[:6])}</div>'
                + (f'<p class="ot-mas"><a href="{c["url"]}#inventario">Ver los {len(otros)} inmuebles de {e(c["corto"])} {icono("flecha")}</a></p>' if len(otros) > 6 else "")
                + "</section>")
     else:
         alt = ""
+    if c and tipo_k:  # parecidos en otros conjuntos de la misma ciudad (mismo tipo y operación, precio cercano)
+        alt += parecidos_html(c, {"operacion": x["op"], "tipo": tipo_k, "precio": x.get("p"), "habitaciones": None, "tipo_txt": x["tipo"]})
+    ult = (f'<p class="ret-p">Último precio publicado: <b>{pesos(x["p"])}{" al mes" if x["op"] == "arriendo" else ""}</b></p>') if x.get("p") else ""
     enlaces = []
     if c:
         enlaces.append(f'<a href="{c["url"]}">Ver {e(c["corto"])}</a>')
@@ -3082,7 +3091,7 @@ for url, x in sorted(registro.items()):
 <h1>Este inmueble ya no está disponible</h1>
 <p>El {e(x['tipo'].lower())} en {e(x['op'])} de {e(lugar)} ya no está publicado. Puede que ya se haya {'arrendado' if x['op'] == 'arriendo' else 'vendido'}.
 Escríbenos y te mostramos opciones parecidas.</p>
-<p class="ret-b">{boton_wa(msg, "Buscar algo parecido por WhatsApp", c["corto"] if c else "", x["c"], x["op"])}</p>
+{ult}<p class="ret-b">{boton_wa(msg, "Buscar algo parecido por WhatsApp", c["corto"] if c else "", x["c"], x["op"])}</p>
 <p class="ret-l">{" · ".join(enlaces)}</p>
 </section>
 {alt}"""
