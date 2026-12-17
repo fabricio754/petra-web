@@ -1204,7 +1204,7 @@ body.agv-on #nv-s{bottom:156px}}
 .bf-ck input:checked+span:before{background:#C5F249;border-color:#C5F249;box-shadow:inset 0 0 0 2px var(--bosque)}
 .bf-ck input:focus-visible+span{outline:3px solid var(--naranja);outline-offset:2px}
 .bf-lim{font:inherit;font-size:14px;font-weight:700;padding:10px 6px;border:0;background:none;color:var(--naranja2);text-decoration:underline;cursor:pointer}
-@media (max-width:640px){.bio-f2 select{flex:1 1 45%;min-width:0}.bf-ck{flex:1 1 40%}.bf-ck span{width:100%;justify-content:center}.bf-lim{flex-basis:100%;text-align:center}}
+@media (max-width:640px){.bio-f2 select{flex:1 1 45%;min-width:0}.bf-ck{flex:1 1 40%}.bf-ck span{width:100%;justify-content:center}.bf-lim{flex-basis:100%;text-align:center}.bf-cerca{flex:1 1 100%;justify-content:center}}
 .vrec{margin:26px auto;max-width:1200px;padding:0 0 4px}
 .vrec-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
 .vrec h2{display:flex;align-items:center;gap:10px;margin:0;font-size:22px;color:var(--bosque)}.vrec h2 em{font-style:normal;color:#5E9E1F}
@@ -1311,7 +1311,7 @@ article[data-pz]:empty{min-height:340px;background:linear-gradient(90deg,#EEF3F0
 a.chip[data-asb]{text-decoration:none}a.chip[data-asb] svg{width:17px;height:17px;color:#4E9A1C}
 .ret-p{margin:4px 0 14px;color:#4A5E57}.ret-p b{color:#0B3B2C}
 .bio-ch{display:flex;align-items:center;justify-content:flex-start;gap:10px;flex-wrap:wrap;margin:4px 2px 12px}.bio-ch .bio-conteo{margin:0 auto 0 0}
-.bf-sh{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;border:1.5px solid #0B3B2C;background:#fff;color:#0B3B2C;font:inherit;font-weight:700;font-size:14px;cursor:pointer}.bf-sh[hidden]{display:none}.bf-al .ico,.bf-al2 .ico{color:#E87C48}.bio-sin .bf-al2{margin:8px 8px 8px 0}.bf-sh .ico{width:16px!important;height:16px!important;min-width:0!important}.bf-sh:hover{background:#F2FAE0}
+.bf-sh{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;border:1.5px solid #0B3B2C;background:#fff;color:#0B3B2C;font:inherit;font-weight:700;font-size:14px;cursor:pointer}.bf-sh[hidden]{display:none}.bf-cerca{display:inline-flex;align-items:center;gap:7px;padding:10px 14px;border-radius:999px;border:1.5px solid #CFDCD5;background:#fff;color:#0F2A22;font:inherit;font-size:14px;font-weight:600;cursor:pointer}.bf-cerca .ico{width:17px!important;height:17px!important;min-width:0!important}.bf-cerca[aria-pressed=true]{background:#0B3B2C;border-color:#0B3B2C;color:#C5F249}.bf-cerca:disabled{opacity:.7;cursor:wait}#resultados-asb{scroll-margin-top:110px}.bf-al .ico,.bf-al2 .ico{color:#E87C48}.bio-sin .bf-al2{margin:8px 8px 8px 0}.bf-sh .ico{width:16px!important;height:16px!important;min-width:0!important}.bf-sh:hover{background:#F2FAE0}
 /* accesibilidad: contraste mínimo 4.5:1 en textos sobre naranja y verde */
 .btn.nar,.badge.venta,.ofc-b:not(.arriendo),.mas-of,.ed2c .mas-of,.fv-tag,.ot-b:not(.arriendo),.pill.nar,.agv,.ot-v:hover,#ofertas .ofc-b.venta{background:#B9531E!important;border-color:#B9531E}
 .ot-b.arriendo{background:#157A55!important}.ot-w{background:#178046!important}.mi .badge.arriendo{background:#157A55!important}
@@ -3462,6 +3462,7 @@ cuerpo_bio = f"""<div class="bio-hero">
 <select class="bf-hab" aria-label="Habitaciones"><option value="">Habitaciones</option><option value="1">1 o más</option><option value="2">2 o más</option><option value="3">3 o más</option><option value="4">4 o más</option></select>
 <label class="bf-ck"><input type="checkbox" class="bf-foto"><span>Con foto</span></label>
 <label class="bf-ck"><input type="checkbox" class="bf-precio"><span>Con precio</span></label>
+<button type="button" class="bf-cerca" aria-pressed="false">{icono('objetivo')}<span>Más cerca de mí</span></button>
 <button type="button" class="bf-lim" hidden>Limpiar filtros</button>
 </div>
 {(f'<a class="bf-rp" href="/recien-publicados/">{icono("calendario")}Ver solo los recién publicados <b>{sum(1 for _c, _i in todos_inm if es_nuevo(_i))}</b></a>') if any(es_nuevo(_i) for _c, _i in todos_inm) else ''}
@@ -3479,7 +3480,7 @@ var bs=[].slice.call(document.querySelectorAll('.bio-filtros button')),sel=docum
 var cards=[].slice.call(document.querySelectorAll('.inv-bio .card')),out=document.querySelector('.bio-conteo'),sin=document.querySelector('.bio-sin');
 var F2=document.querySelector('.bio-f2'),fpr=F2.querySelector('.bf-pr'),fhb=F2.querySelector('.bf-hab'),ffo=F2.querySelector('.bf-foto'),fpe=F2.querySelector('.bf-precio'),lim=F2.querySelector('.bf-lim'),fzn=F2.querySelector('.bf-zn');
 var mx=+(q.get('max')||0),hb=+(q.get('hab')||0);if(mx&&op)fpr.value=op+':'+mx;if(hb)fhb.value=String(Math.min(hb,4));if(q.get('foto')=='1')ffo.checked=true;if(q.get('conprecio')=='1')fpe.checked=true;
-var SH=document.querySelector('.bf-sh:not(.bf-al)'),AL=document.querySelector('.bf-al'),AL2=document.querySelector('.bf-al2'),K=0,TPN={json.dumps({k: v[1].lower() for k, v in TIPOS.items()}, ensure_ascii=False)};
+var CERCA=0,SH=document.querySelector('.bf-sh:not(.bf-al)'),AL=document.querySelector('.bf-al'),AL2=document.querySelector('.bf-al2'),K=0,TPN={json.dumps({k: v[1].lower() for k, v in TIPOS.items()}, ensure_ascii=False)};
 function url(){{var u=new URLSearchParams(location.search),pv=fpr.value.split(':');[['op',op],['ciudad',ci],['zona',zn],['conjunto',cj],['tipo',tp],['max',pv[1]||''],['hab',fhb.value],['foto',ffo.checked?'1':''],['conprecio',fpe.checked?'1':'']].forEach(function(x){{if(x[1])u.set(x[0],x[1]);else u.delete(x[0])}});u.delete('favs');var t=u.toString();return location.pathname+(t?'?'+t:'')}}
 function desc(){{var pv=fpr.value.split(':'),t=(tp&&TPN[tp])||'inmuebles';t+=op?' en '+op:'';if(cj&&sel.selectedIndex>0)t+=' en '+sel.options[sel.selectedIndex].text;else if(zn&&ZN[zn])t+=' en '+ZN[zn];else if(ci&&CN[ci])t+=' en '+CN[ci];
  if(+pv[1])t+=' hasta $'+String(pv[1]).replace(/[0-9](?=([0-9]{{3}})+$)/g,'$&.');if(+fhb.value)t+=', '+fhb.value+' o más habitaciones';if(ffo.checked)t+=', con foto';if(fpe.checked)t+=', con precio';return t}}
@@ -3488,7 +3489,7 @@ var pv=fpr.value.split(':'),pmax=+pv[1]||0,hmin=+fhb.value||0;if(pmax&&op&&pv[0]
 cards.forEach(function(c){{var d=c.dataset,pr=+d.precio||0,h=+d.hab||0;var ok=(!op||d.op==op)&&(!cj||d.conj==cj)&&(!ci||d.ciudad==ci)&&(!zn||d.zona==zn)&&(!tp||(TPG[tp]||[tp]).indexOf(d.tipo)>-1)
  &&(!pmax||(pr&&pr<=pmax))&&(!hmin||h>=hmin)&&(!ffo.checked||d.foto)&&(!fpe.checked||pr);c.hidden=!ok;if(ok)k++}});
 lim.hidden=!(pmax||hmin||ffo.checked||fpe.checked||op||cj||ci||tp||zn);
-out.textContent=k+(k==1?' inmueble':' inmuebles')+(zn&&ZN[zn]?' en '+ZN[zn]:ci&&CN[ci]?' en '+CN[ci]:'');sin.hidden=k>0;K=k;
+out.textContent=k+(k==1?' inmueble':' inmuebles')+(zn&&ZN[zn]?' en '+ZN[zn]:ci&&CN[ci]?' en '+CN[ci]:'')+(CERCA?' · del más cercano al más lejano':'');sin.hidden=k>0;K=k;
 SH.hidden=!(k&&!lim.hidden);AL.hidden=lim.hidden||!k;var pv2=fpr.value.split(':'),lug=cj&&sel.selectedIndex>0?sel.options[sel.selectedIndex].text:zn&&ZN[zn]?ZN[zn]:ci&&CN[ci]?CN[ci]:'cualquier zona';
 [AL,AL2].forEach(function(b){{b.dataset.alerta=lug;b.dataset.alOp=op=='venta'?'compra':op=='arriendo'?'arriendo':'';b.dataset.alTipo=tp?(tp=='habitacion'?'':tp.charAt(0).toUpperCase()+tp.slice(1)):'';b.dataset.alHab=+fhb.value>=3?'3 o más':(fhb.value||'');b.dataset.alMax=+pv2[1]||''}});try{{history.replaceState(history.state,'',url()+location.hash)}}catch(e){{}}}}
 SH.addEventListener('click',function(){{var u='{DOM}'+url().replace(/([?&])(fuente|utm_[a-z]+|fbclid|gclid)=[^&]*/g,'$1').replace(/[?&]+$/,'').replace(/&&+/g,'&').replace('?&','?'),t='Mira '+(K==1?'este inmueble':'estos '+K+' '+desc().replace(/^inmuebles/,'inmuebles'))+' en PETRA: ';
@@ -3502,6 +3503,16 @@ bs.forEach(function(b){{b.addEventListener('click',function(){{op=b.dataset.op;g
 sel.addEventListener('change',function(){{cj=sel.value;if(cj){{ci='';zn=''}}go()}});
 fzn.addEventListener('change',function(){{var v=fzn.value;if(v.indexOf('c:')==0){{ci=v.slice(2);zn=''}}else{{zn=v;ci=''}}cj='';go();window.gtag&&gtag('event','filtro_inmuebles',{{filtro:'zona',valor:v}})}});
 if(!sel.querySelector('option[value="'+cj+'"]'))cj='';if(!CN[ci])ci='';if(!ZN[zn])zn='';if(zn)ci='';go();
+var FC=F2.querySelector('.bf-cerca'),GR=document.querySelector('.inv-bio'),ORIG=cards.slice(),GEO={json.dumps({c["slug"]: [c["lat"], c["lng"]] for c in conjuntos if c.get("lat") and c.get("lng")})};
+function km(a,b){{var R=6371,r=Math.PI/180,dl=(b[0]-a[0])*r,dn=(b[1]-a[1])*r,x=Math.sin(dl/2)*Math.sin(dl/2)+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(dn/2)*Math.sin(dn/2);return 2*R*Math.asin(Math.sqrt(x))}}
+function poner(L){{L.forEach(function(c){{GR.appendChild(c)}})}}
+FC.addEventListener('click',function(){{if(CERCA){{CERCA=0;FC.setAttribute('aria-pressed','false');FC.lastChild.textContent='Más cerca de mí';poner(ORIG);go();return}}
+ if(!navigator.geolocation){{FC.lastChild.textContent='Tu navegador no comparte la ubicación';return}}
+ FC.lastChild.textContent='Buscando tu ubicación…';FC.disabled=true;
+ navigator.geolocation.getCurrentPosition(function(p){{var yo=[p.coords.latitude,p.coords.longitude];FC.disabled=false;CERCA=1;FC.setAttribute('aria-pressed','true');FC.lastChild.textContent='Más cerca de mí ✓';
+  poner(ORIG.map(function(c,n){{var g=GEO[c.dataset.conj];return [g?km(yo,g):1e9,n,c]}}).sort(function(a,b){{return a[0]-b[0]||a[1]-b[1]}}).map(function(x){{return x[2]}}));go();
+  window.gtag&&gtag('event','orden_cercania',{{}});(out.scrollIntoView&&out.scrollIntoView({{behavior:'smooth',block:'start'}}))}},
+ function(){{FC.disabled=false;FC.lastChild.textContent='No pudimos ver tu ubicación';setTimeout(function(){{if(!CERCA)FC.lastChild.textContent='Más cerca de mí'}},3500)}},{{enableHighAccuracy:false,timeout:10000,maximumAge:600000}})}});
 }})();
 </script>"""
 pagina("/inmobiliaria/",
