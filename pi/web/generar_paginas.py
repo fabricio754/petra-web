@@ -1952,6 +1952,15 @@ d.querySelector('.pubf-ok').addEventListener('click',function(){{
 }})();</script>"""
 
 
+VOLVER_JS = """<style>.vbq{display:inline-flex;align-items:center;gap:8px;margin:10px 0 4px;padding:9px 16px 9px 12px;border-radius:999px;background:#0B3B2C;color:#E8F5D9;font-weight:700;font-size:14px;text-decoration:none;max-width:100%;box-shadow:0 6px 16px rgba(0,21,16,.18)}
+.vbq span{white-space:nowrap;flex:none}.vbq b{color:#C5F249;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}@media (max-width:480px){.vbq{font-size:13px;padding:8px 14px 8px 10px}}.vbq svg{flex:none;width:18px;height:18px}.vbq:hover{background:#114D3A}</style>
+<script>(function(){try{var B=JSON.parse(sessionStorage.getItem('petraBusq')||'null');if(!B||!B.u||Date.now()-B.t>72e5)return;
+var m=document.querySelector('main .miga')||document.querySelector('main');if(!m)return;var a=document.createElement('a');a.className='vbq';a.href=B.u;
+a.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Volver a tu búsqueda</span>';
+if(B.n){var b=document.createElement('b');b.textContent='· '+B.n;a.appendChild(b)}
+a.addEventListener('click',function(){window.gtag&&gtag('event','volver_busqueda',{})});
+m.parentNode.insertBefore(a,m)}catch(e){}})();</script>"""
+
 NAVIDAD = """<style>
 #nv-c{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1400}
 #nv-b{position:fixed;left:18px;bottom:18px;z-index:1450;width:48px;height:48px;border-radius:50%;border:0;background:#0B3B2C;color:#C5F249;display:none;place-items:center;cursor:pointer;box-shadow:0 10px 24px rgba(0,21,16,.3);transition:transform .3s cubic-bezier(.2,.8,.3,1.6),background .3s}
@@ -2065,6 +2074,7 @@ def documento(ruta, titulo, desc, main_html, ld=(), og_img=None, tipo_pagina="",
 {agenda_form() if 'id="agv"' in main_html else ''}
 {asb_form() if 'data-asb' in main_html else ''}
 {pz_script() if 'data-pz=' in main_html else ''}
+{VOLVER_JS if tipo_pagina == 'inmueble' else ''}
 {NAVIDAD}
 </body>
 </html>
@@ -3491,7 +3501,7 @@ cards.forEach(function(c){{var d=c.dataset,pr=+d.precio||0,h=+d.hab||0;var ok=(!
  &&(!pmax||(pr&&pr<=pmax))&&(!hmin||h>=hmin)&&(!ffo.checked||d.foto)&&(!fpe.checked||pr);c.hidden=!ok;if(ok)k++}});
 lim.hidden=!(pmax||hmin||ffo.checked||fpe.checked||op||cj||ci||tp||zn);
 out.textContent=k+(k==1?' inmueble':' inmuebles')+(zn&&ZN[zn]?' en '+ZN[zn]:ci&&CN[ci]?' en '+CN[ci]:'')+(CERCA?' · del más cercano al más lejano':'');sin.hidden=k>0;K=k;
-SH.hidden=!(k&&!lim.hidden);AL.hidden=lim.hidden||!k;var pv2=fpr.value.split(':'),lug=cj&&sel.selectedIndex>0?sel.options[sel.selectedIndex].text:zn&&ZN[zn]?ZN[zn]:ci&&CN[ci]?CN[ci]:'cualquier zona';
+SH.hidden=!(k&&!lim.hidden);try{{if(!lim.hidden&&k)sessionStorage.setItem('petraBusq',JSON.stringify({{u:url(),n:out.textContent.split(' · ')[0],t:Date.now()}}));else sessionStorage.removeItem('petraBusq')}}catch(e){{}}AL.hidden=lim.hidden||!k;var pv2=fpr.value.split(':'),lug=cj&&sel.selectedIndex>0?sel.options[sel.selectedIndex].text:zn&&ZN[zn]?ZN[zn]:ci&&CN[ci]?CN[ci]:'cualquier zona';
 [AL,AL2].forEach(function(b){{b.dataset.alerta=lug;b.dataset.alOp=op=='venta'?'compra':op=='arriendo'?'arriendo':'';b.dataset.alTipo=tp?(tp=='habitacion'?'':tp.charAt(0).toUpperCase()+tp.slice(1)):'';b.dataset.alHab=+fhb.value>=3?'3 o más':(fhb.value||'');b.dataset.alMax=+pv2[1]||''}});try{{history.replaceState(history.state,'',url()+location.hash)}}catch(e){{}}}}
 SH.addEventListener('click',function(){{var u='{DOM}'+url().replace(/([?&])(fuente|utm_[a-z]+|fbclid|gclid)=[^&]*/g,'$1').replace(/[?&]+$/,'').replace(/&&+/g,'&').replace('?&','?'),t='Mira '+(K==1?'este inmueble':'estos '+K+' '+desc().replace(/^inmuebles/,'inmuebles'))+' en PETRA: ';
  window.gtag&&gtag('event','compartir_busqueda',{{n:K,operacion:op||'todas',ciudad:ci||'',transport_type:'beacon'}});
