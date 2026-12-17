@@ -1328,6 +1328,10 @@ a.chip[data-asb]{text-decoration:none}a.chip[data-asb] svg{width:17px;height:17p
 .bf-lf small{display:block;color:#4A5C55;font-size:12.5px}.bf-lm{margin:6px 0 2px;font-size:13.5px;color:#B4471A;min-height:1em}
 .bf-ls{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:8px 0;font-size:14px;color:#0F2A22}.bf-ls button{border:0;background:none;padding:0;color:#0B6B3A;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
 .fv-st.bq-n{background:#E4F7D0;color:#1F5A14}
+.fv-box figure{overflow:hidden;width:min(1100px,92vw)}.fv-box img{width:100%;object-fit:contain;user-select:none;-webkit-user-select:none;will-change:transform}.fv-nav[hidden]{display:none}
+@media (max-width:640px){.fv-nav{top:auto;bottom:28px;margin-top:0;width:48px;height:48px}.fv-nav.izq{left:calc(50% - 64px)}.fv-nav.der{right:calc(50% - 64px)}}
+.fv-zh{display:block;color:#A9C4B9;font-size:12.5px;margin-top:4px}@media (hover:hover) and (pointer:fine){.fv-zh{font-size:0}.fv-zh::after{content:"Doble clic o rueda del mouse para ampliar";font-size:12.5px}}
+.cg-m img,.inm-f img{cursor:zoom-in}
 /* accesibilidad: contraste mínimo 4.5:1 en textos sobre naranja y verde */
 .btn.nar,.badge.venta,.ofc-b:not(.arriendo),.mas-of,.ed2c .mas-of,.fv-tag,.ot-b:not(.arriendo),.pill.nar,.agv,.ot-v:hover,#ofertas .ofc-b.venta{background:#B9531E!important;border-color:#B9531E}
 .ot-b.arriendo{background:#157A55!important}.ot-w{background:#178046!important}.mi .badge.arriendo{background:#157A55!important}
@@ -2251,6 +2255,9 @@ def msg_inm(c, i):
             f"{c['corto']}{ub} (código {i['codigo']}). ¿Me das más información?")
 
 
+ZOOM_JS = "<script>window.petraZoom=window.petraZoom||function(im,box,nav){var s=1,x=0,y=0,P={},d0=0,s0=1,b0=null,mv=0,ut=0,ux=0,uy=0;\n function ap(t){im.style.transition=t?'transform .2s':'none';im.style.transform='translate('+x+'px,'+y+'px) scale('+s+')';im.style.cursor=s>1?'grab':'zoom-in'}\n function lim(){var w=im.offsetWidth*(s-1)/2,h=im.offsetHeight*(s-1)/2;x=Math.max(-w,Math.min(w,x));y=Math.max(-h,Math.min(h,y))}\n function rel(cx,cy){var r=im.getBoundingClientRect();return [(cx-(r.left+r.width/2))/s,(cy-(r.top+r.height/2))/s]}\n function a(n,cx,cy){if(n<=1){s=1;x=0;y=0}else{var p=rel(cx,cy);x-=p[0]*(n-s);y-=p[1]*(n-s);s=n;lim()}ap(1)}\n im.addEventListener('pointerdown',function(e){e.preventDefault();im.setPointerCapture(e.pointerId);P[e.pointerId]=[e.clientX,e.clientY];mv=0;var k=Object.keys(P);\n  if(k.length==2){var A=P[k[0]],B=P[k[1]];d0=Math.hypot(A[0]-B[0],A[1]-B[1]);s0=s}b0=[e.clientX,e.clientY,x,y]});\n im.addEventListener('pointermove',function(e){if(!P[e.pointerId])return;P[e.pointerId]=[e.clientX,e.clientY];var k=Object.keys(P);\n  if(k.length==2&&d0){var A=P[k[0]],B=P[k[1]];s=Math.max(1,Math.min(4,s0*Math.hypot(A[0]-B[0],A[1]-B[1])/d0));if(s==1){x=0;y=0}lim();mv=1;ap()}\n  else if(k.length==1&&b0){var dx=e.clientX-b0[0],dy=e.clientY-b0[1];if(Math.abs(dx)+Math.abs(dy)>8)mv=1;if(s>1){x=b0[2]+dx;y=b0[3]+dy;lim();ap()}}});\n function up(e){if(!P[e.pointerId])return;delete P[e.pointerId];var k=Object.keys(P);\n  if(!k.length&&b0){var dx=e.clientX-b0[0],dy=e.clientY-b0[1];\n   if(s==1&&mv&&Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3&&nav)nav(dx<0?1:-1);\n   else if(!mv){var t=Date.now();if(t-ut<320&&Math.hypot(e.clientX-ux,e.clientY-uy)<30){a(s>1?1:2.5,e.clientX,e.clientY);ut=0;window.gtag&&gtag('event','zoom_foto',{})}else{ut=t;ux=e.clientX;uy=e.clientY}}\n   b0=null}else if(k.length==1){b0=[P[k[0]][0],P[k[0]][1],x,y];d0=0}}\n im.addEventListener('pointerup',up);im.addEventListener('pointercancel',up);\n im.addEventListener('wheel',function(e){e.preventDefault();a(Math.max(1,Math.min(4,s*(e.deltaY<0?1.25:.8))),e.clientX,e.clientY)},{passive:false});\n im.style.touchAction='none';ap();return function(){s=1;x=0;y=0;P={};b0=null;ap()}};</script>"
+
+
 def msg_precio(c, i):
     """Mensaje de WhatsApp para pedir el precio de un inmueble que no lo tiene publicado."""
     ub = f", {i['ubic']}" if i["ubic"] else ""
@@ -2994,11 +3001,12 @@ for c in conjuntos:
 <div class="rec-h"><span class="rec-ib">{icono('imgvideo')}</span><div><h2 id="fotos-t">Fotos y <em>videos</em><i class="rayos" aria-hidden="true"></i></h2><p>Conoce en detalle el conjunto, sus espacios y lo que te espera.</p></div></div>
 <div class="fv-top{' solo' if not lado else ''}">{principal}{('<div class="fv-lado">' + lado_html + '</div>') if lado else ''}</div>
 {('<div class="fv-gh"><span class="fv-gi">' + icono('camara') + '</span><h3>Galería de fotos</h3><button type="button" class="fv-todas" data-i="0">Ver todas (' + str(len(media)) + ') ' + icono('flecha') + '</button></div><div class="fv-car"><button type="button" class="fv-ar izq" aria-label="Anterior">' + icono('flecha') + '</button><div class="fv-tira">' + gal + '</div><button type="button" class="fv-ar der" aria-label="Siguiente">' + icono('flecha') + '</button></div>') if media else ''}
-<div class="fv-box" hidden role="dialog" aria-modal="true" aria-label="Fotos del conjunto"><button type="button" class="fv-x" aria-label="Cerrar">×</button><button type="button" class="fv-nav izq" aria-label="Anterior">{icono('flecha')}</button><figure><img alt=""><figcaption></figcaption></figure><button type="button" class="fv-nav der" aria-label="Siguiente">{icono('flecha')}</button></div>
-</section>
+<div class="fv-box" hidden role="dialog" aria-modal="true" aria-label="Fotos del conjunto"><button type="button" class="fv-x" aria-label="Cerrar">×</button><button type="button" class="fv-nav izq" aria-label="Anterior">{icono('flecha')}</button><figure><img alt="" draggable="false"><figcaption></figcaption><small class="fv-zh">Pellizca o toca dos veces para ampliar</small></figure><button type="button" class="fv-nav der" aria-label="Siguiente">{icono('flecha')}</button></div>
+</section>{ZOOM_JS}
 <section class="sb" aria-labelledby="sobre-t"><div class="sb-h"><span class="sb-ic">{icono('pin')}</span><div><h2 id="sobre-t">Sobre {e(c['nombre'])}: <span>transporte y lo que hay cerca</span></h2><i class="sb-bar"></i></div></div><div class="sb-t texto">{{TEXTO}}</div></section>
 <script>(function(){{var S=document.querySelector('.fv');if(!S)return;var F=JSON.parse(S.dataset.fotos||'[]'),B=S.querySelector('.fv-box'),im=B.querySelector('img'),cap=B.querySelector('figcaption'),i=0;
-function ver(n){{if(!F.length)return;i=(n+F.length)%F.length;im.src=F[i].s;im.alt=F[i].a;cap.textContent=(i+1)+' / '+F.length+' · '+F[i].a;B.hidden=false;document.body.style.overflow='hidden'}}
+var rz=petraZoom(im,B,function(d){{ver(i+d)}});
+function ver(n){{if(!F.length)return;rz();i=(n+F.length)%F.length;im.src=F[i].s;im.alt=F[i].a;cap.textContent=(i+1)+' / '+F.length+' · '+F[i].a;B.hidden=false;document.body.style.overflow='hidden'}}
 function cerrar(){{B.hidden=true;document.body.style.overflow=''}}
 S.querySelectorAll('[data-i]').forEach(function(b){{b.addEventListener('click',function(){{ver(+b.dataset.i)}})}});
 B.querySelector('.fv-x').onclick=cerrar;B.querySelector('.fv-nav.izq').onclick=function(){{ver(i-1)}};B.querySelector('.fv-nav.der').onclick=function(){{ver(i+1)}};
@@ -3204,13 +3212,23 @@ document.querySelectorAll('.ivv button').forEach(function(b){{b.addEventListener
 <div class="cj-tabs" role="group" aria-label="Secciones"><button type="button" data-tab="fotos" aria-pressed="true">{icono('imagen')}Fotos</button><button type="button" data-tab="videos" aria-pressed="false">{icono('play')}Videos</button><a href="{'#otros' if hermanos else ruta + '#inventario'}">{icono('listado')}Inventario</a><a href="{ruta}#ubicacion">{icono('pin')}Mapa</a><a href="{ruta}#zonas">{icono('personas')}Zonas comunes</a></div>
 <div class="cj-p" data-p="fotos">{p_fotos}</div><div class="cj-p" data-p="videos" hidden>{p_vids}</div>
 </section>
+{('<div class="fv-box inm-v" hidden role="dialog" aria-modal="true" aria-label="Fotos del inmueble"><button type="button" class="fv-x" aria-label="Cerrar">×</button><button type="button" class="fv-nav izq" aria-label="Anterior">' + icono('flecha') + '</button><figure><img alt="" draggable="false"><figcaption></figcaption><small class="fv-zh">Pellizca o toca dos veces para ampliar</small></figure><button type="button" class="fv-nav der" aria-label="Siguiente">' + icono('flecha') + '</button></div>' + ZOOM_JS) if gal else ''}
 <script>(function(){{var S=document.querySelector('.cj');if(!S)return;
 function tab(t){{S.querySelectorAll('.cj-tabs [data-tab]').forEach(function(b){{b.setAttribute('aria-pressed',b.dataset.tab==t)}});S.querySelectorAll('.cj-p').forEach(function(p){{p.hidden=p.dataset.p!=t}})}}
 S.querySelectorAll('[data-tab]').forEach(function(b){{b.addEventListener('click',function(){{tab(b.dataset.tab)}})}});
 var g=S.querySelector('.cg');if(!g)return;var L=JSON.parse(g.dataset.g),k=0,im=g.querySelector('.cg-m img'),n=g.querySelector('.cg-n b');
 function ir(x){{k=(x+L.length)%L.length;im.style.opacity=0;setTimeout(function(){{im.src=L[k];im.style.opacity=1}},150);n.textContent=k+1;g.querySelectorAll('.cg-t[data-n]').forEach(function(t){{t.classList.toggle('on',+t.dataset.n==k)}})}}
 g.querySelectorAll('.cg-ar').forEach(function(b){{b.addEventListener('click',function(){{ir(k+(b.classList.contains('der')?1:-1))}})}});
-g.querySelectorAll('.cg-t[data-n]').forEach(function(t){{t.addEventListener('click',function(){{ir(+t.dataset.n)}})}})}})();</script>"""
+g.querySelectorAll('.cg-t[data-n]').forEach(function(t){{t.addEventListener('click',function(){{ir(+t.dataset.n)}})}});
+var B=document.querySelector('.fv-box.inm-v');if(!B||!window.petraZoom)return;var vi=B.querySelector('img'),vc=B.querySelector('figcaption'),j=0;
+var rz=petraZoom(vi,B,function(d){{ver(j+d)}});
+function ver(x){{rz();j=(x+L.length)%L.length;vi.src=L[j];vc.textContent=(j+1)+' / '+L.length;B.hidden=false;document.body.style.overflow='hidden'}}
+function cerrar(){{B.hidden=true;document.body.style.overflow=''}}
+im.addEventListener('click',function(){{ver(k);window.gtag&&gtag('event','ver_foto_grande',{{}})}});
+var f1=document.querySelector('.inm-f img');if(f1)f1.addEventListener('click',function(){{var x=L.indexOf(f1.getAttribute('src'));ver(x<0?0:x);window.gtag&&gtag('event','ver_foto_grande',{{}})}});
+B.querySelector('.fv-x').onclick=cerrar;B.querySelector('.fv-nav.izq').onclick=function(){{ver(j-1)}};B.querySelector('.fv-nav.der').onclick=function(){{ver(j+1)}};
+if(L.length<2)B.querySelectorAll('.fv-nav').forEach(function(b){{b.hidden=true}});
+B.addEventListener('click',function(ev){{if(ev.target===B)cerrar()}});document.addEventListener('keydown',function(ev){{if(B.hidden)return;if(ev.key=='Escape')cerrar();if(ev.key=='ArrowRight')ver(j+1);if(ev.key=='ArrowLeft')ver(j-1)}})}})();</script>"""
         cuerpo = f"""{mig}
 <div class="hero inm2">
 <p class="inm-k"><span class="inm-ki">{icono('casa')}</span>Inmueble en {e(i['operacion'])}{(' <span class="nuevo nuevo-k">Nuevo · ' + ('publicado hoy' if dias_publicado(i) == 0 else 'publicado ayer' if dias_publicado(i) == 1 else f'publicado hace {dias_publicado(i)} días') + '</span>') if es_nuevo(i) else ''}</p>
