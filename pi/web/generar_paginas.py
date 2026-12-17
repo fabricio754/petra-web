@@ -101,6 +101,8 @@ def jsonld(obj):
     return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + "</script>"
 
 
+LOCALIDADES_BOG = ["Usaquén", "Chapinero", "Santa Fe", "San Cristóbal", "Usme", "Tunjuelito", "Bosa", "Kennedy", "Fontibón", "Engativá", "Suba",
+                  "Barrios Unidos", "Teusaquillo", "Los Mártires", "Antonio Nariño", "Puente Aranda", "La Candelaria", "Rafael Uribe Uribe", "Ciudad Bolívar", "Sumapaz"]
 TIPOS = {
     "apartamento": ("Apartamento", "Apartamentos", "Apartment"),
     "apartaestudio": ("Apartaestudio", "Apartaestudios", "Apartment"),
@@ -149,6 +151,13 @@ for c in D["conjuntos"]:
     c["url"] = f"/conjuntos/{c['slug']}/"
     c["ciudad_slug"] = slug(c["ciudad"])
     c["barrio_slug"] = slug(f"{c['barrio']} {c['ciudad']}") if c.get("barrio") else ""
+    # zona para filtrar: en Bogotá la localidad (dato o nombre dentro del barrio); en otras ciudades el barrio
+    _zn = c.get("localidad") or ""
+    if not _zn and c["ciudad_slug"] == "bogota":
+        _bs = slug(c.get("barrio") or "")
+        _zn = next((L for L in LOCALIDADES_BOG if slug(L) in _bs), "")
+    _zn = _zn or c.get("barrio") or ""
+    c["zona"], c["zona_slug"] = (_zn, slug(f"{_zn} {c['ciudad']}")) if _zn else ("", "")
     c["tipo_plural"] = {"casas": "Casas", "locales": "Locales"}.get(c.get("tipo_conjunto"), "Apartamentos")
     ops = sorted({i["operacion"] for i in c["inmuebles"]})
     c["ops"] = ops_texto(ops)
@@ -1453,8 +1462,11 @@ FAV_V = hashlib.md5(FAV_JSON.encode()).hexdigest()[:8]
 escribir("datos/fav.json", FAV_JSON)
 _ASB_C = sorted({(c["ciudad_slug"], c["ciudad"]) for c, _i in todos_inm}, key=lambda x: x[1])
 _ASB_IX = {k: n for n, (k, _t) in enumerate(_ASB_C)}
-ASB_JSON = json.dumps({"c": [list(x) for x in _ASB_C],
-                       "i": [[1 if i["operacion"] == "arriendo" else 0, _ASB_IX[c["ciudad_slug"]], int(i["precio"]) if i.get("precio") else 0] for c, i in todos_inm]},
+_ASB_Z = sorted({(c["zona_slug"], c["zona"]) for c, _i in todos_inm if c["zona_slug"]}, key=lambda x: slug(x[1]))
+_ASB_ZX = {k: n for n, (k, _t) in enumerate(_ASB_Z)}
+ASB_JSON = json.dumps({"c": [list(x) for x in _ASB_C], "z": [list(x) for x in _ASB_Z],
+                       "i": [[1 if i["operacion"] == "arriendo" else 0, _ASB_IX[c["ciudad_slug"]], int(i["precio"]) if i.get("precio") else 0,
+                              _ASB_ZX.get(c["zona_slug"], -1)] for c, i in todos_inm]},
                       ensure_ascii=False, separators=(",", ":"))
 ASB_V = hashlib.md5(ASB_JSON.encode()).hexdigest()[:8]
 escribir("datos/asb.json", ASB_JSON)
@@ -1793,15 +1805,19 @@ var O=d.querySelector('.asb-o'),T=d.querySelector('#asb-t'),S=d.querySelector('.
 var TOP={1:[1e6,15e5,2e6,3e6],0:[2e8,3e8,5e8,8e8]};
 function traer(){return P||(P=fetch('/datos/asb.json?v=__V__').then(function(r){return r.json()}).then(function(j){D=j;return j}).catch(function(){P=null;return null}))}
 function mil(v){return v>=1e8?'$'+Math.round(v/1e6)+' millones':'$'+String(v).replace(/[0-9](?=([0-9]{3})+$)/g,'$&.')}
-function lista(){return D.i.filter(function(x){return x[0]==st.o&&(st.c<0||x[1]==st.c)})}
+function lista(){return D.i.filter(function(x){return x[0]==st.o&&(st.c<0||x[1]==st.c)&&(!(st.z>=0)||x[3]==st.z)})}
 function bt(txt,n,fn,cl){var b=document.createElement('button');b.type='button';if(cl)b.className=cl;b.innerHTML='<span></span><b></b>';b.firstChild.textContent=txt;b.lastChild.textContent=n+(n==1?' inmueble':' inmuebles');b.addEventListener('click',fn);O.appendChild(b)}
-function pinta(){O.innerHTML='';NT.hidden=true;AT.hidden=paso==1;N.textContent='Paso '+paso+' de 3';B.style.width=(paso*33.34)+'%';
+function pinta(){O.innerHTML='';NT.hidden=true;AT.hidden=paso==1;N.textContent='Paso '+Math.floor(paso)+' de 3';B.style.width=(paso*33.34)+'%';
  if(paso==1){T.textContent='¿Arriendo o compra?';S.textContent='Te mostramos solo lo que está disponible hoy.';
   [[1,'Quiero arrendar'],[0,'Quiero comprar']].forEach(function(o){var n=D.i.filter(function(x){return x[0]==o[0]}).length;if(n)bt(o[1],n,function(){st.o=o[0];paso=2;pinta();ga('operacion',o[0]?'arriendo':'venta')})})}
  else if(paso==2){T.textContent='¿Dónde?';S.textContent=st.o?'Ciudades con inmuebles en arriendo hoy.':'Ciudades con inmuebles en venta hoy.';
   var k={};D.i.forEach(function(x){if(x[0]==st.o)k[x[1]]=(k[x[1]]||0)+1});
-  Object.keys(k).sort(function(a,b){return k[b]-k[a]}).forEach(function(ci){bt(D.c[ci][1],k[ci],function(){st.c=+ci;paso=3;pinta();ga('ciudad',D.c[ci][0])})});
-  var t=0;for(var z in k)t+=k[z];if(Object.keys(k).length>1)bt('Cualquier ciudad',t,function(){st.c=-1;paso=3;pinta();ga('ciudad','todas')},'asb-t')}
+  Object.keys(k).sort(function(a,b){return k[b]-k[a]}).forEach(function(ci){bt(D.c[ci][1],k[ci],function(){st.c=+ci;st.z=-1;ga('ciudad',D.c[ci][0]);
+   var zk={};D.i.forEach(function(x){if(x[0]==st.o&&x[1]==st.c&&x[3]>=0)zk[x[3]]=(zk[x[3]]||0)+1});st.p25=Object.keys(zk).length>1;if(st.p25){st.zk=zk;paso=2.5}else paso=3;pinta()})});
+  var t=0;for(var z in k)t+=k[z];if(Object.keys(k).length>1)bt('Cualquier ciudad',t,function(){st.c=-1;st.z=-1;st.p25=0;paso=3;pinta();ga('ciudad','todas')},'asb-t')}
+ else if(paso==2.5){T.textContent='¿En qué zona de '+D.c[st.c][1]+'?';S.textContent='Zonas con inmuebles '+(st.o?'en arriendo':'en venta')+' hoy.';
+  var tc=D.i.filter(function(x){return x[0]==st.o&&x[1]==st.c}).length;bt('Toda '+D.c[st.c][1],tc,function(){st.z=-1;paso=3;pinta();ga('zona','toda')},'asb-t');
+  Object.keys(st.zk).sort(function(a,b){return st.zk[b]-st.zk[a]}).forEach(function(zi){bt(D.z[zi][1],st.zk[zi],function(){st.z=+zi;paso=3;pinta();ga('zona',D.z[zi][0])})})}
  else{T.textContent='¿Cuál es tu presupuesto?';S.textContent=st.o?'Valor máximo del arriendo al mes.':'Valor máximo de compra.';
   var L=lista(),cp=L.filter(function(x){return x[2]}),vistos=-1;
   TOP[st.o].forEach(function(m){var n=cp.filter(function(x){return x[2]<=m}).length;if(n&&n>vistos){vistos=n;bt('Hasta '+mil(m),n,function(){ir(m)})}});
@@ -1809,10 +1825,10 @@ function pinta(){O.innerHTML='';NT.hidden=true;AT.hidden=paso==1;N.textContent='
   var sp=L.length-cp.length;if(sp&&cp.length){NT.hidden=false;NT.textContent=sp+(sp==1?' inmueble tiene':' inmuebles tienen')+' precio por consultar: los ves si eliges «No tengo un tope».'}}
  T.focus()}
 function ga(p,v){window.gtag&&gtag('event','asistente_paso',{paso:p,valor:String(v)})}
-function ir(m){var q=new URLSearchParams();q.set('op',st.o?'arriendo':'venta');if(st.c>=0)q.set('ciudad',D.c[st.c][0]);if(m)q.set('max',m);
- window.gtag&&gtag('event','asistente_ver',{operacion:st.o?'arriendo':'venta',ciudad:st.c>=0?D.c[st.c][0]:'todas',max:m||0,transport_type:'beacon'});
+function ir(m){var q=new URLSearchParams();q.set('op',st.o?'arriendo':'venta');if(st.z>=0)q.set('zona',D.z[st.z][0]);else if(st.c>=0)q.set('ciudad',D.c[st.c][0]);if(m)q.set('max',m);
+ window.gtag&&gtag('event','asistente_ver',{operacion:st.o?'arriendo':'venta',ciudad:st.c>=0?D.c[st.c][0]:'todas',zona:st.z>=0?D.z[st.z][0]:'',max:m||0,transport_type:'beacon'});
  location.href='/inmobiliaria/?'+q.toString()+'#resultados-asb'}
-AT.addEventListener('click',function(){paso--;pinta()});
+AT.addEventListener('click',function(){paso=paso==3&&st.p25?2.5:paso==2.5?2:paso-1;pinta()});
 d.addEventListener('click',function(ev){if(ev.target===d)d.close()});
 function abrir(){st={};paso=1;var m=document.getElementById('menu-m');if(m&&!m.hidden){var t=document.querySelector('[aria-controls="menu-m"]');t?t.click():m.hidden=true}
  O.innerHTML='<p class="asb-nota">Cargando…</p>';if(!d.open)d.showModal();window.gtag&&gtag('event','asistente_abrir',{tipo_pagina:document.body.dataset.pagina||''});
@@ -2308,7 +2324,7 @@ def tarjeta_inm(c, i, con_conjunto=False):
     hab = f"{i['habitaciones']} hab" if i.get("habitaciones") else "Hab: consultar"
     m2 = f"{i['m2']} m²" if i.get("m2") else "m²: consultar"
     lugar = " · ".join(x for x in [c["corto"] if con_conjunto else "", c.get("barrio") if con_conjunto else "", cap(i["ubic"]) if i["ubic"] else ""] if x)
-    filtros = (f'data-op="{i["operacion"]}" data-tipo="{i["tipo"]}" data-ciudad="{c["ciudad_slug"]}" data-conj="{c["slug"]}" '
+    filtros = (f'data-op="{i["operacion"]}" data-tipo="{i["tipo"]}" data-ciudad="{c["ciudad_slug"]}" data-zona="{c["zona_slug"]}" data-conj="{c["slug"]}" '
                f'data-hab="{i.get("habitaciones") or ""}" data-precio="{i.get("precio") or ""}" data-foto="{1 if foto_inm(c, i) else ""}" data-q="{e(slug(" ".join([c["nombre"], c.get("barrio") or "", c.get("localidad") or "", c["ciudad"], i["tipo_txt"], i["operacion"], i["codigo"]])).replace("-", " "))}"')
     f = foto_inm(c, i)
     dentro = (f'<img src="{f["src_s"]}" alt="" loading="lazy" decoding="async" width="600" height="450">' if f
@@ -3402,6 +3418,16 @@ def ops_texto_ciudades(cs):
 inm_bio = orden_vitrina(todos_inm)
 sin_inv = [c for c in conjuntos if not c["inmuebles"]]
 opciones_conj = "".join(f'<option value="{c["slug"]}">{e(c["corto"])}</option>' for c in conjuntos if c["inmuebles"])
+_zon = {}
+for _c in conjuntos:
+    if _c["inmuebles"]:
+        _zon.setdefault((_c["ciudad"], _c["ciudad_slug"]), {})
+        if _c["zona_slug"]:
+            _zon[(_c["ciudad"], _c["ciudad_slug"])][_c["zona_slug"]] = _c["zona"]
+ZONAS_BIO = {z: f"{n}, {cn}" if cs != "bogota" else n for (cn, cs), zs in _zon.items() for z, n in zs.items()}
+opciones_zona = "".join(f'<optgroup label="{e(cn)}"><option value="c:{cs}">Toda {e(cn)}</option>'
+                        + "".join(f'<option value="{z}">{e(n)}</option>' for z, n in sorted(zs.items(), key=lambda x: slug(x[1]))) + '</optgroup>'
+                        for (cn, cs), zs in sorted(_zon.items(), key=lambda x: -sum(len(c["inmuebles"]) for c in conjuntos if c["ciudad_slug"] == x[0][1])))
 
 
 def tarjeta_conj_bio(c):
@@ -3427,6 +3453,7 @@ cuerpo_bio = f"""<div class="bio-hero">
 <select aria-label="Conjunto"><option value="">Todos los conjuntos</option>{opciones_conj}</select>
 </div>
 <div class="bio-f2" role="group" aria-label="Más filtros">
+<select class="bf-zn" aria-label="Ciudad o zona"><option value="">Ciudad o zona</option>{opciones_zona}</select>
 <select class="bf-pr" aria-label="Precio máximo"><option value="">Precio</option>
 <optgroup label="Arriendo (por mes)"><option value="arriendo:1000000">Arriendo hasta $1.000.000</option><option value="arriendo:1500000">Arriendo hasta $1.500.000</option><option value="arriendo:2000000">Arriendo hasta $2.000.000</option><option value="arriendo:3000000">Arriendo hasta $3.000.000</option></optgroup>
 <optgroup label="Venta"><option value="venta:200000000">Venta hasta $200 millones</option><option value="venta:300000000">Venta hasta $300 millones</option><option value="venta:500000000">Venta hasta $500 millones</option><option value="venta:800000000">Venta hasta $800 millones</option></optgroup></select>
@@ -3445,21 +3472,21 @@ cuerpo_bio = f"""<div class="bio-hero">
 <script>
 (function(){{
 var CN={json.dumps({k: v for k, v in sorted({(c["ciudad_slug"], c["ciudad"]) for c in conjuntos})}, ensure_ascii=False)};
-var q=new URLSearchParams(location.search),op=q.get('op')||'',cj=q.get('conjunto')||'',tp=q.get('tipo')||'',ci=q.get('ciudad')||'',TPG={{apartamento:['apartamento','apartaestudio','penthouse']}};
+var q=new URLSearchParams(location.search),op=q.get('op')||'',cj=q.get('conjunto')||'',tp=q.get('tipo')||'',ci=q.get('ciudad')||'',zn=q.get('zona')||'',ZN={json.dumps(ZONAS_BIO, ensure_ascii=False)},TPG={{apartamento:['apartamento','apartaestudio','penthouse']}};
 var bs=[].slice.call(document.querySelectorAll('.bio-filtros button')),sel=document.querySelector('.bio-filtros select');
 var cards=[].slice.call(document.querySelectorAll('.inv-bio .card')),out=document.querySelector('.bio-conteo'),sin=document.querySelector('.bio-sin');
-var F2=document.querySelector('.bio-f2'),fpr=F2.querySelector('.bf-pr'),fhb=F2.querySelector('.bf-hab'),ffo=F2.querySelector('.bf-foto'),fpe=F2.querySelector('.bf-precio'),lim=F2.querySelector('.bf-lim');
+var F2=document.querySelector('.bio-f2'),fpr=F2.querySelector('.bf-pr'),fhb=F2.querySelector('.bf-hab'),ffo=F2.querySelector('.bf-foto'),fpe=F2.querySelector('.bf-precio'),lim=F2.querySelector('.bf-lim'),fzn=F2.querySelector('.bf-zn');
 var mx=+(q.get('max')||0),hb=+(q.get('hab')||0);if(mx&&op)fpr.value=op+':'+mx;if(hb)fhb.value=String(Math.min(hb,4));if(q.get('foto')=='1')ffo.checked=true;if(q.get('conprecio')=='1')fpe.checked=true;
 var SH=document.querySelector('.bf-sh'),K=0,TPN={json.dumps({k: v[1].lower() for k, v in TIPOS.items()}, ensure_ascii=False)};
-function url(){{var u=new URLSearchParams(location.search),pv=fpr.value.split(':');[['op',op],['ciudad',ci],['conjunto',cj],['tipo',tp],['max',pv[1]||''],['hab',fhb.value],['foto',ffo.checked?'1':''],['conprecio',fpe.checked?'1':'']].forEach(function(x){{if(x[1])u.set(x[0],x[1]);else u.delete(x[0])}});u.delete('favs');var t=u.toString();return location.pathname+(t?'?'+t:'')}}
-function desc(){{var pv=fpr.value.split(':'),t=(tp&&TPN[tp])||'inmuebles';t+=op?' en '+op:'';if(cj&&sel.selectedIndex>0)t+=' en '+sel.options[sel.selectedIndex].text;else if(ci&&CN[ci])t+=' en '+CN[ci];
+function url(){{var u=new URLSearchParams(location.search),pv=fpr.value.split(':');[['op',op],['ciudad',ci],['zona',zn],['conjunto',cj],['tipo',tp],['max',pv[1]||''],['hab',fhb.value],['foto',ffo.checked?'1':''],['conprecio',fpe.checked?'1':'']].forEach(function(x){{if(x[1])u.set(x[0],x[1]);else u.delete(x[0])}});u.delete('favs');var t=u.toString();return location.pathname+(t?'?'+t:'')}}
+function desc(){{var pv=fpr.value.split(':'),t=(tp&&TPN[tp])||'inmuebles';t+=op?' en '+op:'';if(cj&&sel.selectedIndex>0)t+=' en '+sel.options[sel.selectedIndex].text;else if(zn&&ZN[zn])t+=' en '+ZN[zn];else if(ci&&CN[ci])t+=' en '+CN[ci];
  if(+pv[1])t+=' hasta $'+String(pv[1]).replace(/[0-9](?=([0-9]{{3}})+$)/g,'$&.');if(+fhb.value)t+=', '+fhb.value+' o más habitaciones';if(ffo.checked)t+=', con foto';if(fpe.checked)t+=', con precio';return t}}
-function go(){{var k=0;bs.forEach(function(b){{b.setAttribute('aria-pressed',b.dataset.op==op)}});sel.value=cj;
+function go(){{var k=0;bs.forEach(function(b){{b.setAttribute('aria-pressed',b.dataset.op==op)}});sel.value=cj;fzn.value=zn||(ci?'c:'+ci:'');
 var pv=fpr.value.split(':'),pmax=+pv[1]||0,hmin=+fhb.value||0;if(pmax&&op&&pv[0]!=op){{fpr.value='';pmax=0}}
-cards.forEach(function(c){{var d=c.dataset,pr=+d.precio||0,h=+d.hab||0;var ok=(!op||d.op==op)&&(!cj||d.conj==cj)&&(!ci||d.ciudad==ci)&&(!tp||(TPG[tp]||[tp]).indexOf(d.tipo)>-1)
+cards.forEach(function(c){{var d=c.dataset,pr=+d.precio||0,h=+d.hab||0;var ok=(!op||d.op==op)&&(!cj||d.conj==cj)&&(!ci||d.ciudad==ci)&&(!zn||d.zona==zn)&&(!tp||(TPG[tp]||[tp]).indexOf(d.tipo)>-1)
  &&(!pmax||(pr&&pr<=pmax))&&(!hmin||h>=hmin)&&(!ffo.checked||d.foto)&&(!fpe.checked||pr);c.hidden=!ok;if(ok)k++}});
-lim.hidden=!(pmax||hmin||ffo.checked||fpe.checked||op||cj||ci||tp);
-out.textContent=k+(k==1?' inmueble':' inmuebles')+(ci&&CN[ci]?' en '+CN[ci]:'');sin.hidden=k>0;K=k;
+lim.hidden=!(pmax||hmin||ffo.checked||fpe.checked||op||cj||ci||tp||zn);
+out.textContent=k+(k==1?' inmueble':' inmuebles')+(zn&&ZN[zn]?' en '+ZN[zn]:ci&&CN[ci]?' en '+CN[ci]:'');sin.hidden=k>0;K=k;
 SH.hidden=!(k&&!lim.hidden);try{{history.replaceState(history.state,'',url()+location.hash)}}catch(e){{}}}}
 SH.addEventListener('click',function(){{var u='{DOM}'+url().replace(/([?&])(fuente|utm_[a-z]+|fbclid|gclid)=[^&]*/g,'$1').replace(/[?&]+$/,'').replace(/&&+/g,'&').replace('?&','?'),t='Mira '+(K==1?'este inmueble':'estos '+K+' '+desc().replace(/^inmuebles/,'inmuebles'))+' en PETRA: ';
  window.gtag&&gtag('event','compartir_busqueda',{{n:K,operacion:op||'todas',ciudad:ci||'',transport_type:'beacon'}});
@@ -3467,10 +3494,11 @@ SH.addEventListener('click',function(){{var u='{DOM}'+url().replace(/([?&])(fuen
 fpr.addEventListener('change',function(){{var v=fpr.value.split(':')[0];if(v)op=v;go();window.gtag&&gtag('event','filtro_inmuebles',{{filtro:'precio',valor:fpr.value}})}});
 fhb.addEventListener('change',function(){{go();window.gtag&&gtag('event','filtro_inmuebles',{{filtro:'habitaciones',valor:fhb.value}})}});
 [ffo,fpe].forEach(function(x){{x.addEventListener('change',go)}});
-lim.addEventListener('click',function(){{op='';cj='';ci='';tp='';fpr.value='';fhb.value='';ffo.checked=fpe.checked=false;go()}});
+lim.addEventListener('click',function(){{op='';cj='';ci='';tp='';zn='';fpr.value='';fhb.value='';ffo.checked=fpe.checked=false;go()}});
 bs.forEach(function(b){{b.addEventListener('click',function(){{op=b.dataset.op;go()}})}});
-sel.addEventListener('change',function(){{cj=sel.value;if(cj)ci='';go()}});
-if(!sel.querySelector('option[value="'+cj+'"]'))cj='';if(!CN[ci])ci='';go();
+sel.addEventListener('change',function(){{cj=sel.value;if(cj){{ci='';zn=''}}go()}});
+fzn.addEventListener('change',function(){{var v=fzn.value;if(v.indexOf('c:')==0){{ci=v.slice(2);zn=''}}else{{zn=v;ci=''}}cj='';go();window.gtag&&gtag('event','filtro_inmuebles',{{filtro:'zona',valor:v}})}});
+if(!sel.querySelector('option[value="'+cj+'"]'))cj='';if(!CN[ci])ci='';if(!ZN[zn])zn='';if(zn)ci='';go();
 }})();
 </script>"""
 pagina("/inmobiliaria/",
