@@ -1006,6 +1006,10 @@ a.chip[data-asb]{text-decoration:none}a.chip[data-asb] svg{width:17px;height:17p
 .bf-lf small{display:block;color:#4A5C55;font-size:12.5px}.bf-lm{margin:6px 0 2px;font-size:13.5px;color:#B4471A;min-height:1em}
 .bf-ls{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:8px 0;font-size:14px;color:#0F2A22}.bf-ls button{border:0;background:none;padding:0;color:#0B6B3A;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
 .fv-st.bq-n{background:#E4F7D0;color:#1F5A14}
+.fv-box figure{overflow:hidden;width:min(1100px,92vw)}.fv-box img{width:100%;object-fit:contain;user-select:none;-webkit-user-select:none;will-change:transform}.fv-nav[hidden]{display:none}
+@media (max-width:640px){.fv-nav{top:auto;bottom:28px;margin-top:0;width:48px;height:48px}.fv-nav.izq{left:calc(50% - 64px)}.fv-nav.der{right:calc(50% - 64px)}}
+.fv-zh{display:block;color:#A9C4B9;font-size:12.5px;margin-top:4px}@media (hover:hover) and (pointer:fine){.fv-zh{font-size:0}.fv-zh::after{content:"Doble clic o rueda del mouse para ampliar";font-size:12.5px}}
+.cg-m img,.inm-f img{cursor:zoom-in}
 /* accesibilidad: contraste mínimo 4.5:1 en textos sobre naranja y verde */
 .btn.nar,.badge.venta,.ofc-b:not(.arriendo),.mas-of,.ed2c .mas-of,.fv-tag,.ot-b:not(.arriendo),.pill.nar,.agv,.ot-v:hover,#ofertas .ofc-b.venta{background:#B9531E!important;border-color:#B9531E}
 .ot-b.arriendo{background:#157A55!important}.ot-w{background:#178046!important}.mi .badge.arriendo{background:#157A55!important}
@@ -1094,13 +1098,23 @@ DL.addEventListener('click',function(){var a=document.createElement('a');a.href=
 <div class="cj-tabs" role="group" aria-label="Secciones"><button type="button" data-tab="fotos" aria-pressed="true"><svg class="ico i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-imagen"/></svg>Fotos</button><button type="button" data-tab="videos" aria-pressed="false"><svg class="ico i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg>Videos</button><a href="#otros"><svg class="ico i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-listado"/></svg>Inventario</a><a href="/conjuntos/conjunto-abundara-madrid-cundinamarca/#ubicacion"><svg class="ico i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg>Mapa</a><a href="/conjuntos/conjunto-abundara-madrid-cundinamarca/#zonas"><svg class="ico i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-personas"/></svg>Zonas comunes</a></div>
 <div class="cj-p" data-p="fotos"><div class="cg-vacio"><span><svg class="ico i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-imagen"/></svg></span><p>Aún no tenemos fotos publicadas de Conjunto Abundara.</p><a class="btn wa" href="https://wa.me/573001215868?text=Hola%2C%20vi%20Conjunto%20Abundara%20en%20soypetra.com.%20%C2%BFMe%20env%C3%ADan%20fotos%3F" target="_blank" rel="noopener" data-wa="Hola, vi Conjunto Abundara {origen}. ¿Me envían fotos?" data-conjunto="Conjunto Abundara" data-inmueble="ABU-37047" data-op="arriendo"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Pídelas por WhatsApp</a></div></div><div class="cj-p" data-p="videos" hidden><div class="cg-vacio"><span><svg class="ico i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg></span><p>Aún no tenemos videos publicados de Conjunto Abundara.</p><a class="btn wa" href="https://wa.me/573001215868?text=Hola%2C%20vi%20Conjunto%20Abundara%20en%20soypetra.com.%20%C2%BFMe%20env%C3%ADan%20un%20video%20del%20conjunto%3F" target="_blank" rel="noopener" data-wa="Hola, vi Conjunto Abundara {origen}. ¿Me envían un video del conjunto?" data-conjunto="Conjunto Abundara" data-inmueble="ABU-37047" data-op="arriendo"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Pide un video por WhatsApp</a></div></div>
 </section>
+
 <script>(function(){var S=document.querySelector('.cj');if(!S)return;
 function tab(t){S.querySelectorAll('.cj-tabs [data-tab]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.tab==t)});S.querySelectorAll('.cj-p').forEach(function(p){p.hidden=p.dataset.p!=t})}
 S.querySelectorAll('[data-tab]').forEach(function(b){b.addEventListener('click',function(){tab(b.dataset.tab)})});
 var g=S.querySelector('.cg');if(!g)return;var L=JSON.parse(g.dataset.g),k=0,im=g.querySelector('.cg-m img'),n=g.querySelector('.cg-n b');
 function ir(x){k=(x+L.length)%L.length;im.style.opacity=0;setTimeout(function(){im.src=L[k];im.style.opacity=1},150);n.textContent=k+1;g.querySelectorAll('.cg-t[data-n]').forEach(function(t){t.classList.toggle('on',+t.dataset.n==k)})}
 g.querySelectorAll('.cg-ar').forEach(function(b){b.addEventListener('click',function(){ir(k+(b.classList.contains('der')?1:-1))})});
-g.querySelectorAll('.cg-t[data-n]').forEach(function(t){t.addEventListener('click',function(){ir(+t.dataset.n)})})})();</script>
+g.querySelectorAll('.cg-t[data-n]').forEach(function(t){t.addEventListener('click',function(){ir(+t.dataset.n)})});
+var B=document.querySelector('.fv-box.inm-v');if(!B||!window.petraZoom)return;var vi=B.querySelector('img'),vc=B.querySelector('figcaption'),j=0;
+var rz=petraZoom(vi,B,function(d){ver(j+d)});
+function ver(x){rz();j=(x+L.length)%L.length;vi.src=L[j];vc.textContent=(j+1)+' / '+L.length;B.hidden=false;document.body.style.overflow='hidden'}
+function cerrar(){B.hidden=true;document.body.style.overflow=''}
+im.addEventListener('click',function(){ver(k);window.gtag&&gtag('event','ver_foto_grande',{})});
+var f1=document.querySelector('.inm-f img');if(f1)f1.addEventListener('click',function(){var x=L.indexOf(f1.getAttribute('src'));ver(x<0?0:x);window.gtag&&gtag('event','ver_foto_grande',{})});
+B.querySelector('.fv-x').onclick=cerrar;B.querySelector('.fv-nav.izq').onclick=function(){ver(j-1)};B.querySelector('.fv-nav.der').onclick=function(){ver(j+1)};
+if(L.length<2)B.querySelectorAll('.fv-nav').forEach(function(b){b.hidden=true});
+B.addEventListener('click',function(ev){if(ev.target===B)cerrar()});document.addEventListener('keydown',function(ev){if(B.hidden)return;if(ev.key=='Escape')cerrar();if(ev.key=='ArrowRight')ver(j+1);if(ev.key=='ArrowLeft')ver(j-1)})})();</script>
 <section class="ots" id="otros" aria-labelledby="otros-t"><h2 id="otros-t">Otros inmuebles en Conjunto Abundara</h2><div class="ot-l"><article class="ot" data-op="arriendo">
 <span class="ot-b arriendo">Arriendo</span>
 <button type="button" class="fav" data-cod="ABU-37046" data-t="Apartamento en arriendo" data-cj="Conjunto Abundara" data-p="$950.000 / mes" data-u="/conjuntos/conjunto-abundara-madrid-cundinamarca/apartamento-en-arriendo-abu-37046/" data-m2="65" data-hab="3" data-ba="2" data-pr="950000" data-op="arriendo" aria-pressed="false" aria-label="Guardar ABU-37046 en favoritos"><svg class="ico i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-corazon"/></svg></button>
