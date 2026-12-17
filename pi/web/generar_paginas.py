@@ -1301,6 +1301,8 @@ article[data-pz]:empty{min-height:340px;background:linear-gradient(90deg,#EEF3F0
 .faq-cj{border-radius:28px;padding:clamp(22px,3vw,40px)!important;margin:28px 0}.faq-cj .faq-h h2{font-size:clamp(26px,2.6vw,38px)}
 a.chip[data-asb]{text-decoration:none}a.chip[data-asb] svg{width:17px;height:17px;color:#4E9A1C}
 .ret-p{margin:4px 0 14px;color:#4A5E57}.ret-p b{color:#0B3B2C}
+.bio-ch{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:4px 2px 12px}.bio-ch .bio-conteo{margin:0}
+.bf-sh{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;border:1.5px solid #0B3B2C;background:#fff;color:#0B3B2C;font:inherit;font-weight:700;font-size:14px;cursor:pointer}.bf-sh[hidden]{display:none}.bf-sh .ico{width:16px!important;height:16px!important;min-width:0!important}.bf-sh:hover{background:#F2FAE0}
 /* accesibilidad: contraste mínimo 4.5:1 en textos sobre naranja y verde */
 .btn.nar,.badge.venta,.ofc-b:not(.arriendo),.mas-of,.ed2c .mas-of,.fv-tag,.ot-b:not(.arriendo),.pill.nar,.agv,.ot-v:hover,#ofertas .ofc-b.venta{background:#B9531E!important;border-color:#B9531E}
 .ot-b.arriendo{background:#157A55!important}.ot-w{background:#178046!important}.mi .badge.arriendo{background:#157A55!important}
@@ -3435,7 +3437,7 @@ cuerpo_bio = f"""<div class="bio-hero">
 </div>
 {(f'<a class="bf-rp" href="/recien-publicados/">{icono("calendario")}Ver solo los recién publicados <b>{sum(1 for _c, _i in todos_inm if es_nuevo(_i))}</b></a>') if any(es_nuevo(_i) for _c, _i in todos_inm) else ''}
 <button type="button" class="bf-asb" data-asb>{icono('lupa')}¿No sabes por dónde empezar? <b>Te ayudamos en 3 pasos</b></button>
-<p class="bio-conteo" id="resultados-asb" aria-live="polite"></p>
+<div class="bio-ch"><p class="bio-conteo" id="resultados-asb" aria-live="polite"></p><button type="button" class="bf-sh" hidden><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Compartir esta búsqueda</button></div>
 <h2 class="sr">Inmuebles disponibles</h2><div class="bio-grid inv-bio">{lista_pz(inm_bio, "inm")}</div>
 <p class="bio-sin" hidden>No hay inmuebles con ese filtro ahora. {boton_wa("Hola, vi {origen} los inmuebles. ¿Qué tienen disponible?", 'Contáctanos', '', '', '')}</p>
 {('<section aria-labelledby="mas-t"><h2 id="mas-t">Más conjuntos</h2><div class="bio-grid">' + ''.join(tarjeta_conj_bio(c) for c in sin_inv) + '</div></section>') if sin_inv else ''}
@@ -3447,17 +3449,25 @@ var q=new URLSearchParams(location.search),op=q.get('op')||'',cj=q.get('conjunto
 var bs=[].slice.call(document.querySelectorAll('.bio-filtros button')),sel=document.querySelector('.bio-filtros select');
 var cards=[].slice.call(document.querySelectorAll('.inv-bio .card')),out=document.querySelector('.bio-conteo'),sin=document.querySelector('.bio-sin');
 var F2=document.querySelector('.bio-f2'),fpr=F2.querySelector('.bf-pr'),fhb=F2.querySelector('.bf-hab'),ffo=F2.querySelector('.bf-foto'),fpe=F2.querySelector('.bf-precio'),lim=F2.querySelector('.bf-lim');
-var mx=+(q.get('max')||0),hb=+(q.get('hab')||0);if(mx&&op)fpr.value=op+':'+mx;if(hb)fhb.value=String(Math.min(hb,4));
+var mx=+(q.get('max')||0),hb=+(q.get('hab')||0);if(mx&&op)fpr.value=op+':'+mx;if(hb)fhb.value=String(Math.min(hb,4));if(q.get('foto')=='1')ffo.checked=true;if(q.get('conprecio')=='1')fpe.checked=true;
+var SH=document.querySelector('.bf-sh'),K=0,TPN={json.dumps({k: v[1].lower() for k, v in TIPOS.items()}, ensure_ascii=False)};
+function url(){{var u=new URLSearchParams(location.search),pv=fpr.value.split(':');[['op',op],['ciudad',ci],['conjunto',cj],['tipo',tp],['max',pv[1]||''],['hab',fhb.value],['foto',ffo.checked?'1':''],['conprecio',fpe.checked?'1':'']].forEach(function(x){{if(x[1])u.set(x[0],x[1]);else u.delete(x[0])}});u.delete('favs');var t=u.toString();return location.pathname+(t?'?'+t:'')}}
+function desc(){{var pv=fpr.value.split(':'),t=(tp&&TPN[tp])||'inmuebles';t+=op?' en '+op:'';if(cj&&sel.selectedIndex>0)t+=' en '+sel.options[sel.selectedIndex].text;else if(ci&&CN[ci])t+=' en '+CN[ci];
+ if(+pv[1])t+=' hasta $'+String(pv[1]).replace(/[0-9](?=([0-9]{{3}})+$)/g,'$&.');if(+fhb.value)t+=', '+fhb.value+' o más habitaciones';if(ffo.checked)t+=', con foto';if(fpe.checked)t+=', con precio';return t}}
 function go(){{var k=0;bs.forEach(function(b){{b.setAttribute('aria-pressed',b.dataset.op==op)}});sel.value=cj;
 var pv=fpr.value.split(':'),pmax=+pv[1]||0,hmin=+fhb.value||0;if(pmax&&op&&pv[0]!=op){{fpr.value='';pmax=0}}
 cards.forEach(function(c){{var d=c.dataset,pr=+d.precio||0,h=+d.hab||0;var ok=(!op||d.op==op)&&(!cj||d.conj==cj)&&(!ci||d.ciudad==ci)&&(!tp||(TPG[tp]||[tp]).indexOf(d.tipo)>-1)
  &&(!pmax||(pr&&pr<=pmax))&&(!hmin||h>=hmin)&&(!ffo.checked||d.foto)&&(!fpe.checked||pr);c.hidden=!ok;if(ok)k++}});
-lim.hidden=!(pmax||hmin||ffo.checked||fpe.checked||op||cj||ci);
-out.textContent=k+(k==1?' inmueble':' inmuebles')+(ci&&CN[ci]?' en '+CN[ci]:'');sin.hidden=k>0;}}
+lim.hidden=!(pmax||hmin||ffo.checked||fpe.checked||op||cj||ci||tp);
+out.textContent=k+(k==1?' inmueble':' inmuebles')+(ci&&CN[ci]?' en '+CN[ci]:'');sin.hidden=k>0;K=k;
+SH.hidden=!(k&&!lim.hidden);try{{history.replaceState(history.state,'',url()+location.hash)}}catch(e){{}}}}
+SH.addEventListener('click',function(){{var u='{DOM}'+url().replace(/([?&])(fuente|utm_[a-z]+|fbclid|gclid)=[^&]*/g,'$1').replace(/[?&]+$/,'').replace(/&&+/g,'&').replace('?&','?'),t='Mira '+(K==1?'este inmueble':'estos '+K+' '+desc().replace(/^inmuebles/,'inmuebles'))+' en PETRA: ';
+ window.gtag&&gtag('event','compartir_busqueda',{{n:K,operacion:op||'todas',ciudad:ci||'',transport_type:'beacon'}});
+ if(navigator.share)navigator.share({{title:'Inmuebles en PETRA',text:t,url:u}}).catch(function(){{}});else window.open('https://wa.me/?text='+encodeURIComponent(t+u),'_blank','noopener')}});
 fpr.addEventListener('change',function(){{var v=fpr.value.split(':')[0];if(v)op=v;go();window.gtag&&gtag('event','filtro_inmuebles',{{filtro:'precio',valor:fpr.value}})}});
 fhb.addEventListener('change',function(){{go();window.gtag&&gtag('event','filtro_inmuebles',{{filtro:'habitaciones',valor:fhb.value}})}});
 [ffo,fpe].forEach(function(x){{x.addEventListener('change',go)}});
-lim.addEventListener('click',function(){{op='';cj='';ci='';fpr.value='';fhb.value='';ffo.checked=fpe.checked=false;go()}});
+lim.addEventListener('click',function(){{op='';cj='';ci='';tp='';fpr.value='';fhb.value='';ffo.checked=fpe.checked=false;go()}});
 bs.forEach(function(b){{b.addEventListener('click',function(){{op=b.dataset.op;go()}})}});
 sel.addEventListener('change',function(){{cj=sel.value;if(cj)ci='';go()}});
 if(!sel.querySelector('option[value="'+cj+'"]'))cj='';if(!CN[ci])ci='';go();
