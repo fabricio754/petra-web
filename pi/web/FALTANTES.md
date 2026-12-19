@@ -1,6 +1,6 @@
 # Datos que faltan
 
-Generado el 2026-12-18 por `pi/web/generar_paginas.py`. Mientras falten, la web muestra «Consultar».
+Generado el 2026-12-19 por `pi/web/generar_paginas.py`. Mientras falten, la web muestra «Consultar».
 
 
 ## Torres de Sevilla II
@@ -205,8 +205,13 @@ Generado el 2026-12-18 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - MIT-70: falta baños
 - MIT-71: falta habitaciones
 - MIT-71: falta baños
+- MIT-73: falta precio
+- MIT-73: falta habitaciones
+- MIT-73: falta baños
 - MIT-76: falta habitaciones
 - MIT-76: falta baños
+- MIT-77: falta habitaciones
+- MIT-77: falta baños
 - MIT-78: falta habitaciones
 - MIT-78: falta baños
 - MIT-79: falta habitaciones
@@ -227,6 +232,10 @@ Generado el 2026-12-18 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - MIT-85: falta m²
 - MIT-85: falta habitaciones
 - MIT-85: falta baños
+- MIT-86: falta precio
+- MIT-86: falta m²
+- MIT-86: falta habitaciones
+- MIT-86: falta baños
 - MIT-87: falta habitaciones
 - MIT-87: falta baños
 - MIT-88: falta habitaciones
@@ -239,6 +248,10 @@ Generado el 2026-12-18 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - MIT-92: falta baños
 - MIT-94: falta habitaciones
 - MIT-94: falta baños
+- MIT-96: falta precio
+- MIT-96: falta m²
+- MIT-96: falta habitaciones
+- MIT-96: falta baños
 - MIT-98: falta habitaciones
 - MIT-98: falta baños
 - MIT-99: falta precio
@@ -248,12 +261,22 @@ Generado el 2026-12-18 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - MIT-100: falta baños
 - MIT-105: falta habitaciones
 - MIT-105: falta baños
+- MIT-107: falta precio
+- MIT-107: falta m²
+- MIT-107: falta habitaciones
+- MIT-107: falta baños
 - MIT-108: falta precio
 - MIT-108: falta m²
 - MIT-108: falta habitaciones
 - MIT-108: falta baños
+- MIT-109: falta habitaciones
+- MIT-109: falta baños
 - MIT-111: falta habitaciones
 - MIT-111: falta baños
+- MIT-112: falta precio
+- MIT-112: falta m²
+- MIT-112: falta habitaciones
+- MIT-112: falta baños
 - MIT-114: falta precio
 - MIT-114: falta habitaciones
 - MIT-114: falta baños
@@ -287,6 +310,22 @@ Generado el 2026-12-18 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - MIT-130: falta m²
 - MIT-130: falta habitaciones
 - MIT-130: falta baños
+- MIT-37140: falta precio
+- MIT-37140: falta m²
+- MIT-37140: falta habitaciones
+- MIT-37140: falta baños
+- MIT-37141: falta precio
+- MIT-37141: falta m²
+- MIT-37143: falta precio
+- MIT-37143: falta m²
+- MIT-37144: falta precio
+- MIT-37144: falta m²
+- MIT-37144: falta habitaciones
+- MIT-37144: falta baños
+- MIT-37145: falta precio
+- MIT-37145: falta baños
+- MIT-37146: falta precio
+- MIT-37146: falta baños
 
 ## Ciudad Tintal SM5 SL3
 - conjunto: faltan fotos del conjunto (fachada, zonas comunes)

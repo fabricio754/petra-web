@@ -694,6 +694,16 @@
           "wa_anunciante": "573158694840"
         },
         {
+          "ref": "MIT-73",
+          "codigo": "MIT-73",
+          "id_db": 73,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "m2": 73,
+          "publicado": "2026-11-06",
+          "wa_anunciante": "573125325902"
+        },
+        {
           "ref": "MIT-76",
           "codigo": "MIT-76",
           "id_db": 76,
@@ -703,6 +713,17 @@
           "m2": 72,
           "publicado": "2026-11-06",
           "wa_anunciante": "573004786885"
+        },
+        {
+          "ref": "MIT-77",
+          "codigo": "MIT-77",
+          "id_db": 77,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "precio": 1800000,
+          "m2": 75,
+          "publicado": "2026-11-06",
+          "wa_anunciante": "573142370046"
         },
         {
           "ref": "MIT-78",
@@ -776,6 +797,15 @@
           "wa_anunciante": "573017365864"
         },
         {
+          "ref": "MIT-86",
+          "codigo": "MIT-86",
+          "id_db": 86,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-11-06",
+          "wa_anunciante": "573138864328"
+        },
+        {
           "ref": "MIT-87",
           "codigo": "MIT-87",
           "id_db": 87,
@@ -842,6 +872,15 @@
           "wa_anunciante": "573166225706"
         },
         {
+          "ref": "MIT-96",
+          "codigo": "MIT-96",
+          "id_db": 96,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-11-06",
+          "wa_anunciante": "573209021787"
+        },
+        {
           "ref": "MIT-98",
           "codigo": "MIT-98",
           "id_db": 98,
@@ -885,6 +924,15 @@
           "wa_anunciante": "573132262130"
         },
         {
+          "ref": "MIT-107",
+          "codigo": "MIT-107",
+          "id_db": 107,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "publicado": "2026-11-10",
+          "wa_anunciante": "573178862234"
+        },
+        {
           "ref": "MIT-108",
           "codigo": "MIT-108",
           "id_db": 108,
@@ -892,6 +940,17 @@
           "operacion": "arriendo",
           "publicado": "2026-11-10",
           "wa_anunciante": "573223453477"
+        },
+        {
+          "ref": "MIT-109",
+          "codigo": "MIT-109",
+          "id_db": 109,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "precio": 1400000,
+          "m2": 60,
+          "publicado": "2026-11-10",
+          "wa_anunciante": "573017258581"
         },
         {
           "ref": "MIT-111",
@@ -903,6 +962,15 @@
           "m2": 80,
           "publicado": "2026-11-10",
           "wa_anunciante": "573115624288"
+        },
+        {
+          "ref": "MIT-112",
+          "codigo": "MIT-112",
+          "id_db": 112,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "publicado": "2026-11-10",
+          "wa_anunciante": "573046005030"
         },
         {
           "ref": "MIT-114",
@@ -987,6 +1055,68 @@
           "operacion": "arriendo",
           "publicado": "2026-11-10",
           "wa_anunciante": "573123261263"
+        },
+        {
+          "ref": "MIT-37140",
+          "codigo": "MIT-37140",
+          "id_db": 37140,
+          "tipo": "parqueadero",
+          "operacion": "arriendo",
+          "publicado": "2026-12-18",
+          "wa_anunciante": "573142370046"
+        },
+        {
+          "ref": "MIT-37141",
+          "codigo": "MIT-37141",
+          "id_db": 37141,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "habitaciones": 3,
+          "banos": 2,
+          "publicado": "2026-12-18",
+          "wa_anunciante": "573046005030"
+        },
+        {
+          "ref": "MIT-37143",
+          "codigo": "MIT-37143",
+          "id_db": 37143,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "habitaciones": 3,
+          "banos": 2,
+          "publicado": "2026-12-18",
+          "wa_anunciante": "573114518033"
+        },
+        {
+          "ref": "MIT-37144",
+          "codigo": "MIT-37144",
+          "id_db": 37144,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "publicado": "2026-12-18",
+          "wa_anunciante": "573008290020"
+        },
+        {
+          "ref": "MIT-37145",
+          "codigo": "MIT-37145",
+          "id_db": 37145,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "m2": 83,
+          "habitaciones": 3,
+          "publicado": "2026-12-18",
+          "wa_anunciante": "573228677235"
+        },
+        {
+          "ref": "MIT-37146",
+          "codigo": "MIT-37146",
+          "id_db": 37146,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "m2": 83,
+          "habitaciones": 3,
+          "publicado": "2026-12-18",
+          "wa_anunciante": "573228677235"
         }
       ],
       "origen": "massi-db",

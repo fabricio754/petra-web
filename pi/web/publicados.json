@@ -3337,6 +3337,13 @@
   "tipo": "Apartamento",
   "p": 1480000
  },
+ "/conjuntos/mitika-zipaquira/apartamento-en-arriendo-mit-107/": {
+  "cj": "mitika-zipaquira",
+  "c": "MIT-107",
+  "t": "Apartamento en arriendo en Mitika, Zipaquirá · Código MIT-107",
+  "op": "arriendo",
+  "tipo": "Apartamento"
+ },
  "/conjuntos/mitika-zipaquira/apartamento-en-arriendo-mit-108/": {
   "cj": "mitika-zipaquira",
   "c": "MIT-108",
@@ -3344,10 +3351,46 @@
   "op": "arriendo",
   "tipo": "Apartamento"
  },
+ "/conjuntos/mitika-zipaquira/apartamento-en-arriendo-mit-109/": {
+  "cj": "mitika-zipaquira",
+  "c": "MIT-109",
+  "t": "Apartamento en arriendo en Mitika, Zipaquirá · 60 m²",
+  "op": "arriendo",
+  "tipo": "Apartamento",
+  "p": 1400000
+ },
+ "/conjuntos/mitika-zipaquira/apartamento-en-arriendo-mit-112/": {
+  "cj": "mitika-zipaquira",
+  "c": "MIT-112",
+  "t": "Apartamento en arriendo en Mitika, Zipaquirá · Código MIT-112",
+  "op": "arriendo",
+  "tipo": "Apartamento"
+ },
  "/conjuntos/mitika-zipaquira/apartamento-en-arriendo-mit-121/": {
   "cj": "mitika-zipaquira",
   "c": "MIT-121",
   "t": "Apartamento en arriendo en Mitika, Zipaquirá · Código MIT-121",
+  "op": "arriendo",
+  "tipo": "Apartamento"
+ },
+ "/conjuntos/mitika-zipaquira/apartamento-en-arriendo-mit-37143/": {
+  "cj": "mitika-zipaquira",
+  "c": "MIT-37143",
+  "t": "Apartamento en arriendo en Mitika, Zipaquirá · 3 hab",
+  "op": "arriendo",
+  "tipo": "Apartamento"
+ },
+ "/conjuntos/mitika-zipaquira/apartamento-en-arriendo-mit-37144/": {
+  "cj": "mitika-zipaquira",
+  "c": "MIT-37144",
+  "t": "Apartamento en arriendo en Mitika, Zipaquirá · Código MIT-37144",
+  "op": "arriendo",
+  "tipo": "Apartamento"
+ },
+ "/conjuntos/mitika-zipaquira/apartamento-en-arriendo-mit-37145/": {
+  "cj": "mitika-zipaquira",
+  "c": "MIT-37145",
+  "t": "Apartamento en arriendo en Mitika, Zipaquirá · 3 hab · 83 m²",
   "op": "arriendo",
   "tipo": "Apartamento"
  },
@@ -3366,6 +3409,13 @@
   "tipo": "Apartamento",
   "p": 1600000
  },
+ "/conjuntos/mitika-zipaquira/apartamento-en-arriendo-mit-73/": {
+  "cj": "mitika-zipaquira",
+  "c": "MIT-73",
+  "t": "Apartamento en arriendo en Mitika, Zipaquirá · 73 m²",
+  "op": "arriendo",
+  "tipo": "Apartamento"
+ },
  "/conjuntos/mitika-zipaquira/apartamento-en-arriendo-mit-76/": {
   "cj": "mitika-zipaquira",
   "c": "MIT-76",
@@ -3373,6 +3423,14 @@
   "op": "arriendo",
   "tipo": "Apartamento",
   "p": 1820000
+ },
+ "/conjuntos/mitika-zipaquira/apartamento-en-arriendo-mit-77/": {
+  "cj": "mitika-zipaquira",
+  "c": "MIT-77",
+  "t": "Apartamento en arriendo en Mitika, Zipaquirá · 75 m²",
+  "op": "arriendo",
+  "tipo": "Apartamento",
+  "p": 1800000
  },
  "/conjuntos/mitika-zipaquira/apartamento-en-arriendo-mit-88/": {
   "cj": "mitika-zipaquira",
@@ -3428,6 +3486,20 @@
   "tipo": "Apartamento",
   "p": 310000000
  },
+ "/conjuntos/mitika-zipaquira/apartamento-en-venta-mit-37141/": {
+  "cj": "mitika-zipaquira",
+  "c": "MIT-37141",
+  "t": "Apartamento en venta en Mitika, Zipaquirá · 3 hab",
+  "op": "venta",
+  "tipo": "Apartamento"
+ },
+ "/conjuntos/mitika-zipaquira/apartamento-en-venta-mit-37146/": {
+  "cj": "mitika-zipaquira",
+  "c": "MIT-37146",
+  "t": "Apartamento en venta en Mitika, Zipaquirá · 3 hab · 83 m²",
+  "op": "venta",
+  "tipo": "Apartamento"
+ },
  "/conjuntos/mitika-zipaquira/apartamento-en-venta-mit-78/": {
   "cj": "mitika-zipaquira",
   "c": "MIT-78",
@@ -3481,6 +3553,13 @@
   "op": "venta",
   "tipo": "Apartamento"
  },
+ "/conjuntos/mitika-zipaquira/apartamento-en-venta-mit-86/": {
+  "cj": "mitika-zipaquira",
+  "c": "MIT-86",
+  "t": "Apartamento en venta en Mitika, Zipaquirá · Código MIT-86",
+  "op": "venta",
+  "tipo": "Apartamento"
+ },
  "/conjuntos/mitika-zipaquira/apartamento-en-venta-mit-87/": {
   "cj": "mitika-zipaquira",
   "c": "MIT-87",
@@ -3519,6 +3598,13 @@
   "op": "venta",
   "tipo": "Apartamento",
   "p": 365000000
+ },
+ "/conjuntos/mitika-zipaquira/apartamento-en-venta-mit-96/": {
+  "cj": "mitika-zipaquira",
+  "c": "MIT-96",
+  "t": "Apartamento en venta en Mitika, Zipaquirá · Código MIT-96",
+  "op": "venta",
+  "tipo": "Apartamento"
  },
  "/conjuntos/mitika-zipaquira/apartamento-en-venta-mit-98/": {
   "cj": "mitika-zipaquira",
@@ -3567,6 +3653,13 @@
   "cj": "mitika-zipaquira",
   "c": "MIT-130",
   "t": "Parqueadero en arriendo en Mitika, Zipaquirá · Código MIT-130",
+  "op": "arriendo",
+  "tipo": "Parqueadero"
+ },
+ "/conjuntos/mitika-zipaquira/parqueadero-en-arriendo-mit-37140/": {
+  "cj": "mitika-zipaquira",
+  "c": "MIT-37140",
+  "t": "Parqueadero en arriendo en Mitika, Zipaquirá · Código MIT-37140",
   "op": "arriendo",
   "tipo": "Parqueadero"
  },
