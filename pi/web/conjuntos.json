@@ -6200,6 +6200,8 @@
           "id_db": 36874,
           "tipo": "apartamento",
           "operacion": "venta",
+          "habitaciones": 2,
+          "banos": 1,
           "publicado": "2026-12-05",
           "wa_anunciante": "573164384958"
         },

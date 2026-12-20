@@ -1995,8 +1995,6 @@ Generado el 2026-12-20 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - conjunto: falta texto propio (~300 palabras; hoy 0)
 - SFT-36874: falta precio
 - SFT-36874: falta m²
-- SFT-36874: falta habitaciones
-- SFT-36874: falta baños
 - SFT-36875: falta precio
 - SFT-36875: falta m²
 - SFT-36875: falta baños
