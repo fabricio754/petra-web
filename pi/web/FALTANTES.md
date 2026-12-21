@@ -191,6 +191,10 @@ Generado el 2026-12-21 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - SAU-213: falta baños
 - SAU-214: falta habitaciones
 - SAU-214: falta baños
+- SAU-37147: falta precio
+- SAU-37147: falta m²
+- SAU-37147: falta habitaciones
+- SAU-37147: falta baños
 
 ## Mitika
 - conjunto: falta barrio

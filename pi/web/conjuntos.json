@@ -640,6 +640,15 @@
           "m2": 72,
           "publicado": "2026-11-26",
           "wa_anunciante": "573123516351"
+        },
+        {
+          "ref": "SAU-37147",
+          "codigo": "SAU-37147",
+          "id_db": 37147,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "publicado": "2026-12-21",
+          "wa_anunciante": "573124506369"
         }
       ],
       "origen": "massi-db",
@@ -6205,7 +6214,7 @@
           "habitaciones": 2,
           "banos": 1,
           "publicado": "2026-12-05",
-          "wa_anunciante": "573164384958"
+          "wa_anunciante": "573001215868"
         },
         {
           "ref": "SFT-36875",
