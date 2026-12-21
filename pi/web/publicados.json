@@ -4488,9 +4488,10 @@
  "/conjuntos/santa-fe-el-tintal-etapa-3-bogota/apartamento-en-venta-sft-36874/": {
   "cj": "santa-fe-el-tintal-etapa-3-bogota",
   "c": "SFT-36874",
-  "t": "Apartamento en venta en Santa Fe el Tintal Etapa 3, Tintal (Kennedy), Bogotá · 2 hab",
+  "t": "Apartamento en venta en Santa Fe el Tintal Etapa 3, Tintal (Kennedy), Bogotá · 2 hab · 43 m²",
   "op": "venta",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 210000000
  },
  "/conjuntos/santa-fe-el-tintal-etapa-3-bogota/apartamento-en-venta-sft-36875/": {
   "cj": "santa-fe-el-tintal-etapa-3-bogota",

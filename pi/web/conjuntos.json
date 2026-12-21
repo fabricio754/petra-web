@@ -6200,6 +6200,8 @@
           "id_db": 36874,
           "tipo": "apartamento",
           "operacion": "venta",
+          "precio": 210000000,
+          "m2": 43,
           "habitaciones": 2,
           "banos": 1,
           "publicado": "2026-12-05",

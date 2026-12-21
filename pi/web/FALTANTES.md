@@ -1,6 +1,6 @@
 # Datos que faltan
 
-Generado el 2026-12-20 por `pi/web/generar_paginas.py`. Mientras falten, la web muestra «Consultar».
+Generado el 2026-12-21 por `pi/web/generar_paginas.py`. Mientras falten, la web muestra «Consultar».
 
 
 ## Torres de Sevilla II
@@ -1993,8 +1993,6 @@ Generado el 2026-12-20 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - conjunto: faltan videos (YouTube)
 - conjunto: faltan zonas comunes
 - conjunto: falta texto propio (~300 palabras; hoy 0)
-- SFT-36874: falta precio
-- SFT-36874: falta m²
 - SFT-36875: falta precio
 - SFT-36875: falta m²
 - SFT-36875: falta baños
