@@ -6,13 +6,8 @@ Generado el 2026-12-22 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 ## Torres de Sevilla II
 - conjunto: faltan videos (YouTube)
 - conjunto: faltan zonas comunes
-- TS2-56: falta precio
-- TS2-56: falta habitaciones
-- TS2-56: falta baños
-- TS2-57: falta precio
 - TS2-57: falta habitaciones
 - TS2-57: falta baños
-- TS2-61: falta precio
 - TS2-61: falta habitaciones
 - TS2-61: falta baños
 - TS2-62: falta precio
@@ -20,7 +15,6 @@ Generado el 2026-12-22 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - TS2-62: falta baños
 - TS2-64: falta precio
 - TS2-64: falta m²
-- TS2-66: falta precio
 - TS2-67: falta precio
 - TS2-119: falta habitaciones
 - TS2-119: falta baños
@@ -35,12 +29,8 @@ Generado el 2026-12-22 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - CT1-142: falta m²
 - CT1-142: falta habitaciones
 - CT1-142: falta baños
-- CT1-143: falta precio
-- CT1-143: falta m²
 - CT1-143: falta habitaciones
 - CT1-143: falta baños
-- CT1-144: falta precio
-- CT1-144: falta m²
 - CT1-144: falta habitaciones
 - CT1-144: falta baños
 - CT1-145: falta precio
@@ -63,8 +53,6 @@ Generado el 2026-12-22 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - CT1-152: falta m²
 - CT1-152: falta habitaciones
 - CT1-152: falta baños
-- CT1-154: falta precio
-- CT1-154: falta m²
 - CT1-154: falta habitaciones
 - CT1-154: falta baños
 - CT1-155: falta precio
@@ -77,7 +65,6 @@ Generado el 2026-12-22 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - CT1-157: falta precio
 - CT1-157: falta m²
 - CT1-157: falta baños
-- CT1-172: falta precio
 - CT1-172: falta m²
 - CT1-172: falta habitaciones
 - CT1-172: falta baños
@@ -171,7 +158,6 @@ Generado el 2026-12-22 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - SAU-197: falta m²
 - SAU-197: falta habitaciones
 - SAU-197: falta baños
-- SAU-198: falta precio
 - SAU-198: falta m²
 - SAU-198: falta habitaciones
 - SAU-198: falta baños
@@ -209,9 +195,6 @@ Generado el 2026-12-22 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - MIT-70: falta baños
 - MIT-71: falta habitaciones
 - MIT-71: falta baños
-- MIT-73: falta precio
-- MIT-73: falta habitaciones
-- MIT-73: falta baños
 - MIT-76: falta habitaciones
 - MIT-76: falta baños
 - MIT-77: falta habitaciones
@@ -258,17 +241,12 @@ Generado el 2026-12-22 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - MIT-96: falta baños
 - MIT-98: falta habitaciones
 - MIT-98: falta baños
-- MIT-99: falta precio
 - MIT-99: falta habitaciones
 - MIT-99: falta baños
 - MIT-100: falta habitaciones
 - MIT-100: falta baños
 - MIT-105: falta habitaciones
 - MIT-105: falta baños
-- MIT-107: falta precio
-- MIT-107: falta m²
-- MIT-107: falta habitaciones
-- MIT-107: falta baños
 - MIT-108: falta precio
 - MIT-108: falta m²
 - MIT-108: falta habitaciones
@@ -298,14 +276,6 @@ Generado el 2026-12-22 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - MIT-121: falta m²
 - MIT-121: falta habitaciones
 - MIT-121: falta baños
-- MIT-122: falta precio
-- MIT-122: falta m²
-- MIT-122: falta habitaciones
-- MIT-122: falta baños
-- MIT-126: falta precio
-- MIT-126: falta m²
-- MIT-126: falta habitaciones
-- MIT-126: falta baños
 - MIT-129: falta precio
 - MIT-129: falta m²
 - MIT-129: falta habitaciones
@@ -320,8 +290,6 @@ Generado el 2026-12-22 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - MIT-37140: falta baños
 - MIT-37141: falta precio
 - MIT-37141: falta m²
-- MIT-37143: falta precio
-- MIT-37143: falta m²
 - MIT-37145: falta precio
 - MIT-37145: falta baños
 - MIT-37146: falta precio
@@ -1205,7 +1173,6 @@ Generado el 2026-12-22 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - conjunto: faltan videos (YouTube)
 - conjunto: faltan zonas comunes
 - conjunto: falta texto propio (~300 palabras; hoy 0)
-- MM-217: falta precio
 - MM-217: falta m²
 - MM-217: falta habitaciones
 - MM-217: falta baños
@@ -2681,7 +2648,27 @@ Generado el 2026-12-22 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - PRO-37137: falta m²
 
 ## Casas del Prado
-- conjunto sin publicar: falta barrio
+- conjunto: falta localidad
+- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- CP-37148: falta precio
+- CP-37148: falta m²
+- CP-37148: falta habitaciones
+- CP-37148: falta baños
+- CP-37149: falta precio
+- CP-37149: falta m²
+- CP-37149: falta habitaciones
+- CP-37149: falta baños
+- CP-37150: falta precio
+- CP-37150: falta m²
+- CP-37150: falta habitaciones
+- CP-37150: falta baños
+- CP-37151: falta precio
+- CP-37151: falta m²
+- CP-37151: falta habitaciones
+- CP-37151: falta baños
 
 ## Bonavista 170
 - conjunto: falta localidad
@@ -2825,3 +2812,18 @@ Generado el 2026-12-22 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - VO-37210: falta m²
 - VO-37210: falta habitaciones
 - VO-37210: falta baños
+
+## Chocita 2
+- conjunto: falta localidad
+- conjunto: falta enlace de Google Maps
+- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- C2-37211: falta precio
+- C2-37211: falta m²
+- C2-37211: falta habitaciones
+- C2-37211: falta baños
+
+## Chocita 5 y 6
+- conjunto sin publicar: falta barrio, direccion

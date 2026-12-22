@@ -69,21 +69,12 @@
       ],
       "inmuebles": [
         {
-          "ref": "TS2-56",
-          "codigo": "TS2-56",
-          "id_db": 56,
-          "tipo": "apartamento",
-          "operacion": "venta",
-          "m2": 82,
-          "publicado": "2026-11-04",
-          "wa_anunciante": "573175154118"
-        },
-        {
           "ref": "TS2-57",
           "codigo": "TS2-57",
           "id_db": 57,
           "tipo": "apartamento",
           "operacion": "venta",
+          "precio": 850000000,
           "m2": 140,
           "publicado": "2026-11-04",
           "wa_anunciante": "573105410784"
@@ -94,6 +85,7 @@
           "id_db": 61,
           "tipo": "apartamento",
           "operacion": "venta",
+          "precio": 620000000,
           "m2": 107,
           "publicado": "2026-11-04",
           "wa_anunciante": "573124546482"
@@ -125,7 +117,8 @@
           "id_db": 66,
           "tipo": "apartamento",
           "operacion": "arriendo",
-          "m2": 160,
+          "precio": 8000000,
+          "m2": 157,
           "habitaciones": 3,
           "banos": 3,
           "publicado": "2026-11-04",
@@ -223,6 +216,8 @@
           "id_db": 143,
           "tipo": "casa",
           "operacion": "venta",
+          "precio": 235000000,
+          "m2": 63,
           "publicado": "2026-11-24",
           "wa_anunciante": "573118448459"
         },
@@ -232,6 +227,8 @@
           "id_db": 144,
           "tipo": "casa",
           "operacion": "venta",
+          "precio": 250000000,
+          "m2": 62,
           "publicado": "2026-11-24",
           "wa_anunciante": "573152360916"
         },
@@ -286,6 +283,8 @@
           "id_db": 154,
           "tipo": "casa",
           "operacion": "venta",
+          "precio": 190000000,
+          "m2": 45,
           "publicado": "2026-11-24",
           "wa_anunciante": "573138639561"
         },
@@ -324,6 +323,7 @@
           "id_db": 172,
           "tipo": "casa",
           "operacion": "venta",
+          "precio": 210000000,
           "publicado": "2026-11-25",
           "wa_anunciante": "573212674734"
         },
@@ -576,6 +576,7 @@
           "id_db": 198,
           "tipo": "habitacion",
           "operacion": "arriendo",
+          "precio": 430000,
           "publicado": "2026-11-26",
           "wa_anunciante": "573125441171"
         },
@@ -701,16 +702,6 @@
           "m2": 72,
           "publicado": "2026-11-06",
           "wa_anunciante": "573158694840"
-        },
-        {
-          "ref": "MIT-73",
-          "codigo": "MIT-73",
-          "id_db": 73,
-          "tipo": "apartamento",
-          "operacion": "arriendo",
-          "m2": 73,
-          "publicado": "2026-11-06",
-          "wa_anunciante": "573125325902"
         },
         {
           "ref": "MIT-76",
@@ -906,6 +897,7 @@
           "id_db": 99,
           "tipo": "apartamento",
           "operacion": "venta",
+          "precio": 400000000,
           "m2": 83,
           "publicado": "2026-11-06",
           "wa_anunciante": "573182268608"
@@ -931,15 +923,6 @@
           "m2": 64,
           "publicado": "2026-11-10",
           "wa_anunciante": "573132262130"
-        },
-        {
-          "ref": "MIT-107",
-          "codigo": "MIT-107",
-          "id_db": 107,
-          "tipo": "apartamento",
-          "operacion": "arriendo",
-          "publicado": "2026-11-10",
-          "wa_anunciante": "573178862234"
         },
         {
           "ref": "MIT-108",
@@ -1030,24 +1013,6 @@
           "wa_anunciante": "12362585063"
         },
         {
-          "ref": "MIT-122",
-          "codigo": "MIT-122",
-          "id_db": 122,
-          "tipo": "parqueadero",
-          "operacion": "arriendo",
-          "publicado": "2026-11-10",
-          "wa_anunciante": "573134351831"
-        },
-        {
-          "ref": "MIT-126",
-          "codigo": "MIT-126",
-          "id_db": 126,
-          "tipo": "parqueadero",
-          "operacion": "arriendo",
-          "publicado": "2026-11-10",
-          "wa_anunciante": "573115510312"
-        },
-        {
           "ref": "MIT-129",
           "codigo": "MIT-129",
           "id_db": 129,
@@ -1084,17 +1049,6 @@
           "banos": 2,
           "publicado": "2026-12-18",
           "wa_anunciante": "573046005030"
-        },
-        {
-          "ref": "MIT-37143",
-          "codigo": "MIT-37143",
-          "id_db": 37143,
-          "tipo": "apartamento",
-          "operacion": "arriendo",
-          "habitaciones": 3,
-          "banos": 2,
-          "publicado": "2026-12-18",
-          "wa_anunciante": "573114518033"
         },
         {
           "ref": "MIT-37145",
@@ -4122,6 +4076,7 @@
           "id_db": 217,
           "tipo": "local",
           "operacion": "arriendo",
+          "precio": 3500000,
           "publicado": "2026-11-27",
           "wa_anunciante": "573015012603"
         },
@@ -8351,18 +8306,57 @@
     },
     {
       "codigo": "1096",
-      "publicar": false,
+      "publicar": true,
       "nombre": "Casas del Prado",
       "tipo_conjunto": "casas",
       "zonas_comunes": [],
       "fotos": [],
       "videos": [],
       "texto": [],
-      "inmuebles": [],
+      "inmuebles": [
+        {
+          "ref": "CP-37148",
+          "codigo": "CP-37148",
+          "id_db": 37148,
+          "tipo": "casa",
+          "operacion": "venta",
+          "publicado": "2026-12-21",
+          "wa_anunciante": "573204406731"
+        },
+        {
+          "ref": "CP-37149",
+          "codigo": "CP-37149",
+          "id_db": 37149,
+          "tipo": "casa",
+          "operacion": "venta",
+          "publicado": "2026-12-21",
+          "wa_anunciante": "573153136045"
+        },
+        {
+          "ref": "CP-37150",
+          "codigo": "CP-37150",
+          "id_db": 37150,
+          "tipo": "casa",
+          "operacion": "arriendo",
+          "publicado": "2026-12-21",
+          "wa_anunciante": "573102007406"
+        },
+        {
+          "ref": "CP-37151",
+          "codigo": "CP-37151",
+          "id_db": 37151,
+          "tipo": "casa",
+          "operacion": "arriendo",
+          "publicado": "2026-12-21",
+          "wa_anunciante": "573184994408"
+        }
+      ],
       "origen": "massi-db",
       "abreviatura": "CP",
       "direccion": "Calle 168 # 65-50",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=Calle+168+%23+65-50+Bogot%C3%A1"
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Calle+168+%23+65-50+Bogot%C3%A1",
+      "ciudad": "Bogotá",
+      "barrio": "Britalia"
     },
     {
       "codigo": "1097",
@@ -8777,6 +8771,47 @@
       "lat": 4.7541193,
       "lng": -74.0635193,
       "geo_fuente": "openstreetmap-nombre"
+    },
+    {
+      "codigo": "1100",
+      "publicar": true,
+      "nombre": "Chocita 2",
+      "tipo_conjunto": "apartamentos",
+      "zonas_comunes": [],
+      "fotos": [],
+      "videos": [],
+      "texto": [],
+      "inmuebles": [
+        {
+          "ref": "C2-37211",
+          "codigo": "C2-37211",
+          "id_db": 37211,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "publicado": "2026-12-22",
+          "wa_anunciante": "573164697390"
+        }
+      ],
+      "origen": "massi-db",
+      "abreviatura": "C2",
+      "ciudad": "Bogotá",
+      "barrio": "Portales del Norte (Suba)",
+      "lat": 4.7480293,
+      "lng": -74.0635143,
+      "geo_fuente": "openstreetmap-nombre"
+    },
+    {
+      "codigo": "1101",
+      "publicar": false,
+      "nombre": "Chocita 5 y 6",
+      "tipo_conjunto": "apartamentos",
+      "zonas_comunes": [],
+      "fotos": [],
+      "videos": [],
+      "texto": [],
+      "inmuebles": [],
+      "origen": "massi-db",
+      "abreviatura": "C56"
     }
   ],
   "redirecciones": {

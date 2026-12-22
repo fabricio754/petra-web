@@ -865,6 +865,41 @@
   "op": "arriendo",
   "tipo": "Apartamento"
  },
+ "/conjuntos/casas-del-prado-bogota/casa-en-arriendo-cp-37150/": {
+  "cj": "casas-del-prado-bogota",
+  "c": "CP-37150",
+  "t": "Casa en arriendo en Casas del Prado, Britalia, Bogotá · Código CP-37150",
+  "op": "arriendo",
+  "tipo": "Casa"
+ },
+ "/conjuntos/casas-del-prado-bogota/casa-en-arriendo-cp-37151/": {
+  "cj": "casas-del-prado-bogota",
+  "c": "CP-37151",
+  "t": "Casa en arriendo en Casas del Prado, Britalia, Bogotá · Código CP-37151",
+  "op": "arriendo",
+  "tipo": "Casa"
+ },
+ "/conjuntos/casas-del-prado-bogota/casa-en-venta-cp-37148/": {
+  "cj": "casas-del-prado-bogota",
+  "c": "CP-37148",
+  "t": "Casa en venta en Casas del Prado, Britalia, Bogotá · Código CP-37148",
+  "op": "venta",
+  "tipo": "Casa"
+ },
+ "/conjuntos/casas-del-prado-bogota/casa-en-venta-cp-37149/": {
+  "cj": "casas-del-prado-bogota",
+  "c": "CP-37149",
+  "t": "Casa en venta en Casas del Prado, Britalia, Bogotá · Código CP-37149",
+  "op": "venta",
+  "tipo": "Casa"
+ },
+ "/conjuntos/chocita-2-bogota/apartamento-en-arriendo-c2-37211/": {
+  "cj": "chocita-2-bogota",
+  "c": "C2-37211",
+  "t": "Apartamento en arriendo en Chocita 2, Portales del Norte (Suba), Bogotá",
+  "op": "arriendo",
+  "tipo": "Apartamento"
+ },
  "/conjuntos/ciudad-tintal-2-etapa-3-mz-1-bogota/apartamento-en-venta-ct2-36855/": {
   "cj": "ciudad-tintal-2-etapa-3-mz-1-bogota",
   "c": "CT2-36855",
@@ -924,16 +959,18 @@
  "/conjuntos/ciudad-tintal-sm3-sl1-bogota/casa-en-venta-ct1-143/": {
   "cj": "ciudad-tintal-sm3-sl1-bogota",
   "c": "CT1-143",
-  "t": "Casa en venta en Ciudad Tintal, Nueva Castilla, Bogotá · Código CT1-143",
+  "t": "Casa en venta en Ciudad Tintal, Nueva Castilla, Bogotá · 63 m²",
   "op": "venta",
-  "tipo": "Casa"
+  "tipo": "Casa",
+  "p": 235000000
  },
  "/conjuntos/ciudad-tintal-sm3-sl1-bogota/casa-en-venta-ct1-144/": {
   "cj": "ciudad-tintal-sm3-sl1-bogota",
   "c": "CT1-144",
-  "t": "Casa en venta en Ciudad Tintal, Nueva Castilla, Bogotá · Código CT1-144",
+  "t": "Casa en venta en Ciudad Tintal, Nueva Castilla, Bogotá · 62 m²",
   "op": "venta",
-  "tipo": "Casa"
+  "tipo": "Casa",
+  "p": 250000000
  },
  "/conjuntos/ciudad-tintal-sm3-sl1-bogota/casa-en-venta-ct1-145/": {
   "cj": "ciudad-tintal-sm3-sl1-bogota",
@@ -973,9 +1010,10 @@
  "/conjuntos/ciudad-tintal-sm3-sl1-bogota/casa-en-venta-ct1-154/": {
   "cj": "ciudad-tintal-sm3-sl1-bogota",
   "c": "CT1-154",
-  "t": "Casa en venta en Ciudad Tintal, Nueva Castilla, Bogotá · Código CT1-154",
+  "t": "Casa en venta en Ciudad Tintal, Nueva Castilla, Bogotá · 45 m²",
   "op": "venta",
-  "tipo": "Casa"
+  "tipo": "Casa",
+  "p": 190000000
  },
  "/conjuntos/ciudad-tintal-sm3-sl1-bogota/casa-en-venta-ct1-155/": {
   "cj": "ciudad-tintal-sm3-sl1-bogota",
@@ -1003,7 +1041,8 @@
   "c": "CT1-172",
   "t": "Casa en venta en Ciudad Tintal, Nueva Castilla, Bogotá · Código CT1-172",
   "op": "venta",
-  "tipo": "Casa"
+  "tipo": "Casa",
+  "p": 210000000
  },
  "/conjuntos/ciudad-tintal-sm3-sl1-bogota/casa-en-venta-ct1-174/": {
   "cj": "ciudad-tintal-sm3-sl1-bogota",
@@ -3390,7 +3429,8 @@
   "c": "SAU-198",
   "t": "Habitación en arriendo en Los Sauces, Zipaquirá",
   "op": "arriendo",
-  "tipo": "Habitación"
+  "tipo": "Habitación",
+  "p": 430000
  },
  "/conjuntos/lucca-la-toscana-zipaquira/apartamento-en-arriendo-lt-36729/": {
   "cj": "lucca-la-toscana-zipaquira",
@@ -3560,7 +3600,8 @@
   "c": "MM-217",
   "t": "Local en arriendo en Mirador Manizales, Manizales · Código MM-217",
   "op": "arriendo",
-  "tipo": "Local"
+  "tipo": "Local",
+  "p": 3500000
  },
  "/conjuntos/mirador-manizales-manizales/local-en-arriendo-mm-218/": {
   "cj": "mirador-manizales-manizales",
@@ -3874,7 +3915,8 @@
   "c": "MIT-99",
   "t": "Apartamento en venta en Mitika, Zipaquirá · 83 m² · Código MIT-99",
   "op": "venta",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 400000000
  },
  "/conjuntos/mitika-zipaquira/parqueadero-en-arriendo-mit-117/": {
   "cj": "mitika-zipaquira",
@@ -5437,9 +5479,10 @@
  "/conjuntos/torres-de-sevilla-ii-bogota/apartamento-en-arriendo-ts2-66/": {
   "cj": "torres-de-sevilla-ii-bogota",
   "c": "TS2-66",
-  "t": "Apartamento en arriendo en Torres de Sevilla II, Colina Campestre, Bogotá · 3 hab · 160 m²",
+  "t": "Apartamento en arriendo en Torres de Sevilla II, Colina Campestre, Bogotá · 3 hab · 157 m²",
   "op": "arriendo",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 8000000
  },
  "/conjuntos/torres-de-sevilla-ii-bogota/apartamento-en-arriendo-ts2-67/": {
   "cj": "torres-de-sevilla-ii-bogota",
@@ -5468,14 +5511,16 @@
   "c": "TS2-57",
   "t": "Apartamento en venta en Torres de Sevilla II, Colina Campestre, Bogotá · 140 m²",
   "op": "venta",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 850000000
  },
  "/conjuntos/torres-de-sevilla-ii-bogota/apartamento-en-venta-ts2-61/": {
   "cj": "torres-de-sevilla-ii-bogota",
   "c": "TS2-61",
   "t": "Apartamento en venta en Torres de Sevilla II, Colina Campestre, Bogotá · 107 m² · Código TS2-61",
   "op": "venta",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 620000000
  },
  "/conjuntos/torres-de-sevilla-ii-bogota/apartamento-en-venta-ts2-62/": {
   "cj": "torres-de-sevilla-ii-bogota",
