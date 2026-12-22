@@ -2684,7 +2684,6 @@ Generado el 2026-12-22 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - conjunto sin publicar: falta barrio
 
 ## Bonavista 170
-- conjunto: falta barrio
 - conjunto: falta localidad
 - conjunto: faltan fotos del conjunto (fachada, zonas comunes)
 - conjunto: faltan videos (YouTube)
@@ -2772,7 +2771,6 @@ Generado el 2026-12-22 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - B170-37174: falta m²
 - B170-37174: falta habitaciones
 - B170-37174: falta baños
-- B170-37175: falta precio
 - B170-37176: falta precio
 - B170-37177: falta precio
 - B170-37178: falta precio
@@ -2798,10 +2796,32 @@ Generado el 2026-12-22 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - B170-37190: falta m²
 - B170-37190: falta habitaciones
 - B170-37190: falta baños
-- B170-37192: falta precio
-- B170-37192: falta m²
-- B170-37192: falta habitaciones
-- B170-37192: falta baños
 
 ## Conjunto Residencial Origami
 - conjunto sin publicar: falta barrio, direccion
+
+## Villa Olga
+- conjunto: falta localidad
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- VO-37206: falta precio
+- VO-37206: falta m²
+- VO-37206: falta habitaciones
+- VO-37206: falta baños
+- VO-37207: falta precio
+- VO-37207: falta m²
+- VO-37207: falta habitaciones
+- VO-37207: falta baños
+- VO-37208: falta precio
+- VO-37208: falta m²
+- VO-37208: falta habitaciones
+- VO-37208: falta baños
+- VO-37209: falta precio
+- VO-37209: falta m²
+- VO-37209: falta habitaciones
+- VO-37209: falta baños
+- VO-37210: falta precio
+- VO-37210: falta m²
+- VO-37210: falta habitaciones
+- VO-37210: falta baños

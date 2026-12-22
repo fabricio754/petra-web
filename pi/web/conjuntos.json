@@ -8592,18 +8592,6 @@
           "wa_anunciante": "573114558038"
         },
         {
-          "ref": "B170-37175",
-          "codigo": "B170-37175",
-          "id_db": 37175,
-          "tipo": "apartamento",
-          "operacion": "venta",
-          "m2": 91,
-          "habitaciones": 3,
-          "banos": 2,
-          "publicado": "2026-12-21",
-          "wa_anunciante": "573212377193"
-        },
-        {
           "ref": "B170-37176",
           "codigo": "B170-37176",
           "id_db": 37176,
@@ -8694,14 +8682,6 @@
           "banos": 2,
           "publicado": "2026-12-21",
           "wa_anunciante": "573153418713"
-        },
-        {
-          "ref": "B170-37192",
-          "codigo": "B170-37192",
-          "id_db": 37192,
-          "tipo": "parqueadero",
-          "operacion": "arriendo",
-          "publicado": "2026-12-21"
         }
       ],
       "origen": "massi-db",
@@ -8711,7 +8691,8 @@
       "mapa": "https://www.google.com/maps/search/?api=1&query=Carrera+67+%23+169A-82+Bogot%C3%A1",
       "lat": 4.7539726,
       "lng": -74.0627554,
-      "geo_fuente": "openstreetmap-nombre"
+      "geo_fuente": "openstreetmap-nombre",
+      "barrio": "Portales del Norte (Suba)"
     },
     {
       "codigo": "1098",
@@ -8725,6 +8706,77 @@
       "inmuebles": [],
       "origen": "massi-db",
       "abreviatura": "ORI"
+    },
+    {
+      "codigo": "1099",
+      "publicar": true,
+      "nombre": "Villa Olga",
+      "tipo_conjunto": "casas",
+      "zonas_comunes": [],
+      "fotos": [
+        {
+          "origen": "https://petra-inmuebles.onrender.com/inm-media/conjuntos/1099/894be81a5d0e40569f4e2d460a9f3870.jpg",
+          "alt": "Fachada de Villa Olga"
+        }
+      ],
+      "videos": [],
+      "texto": [],
+      "inmuebles": [
+        {
+          "ref": "VO-37206",
+          "codigo": "VO-37206",
+          "id_db": 37206,
+          "tipo": "casa",
+          "operacion": "venta",
+          "publicado": "2026-12-22",
+          "wa_anunciante": "573103496371"
+        },
+        {
+          "ref": "VO-37207",
+          "codigo": "VO-37207",
+          "id_db": 37207,
+          "tipo": "casa",
+          "operacion": "venta",
+          "publicado": "2026-12-22",
+          "wa_anunciante": "573164138105"
+        },
+        {
+          "ref": "VO-37208",
+          "codigo": "VO-37208",
+          "id_db": 37208,
+          "tipo": "casa",
+          "operacion": "venta",
+          "publicado": "2026-12-22",
+          "wa_anunciante": "573102235557"
+        },
+        {
+          "ref": "VO-37209",
+          "codigo": "VO-37209",
+          "id_db": 37209,
+          "tipo": "casa",
+          "operacion": "venta",
+          "publicado": "2026-12-22",
+          "wa_anunciante": "573014483415"
+        },
+        {
+          "ref": "VO-37210",
+          "codigo": "VO-37210",
+          "id_db": 37210,
+          "tipo": "casa",
+          "operacion": "arriendo",
+          "publicado": "2026-12-22",
+          "wa_anunciante": "573014483415"
+        }
+      ],
+      "origen": "massi-db",
+      "abreviatura": "VO",
+      "ciudad": "Bogotá",
+      "barrio": "Britalia Norte",
+      "direccion": "Cra. 68 #169A-64",
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Carrera+68+%23169A-64%2C+Bogot%C3%A1",
+      "lat": 4.7541193,
+      "lng": -74.0635193,
+      "geo_fuente": "openstreetmap-nombre"
     }
   ],
   "redirecciones": {
