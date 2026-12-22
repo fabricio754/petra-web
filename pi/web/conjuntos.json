@@ -8348,6 +8348,383 @@
       "lng": -74.282293,
       "geo_fuente": "google-maps",
       "mapa": "https://www.google.com/maps/search/?api=1&query=4.731513,-74.282293"
+    },
+    {
+      "codigo": "1096",
+      "publicar": false,
+      "nombre": "Casas del Prado",
+      "tipo_conjunto": "casas",
+      "zonas_comunes": [],
+      "fotos": [],
+      "videos": [],
+      "texto": [],
+      "inmuebles": [],
+      "origen": "massi-db",
+      "abreviatura": "CP",
+      "direccion": "Calle 168 # 65-50",
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Calle+168+%23+65-50+Bogot%C3%A1"
+    },
+    {
+      "codigo": "1097",
+      "publicar": true,
+      "nombre": "Bonavista 170",
+      "tipo_conjunto": "apartamentos",
+      "zonas_comunes": [],
+      "fotos": [],
+      "videos": [],
+      "texto": [],
+      "inmuebles": [
+        {
+          "ref": "B170-37152",
+          "codigo": "B170-37152",
+          "id_db": 37152,
+          "tipo": "parqueadero",
+          "operacion": "arriendo",
+          "precio": 120000,
+          "publicado": "2026-12-21",
+          "wa_anunciante": "573102217340"
+        },
+        {
+          "ref": "B170-37153",
+          "codigo": "B170-37153",
+          "id_db": 37153,
+          "tipo": "parqueadero",
+          "operacion": "arriendo",
+          "publicado": "2026-12-21",
+          "wa_anunciante": "573185219142"
+        },
+        {
+          "ref": "B170-37154",
+          "codigo": "B170-37154",
+          "id_db": 37154,
+          "tipo": "parqueadero",
+          "operacion": "arriendo",
+          "publicado": "2026-12-21",
+          "wa_anunciante": "573166313406"
+        },
+        {
+          "ref": "B170-37155",
+          "codigo": "B170-37155",
+          "id_db": 37155,
+          "tipo": "parqueadero",
+          "operacion": "arriendo",
+          "publicado": "2026-12-21",
+          "wa_anunciante": "573115049714"
+        },
+        {
+          "ref": "B170-37156",
+          "codigo": "B170-37156",
+          "id_db": 37156,
+          "tipo": "parqueadero",
+          "operacion": "arriendo",
+          "publicado": "2026-12-21",
+          "wa_anunciante": "573156482306"
+        },
+        {
+          "ref": "B170-37157",
+          "codigo": "B170-37157",
+          "id_db": 37157,
+          "tipo": "parqueadero",
+          "operacion": "arriendo",
+          "publicado": "2026-12-21",
+          "wa_anunciante": "573175407226"
+        },
+        {
+          "ref": "B170-37158",
+          "codigo": "B170-37158",
+          "id_db": 37158,
+          "tipo": "parqueadero",
+          "operacion": "arriendo",
+          "publicado": "2026-12-21",
+          "wa_anunciante": "573187008040"
+        },
+        {
+          "ref": "B170-37159",
+          "codigo": "B170-37159",
+          "id_db": 37159,
+          "tipo": "parqueadero",
+          "operacion": "arriendo",
+          "precio": 120000,
+          "publicado": "2026-12-21",
+          "wa_anunciante": "573244886729"
+        },
+        {
+          "ref": "B170-37160",
+          "codigo": "B170-37160",
+          "id_db": 37160,
+          "tipo": "parqueadero",
+          "operacion": "arriendo",
+          "precio": 110000,
+          "publicado": "2026-12-21",
+          "wa_anunciante": "573244886729"
+        },
+        {
+          "ref": "B170-37161",
+          "codigo": "B170-37161",
+          "id_db": 37161,
+          "tipo": "parqueadero",
+          "operacion": "arriendo",
+          "publicado": "2026-12-21",
+          "wa_anunciante": "573102563460"
+        },
+        {
+          "ref": "B170-37162",
+          "codigo": "B170-37162",
+          "id_db": 37162,
+          "tipo": "parqueadero",
+          "operacion": "arriendo",
+          "publicado": "2026-12-21",
+          "wa_anunciante": "573227102747"
+        },
+        {
+          "ref": "B170-37163",
+          "codigo": "B170-37163",
+          "id_db": 37163,
+          "tipo": "parqueadero",
+          "operacion": "arriendo",
+          "publicado": "2026-12-21",
+          "wa_anunciante": "573114548158"
+        },
+        {
+          "ref": "B170-37164",
+          "codigo": "B170-37164",
+          "id_db": 37164,
+          "tipo": "parqueadero",
+          "operacion": "arriendo",
+          "precio": 130000,
+          "publicado": "2026-12-21",
+          "wa_anunciante": "573112789034"
+        },
+        {
+          "ref": "B170-37165",
+          "codigo": "B170-37165",
+          "id_db": 37165,
+          "tipo": "parqueadero",
+          "operacion": "arriendo",
+          "precio": 200000,
+          "publicado": "2026-12-21",
+          "wa_anunciante": "573012233060"
+        },
+        {
+          "ref": "B170-37166",
+          "codigo": "B170-37166",
+          "id_db": 37166,
+          "tipo": "parqueadero",
+          "operacion": "arriendo",
+          "publicado": "2026-12-21",
+          "wa_anunciante": "573168361208"
+        },
+        {
+          "ref": "B170-37167",
+          "codigo": "B170-37167",
+          "id_db": 37167,
+          "tipo": "parqueadero",
+          "operacion": "arriendo",
+          "publicado": "2026-12-21",
+          "wa_anunciante": "573016962287"
+        },
+        {
+          "ref": "B170-37168",
+          "codigo": "B170-37168",
+          "id_db": 37168,
+          "tipo": "parqueadero",
+          "operacion": "arriendo",
+          "precio": 100000,
+          "publicado": "2026-12-21",
+          "wa_anunciante": "573005785777"
+        },
+        {
+          "ref": "B170-37169",
+          "codigo": "B170-37169",
+          "id_db": 37169,
+          "tipo": "parqueadero",
+          "operacion": "arriendo",
+          "precio": 100000,
+          "publicado": "2026-12-21",
+          "wa_anunciante": "573147985017"
+        },
+        {
+          "ref": "B170-37170",
+          "codigo": "B170-37170",
+          "id_db": 37170,
+          "tipo": "parqueadero",
+          "operacion": "arriendo",
+          "precio": 120000,
+          "publicado": "2026-12-21",
+          "wa_anunciante": "573003243988"
+        },
+        {
+          "ref": "B170-37171",
+          "codigo": "B170-37171",
+          "id_db": 37171,
+          "tipo": "parqueadero",
+          "operacion": "arriendo",
+          "publicado": "2026-12-21",
+          "wa_anunciante": "573046740390"
+        },
+        {
+          "ref": "B170-37172",
+          "codigo": "B170-37172",
+          "id_db": 37172,
+          "tipo": "parqueadero",
+          "operacion": "arriendo",
+          "publicado": "2026-12-21",
+          "wa_anunciante": "573016320975"
+        },
+        {
+          "ref": "B170-37173",
+          "codigo": "B170-37173",
+          "id_db": 37173,
+          "tipo": "apartamento",
+          "operacion": "arriendo",
+          "habitaciones": 3,
+          "banos": 2,
+          "publicado": "2026-12-21",
+          "wa_anunciante": "573003866435"
+        },
+        {
+          "ref": "B170-37174",
+          "codigo": "B170-37174",
+          "id_db": 37174,
+          "tipo": "habitacion",
+          "operacion": "arriendo",
+          "publicado": "2026-12-21",
+          "wa_anunciante": "573114558038"
+        },
+        {
+          "ref": "B170-37175",
+          "codigo": "B170-37175",
+          "id_db": 37175,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "m2": 91,
+          "habitaciones": 3,
+          "banos": 2,
+          "publicado": "2026-12-21",
+          "wa_anunciante": "573212377193"
+        },
+        {
+          "ref": "B170-37176",
+          "codigo": "B170-37176",
+          "id_db": 37176,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "m2": 76,
+          "habitaciones": 3,
+          "banos": 2,
+          "publicado": "2026-12-21",
+          "wa_anunciante": "573003866435"
+        },
+        {
+          "ref": "B170-37177",
+          "codigo": "B170-37177",
+          "id_db": 37177,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "m2": 91,
+          "habitaciones": 3,
+          "banos": 2,
+          "publicado": "2026-12-21",
+          "wa_anunciante": "573212415507"
+        },
+        {
+          "ref": "B170-37178",
+          "codigo": "B170-37178",
+          "id_db": 37178,
+          "tipo": "parqueadero",
+          "operacion": "venta",
+          "publicado": "2026-12-21",
+          "wa_anunciante": "573004032553"
+        },
+        {
+          "ref": "B170-37179",
+          "codigo": "B170-37179",
+          "id_db": 37179,
+          "tipo": "parqueadero",
+          "operacion": "venta",
+          "publicado": "2026-12-21",
+          "wa_anunciante": "573057041667"
+        },
+        {
+          "ref": "B170-37180",
+          "codigo": "B170-37180",
+          "id_db": 37180,
+          "tipo": "parqueadero",
+          "operacion": "venta",
+          "publicado": "2026-12-21",
+          "wa_anunciante": "573133862800"
+        },
+        {
+          "ref": "B170-37188",
+          "codigo": "B170-37188",
+          "id_db": 37188,
+          "tipo": "parqueadero",
+          "operacion": "venta",
+          "publicado": "2026-12-21",
+          "wa_anunciante": "573007893711"
+        },
+        {
+          "ref": "B170-37189",
+          "codigo": "B170-37189",
+          "id_db": 37189,
+          "tipo": "parqueadero",
+          "operacion": "arriendo",
+          "precio": 120000,
+          "publicado": "2026-12-21",
+          "wa_anunciante": "573016957683"
+        },
+        {
+          "ref": "B170-37190",
+          "codigo": "B170-37190",
+          "id_db": 37190,
+          "tipo": "parqueadero",
+          "operacion": "arriendo",
+          "publicado": "2026-12-21",
+          "wa_anunciante": "573112415058"
+        },
+        {
+          "ref": "B170-37191",
+          "codigo": "B170-37191",
+          "id_db": 37191,
+          "tipo": "apartamento",
+          "operacion": "venta",
+          "precio": 530000000,
+          "m2": 77,
+          "habitaciones": 3,
+          "banos": 2,
+          "publicado": "2026-12-21",
+          "wa_anunciante": "573153418713"
+        },
+        {
+          "ref": "B170-37192",
+          "codigo": "B170-37192",
+          "id_db": 37192,
+          "tipo": "parqueadero",
+          "operacion": "arriendo",
+          "publicado": "2026-12-21"
+        }
+      ],
+      "origen": "massi-db",
+      "abreviatura": "B170",
+      "ciudad": "Bogotá",
+      "direccion": "Carrera 67 # 169A-82",
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Carrera+67+%23+169A-82+Bogot%C3%A1",
+      "lat": 4.7539726,
+      "lng": -74.0627554,
+      "geo_fuente": "openstreetmap-nombre"
+    },
+    {
+      "codigo": "1098",
+      "publicar": false,
+      "nombre": "Conjunto Residencial Origami",
+      "tipo_conjunto": "apartamentos",
+      "zonas_comunes": [],
+      "fotos": [],
+      "videos": [],
+      "texto": [],
+      "inmuebles": [],
+      "origen": "massi-db",
+      "abreviatura": "ORI"
     }
   ],
   "redirecciones": {

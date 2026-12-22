@@ -1,6 +1,6 @@
 # Datos que faltan
 
-Generado el 2026-12-21 por `pi/web/generar_paginas.py`. Mientras falten, la web muestra «Consultar».
+Generado el 2026-12-22 por `pi/web/generar_paginas.py`. Mientras falten, la web muestra «Consultar».
 
 
 ## Torres de Sevilla II
@@ -2679,3 +2679,129 @@ Generado el 2026-12-21 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - PRO-37136: falta baños
 - PRO-37137: falta precio
 - PRO-37137: falta m²
+
+## Casas del Prado
+- conjunto sin publicar: falta barrio
+
+## Bonavista 170
+- conjunto: falta barrio
+- conjunto: falta localidad
+- conjunto: faltan fotos del conjunto (fachada, zonas comunes)
+- conjunto: faltan videos (YouTube)
+- conjunto: faltan zonas comunes
+- conjunto: falta texto propio (~300 palabras; hoy 0)
+- B170-37152: falta m²
+- B170-37152: falta habitaciones
+- B170-37152: falta baños
+- B170-37153: falta precio
+- B170-37153: falta m²
+- B170-37153: falta habitaciones
+- B170-37153: falta baños
+- B170-37154: falta precio
+- B170-37154: falta m²
+- B170-37154: falta habitaciones
+- B170-37154: falta baños
+- B170-37155: falta precio
+- B170-37155: falta m²
+- B170-37155: falta habitaciones
+- B170-37155: falta baños
+- B170-37156: falta precio
+- B170-37156: falta m²
+- B170-37156: falta habitaciones
+- B170-37156: falta baños
+- B170-37157: falta precio
+- B170-37157: falta m²
+- B170-37157: falta habitaciones
+- B170-37157: falta baños
+- B170-37158: falta precio
+- B170-37158: falta m²
+- B170-37158: falta habitaciones
+- B170-37158: falta baños
+- B170-37159: falta m²
+- B170-37159: falta habitaciones
+- B170-37159: falta baños
+- B170-37160: falta m²
+- B170-37160: falta habitaciones
+- B170-37160: falta baños
+- B170-37161: falta precio
+- B170-37161: falta m²
+- B170-37161: falta habitaciones
+- B170-37161: falta baños
+- B170-37162: falta precio
+- B170-37162: falta m²
+- B170-37162: falta habitaciones
+- B170-37162: falta baños
+- B170-37163: falta precio
+- B170-37163: falta m²
+- B170-37163: falta habitaciones
+- B170-37163: falta baños
+- B170-37164: falta m²
+- B170-37164: falta habitaciones
+- B170-37164: falta baños
+- B170-37165: falta m²
+- B170-37165: falta habitaciones
+- B170-37165: falta baños
+- B170-37166: falta precio
+- B170-37166: falta m²
+- B170-37166: falta habitaciones
+- B170-37166: falta baños
+- B170-37167: falta precio
+- B170-37167: falta m²
+- B170-37167: falta habitaciones
+- B170-37167: falta baños
+- B170-37168: falta m²
+- B170-37168: falta habitaciones
+- B170-37168: falta baños
+- B170-37169: falta m²
+- B170-37169: falta habitaciones
+- B170-37169: falta baños
+- B170-37170: falta m²
+- B170-37170: falta habitaciones
+- B170-37170: falta baños
+- B170-37171: falta precio
+- B170-37171: falta m²
+- B170-37171: falta habitaciones
+- B170-37171: falta baños
+- B170-37172: falta precio
+- B170-37172: falta m²
+- B170-37172: falta habitaciones
+- B170-37172: falta baños
+- B170-37173: falta precio
+- B170-37173: falta m²
+- B170-37174: falta precio
+- B170-37174: falta m²
+- B170-37174: falta habitaciones
+- B170-37174: falta baños
+- B170-37175: falta precio
+- B170-37176: falta precio
+- B170-37177: falta precio
+- B170-37178: falta precio
+- B170-37178: falta m²
+- B170-37178: falta habitaciones
+- B170-37178: falta baños
+- B170-37179: falta precio
+- B170-37179: falta m²
+- B170-37179: falta habitaciones
+- B170-37179: falta baños
+- B170-37180: falta precio
+- B170-37180: falta m²
+- B170-37180: falta habitaciones
+- B170-37180: falta baños
+- B170-37188: falta precio
+- B170-37188: falta m²
+- B170-37188: falta habitaciones
+- B170-37188: falta baños
+- B170-37189: falta m²
+- B170-37189: falta habitaciones
+- B170-37189: falta baños
+- B170-37190: falta precio
+- B170-37190: falta m²
+- B170-37190: falta habitaciones
+- B170-37190: falta baños
+- B170-37192: falta precio
+- B170-37192: falta m²
+- B170-37192: falta habitaciones
+- B170-37192: falta baños
+
+## Conjunto Residencial Origami
+- conjunto sin publicar: falta barrio, direccion
