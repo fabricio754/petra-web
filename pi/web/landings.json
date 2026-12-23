@@ -33,25 +33,80 @@
     "ads_conversion": "",
     "fotos": [
       {
-        "id": 352,
-        "url": "https://petra-inmuebles.onrender.com/inm-media/conjuntos/1094/7708b9cb55af4d518c15b0f78a316009.jpg",
-        "alt": "Oficina 311 con ventanal de piso a techo"
-      },
-      {
         "id": "fr330231453",
         "url": "https://cdn2.infocasas.com.uy/repo/img/6b15a5ccd2a85_infocdn__w6gsukmkagwkdge5p1us69t5osjfbcynqkpie1h6png.png",
         "alt": "Imagen ilustrativa de la oficina 311 amoblada",
         "nota": "Imagen ilustrativa: así podría verse amoblada"
       },
       {
+        "id": "fr330231584",
+        "url": "https://cdn2.infocasas.com.uy/repo/img/6b15a72bb2643_infocdn__iopmyggbpprcp40sjxt5hfegteadt1acw58k0wk0png.png",
+        "alt": "Vista aérea de Offices Center Chía Elite"
+      },
+      {
+        "id": "fr330231585",
+        "url": "https://cdn2.infocasas.com.uy/repo/img/6b15a77b32242_infocdn__17jksajfk2f9ccc4segfzk50z0encs9jte47urwdjpg.jpg",
+        "alt": "Letrero de Offices Center Chía Elite, Calle 11 # 6A-56"
+      },
+      {
+        "id": "fr6b159db1bc2a1",
+        "url": "https://cdn2.infocasas.com.uy/repo/img/6b159db1bc2a1_infocdn__bd1zzkakbhf8kj9tvtzx1p9opxcatsehoq3abz92jpg.jpg",
+        "alt": "Pasillo de entrada de la oficina 311"
+      },
+      {
+        "id": "fr6b159db309790",
+        "url": "https://cdn2.infocasas.com.uy/repo/img/6b159db309790_infocdn__5umwhpcxrfbjeoq8b3vx5o0cuclhoarhagsy9c5jjpg.jpg",
+        "alt": "Puerta de la oficina 311"
+      },
+      {
+        "id": "fr6b159db2bce4f",
+        "url": "https://cdn2.infocasas.com.uy/repo/img/6b159db2bce4f_infocdn__fdfhomjp13pnxcfpeuan7xay50yfag3dyomp7igojpg.jpg",
+        "alt": "Oficina 311 con ventanal de piso a techo"
+      },
+      {
+        "id": "fr6b159db30918f",
+        "url": "https://cdn2.infocasas.com.uy/repo/img/6b159db30918f_infocdn__6rwakc1gdxty6xkb9awaqsmepipsj227oj1xdrdujpg.jpg",
+        "alt": "Vista abierta a la ciudad desde el ventanal"
+      },
+      {
+        "id": "fr6b159db27ad04",
+        "url": "https://cdn2.infocasas.com.uy/repo/img/6b159db27ad04_infocdn__r6dgvqqmgbadq91di00u65hpltnwgxoozd6v5hppjpg.jpg",
+        "alt": "Entrada de la oficina con citófono"
+      },
+      {
+        "id": "fr6b159db263e5b",
+        "url": "https://cdn2.infocasas.com.uy/repo/img/6b159db263e5b_infocdn__crqgwvyqrmsbtmkbaqseml8uiok3hyqjxslp8qnqjpg.jpg",
+        "alt": "Puerta de la oficina 311 y citófono"
+      },
+      {
+        "id": "fr6b159db28e4f1",
+        "url": "https://cdn2.infocasas.com.uy/repo/img/6b159db28e4f1_infocdn__uogchgvuzuasqrpqlsbbu2k3qmuuzxoci0monzzojpg.jpg",
+        "alt": "Oficina 311 y puerta del baño"
+      },
+      {
+        "id": "fr6b159db30a926",
+        "url": "https://cdn2.infocasas.com.uy/repo/img/6b159db30a926_infocdn__s31cqzlqoocp5f87i9zaxrwpxgqfdn1hc3vt8lwzjpg.jpg",
+        "alt": "Baño propio de la oficina 311"
+      },
+      {
+        "id": "fr6b159db2c10a1",
+        "url": "https://cdn2.infocasas.com.uy/repo/img/6b159db2c10a1_infocdn__qoghaddqobwmsdzqbrvhy5kkxckxx4fkircsaawujpg.jpg",
+        "alt": "Atrio del piso 3"
+      },
+      {
+        "id": "fr6b159db3084b0",
+        "url": "https://cdn2.infocasas.com.uy/repo/img/6b159db3084b0_infocdn__dqhgi3jo0knih4whbjnt3olmkgkpq9rfgpdmrbs9jpg.jpg",
+        "alt": "Atrio del edificio"
+      },
+      {
+        "id": "fr6b159db3083ba",
+        "url": "https://cdn2.infocasas.com.uy/repo/img/6b159db3083ba_infocdn__8tv8ojg6fbx2uqjbidacbluzvmgej54ghmiyzzthjpg.jpg",
+        "alt": "Atrio del edificio visto desde arriba"
+      },
+      {
         "id": 360,
         "url": "https://petra-inmuebles.onrender.com/inm-media/conjuntos/1094/3b3b57b6d7bb484083be7c0e04f0d406.jpg",
         "alt": "Oficina 311 desde la entrada, con el ventanal al fondo"
-      },
-      {
-        "id": 359,
-        "url": "https://petra-inmuebles.onrender.com/inm-media/conjuntos/1094/74f82905cd5d4780bd0229cb75684c57.jpg",
-        "alt": "Vista abierta a la ciudad desde el ventanal"
       },
       {
         "id": 361,
@@ -74,19 +129,9 @@
         "alt": "Baño propio de la oficina 311"
       },
       {
-        "id": 368,
-        "url": "https://petra-inmuebles.onrender.com/inm-media/conjuntos/1094/532c8bdefb5a4937a3389af5006d13e0.jpg",
-        "alt": "Baño propio, otra vista"
-      },
-      {
         "id": 358,
         "url": "https://petra-inmuebles.onrender.com/inm-media/conjuntos/1094/39ecfdb1455648aabb12b2b50c9793f9.jpg",
         "alt": "Puerta del baño y panel"
-      },
-      {
-        "id": 370,
-        "url": "https://petra-inmuebles.onrender.com/inm-media/conjuntos/1094/58aebaa400394bf8bb000ccd8bb53305.jpg",
-        "alt": "Puerta de la oficina 311 y citófono"
       },
       {
         "id": 363,
@@ -112,16 +157,6 @@
         "id": 351,
         "url": "https://petra-inmuebles.onrender.com/inm-media/conjuntos/1094/9a956183edf641ab9985144d54ed1d9c.jpg",
         "alt": "Fachada de Offices Center Chía Elite"
-      },
-      {
-        "id": "fr330231584",
-        "url": "https://cdn2.infocasas.com.uy/repo/img/6b15a72bb2643_infocdn__iopmyggbpprcp40sjxt5hfegteadt1acw58k0wk0png.png",
-        "alt": "Vista aérea de Offices Center Chía Elite"
-      },
-      {
-        "id": "fr330231585",
-        "url": "https://cdn2.infocasas.com.uy/repo/img/6b15a77b32242_infocdn__17jksajfk2f9ccc4segfzk50z0encs9jte47urwdjpg.jpg",
-        "alt": "Letrero de Offices Center Chía Elite, Calle 11 # 6A-56"
       }
     ],
     "video_youtube": "v0ez8AlRnoo"
