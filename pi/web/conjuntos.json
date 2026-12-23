@@ -974,15 +974,6 @@
           "wa_anunciante": "573105603070"
         },
         {
-          "ref": "MIT-115",
-          "codigo": "MIT-115",
-          "id_db": 115,
-          "tipo": "apartamento",
-          "operacion": "venta",
-          "publicado": "2026-11-10",
-          "wa_anunciante": "573165214251"
-        },
-        {
           "ref": "MIT-117",
           "codigo": "MIT-117",
           "id_db": 117,
@@ -1019,17 +1010,6 @@
           "operacion": "arriendo",
           "publicado": "2026-11-10",
           "wa_anunciante": "573123261263"
-        },
-        {
-          "ref": "MIT-37141",
-          "codigo": "MIT-37141",
-          "id_db": 37141,
-          "tipo": "apartamento",
-          "operacion": "venta",
-          "habitaciones": 3,
-          "banos": 2,
-          "publicado": "2026-12-18",
-          "wa_anunciante": "573046005030"
         },
         {
           "ref": "MIT-37145",
@@ -1427,15 +1407,6 @@
           "m2": 64,
           "publicado": "2026-12-02",
           "wa_anunciante": "573045766086"
-        },
-        {
-          "ref": "TAP-36436",
-          "codigo": "TAP-36436",
-          "id_db": 36436,
-          "tipo": "apartamento",
-          "operacion": "arriendo",
-          "publicado": "2026-12-02",
-          "wa_anunciante": "573219063980"
         },
         {
           "ref": "TAP-36438",
