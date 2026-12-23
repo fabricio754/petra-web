@@ -37,6 +37,12 @@
         "alt": "Oficina 311 con ventanal de piso a techo"
       },
       {
+        "id": "fr330231453",
+        "url": "https://cdn2.infocasas.com.uy/repo/img/6b15a5ccd2a85_infocdn__w6gsukmkagwkdge5p1us69t5osjfbcynqkpie1h6png.png",
+        "alt": "Imagen ilustrativa de la oficina 311 amoblada",
+        "nota": "Imagen ilustrativa: así podría verse amoblada"
+      },
+      {
         "id": 360,
         "url": "https://petra-inmuebles.onrender.com/inm-media/conjuntos/1094/3b3b57b6d7bb484083be7c0e04f0d406.jpg",
         "alt": "Oficina 311 desde la entrada, con el ventanal al fondo"
@@ -105,6 +111,16 @@
         "id": 351,
         "url": "https://petra-inmuebles.onrender.com/inm-media/conjuntos/1094/9a956183edf641ab9985144d54ed1d9c.jpg",
         "alt": "Fachada de Offices Center Chía Elite"
+      },
+      {
+        "id": "fr330231584",
+        "url": "https://cdn2.infocasas.com.uy/repo/img/6b15a72bb2643_infocdn__iopmyggbpprcp40sjxt5hfegteadt1acw58k0wk0png.png",
+        "alt": "Vista aérea de Offices Center Chía Elite"
+      },
+      {
+        "id": "fr330231585",
+        "url": "https://cdn2.infocasas.com.uy/repo/img/6b15a77b32242_infocdn__17jksajfk2f9ccc4segfzk50z0encs9jte47urwdjpg.jpg",
+        "alt": "Letrero de Offices Center Chía Elite, Calle 11 # 6A-56"
       }
     ]
   }
