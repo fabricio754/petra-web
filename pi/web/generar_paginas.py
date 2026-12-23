@@ -6745,7 +6745,7 @@ a{color:#0b6b3a}.lp-h{background:#062019;color:#fff;padding:12px 18px;display:fl
 .lp-b h2{font-size:19px;margin:0 0 8px}.lp-b ul{margin:0;padding-left:20px}.lp-b li{margin:3px 0}.lp-b p{margin:0}
 .lp-k{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;padding:0;list-style:none!important}.lp-k li{display:flex;gap:8px;align-items:baseline}.lp-k li::before{content:"✓";color:#0b6b3a;font-weight:800}
 @media (max-width:520px){.lp-k{grid-template-columns:1fr}}
-.lp-ct p{margin:4px 0}#fotos,#datos,#edificio,#visita{scroll-margin-top:12px}.lp-wa2{margin:12px 0 4px;max-width:none}.lp-f{text-align:center;font-size:13px;color:#3f5650;padding:18px 16px 120px}.lp-f a{color:#3f5650}
+.lp-ct p{margin:4px 0}#fotos,#video,#datos,#edificio,#visita{scroll-margin-top:12px}.lp-yt{max-width:360px;margin:0 auto;aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:#0b1512}.lp-yt iframe{width:100%;height:100%;border:0;display:block}.lp-wa2{margin:12px 0 4px;max-width:none}.lp-f{text-align:center;font-size:13px;color:#3f5650;padding:18px 16px 120px}.lp-f a{color:#3f5650}
 .lp-x{position:fixed;left:0;right:0;bottom:0;z-index:10;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(245,248,246,.96);border-top:1px solid #dce6e1;display:flex;gap:10px;justify-content:center}
 .lp-wa{flex:1;max-width:520px;display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;border-radius:14px;background:#1fa855;color:#fff;font-weight:800;font-size:18px;text-decoration:none;box-shadow:0 6px 18px rgba(31,168,85,.35)}
 .lp-wa svg{width:26px;height:26px;fill:#fff}.lp-tel{display:flex;align-items:center;justify-content:center;width:56px;min-height:56px;border-radius:14px;border:2px solid #0b6b3a;color:#0b6b3a;text-decoration:none;font-size:13px;font-weight:800}
@@ -6795,7 +6795,7 @@ for _lid, _d in LANDINGS.items():
     _main = f"""<main class="lp-w">
 <h1 class="lp-t">{e(_d['titulo'])}</h1><p class="lp-l">{e(_d['lugar'])}</p>
 <div class="lp-g" id="fotos"><div class="lp-s" tabindex="0" aria-label="Fotos">{_gal}</div><span class="lp-n">1 / {len(_fs)}</span><button type="button" class="lp-a i" aria-label="Foto anterior">‹</button><button type="button" class="lp-a d" aria-label="Foto siguiente">›</button></div>
-<p class="lp-c">Desliza para ver las {len(_fs)} fotos.</p>
+<p class="lp-c">Desliza para ver las {len(_fs)} fotos.</p>{f'<section class="lp-b lp-v" id="video"><h2>Video</h2><div class="lp-yt"><iframe src="https://www.youtube-nocookie.com/embed/{e(_d["video_youtube"])}?rel=0" title="Video de la {e(_d["tipo"].lower())}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div></section>' if _d.get("video_youtube") else ''}
 <section class="lp-b" id="datos"><h2>Datos clave</h2><ul class="lp-k">{''.join(f'<li>{e(x)}</li>' for x in _d['datos'])}</ul></section>
 <section class="lp-b"><h2>La oficina</h2><p>{e(_d['oficina'])}</p></section>
 <section class="lp-b" id="edificio"><h2>El edificio</h2><ul>{''.join(f'<li>{e(x)}</li>' for x in _d['edificio'])}</ul></section>
