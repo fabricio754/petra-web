@@ -1,6 +1,6 @@
 # Datos que faltan
 
-Generado el 2026-12-22 por `pi/web/generar_paginas.py`. Mientras falten, la web muestra «Consultar».
+Generado el 2026-12-23 por `pi/web/generar_paginas.py`. Mientras falten, la web muestra «Consultar».
 
 
 ## Torres de Sevilla II
@@ -49,8 +49,6 @@ Generado el 2026-12-22 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - CT1-151: falta m²
 - CT1-151: falta habitaciones
 - CT1-151: falta baños
-- CT1-152: falta precio
-- CT1-152: falta m²
 - CT1-152: falta habitaciones
 - CT1-152: falta baños
 - CT1-154: falta habitaciones
@@ -59,8 +57,6 @@ Generado el 2026-12-22 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - CT1-155: falta m²
 - CT1-155: falta habitaciones
 - CT1-155: falta baños
-- CT1-156: falta precio
-- CT1-156: falta m²
 - CT1-156: falta baños
 - CT1-157: falta precio
 - CT1-157: falta m²
@@ -171,10 +167,6 @@ Generado el 2026-12-22 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - SAU-208: falta baños
 - SAU-209: falta habitaciones
 - SAU-209: falta baños
-- SAU-213: falta precio
-- SAU-213: falta m²
-- SAU-213: falta habitaciones
-- SAU-213: falta baños
 - SAU-214: falta habitaciones
 - SAU-214: falta baños
 - SAU-37147: falta precio
@@ -211,16 +203,12 @@ Generado el 2026-12-22 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - MIT-81: falta baños
 - MIT-82: falta habitaciones
 - MIT-82: falta baños
-- MIT-84: falta precio
-- MIT-84: falta m²
 - MIT-84: falta habitaciones
 - MIT-84: falta baños
 - MIT-85: falta precio
 - MIT-85: falta m²
 - MIT-85: falta habitaciones
 - MIT-85: falta baños
-- MIT-86: falta precio
-- MIT-86: falta m²
 - MIT-86: falta habitaciones
 - MIT-86: falta baños
 - MIT-87: falta habitaciones
@@ -272,10 +260,6 @@ Generado el 2026-12-22 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - MIT-117: falta baños
 - MIT-118: falta habitaciones
 - MIT-118: falta baños
-- MIT-121: falta precio
-- MIT-121: falta m²
-- MIT-121: falta habitaciones
-- MIT-121: falta baños
 - MIT-129: falta precio
 - MIT-129: falta m²
 - MIT-129: falta habitaciones
@@ -343,12 +327,6 @@ Generado el 2026-12-22 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - TA-36404: falta m²
 - TA-36404: falta habitaciones
 - TA-36404: falta baños
-- TA-36405: falta precio
-- TA-36405: falta m²
-- TA-36405: falta habitaciones
-- TA-36405: falta baños
-- TA-36406: falta precio
-- TA-36406: falta m²
 - TA-36406: falta habitaciones
 - TA-36406: falta baños
 - TA-36408: falta precio
@@ -361,26 +339,14 @@ Generado el 2026-12-22 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - TA-36411: falta m²
 - TA-36411: falta habitaciones
 - TA-36411: falta baños
-- TA-36412: falta precio
-- TA-36412: falta m²
-- TA-36413: falta precio
-- TA-36413: falta m²
 - TA-36415: falta precio
 - TA-36415: falta m²
 - TA-36415: falta habitaciones
 - TA-36415: falta baños
-- TA-36417: falta precio
-- TA-36417: falta m²
-- TA-36417: falta habitaciones
-- TA-36417: falta baños
 - TA-36418: falta precio
 - TA-36418: falta m²
 - TA-36418: falta habitaciones
 - TA-36418: falta baños
-- TA-36419: falta precio
-- TA-36419: falta m²
-- TA-36419: falta habitaciones
-- TA-36419: falta baños
 - TA-36422: falta precio
 - TA-36422: falta m²
 - TA-36440: falta precio
@@ -388,7 +354,6 @@ Generado el 2026-12-22 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - TA-36440: falta habitaciones
 - TA-36440: falta baños
 - TA-36441: falta precio
-- TA-36441: falta m²
 - TA-36441: falta habitaciones
 - TA-36441: falta baños
 
@@ -406,22 +371,16 @@ Generado el 2026-12-22 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - TAP-36429: falta m²
 - TAP-36429: falta habitaciones
 - TAP-36429: falta baños
-- TAP-36430: falta precio
-- TAP-36430: falta m²
 - TAP-36432: falta precio
 - TAP-36432: falta m²
 - TAP-36432: falta habitaciones
 - TAP-36432: falta baños
-- TAP-36433: falta precio
-- TAP-36433: falta m²
 - TAP-36433: falta habitaciones
 - TAP-36433: falta baños
 - TAP-36434: falta precio
 - TAP-36434: falta m²
 - TAP-36434: falta habitaciones
 - TAP-36434: falta baños
-- TAP-36435: falta precio
-- TAP-36435: falta m²
 - TAP-36435: falta habitaciones
 - TAP-36435: falta baños
 - TAP-36436: falta precio
@@ -450,16 +409,10 @@ Generado el 2026-12-22 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - CSE-36448: falta m²
 - CSE-36448: falta habitaciones
 - CSE-36448: falta baños
-- CSE-36449: falta precio
-- CSE-36449: falta m²
-- CSE-36449: falta habitaciones
-- CSE-36449: falta baños
 - CSE-36450: falta precio
 - CSE-36450: falta m²
 - CSE-36450: falta habitaciones
 - CSE-36450: falta baños
-- CSE-36451: falta precio
-- CSE-36451: falta m²
 - CSE-36451: falta habitaciones
 - CSE-36451: falta baños
 
@@ -485,8 +438,6 @@ Generado el 2026-12-22 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - PIM-36455: falta m²
 - PIM-36455: falta habitaciones
 - PIM-36455: falta baños
-- PIM-36458: falta precio
-- PIM-36458: falta m²
 - PIM-36458: falta habitaciones
 - PIM-36458: falta baños
 - PIM-36459: falta precio
@@ -818,14 +769,8 @@ Generado el 2026-12-22 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - CTB-36597: falta m²
 - CTB-36597: falta habitaciones
 - CTB-36597: falta baños
-- CTB-36598: falta precio
-- CTB-36598: falta m²
 - CTB-36598: falta habitaciones
 - CTB-36598: falta baños
-- CTB-36599: falta precio
-- CTB-36599: falta m²
-- CTB-36599: falta habitaciones
-- CTB-36599: falta baños
 
 ## Botanika Alameda
 - conjunto: falta localidad
@@ -1173,7 +1118,6 @@ Generado el 2026-12-22 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - conjunto: faltan videos (YouTube)
 - conjunto: faltan zonas comunes
 - conjunto: falta texto propio (~300 palabras; hoy 0)
-- MM-217: falta m²
 - MM-217: falta habitaciones
 - MM-217: falta baños
 - MM-218: falta precio

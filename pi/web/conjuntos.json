@@ -274,6 +274,8 @@
           "id_db": 152,
           "tipo": "casa",
           "operacion": "venta",
+          "precio": 215000000,
+          "m2": 62,
           "publicado": "2026-11-24",
           "wa_anunciante": "573132207840"
         },
@@ -303,6 +305,8 @@
           "id_db": 156,
           "tipo": "casa",
           "operacion": "venta",
+          "precio": 275000000,
+          "m2": 70,
           "habitaciones": 4,
           "publicado": "2026-11-24",
           "wa_anunciante": "573174425556"
@@ -623,15 +627,6 @@
           "wa_anunciante": "573118235572"
         },
         {
-          "ref": "SAU-213",
-          "codigo": "SAU-213",
-          "id_db": 213,
-          "tipo": "apartamento",
-          "operacion": "venta",
-          "publicado": "2026-11-26",
-          "wa_anunciante": "573015339286"
-        },
-        {
           "ref": "SAU-214",
           "codigo": "SAU-214",
           "id_db": 214,
@@ -784,6 +779,8 @@
           "id_db": 84,
           "tipo": "apartamento",
           "operacion": "venta",
+          "precio": 350000000,
+          "m2": 59,
           "publicado": "2026-11-06",
           "wa_anunciante": "573214485683"
         },
@@ -802,6 +799,8 @@
           "id_db": 86,
           "tipo": "apartamento",
           "operacion": "venta",
+          "precio": 320000000,
+          "m2": 57,
           "publicado": "2026-11-06",
           "wa_anunciante": "573138864328"
         },
@@ -1002,15 +1001,6 @@
           "m2": 53,
           "publicado": "2026-11-10",
           "wa_anunciante": "573132397099"
-        },
-        {
-          "ref": "MIT-121",
-          "codigo": "MIT-121",
-          "id_db": 121,
-          "tipo": "apartamento",
-          "operacion": "arriendo",
-          "publicado": "2026-11-10",
-          "wa_anunciante": "12362585063"
         },
         {
           "ref": "MIT-129",
@@ -1268,20 +1258,13 @@
           "wa_anunciante": "573213032127"
         },
         {
-          "ref": "TA-36405",
-          "codigo": "TA-36405",
-          "id_db": 36405,
-          "tipo": "apartamento",
-          "operacion": "venta",
-          "publicado": "2026-12-02",
-          "wa_anunciante": "573166196007"
-        },
-        {
           "ref": "TA-36406",
           "codigo": "TA-36406",
           "id_db": 36406,
           "tipo": "apartamento",
           "operacion": "venta",
+          "precio": 180000000,
+          "m2": 48,
           "publicado": "2026-12-02",
           "wa_anunciante": "573156128393"
         },
@@ -1315,22 +1298,13 @@
           "wa_anunciante": "573202264365"
         },
         {
-          "ref": "TA-36412",
-          "codigo": "TA-36412",
-          "id_db": 36412,
-          "tipo": "apartamento",
-          "operacion": "venta",
-          "habitaciones": 3,
-          "banos": 2,
-          "publicado": "2026-12-02",
-          "wa_anunciante": "573166819679"
-        },
-        {
           "ref": "TA-36413",
           "codigo": "TA-36413",
           "id_db": 36413,
           "tipo": "apartamento",
           "operacion": "venta",
+          "precio": 199000000,
+          "m2": 64,
           "habitaciones": 3,
           "banos": 2,
           "publicado": "2026-12-02",
@@ -1346,15 +1320,6 @@
           "wa_anunciante": "573104815138"
         },
         {
-          "ref": "TA-36417",
-          "codigo": "TA-36417",
-          "id_db": 36417,
-          "tipo": "apartamento",
-          "operacion": "venta",
-          "publicado": "2026-12-02",
-          "wa_anunciante": "573227013613"
-        },
-        {
           "ref": "TA-36418",
           "codigo": "TA-36418",
           "id_db": 36418,
@@ -1362,15 +1327,6 @@
           "operacion": "venta",
           "publicado": "2026-12-02",
           "wa_anunciante": "573218885151"
-        },
-        {
-          "ref": "TA-36419",
-          "codigo": "TA-36419",
-          "id_db": 36419,
-          "tipo": "apartamento",
-          "operacion": "venta",
-          "publicado": "2026-12-02",
-          "wa_anunciante": "573222468774"
         },
         {
           "ref": "TA-36422",
@@ -1398,6 +1354,7 @@
           "id_db": 36441,
           "tipo": "apartamento",
           "operacion": "venta",
+          "m2": 72,
           "publicado": "2026-12-02",
           "wa_anunciante": "573132138816"
         }
@@ -1441,17 +1398,6 @@
           "wa_anunciante": "573174273206"
         },
         {
-          "ref": "TAP-36430",
-          "codigo": "TAP-36430",
-          "id_db": 36430,
-          "tipo": "apartamento",
-          "operacion": "arriendo",
-          "habitaciones": 3,
-          "banos": 2,
-          "publicado": "2026-12-02",
-          "wa_anunciante": "573125529209"
-        },
-        {
           "ref": "TAP-36432",
           "codigo": "TAP-36432",
           "id_db": 36432,
@@ -1466,6 +1412,8 @@
           "id_db": 36433,
           "tipo": "apartamento",
           "operacion": "arriendo",
+          "precio": 1350000,
+          "m2": 64,
           "publicado": "2026-12-02",
           "wa_anunciante": "573133735372"
         },
@@ -1484,6 +1432,8 @@
           "id_db": 36435,
           "tipo": "apartamento",
           "operacion": "arriendo",
+          "precio": 1300000,
+          "m2": 64,
           "publicado": "2026-12-02",
           "wa_anunciante": "573045766086"
         },
@@ -1568,15 +1518,6 @@
           "wa_anunciante": "573144442445"
         },
         {
-          "ref": "CSE-36449",
-          "codigo": "CSE-36449",
-          "id_db": 36449,
-          "tipo": "parqueadero",
-          "operacion": "arriendo",
-          "publicado": "2026-12-02",
-          "wa_anunciante": "573208818298"
-        },
-        {
           "ref": "CSE-36450",
           "codigo": "CSE-36450",
           "id_db": 36450,
@@ -1591,6 +1532,8 @@
           "id_db": 36451,
           "tipo": "apartamento",
           "operacion": "venta",
+          "precio": 400000000,
+          "m2": 57,
           "publicado": "2026-12-02",
           "wa_anunciante": "573133820601"
         }
@@ -1657,6 +1600,8 @@
           "id_db": 36458,
           "tipo": "apartamento",
           "operacion": "arriendo",
+          "precio": 1500000,
+          "m2": 40,
           "publicado": "2026-12-03",
           "wa_anunciante": "573167090600"
         },
@@ -2921,17 +2866,10 @@
           "id_db": 36598,
           "tipo": "casa",
           "operacion": "venta",
+          "precio": 205000000,
+          "m2": 38,
           "publicado": "2026-12-03",
           "wa_anunciante": "573017064458"
-        },
-        {
-          "ref": "CTB-36599",
-          "codigo": "CTB-36599",
-          "id_db": 36599,
-          "tipo": "casa",
-          "operacion": "venta",
-          "publicado": "2026-12-03",
-          "wa_anunciante": "573134215653"
         }
       ],
       "origen": "massi-db",
@@ -4077,6 +4015,7 @@
           "tipo": "local",
           "operacion": "arriendo",
           "precio": 3500000,
+          "m2": 22,
           "publicado": "2026-11-27",
           "wa_anunciante": "573015012603"
         },

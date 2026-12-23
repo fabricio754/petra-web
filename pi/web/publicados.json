@@ -967,7 +967,7 @@
  "/conjuntos/ciudad-tintal-sm3-sl1-bogota/casa-en-venta-ct1-144/": {
   "cj": "ciudad-tintal-sm3-sl1-bogota",
   "c": "CT1-144",
-  "t": "Casa en venta en Ciudad Tintal, Nueva Castilla, Bogotá · 62 m²",
+  "t": "Casa en venta en Ciudad Tintal, Nueva Castilla, Bogotá · 62 m² · Código CT1-144",
   "op": "venta",
   "tipo": "Casa",
   "p": 250000000
@@ -1003,9 +1003,10 @@
  "/conjuntos/ciudad-tintal-sm3-sl1-bogota/casa-en-venta-ct1-152/": {
   "cj": "ciudad-tintal-sm3-sl1-bogota",
   "c": "CT1-152",
-  "t": "Casa en venta en Ciudad Tintal, Nueva Castilla, Bogotá · Código CT1-152",
+  "t": "Casa en venta en Ciudad Tintal, Nueva Castilla, Bogotá · 62 m² · Código CT1-152",
   "op": "venta",
-  "tipo": "Casa"
+  "tipo": "Casa",
+  "p": 215000000
  },
  "/conjuntos/ciudad-tintal-sm3-sl1-bogota/casa-en-venta-ct1-154/": {
   "cj": "ciudad-tintal-sm3-sl1-bogota",
@@ -1025,14 +1026,15 @@
  "/conjuntos/ciudad-tintal-sm3-sl1-bogota/casa-en-venta-ct1-156/": {
   "cj": "ciudad-tintal-sm3-sl1-bogota",
   "c": "CT1-156",
-  "t": "Casa en venta en Ciudad Tintal, Nueva Castilla, Bogotá · 4 hab · Código CT1-156",
+  "t": "Casa en venta en Ciudad Tintal, Nueva Castilla, Bogotá · 4 hab · 70 m²",
   "op": "venta",
-  "tipo": "Casa"
+  "tipo": "Casa",
+  "p": 275000000
  },
  "/conjuntos/ciudad-tintal-sm3-sl1-bogota/casa-en-venta-ct1-157/": {
   "cj": "ciudad-tintal-sm3-sl1-bogota",
   "c": "CT1-157",
-  "t": "Casa en venta en Ciudad Tintal, Nueva Castilla, Bogotá · 4 hab · Código CT1-157",
+  "t": "Casa en venta en Ciudad Tintal, Nueva Castilla, Bogotá · 4 hab",
   "op": "venta",
   "tipo": "Casa"
  },
@@ -1092,16 +1094,17 @@
  "/conjuntos/ciudadela-tierra-buena-2-bogota/casa-en-venta-ctb-36596/": {
   "cj": "ciudadela-tierra-buena-2-bogota",
   "c": "CTB-36596",
-  "t": "Casa en venta en Ciudadela Tierra Buena 2, Kennedy, Bogotá · Código CTB-36596",
+  "t": "Casa en venta en Ciudadela Tierra Buena 2, Kennedy, Bogotá",
   "op": "venta",
   "tipo": "Casa"
  },
  "/conjuntos/ciudadela-tierra-buena-2-bogota/casa-en-venta-ctb-36598/": {
   "cj": "ciudadela-tierra-buena-2-bogota",
   "c": "CTB-36598",
-  "t": "Casa en venta en Ciudadela Tierra Buena 2, Kennedy, Bogotá · Código CTB-36598",
+  "t": "Casa en venta en Ciudadela Tierra Buena 2, Kennedy, Bogotá · 38 m²",
   "op": "venta",
-  "tipo": "Casa"
+  "tipo": "Casa",
+  "p": 205000000
  },
  "/conjuntos/ciudadela-tierra-buena-2-bogota/casa-en-venta-ctb-36599/": {
   "cj": "ciudadela-tierra-buena-2-bogota",
@@ -1636,9 +1639,10 @@
  "/conjuntos/conjunto-pimiento-bogota/apartamento-en-arriendo-pim-36458/": {
   "cj": "conjunto-pimiento-bogota",
   "c": "PIM-36458",
-  "t": "Apartamento en arriendo en Conjunto Pimiento, Hacienda El Bosque – Guaymaral (Suba), Bogotá · Código PIM-36458",
+  "t": "Apartamento en arriendo en Conjunto Pimiento, Hacienda El Bosque – Guaymaral (Suba), Bogotá · 40 m²",
   "op": "arriendo",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 1500000
  },
  "/conjuntos/conjunto-pimiento-bogota/apartamento-en-arriendo-pim-36483/": {
   "cj": "conjunto-pimiento-bogota",
@@ -2508,9 +2512,10 @@
  "/conjuntos/conjunto-residencial-toscana-apartamentos-p-h-madrid-cundinamarca/apartamento-en-arriendo-tap-36433/": {
   "cj": "conjunto-residencial-toscana-apartamentos-p-h-madrid-cundinamarca",
   "c": "TAP-36433",
-  "t": "Apartamento en arriendo en Conjunto Residencial Toscana Apartamentos P.H., Vía variante Madrid–Facatativá, Madrid (Cundinamarca) · Código TAP-36433",
+  "t": "Apartamento en arriendo en Conjunto Residencial Toscana Apartamentos P.H., Vía variante Madrid–Facatativá, Madrid (Cundinamarca) · 64 m² · Código TAP-36433",
   "op": "arriendo",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 1350000
  },
  "/conjuntos/conjunto-residencial-toscana-apartamentos-p-h-madrid-cundinamarca/apartamento-en-arriendo-tap-36434/": {
   "cj": "conjunto-residencial-toscana-apartamentos-p-h-madrid-cundinamarca",
@@ -2522,9 +2527,10 @@
  "/conjuntos/conjunto-residencial-toscana-apartamentos-p-h-madrid-cundinamarca/apartamento-en-arriendo-tap-36435/": {
   "cj": "conjunto-residencial-toscana-apartamentos-p-h-madrid-cundinamarca",
   "c": "TAP-36435",
-  "t": "Apartamento en arriendo en Conjunto Residencial Toscana Apartamentos P.H., Vía variante Madrid–Facatativá, Madrid (Cundinamarca) · Código TAP-36435",
+  "t": "Apartamento en arriendo en Conjunto Residencial Toscana Apartamentos P.H., Vía variante Madrid–Facatativá, Madrid (Cundinamarca) · 64 m² · Código TAP-36435",
   "op": "arriendo",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 1300000
  },
  "/conjuntos/conjunto-residencial-toscana-apartamentos-p-h-madrid-cundinamarca/apartamento-en-arriendo-tap-36436/": {
   "cj": "conjunto-residencial-toscana-apartamentos-p-h-madrid-cundinamarca",
@@ -3420,7 +3426,7 @@
  "/conjuntos/los-sauces-zipaquira/apartamento-en-venta-sau-37147/": {
   "cj": "los-sauces-zipaquira",
   "c": "SAU-37147",
-  "t": "Apartamento en venta en Los Sauces, Zipaquirá · Código SAU-37147",
+  "t": "Apartamento en venta en Los Sauces, Zipaquirá",
   "op": "venta",
   "tipo": "Apartamento"
  },
@@ -3598,7 +3604,7 @@
  "/conjuntos/mirador-manizales-manizales/local-en-arriendo-mm-217/": {
   "cj": "mirador-manizales-manizales",
   "c": "MM-217",
-  "t": "Local en arriendo en Mirador Manizales, Manizales · Código MM-217",
+  "t": "Local en arriendo en Mirador Manizales, Manizales · 22 m²",
   "op": "arriendo",
   "tipo": "Local",
   "p": 3500000
@@ -3606,7 +3612,7 @@
  "/conjuntos/mirador-manizales-manizales/local-en-arriendo-mm-218/": {
   "cj": "mirador-manizales-manizales",
   "c": "MM-218",
-  "t": "Local en arriendo en Mirador Manizales, Manizales · Código MM-218",
+  "t": "Local en arriendo en Mirador Manizales, Manizales",
   "op": "arriendo",
   "tipo": "Local"
  },
@@ -3838,9 +3844,10 @@
  "/conjuntos/mitika-zipaquira/apartamento-en-venta-mit-84/": {
   "cj": "mitika-zipaquira",
   "c": "MIT-84",
-  "t": "Apartamento en venta en Mitika, Zipaquirá · Código MIT-84",
+  "t": "Apartamento en venta en Mitika, Zipaquirá · 59 m²",
   "op": "venta",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 350000000
  },
  "/conjuntos/mitika-zipaquira/apartamento-en-venta-mit-85/": {
   "cj": "mitika-zipaquira",
@@ -3852,9 +3859,10 @@
  "/conjuntos/mitika-zipaquira/apartamento-en-venta-mit-86/": {
   "cj": "mitika-zipaquira",
   "c": "MIT-86",
-  "t": "Apartamento en venta en Mitika, Zipaquirá · Código MIT-86",
+  "t": "Apartamento en venta en Mitika, Zipaquirá · 57 m²",
   "op": "venta",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 320000000
  },
  "/conjuntos/mitika-zipaquira/apartamento-en-venta-mit-87/": {
   "cj": "mitika-zipaquira",
@@ -4272,9 +4280,10 @@
  "/conjuntos/parque-central-salitre-etapa-ii-bogota/apartamento-en-venta-cse-36451/": {
   "cj": "parque-central-salitre-etapa-ii-bogota",
   "c": "CSE-36451",
-  "t": "Apartamento en venta en Parque Central Salitre Etapa II, Barrios Unidos (Salitre), Bogotá",
+  "t": "Apartamento en venta en Parque Central Salitre Etapa II, Barrios Unidos (Salitre), Bogotá · 57 m²",
   "op": "venta",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 400000000
  },
  "/conjuntos/parque-central-salitre-etapa-ii-bogota/habitacion-en-arriendo-cse-36448/": {
   "cj": "parque-central-salitre-etapa-ii-bogota",
@@ -4961,9 +4970,10 @@
  "/conjuntos/tarento-apartamentos-madrid-cundinamarca/apartamento-en-venta-ta-36406/": {
   "cj": "tarento-apartamentos-madrid-cundinamarca",
   "c": "TA-36406",
-  "t": "Apartamento en venta en Tarento Apartamentos, Vía variante Madrid–Facatativá, Madrid (Cundinamarca) · Código TA-36406",
+  "t": "Apartamento en venta en Tarento Apartamentos, Vía variante Madrid–Facatativá, Madrid (Cundinamarca) · 48 m²",
   "op": "venta",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 180000000
  },
  "/conjuntos/tarento-apartamentos-madrid-cundinamarca/apartamento-en-venta-ta-36407/": {
   "cj": "tarento-apartamentos-madrid-cundinamarca",
@@ -5010,9 +5020,10 @@
  "/conjuntos/tarento-apartamentos-madrid-cundinamarca/apartamento-en-venta-ta-36413/": {
   "cj": "tarento-apartamentos-madrid-cundinamarca",
   "c": "TA-36413",
-  "t": "Apartamento en venta en Tarento Apartamentos, Vía variante Madrid–Facatativá, Madrid (Cundinamarca) · 3 hab · Código TA-36413",
+  "t": "Apartamento en venta en Tarento Apartamentos, Vía variante Madrid–Facatativá, Madrid (Cundinamarca) · 3 hab · 64 m²",
   "op": "venta",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 199000000
  },
  "/conjuntos/tarento-apartamentos-madrid-cundinamarca/apartamento-en-venta-ta-36414/": {
   "cj": "tarento-apartamentos-madrid-cundinamarca",
@@ -5087,7 +5098,7 @@
  "/conjuntos/tarento-apartamentos-madrid-cundinamarca/apartamento-en-venta-ta-36441/": {
   "cj": "tarento-apartamentos-madrid-cundinamarca",
   "c": "TA-36441",
-  "t": "Apartamento en venta en Tarento Apartamentos, Vía variante Madrid–Facatativá, Madrid (Cundinamarca) · Código TA-36441",
+  "t": "Apartamento en venta en Tarento Apartamentos, Vía variante Madrid–Facatativá, Madrid (Cundinamarca) · 72 m²",
   "op": "venta",
   "tipo": "Apartamento"
  },
