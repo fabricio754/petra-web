@@ -13,9 +13,10 @@
       "Oficina 311, piso 3",
       "Offices Center Chía Elite · Tranquilandia, Chía",
       "En venta: $200.000.000",
-      "31 m²",
+      "Área construida: 31,67 m² · privada: 27,07 m²",
       "Baño propio",
-      "Administración: $450.000"
+      "1 parqueadero cubierto",
+      "Administración: $470.000"
     ],
     "oficina": "Oficina vacía con baño propio y ventanal de piso a techo con vista abierta a la ciudad. Paredes blancas, piso tipo mármol, paneles LED y citófono.",
     "edificio": [
@@ -122,6 +123,7 @@
         "url": "https://cdn2.infocasas.com.uy/repo/img/6b15a77b32242_infocdn__17jksajfk2f9ccc4segfzk50z0encs9jte47urwdjpg.jpg",
         "alt": "Letrero de Offices Center Chía Elite, Calle 11 # 6A-56"
       }
-    ]
+    ],
+    "video_youtube": "v0ez8AlRnoo"
   }
 }
