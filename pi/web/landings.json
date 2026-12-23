@@ -109,6 +109,13 @@
         "alt": "Baño propio de la oficina 311"
       }
     ],
-    "video_youtube": "v0ez8AlRnoo"
+    "video_youtube": "v0ez8AlRnoo",
+    "ubicacion": {
+      "titulo": "Offices Center Chía Elite",
+      "direccion": "Calle 11 # 6A-56",
+      "zona": "Tranquilandia, Chía",
+      "lat": 4.859648,
+      "lng": -74.057175
+    }
   }
 }
