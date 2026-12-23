@@ -6,8 +6,10 @@ Generado el 2026-12-23 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 ## Torres de Sevilla II
 - conjunto: faltan videos (YouTube)
 - conjunto: faltan zonas comunes
+- TS2-57: falta precio
 - TS2-57: falta habitaciones
 - TS2-57: falta baños
+- TS2-61: falta precio
 - TS2-61: falta habitaciones
 - TS2-61: falta baños
 - TS2-62: falta precio
@@ -15,6 +17,7 @@ Generado el 2026-12-23 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - TS2-62: falta baños
 - TS2-64: falta precio
 - TS2-64: falta m²
+- TS2-66: falta precio
 - TS2-67: falta precio
 - TS2-119: falta habitaciones
 - TS2-119: falta baños
@@ -387,10 +390,6 @@ Generado el 2026-12-23 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - conjunto: faltan videos (YouTube)
 - conjunto: faltan zonas comunes
 - conjunto: falta texto propio (~300 palabras; hoy 0)
-- CSE-36447: falta precio
-- CSE-36447: falta m²
-- CSE-36447: falta habitaciones
-- CSE-36447: falta baños
 - CSE-36448: falta precio
 - CSE-36448: falta m²
 - CSE-36448: falta habitaciones
@@ -408,8 +407,6 @@ Generado el 2026-12-23 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - conjunto: faltan videos (YouTube)
 - conjunto: faltan zonas comunes
 - conjunto: falta texto propio (~300 palabras; hoy 0)
-- PIM-36452: falta precio
-- PIM-36452: falta m²
 - PIM-36452: falta habitaciones
 - PIM-36452: falta baños
 - PIM-36453: falta precio
@@ -469,14 +466,8 @@ Generado el 2026-12-23 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - GUA-36464: falta m²
 - GUA-36464: falta habitaciones
 - GUA-36464: falta baños
-- GUA-36465: falta precio
-- GUA-36465: falta m²
 - GUA-36465: falta habitaciones
 - GUA-36465: falta baños
-- GUA-36478: falta precio
-- GUA-36478: falta m²
-- GUA-36478: falta habitaciones
-- GUA-36478: falta baños
 - GUA-36485: falta precio
 - GUA-36485: falta m²
 - GUA-36485: falta habitaciones
@@ -487,10 +478,6 @@ Generado el 2026-12-23 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - conjunto: faltan videos (YouTube)
 - conjunto: faltan zonas comunes
 - conjunto: falta texto propio (~300 palabras; hoy 0)
-- ALM-36466: falta precio
-- ALM-36466: falta m²
-- ALM-36466: falta habitaciones
-- ALM-36466: falta baños
 - ALM-36467: falta precio
 - ALM-36467: falta m²
 - ALM-36467: falta habitaciones
@@ -499,10 +486,6 @@ Generado el 2026-12-23 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - ALM-36479: falta m²
 - ALM-36479: falta habitaciones
 - ALM-36479: falta baños
-- ALM-36494: falta precio
-- ALM-36494: falta m²
-- ALM-36494: falta habitaciones
-- ALM-36494: falta baños
 
 ## Conjunto Roble
 - conjunto: falta localidad
@@ -514,16 +497,12 @@ Generado el 2026-12-23 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - ROB-36468: falta m²
 - ROB-36468: falta habitaciones
 - ROB-36468: falta baños
-- ROB-36469: falta precio
-- ROB-36469: falta m²
 - ROB-36469: falta habitaciones
 - ROB-36469: falta baños
 - ROB-36470: falta precio
 - ROB-36470: falta m²
 - ROB-36470: falta habitaciones
 - ROB-36470: falta baños
-- ROB-36472: falta precio
-- ROB-36472: falta m²
 - ROB-36472: falta habitaciones
 - ROB-36472: falta baños
 - ROB-36473: falta precio

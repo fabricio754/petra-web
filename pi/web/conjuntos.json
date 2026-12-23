@@ -74,7 +74,6 @@
           "id_db": 57,
           "tipo": "apartamento",
           "operacion": "venta",
-          "precio": 850000000,
           "m2": 140,
           "publicado": "2026-11-04",
           "wa_anunciante": "573105410784"
@@ -85,7 +84,6 @@
           "id_db": 61,
           "tipo": "apartamento",
           "operacion": "venta",
-          "precio": 620000000,
           "m2": 107,
           "publicado": "2026-11-04",
           "wa_anunciante": "573124546482"
@@ -117,7 +115,6 @@
           "id_db": 66,
           "tipo": "apartamento",
           "operacion": "arriendo",
-          "precio": 8000000,
           "m2": 157,
           "habitaciones": 3,
           "banos": 3,
@@ -1462,15 +1459,6 @@
       "texto": [],
       "inmuebles": [
         {
-          "ref": "CSE-36447",
-          "codigo": "CSE-36447",
-          "id_db": 36447,
-          "tipo": "apartamento",
-          "operacion": "arriendo",
-          "publicado": "2026-12-02",
-          "wa_anunciante": "573023766994"
-        },
-        {
           "ref": "CSE-36448",
           "codigo": "CSE-36448",
           "id_db": 36448,
@@ -1526,6 +1514,8 @@
           "id_db": 36452,
           "tipo": "apartamento",
           "operacion": "venta",
+          "precio": 240000000,
+          "m2": 53,
           "publicado": "2026-12-03",
           "wa_anunciante": "573167550448"
         },
@@ -1674,17 +1664,10 @@
           "id_db": 36465,
           "tipo": "apartamento",
           "operacion": "arriendo",
+          "precio": 1800000,
+          "m2": 46,
           "publicado": "2026-12-03",
           "wa_anunciante": "573143348945"
-        },
-        {
-          "ref": "GUA-36478",
-          "codigo": "GUA-36478",
-          "id_db": 36478,
-          "tipo": "apartamento",
-          "operacion": "arriendo",
-          "publicado": "2026-12-03",
-          "wa_anunciante": "573143828355"
         },
         {
           "ref": "GUA-36485",
@@ -1726,15 +1709,6 @@
       "texto": [],
       "inmuebles": [
         {
-          "ref": "ALM-36466",
-          "codigo": "ALM-36466",
-          "id_db": 36466,
-          "tipo": "apartamento",
-          "operacion": "arriendo",
-          "publicado": "2026-12-03",
-          "wa_anunciante": "573053082615"
-        },
-        {
           "ref": "ALM-36467",
           "codigo": "ALM-36467",
           "id_db": 36467,
@@ -1751,15 +1725,6 @@
           "operacion": "arriendo",
           "publicado": "2026-12-03",
           "wa_anunciante": "573180865240"
-        },
-        {
-          "ref": "ALM-36494",
-          "codigo": "ALM-36494",
-          "id_db": 36494,
-          "tipo": "apartamento",
-          "operacion": "arriendo",
-          "publicado": "2026-12-03",
-          "wa_anunciante": "573133129958"
         }
       ],
       "origen": "massi-db",
@@ -1797,6 +1762,8 @@
           "id_db": 36469,
           "tipo": "apartamento",
           "operacion": "arriendo",
+          "precio": 1600000,
+          "m2": 42,
           "publicado": "2026-12-03",
           "wa_anunciante": "573171559397"
         },
@@ -1815,6 +1782,8 @@
           "id_db": 36472,
           "tipo": "apartamento",
           "operacion": "arriendo",
+          "precio": 1600000,
+          "m2": 45,
           "publicado": "2026-12-03",
           "wa_anunciante": "573227883663"
         },

@@ -1418,9 +1418,10 @@
  "/conjuntos/conjunto-guayacan-bogota/apartamento-en-arriendo-gua-36465/": {
   "cj": "conjunto-guayacan-bogota",
   "c": "GUA-36465",
-  "t": "Apartamento en arriendo en Conjunto Guayacán, Hacienda El Bosque – Guaymaral (Suba), Bogotá · Código GUA-36465",
+  "t": "Apartamento en arriendo en Conjunto Guayacán, Hacienda El Bosque – Guaymaral (Suba), Bogotá · 46 m²",
   "op": "arriendo",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 1800000
  },
  "/conjuntos/conjunto-guayacan-bogota/apartamento-en-arriendo-gua-36478/": {
   "cj": "conjunto-guayacan-bogota",
@@ -1661,9 +1662,10 @@
  "/conjuntos/conjunto-pimiento-bogota/apartamento-en-venta-pim-36452/": {
   "cj": "conjunto-pimiento-bogota",
   "c": "PIM-36452",
-  "t": "Apartamento en venta en Conjunto Pimiento, Hacienda El Bosque – Guaymaral (Suba), Bogotá · Código PIM-36452",
+  "t": "Apartamento en venta en Conjunto Pimiento, Hacienda El Bosque – Guaymaral (Suba), Bogotá · 53 m²",
   "op": "venta",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 240000000
  },
  "/conjuntos/conjunto-pimiento-bogota/apartamento-en-venta-pim-36454/": {
   "cj": "conjunto-pimiento-bogota",
@@ -2689,9 +2691,10 @@
  "/conjuntos/conjunto-roble-bogota/apartamento-en-arriendo-rob-36469/": {
   "cj": "conjunto-roble-bogota",
   "c": "ROB-36469",
-  "t": "Apartamento en arriendo en Conjunto Roble, Hacienda El Bosque – Guaymaral (Suba), Bogotá · Código ROB-36469",
+  "t": "Apartamento en arriendo en Conjunto Roble, Hacienda El Bosque – Guaymaral (Suba), Bogotá · 42 m²",
   "op": "arriendo",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 1600000
  },
  "/conjuntos/conjunto-roble-bogota/apartamento-en-arriendo-rob-36470/": {
   "cj": "conjunto-roble-bogota",
@@ -2710,9 +2713,10 @@
  "/conjuntos/conjunto-roble-bogota/apartamento-en-arriendo-rob-36472/": {
   "cj": "conjunto-roble-bogota",
   "c": "ROB-36472",
-  "t": "Apartamento en arriendo en Conjunto Roble, Hacienda El Bosque – Guaymaral (Suba), Bogotá · Código ROB-36472",
+  "t": "Apartamento en arriendo en Conjunto Roble, Hacienda El Bosque – Guaymaral (Suba), Bogotá · 45 m²",
   "op": "arriendo",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 1600000
  },
  "/conjuntos/conjunto-roble-bogota/apartamento-en-arriendo-rob-36473/": {
   "cj": "conjunto-roble-bogota",
@@ -5492,8 +5496,7 @@
   "c": "TS2-66",
   "t": "Apartamento en arriendo en Torres de Sevilla II, Colina Campestre, Bogotá · 3 hab · 157 m²",
   "op": "arriendo",
-  "tipo": "Apartamento",
-  "p": 8000000
+  "tipo": "Apartamento"
  },
  "/conjuntos/torres-de-sevilla-ii-bogota/apartamento-en-arriendo-ts2-67/": {
   "cj": "torres-de-sevilla-ii-bogota",
@@ -5522,16 +5525,14 @@
   "c": "TS2-57",
   "t": "Apartamento en venta en Torres de Sevilla II, Colina Campestre, Bogotá · 140 m²",
   "op": "venta",
-  "tipo": "Apartamento",
-  "p": 850000000
+  "tipo": "Apartamento"
  },
  "/conjuntos/torres-de-sevilla-ii-bogota/apartamento-en-venta-ts2-61/": {
   "cj": "torres-de-sevilla-ii-bogota",
   "c": "TS2-61",
   "t": "Apartamento en venta en Torres de Sevilla II, Colina Campestre, Bogotá · 107 m² · Código TS2-61",
   "op": "venta",
-  "tipo": "Apartamento",
-  "p": 620000000
+  "tipo": "Apartamento"
  },
  "/conjuntos/torres-de-sevilla-ii-bogota/apartamento-en-venta-ts2-62/": {
   "cj": "torres-de-sevilla-ii-bogota",
