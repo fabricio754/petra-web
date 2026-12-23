@@ -11,11 +11,11 @@ for lid, d in L.items():
     carpeta = os.path.join(RAIZ, "img", "inmueble", lid)
     os.makedirs(carpeta, exist_ok=True)
     for n, f in enumerate(d["fotos"], 1):
-        if all(os.path.exists(os.path.join(carpeta, f"{n}-{w}.webp")) for w in (1280, 640)):
+        if all(os.path.exists(os.path.join(carpeta, f"{f['id']}-{w}.webp")) for w in (1280, 640)):
             continue
         im = ImageOps.exif_transpose(Image.open(io.BytesIO(urllib.request.urlopen(f["url"], timeout=120).read()))).convert("RGB")
         for w in (1280, 640):
             x = im.copy()
             x.thumbnail((w, w * 2))
-            x.save(os.path.join(carpeta, f"{n}-{w}.webp"), "WEBP", quality=78, method=6)
+            x.save(os.path.join(carpeta, f"{f['id']}-{w}.webp"), "WEBP", quality=78, method=6)
         print(lid, n, im.size)

@@ -6737,15 +6737,15 @@ a{color:#0b6b3a}.lp-h{background:#062019;color:#fff;padding:12px 18px;display:fl
 .lp-h b{font-size:18px;letter-spacing:.02em}.lp-h a{color:#c5f249;font-weight:700;text-decoration:none;font-size:15px;white-space:nowrap}
 .lp-w{max-width:880px;margin:0 auto;padding:0 16px}.lp-t{margin:18px 0 4px;font-size:clamp(24px,5.4vw,34px);line-height:1.2}.lp-l{margin:0 0 14px;color:#3f5650}
 .lp-g{position:relative;margin:0 -16px}.lp-s{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;background:#0b1512}.lp-s::-webkit-scrollbar{display:none}
-.lp-s figure{flex:0 0 100%;margin:0;scroll-snap-align:center;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center}
-.lp-s img{width:100%;height:100%;object-fit:contain;display:block}.lp-n{position:absolute;right:12px;bottom:12px;background:rgba(0,0,0,.65);color:#fff;font-size:13px;font-weight:700;padding:4px 10px;border-radius:99px}
+.lp-s figure{position:relative;flex:0 0 100%;margin:0;scroll-snap-align:center;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center}
+.lp-s img{width:100%;height:100%;object-fit:contain;display:block}.lp-s figcaption{position:absolute;left:12px;top:12px;background:rgba(0,0,0,.72);color:#fff;font-size:13px;font-weight:700;padding:5px 10px;border-radius:8px}.lp-n{position:absolute;right:12px;bottom:12px;background:rgba(0,0,0,.65);color:#fff;font-size:13px;font-weight:700;padding:4px 10px;border-radius:99px}
 .lp-a{position:absolute;top:50%;width:44px;height:44px;margin-top:-22px;border-radius:50%;border:0;background:rgba(255,255,255,.92);font-size:22px;cursor:pointer;display:none}
 .lp-a.i{left:10px}.lp-a.d{right:10px}@media (hover:hover) and (pointer:fine){.lp-a{display:block}}
 .lp-c{font-size:13px;color:#3f5650;margin:6px 0 0}.lp-b{background:#fff;border:1px solid #dce6e1;border-radius:16px;padding:16px 18px;margin:16px 0}
 .lp-b h2{font-size:19px;margin:0 0 8px}.lp-b ul{margin:0;padding-left:20px}.lp-b li{margin:3px 0}.lp-b p{margin:0}
 .lp-k{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;padding:0;list-style:none!important}.lp-k li{display:flex;gap:8px;align-items:baseline}.lp-k li::before{content:"✓";color:#0b6b3a;font-weight:800}
 @media (max-width:520px){.lp-k{grid-template-columns:1fr}}
-.lp-ct p{margin:4px 0}.lp-f{text-align:center;font-size:13px;color:#3f5650;padding:18px 16px 120px}.lp-f a{color:#3f5650}
+.lp-ct p{margin:4px 0}#fotos,#datos,#edificio,#visita{scroll-margin-top:12px}.lp-wa2{margin:12px 0 4px;max-width:none}.lp-f{text-align:center;font-size:13px;color:#3f5650;padding:18px 16px 120px}.lp-f a{color:#3f5650}
 .lp-x{position:fixed;left:0;right:0;bottom:0;z-index:10;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(245,248,246,.96);border-top:1px solid #dce6e1;display:flex;gap:10px;justify-content:center}
 .lp-wa{flex:1;max-width:520px;display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;border-radius:14px;background:#1fa855;color:#fff;font-weight:800;font-size:18px;text-decoration:none;box-shadow:0 6px 18px rgba(31,168,85,.35)}
 .lp-wa svg{width:26px;height:26px;fill:#fff}.lp-tel{display:flex;align-items:center;justify-content:center;width:56px;min-height:56px;border-radius:14px;border:2px solid #0b6b3a;color:#0b6b3a;text-decoration:none;font-size:13px;font-weight:800}
@@ -6780,26 +6780,26 @@ for _lid, _d in LANDINGS.items():
     _dir = os.path.join(RAIZ, "img", "inmueble", _lid)
     _fs = []
     for _n, _f in enumerate(_d["fotos"], 1):
-        _p = os.path.join(_dir, f"{_n}-1280.webp")
+        _p = os.path.join(_dir, f"{_f['id']}-1280.webp")
         if os.path.exists(_p):
             from PIL import Image as _Im
             _w, _h = _Im.open(_p).size
-            _fs.append((f"/img/inmueble/{_lid}/{_n}-1280.webp", f"/img/inmueble/{_lid}/{_n}-640.webp", _w, _h, _f["alt"]))
+            _fs.append((f"/img/inmueble/{_lid}/{_f['id']}-1280.webp", f"/img/inmueble/{_lid}/{_f['id']}-640.webp", _w, _h, _f["alt"], _f.get("nota", "")))
     if not _fs:
         print(f"AVISO: {_lid} sin fotos; corre pi/web/bajar_fotos_landing.py")
         continue
     _ruta = f"/inmueble/{_lid}/"
     _wa = f"https://wa.me/{_d['whatsapp']}?text=" + urllib.parse.quote(_d["wa_texto"], safe="")
     _gal = "".join(f'<figure><img src="{a}" srcset="{b} 640w, {a} {w}w" sizes="(max-width:880px) 100vw, 880px" width="{w}" height="{h}" alt="{e(t)}"'
-                   + (' fetchpriority="high"' if k == 0 else ' loading="lazy" decoding="async"') + '></figure>' for k, (a, b, w, h, t) in enumerate(_fs))
+                   + (' fetchpriority="high"' if k == 0 else ' loading="lazy" decoding="async"') + '>' + (f'<figcaption>{e(nt)}</figcaption>' if nt else '') + '</figure>' for k, (a, b, w, h, t, nt) in enumerate(_fs))
     _main = f"""<main class="lp-w">
 <h1 class="lp-t">{e(_d['titulo'])}</h1><p class="lp-l">{e(_d['lugar'])}</p>
-<div class="lp-g"><div class="lp-s" tabindex="0" aria-label="Fotos">{_gal}</div><span class="lp-n">1 / {len(_fs)}</span><button type="button" class="lp-a i" aria-label="Foto anterior">‹</button><button type="button" class="lp-a d" aria-label="Foto siguiente">›</button></div>
+<div class="lp-g" id="fotos"><div class="lp-s" tabindex="0" aria-label="Fotos">{_gal}</div><span class="lp-n">1 / {len(_fs)}</span><button type="button" class="lp-a i" aria-label="Foto anterior">‹</button><button type="button" class="lp-a d" aria-label="Foto siguiente">›</button></div>
 <p class="lp-c">Desliza para ver las {len(_fs)} fotos.</p>
-<section class="lp-b"><h2>Datos clave</h2><ul class="lp-k">{''.join(f'<li>{e(x)}</li>' for x in _d['datos'])}</ul></section>
+<section class="lp-b" id="datos"><h2>Datos clave</h2><ul class="lp-k">{''.join(f'<li>{e(x)}</li>' for x in _d['datos'])}</ul></section>
 <section class="lp-b"><h2>La oficina</h2><p>{e(_d['oficina'])}</p></section>
-<section class="lp-b"><h2>El edificio</h2><ul>{''.join(f'<li>{e(x)}</li>' for x in _d['edificio'])}</ul></section>
-<section class="lp-b lp-ct"><h2>Agenda tu visita</h2><p>Escríbenos por WhatsApp o llámanos al <a href="tel:+{_d['whatsapp']}" data-ev="llamada_click">{e(_d['telefono_visible'])}</a>.</p><p><b>{e(_d['marca'])}</b></p></section>
+<section class="lp-b" id="edificio"><h2>El edificio</h2><ul>{''.join(f'<li>{e(x)}</li>' for x in _d['edificio'])}</ul></section>
+<section class="lp-b lp-ct" id="visita"><h2>Agenda tu visita</h2><p>Escríbenos por WhatsApp o llámanos al <a href="tel:+{_d['whatsapp']}" data-ev="llamada_click">{e(_d['telefono_visible'])}</a>.</p><p><a class="lp-wa lp-wa2" href="{_wa}" target="_blank" rel="noopener" data-ev="whatsapp_click">{LP_WA}Agendar visita por WhatsApp</a></p><p><b>{e(_d['marca'])}</b></p></section>
 </main>
 <script>(function(){{var s=document.querySelector('.lp-s'),n=document.querySelector('.lp-n'),t={len(_fs)};function i(){{return Math.round(s.scrollLeft/s.clientWidth)}}
 s.addEventListener('scroll',function(){{n.textContent=(i()+1)+' / '+t}},{{passive:true}});
