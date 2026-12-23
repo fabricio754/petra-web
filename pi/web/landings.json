@@ -1,0 +1,111 @@
+{
+  "_nota": "Páginas de anuncio (una por inmueble) en /inmueble/<id>/. Marca Petra Inmobiliaria. Solo datos reales de la ficha; las fotos se bajan de la ficha con pi/web/bajar_fotos_landing.py.",
+  "P37127": {
+    "marca": "Petra Inmobiliaria",
+    "titulo": "Oficina en venta en Chía · 31 m² · $200.000.000",
+    "lugar": "Oficina 311, piso 3 · Offices Center Chía Elite · Tranquilandia, Chía",
+    "descripcion_meta": "Oficina 311 en venta en Offices Center Chía Elite, Tranquilandia, Chía: 31 m², baño propio y ventanal de piso a techo. $200.000.000. Agenda tu visita por WhatsApp.",
+    "precio": 200000000,
+    "operacion": "venta",
+    "tipo": "Oficina",
+    "m2": 31,
+    "datos": [
+      "Oficina 311, piso 3",
+      "Offices Center Chía Elite · Tranquilandia, Chía",
+      "En venta: $200.000.000",
+      "31 m²",
+      "Baño propio",
+      "Administración: $450.000"
+    ],
+    "oficina": "Oficina vacía con baño propio y ventanal de piso a techo con vista abierta a la ciudad. Paredes blancas, piso tipo mármol, paneles LED y citófono.",
+    "edificio": [
+      "Lobby con recepción y sala de espera",
+      "Torniquetes",
+      "Ascensor",
+      "Sala de juntas para quienes usan las oficinas",
+      "Parqueadero cubierto en sótano"
+    ],
+    "whatsapp": "573001215868",
+    "telefono_visible": "300 121 5868",
+    "wa_texto": "Hola, vi la oficina 311 en Chía y quiero agendar una visita",
+    "privacidad": "/inmobiliaria/privacidad/",
+    "ads_conversion": "",
+    "fotos": [
+      {
+        "id": 352,
+        "url": "https://petra-inmuebles.onrender.com/inm-media/conjuntos/1094/7708b9cb55af4d518c15b0f78a316009.jpg",
+        "alt": "Oficina 311 con ventanal de piso a techo"
+      },
+      {
+        "id": 360,
+        "url": "https://petra-inmuebles.onrender.com/inm-media/conjuntos/1094/3b3b57b6d7bb484083be7c0e04f0d406.jpg",
+        "alt": "Oficina 311 desde la entrada, con el ventanal al fondo"
+      },
+      {
+        "id": 359,
+        "url": "https://petra-inmuebles.onrender.com/inm-media/conjuntos/1094/74f82905cd5d4780bd0229cb75684c57.jpg",
+        "alt": "Vista abierta a la ciudad desde el ventanal"
+      },
+      {
+        "id": 361,
+        "url": "https://petra-inmuebles.onrender.com/inm-media/conjuntos/1094/2ce34b8e79ee4ecb8a93b7a411657b8d.jpg",
+        "alt": "Oficina 311 desde la entrada"
+      },
+      {
+        "id": 362,
+        "url": "https://petra-inmuebles.onrender.com/inm-media/conjuntos/1094/b30e5f0ac2cd42f59c5d71e1c39e0453.jpg",
+        "alt": "Oficina 311 vista hacia la puerta"
+      },
+      {
+        "id": 353,
+        "url": "https://petra-inmuebles.onrender.com/inm-media/conjuntos/1094/2a839c2bcb8a4da7a8d6e128dae0e83c.jpg",
+        "alt": "Oficina 311 y puerta del baño"
+      },
+      {
+        "id": 357,
+        "url": "https://petra-inmuebles.onrender.com/inm-media/conjuntos/1094/c58a737093064b73bbe892809d5b1179.jpg",
+        "alt": "Baño propio de la oficina 311"
+      },
+      {
+        "id": 368,
+        "url": "https://petra-inmuebles.onrender.com/inm-media/conjuntos/1094/532c8bdefb5a4937a3389af5006d13e0.jpg",
+        "alt": "Baño propio, otra vista"
+      },
+      {
+        "id": 358,
+        "url": "https://petra-inmuebles.onrender.com/inm-media/conjuntos/1094/39ecfdb1455648aabb12b2b50c9793f9.jpg",
+        "alt": "Puerta del baño y panel"
+      },
+      {
+        "id": 370,
+        "url": "https://petra-inmuebles.onrender.com/inm-media/conjuntos/1094/58aebaa400394bf8bb000ccd8bb53305.jpg",
+        "alt": "Puerta de la oficina 311 y citófono"
+      },
+      {
+        "id": 363,
+        "url": "https://petra-inmuebles.onrender.com/inm-media/conjuntos/1094/45611f9733cf484f87331f018d33e2df.jpg",
+        "alt": "Entrada de la oficina con citófono"
+      },
+      {
+        "id": 356,
+        "url": "https://petra-inmuebles.onrender.com/inm-media/conjuntos/1094/7d6dcc75723945b9aa7173753e75f3fd.jpg",
+        "alt": "Placa de la oficina 311"
+      },
+      {
+        "id": 355,
+        "url": "https://petra-inmuebles.onrender.com/inm-media/conjuntos/1094/654b07214a8c45e6bd81ba0733df89e9.jpg",
+        "alt": "Pasillo del piso 3"
+      },
+      {
+        "id": 354,
+        "url": "https://petra-inmuebles.onrender.com/inm-media/conjuntos/1094/6be29535847d4889b7888f450e78d5fc.jpg",
+        "alt": "Atrio del edificio"
+      },
+      {
+        "id": 351,
+        "url": "https://petra-inmuebles.onrender.com/inm-media/conjuntos/1094/9a956183edf641ab9985144d54ed1d9c.jpg",
+        "alt": "Fachada de Offices Center Chía Elite"
+      }
+    ]
+  }
+}
