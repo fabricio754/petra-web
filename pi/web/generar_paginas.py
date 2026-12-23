@@ -6730,16 +6730,102 @@ function petraMapa(){var el=document.getElementById('mapa');if(!el||!window.L)re
 
 landing()
 
+# --- páginas de anuncio de Petra Inmobiliaria: /inmueble/<id>/ (datos en pi/web/landings.json). Página propia, liviana, sin el menú ni el pie de PETRA.
+LANDINGS = json.load(open(os.path.join(RAIZ, "pi", "web", "landings.json"), encoding="utf-8"))
+LP_CSS = """*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#10231c;background:#f5f8f6}
+a{color:#0b6b3a}.lp-h{background:#062019;color:#fff;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.lp-h b{font-size:18px;letter-spacing:.02em}.lp-h a{color:#c5f249;font-weight:700;text-decoration:none;font-size:15px;white-space:nowrap}
+.lp-w{max-width:880px;margin:0 auto;padding:0 16px}.lp-t{margin:18px 0 4px;font-size:clamp(24px,5.4vw,34px);line-height:1.2}.lp-l{margin:0 0 14px;color:#3f5650}
+.lp-g{position:relative;margin:0 -16px}.lp-s{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;background:#0b1512}.lp-s::-webkit-scrollbar{display:none}
+.lp-s figure{flex:0 0 100%;margin:0;scroll-snap-align:center;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center}
+.lp-s img{width:100%;height:100%;object-fit:contain;display:block}.lp-n{position:absolute;right:12px;bottom:12px;background:rgba(0,0,0,.65);color:#fff;font-size:13px;font-weight:700;padding:4px 10px;border-radius:99px}
+.lp-a{position:absolute;top:50%;width:44px;height:44px;margin-top:-22px;border-radius:50%;border:0;background:rgba(255,255,255,.92);font-size:22px;cursor:pointer;display:none}
+.lp-a.i{left:10px}.lp-a.d{right:10px}@media (hover:hover) and (pointer:fine){.lp-a{display:block}}
+.lp-c{font-size:13px;color:#3f5650;margin:6px 0 0}.lp-b{background:#fff;border:1px solid #dce6e1;border-radius:16px;padding:16px 18px;margin:16px 0}
+.lp-b h2{font-size:19px;margin:0 0 8px}.lp-b ul{margin:0;padding-left:20px}.lp-b li{margin:3px 0}.lp-b p{margin:0}
+.lp-k{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;padding:0;list-style:none!important}.lp-k li{display:flex;gap:8px;align-items:baseline}.lp-k li::before{content:"✓";color:#0b6b3a;font-weight:800}
+@media (max-width:520px){.lp-k{grid-template-columns:1fr}}
+.lp-ct p{margin:4px 0}.lp-f{text-align:center;font-size:13px;color:#3f5650;padding:18px 16px 120px}.lp-f a{color:#3f5650}
+.lp-x{position:fixed;left:0;right:0;bottom:0;z-index:10;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(245,248,246,.96);border-top:1px solid #dce6e1;display:flex;gap:10px;justify-content:center}
+.lp-wa{flex:1;max-width:520px;display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;border-radius:14px;background:#1fa855;color:#fff;font-weight:800;font-size:18px;text-decoration:none;box-shadow:0 6px 18px rgba(31,168,85,.35)}
+.lp-wa svg{width:26px;height:26px;fill:#fff}.lp-tel{display:flex;align-items:center;justify-content:center;width:56px;min-height:56px;border-radius:14px;border:2px solid #0b6b3a;color:#0b6b3a;text-decoration:none;font-size:13px;font-weight:800}
+.lp-tel svg{width:24px;height:24px}"""
+LP_WA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>'
+
+
+def lp_doc(ruta, titulo, desc, main, marca, tel_vis, num, wa_url, priv, robots="index,follow", ld=None, og=None, extra_js=""):
+    gid = S.get("ga4_id")
+    tag = (f'<script async src="https://www.googletagmanager.com/gtag/js?id={e(gid)}"></script>'
+           f"<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());gtag('config','{e(gid)}');</script>") if gid else ""
+    return f"""<!doctype html>
+<html lang="es-CO"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(titulo)}</title><meta name="description" content="{e(desc)}"><meta name="robots" content="{robots}"><link rel="canonical" href="{url_abs(ruta)}">
+<meta property="og:type" content="website"><meta property="og:title" content="{e(titulo)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{url_abs(ruta)}">{f'<meta property="og:image" content="{url_abs(og)}">' if og else ''}
+<meta name="theme-color" content="#062019"><link rel="icon" type="image/png" href="/favicon.png">{tag}
+<style>{LP_CSS}</style>{jsonld(ld) if ld else ''}</head>
+<body>
+<header class="lp-h"><b>{e(marca)}</b><a href="tel:+{num}" data-ev="llamada_click">Llamar {e(tel_vis)}</a></header>
+{main}
+<footer class="lp-f"><p><b>{e(marca)}</b> · WhatsApp y teléfono: <a href="{wa_url}" data-ev="whatsapp_click">{e(tel_vis)}</a></p>
+<p><a href="{priv}">Política de privacidad</a></p><p>© {HOY[:4]} {e(marca)} · Colombia</p></footer>
+<div class="lp-x"><a class="lp-wa" href="{wa_url}" target="_blank" rel="noopener" data-ev="whatsapp_click">{LP_WA}Escríbenos por WhatsApp</a><a class="lp-tel" href="tel:+{num}" data-ev="llamada_click" aria-label="Llamar al {e(tel_vis)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a></div>
+<script>document.addEventListener('click',function(ev){{var a=ev.target.closest&&ev.target.closest('a[data-ev]');if(!a||!window.gtag)return;
+gtag('event',a.dataset.ev,{{inmueble:document.body.dataset.inm||'',tipo_pagina:'anuncio',transport_type:'beacon'}});{extra_js}}});</script>
+</body></html>"""
+
+
+for _lid, _d in LANDINGS.items():
+    if _lid.startswith("_"):
+        continue
+    _dir = os.path.join(RAIZ, "img", "inmueble", _lid)
+    _fs = []
+    for _n, _f in enumerate(_d["fotos"], 1):
+        _p = os.path.join(_dir, f"{_n}-1280.webp")
+        if os.path.exists(_p):
+            from PIL import Image as _Im
+            _w, _h = _Im.open(_p).size
+            _fs.append((f"/img/inmueble/{_lid}/{_n}-1280.webp", f"/img/inmueble/{_lid}/{_n}-640.webp", _w, _h, _f["alt"]))
+    if not _fs:
+        print(f"AVISO: {_lid} sin fotos; corre pi/web/bajar_fotos_landing.py")
+        continue
+    _ruta = f"/inmueble/{_lid}/"
+    _wa = f"https://wa.me/{_d['whatsapp']}?text=" + urllib.parse.quote(_d["wa_texto"], safe="")
+    _gal = "".join(f'<figure><img src="{a}" srcset="{b} 640w, {a} {w}w" sizes="(max-width:880px) 100vw, 880px" width="{w}" height="{h}" alt="{e(t)}"'
+                   + (' fetchpriority="high"' if k == 0 else ' loading="lazy" decoding="async"') + '></figure>' for k, (a, b, w, h, t) in enumerate(_fs))
+    _main = f"""<main class="lp-w">
+<h1 class="lp-t">{e(_d['titulo'])}</h1><p class="lp-l">{e(_d['lugar'])}</p>
+<div class="lp-g"><div class="lp-s" tabindex="0" aria-label="Fotos">{_gal}</div><span class="lp-n">1 / {len(_fs)}</span><button type="button" class="lp-a i" aria-label="Foto anterior">‹</button><button type="button" class="lp-a d" aria-label="Foto siguiente">›</button></div>
+<p class="lp-c">Desliza para ver las {len(_fs)} fotos.</p>
+<section class="lp-b"><h2>Datos clave</h2><ul class="lp-k">{''.join(f'<li>{e(x)}</li>' for x in _d['datos'])}</ul></section>
+<section class="lp-b"><h2>La oficina</h2><p>{e(_d['oficina'])}</p></section>
+<section class="lp-b"><h2>El edificio</h2><ul>{''.join(f'<li>{e(x)}</li>' for x in _d['edificio'])}</ul></section>
+<section class="lp-b lp-ct"><h2>Agenda tu visita</h2><p>Escríbenos por WhatsApp o llámanos al <a href="tel:+{_d['whatsapp']}" data-ev="llamada_click">{e(_d['telefono_visible'])}</a>.</p><p><b>{e(_d['marca'])}</b></p></section>
+</main>
+<script>(function(){{var s=document.querySelector('.lp-s'),n=document.querySelector('.lp-n'),t={len(_fs)};function i(){{return Math.round(s.scrollLeft/s.clientWidth)}}
+s.addEventListener('scroll',function(){{n.textContent=(i()+1)+' / '+t}},{{passive:true}});
+document.querySelectorAll('.lp-a').forEach(function(b){{b.addEventListener('click',function(){{s.scrollTo({{left:(i()+(b.classList.contains('d')?1:-1))*s.clientWidth,behavior:'smooth'}})}})}})}})();</script>"""
+    _ld = {"@context": "https://schema.org", "@type": "RealEstateListing", "name": _d["titulo"], "url": url_abs(_ruta), "description": _d["oficina"],
+           "image": [url_abs(x[0]) for x in _fs[:6]],
+           "offers": {"@type": "Offer", "price": _d["precio"], "priceCurrency": "COP", "availability": "https://schema.org/InStock"},
+           "provider": {"@type": "RealEstateAgent", "name": _d["marca"], "telephone": "+" + _d["whatsapp"]}}
+    _conv = (f"if(a.dataset.ev=='whatsapp_click')gtag('event','conversion',{{send_to:'{e(_d['ads_conversion'])}'}});") if _d.get("ads_conversion") else ""
+    _html = lp_doc(_ruta, _d["titulo"] + " | " + _d["marca"], _d["descripcion_meta"], _main, _d["marca"], _d["telefono_visible"], _d["whatsapp"], _wa,
+                   _d.get("privacidad", "/inmobiliaria/privacidad/"), robots="noindex,follow", ld=_ld, og=_fs[0][0], extra_js=_conv)
+    _html = _html.replace("<body>", f'<body data-inm="{e(_lid)}">', 1)
+    escribir(_ruta.lstrip("/") + "index.html", _html)
+
+
 # --- política de privacidad de Petra Inmobiliaria (la enlazan los formularios de anuncios). El texto legal no cambia aquí sin aprobación.
 PRIV_FECHA = 'Petra Inmobiliaria · Última actualización: 11 de diciembre de 2026'
 PRIV_TXT = '<h2>1. Quién trata tus datos</h2>\n<p>Petra Inmobiliaria es responsable de los datos que nos entregas cuando te interesas por un inmueble (por ejemplo, en un formulario de un anuncio o por WhatsApp). Contacto: WhatsApp {TEL}.</p>\n\n<h2>2. Qué datos recogemos</h2>\n<p>Tu nombre, tu número de celular y las respuestas que nos des sobre el inmueble que te interesa (por ejemplo, cuándo quieres visitarlo).</p>\n\n<h2>3. Para qué los usamos</h2>\n<p>Solo para contactarte sobre el inmueble por el que preguntaste, coordinar visitas y enviarte información de inmuebles parecidos si nos lo pides. No vendemos ni regalamos tus datos.</p>\n\n<h2>4. Con quién los compartimos</h2>\n<p>Únicamente con la asesora de Petra Inmobiliaria que atiende ese inmueble. Los datos pueden pasar por las plataformas que usamos para recibirlos (por ejemplo, TikTok, Meta o WhatsApp), según sus propias políticas.</p>\n\n<h2>5. Cuánto tiempo los guardamos</h2>\n<p>Mientras dure tu interés en el inmueble y hasta 12 meses después, salvo que pidas borrarlos antes.</p>\n\n<h2>6. Tus derechos</h2>\n<p>De acuerdo con la Ley 1581 de 2012 y sus decretos, puedes conocer, actualizar, corregir o pedir que borremos tus datos, y revocar tu autorización en cualquier momento. Escríbenos al WhatsApp {TEL} y respondemos en un máximo de 15 días hábiles.</p>\n\n<h2>7. Autorización</h2>\n<p>Al enviar tus datos en un formulario o escribirnos, autorizas a Petra Inmobiliaria a tratarlos según esta política.</p>'
-pagina("/inmobiliaria/privacidad/", "Política de privacidad · Petra Inmobiliaria | PETRA",
-       "Cómo Petra Inmobiliaria trata los datos que entregas al interesarte por un inmueble: para qué los usamos, cuánto tiempo los guardamos y cómo pedir que los borremos.",
-       migas([("Inicio", "/"), ("Inmuebles", "/inmobiliaria/"), ("Privacidad", "/inmobiliaria/privacidad/")])[0]
-       + '<article class="priv"><h1>Política de tratamiento de datos personales</h1><p class="priv-f">' + e(PRIV_FECHA) + '</p>'
-       + PRIV_TXT.replace("{TEL}", e(S["telefono_visible"])) + '</article>'
-       + '<style>.priv{max-width:760px;margin:0 auto 40px;line-height:1.6}.priv h1{font-size:clamp(26px,4vw,34px);margin:8px 0 4px}.priv h2{font-size:19px;margin:28px 0 6px}.priv-f{color:#4A5C55;font-size:14px}</style>',
-       [migas([("Inicio", "/"), ("Inmuebles", "/inmobiliaria/"), ("Privacidad", "/inmobiliaria/privacidad/")])[1]], tipo_pagina="privacidad")
+_pr_desc = "Cómo Petra Inmobiliaria trata los datos que entregas al interesarte por un inmueble: para qué los usamos, cuánto tiempo los guardamos y cómo pedir que los borremos."
+escribir("inmobiliaria/privacidad/index.html", lp_doc(
+    "/inmobiliaria/privacidad/", "Política de privacidad · Petra Inmobiliaria", _pr_desc,
+    '<main class="lp-w"><article class="priv"><h1>Política de tratamiento de datos personales</h1><p class="priv-f">' + e(PRIV_FECHA) + '</p>'
+    + PRIV_TXT.replace("{TEL}", e(S["telefono_visible"])) + '</article></main>'
+    + '<style>.priv{max-width:760px;margin:0 auto 40px;line-height:1.6}.priv h1{font-size:clamp(26px,4vw,34px);margin:18px 0 4px}.priv h2{font-size:19px;margin:28px 0 6px}.priv-f{color:#4A5C55;font-size:14px}</style>',
+    "Petra Inmobiliaria", S["telefono_visible"], S["whatsapp"], f"https://wa.me/{S['whatsapp']}", "/inmobiliaria/privacidad/"))
+PAGINAS.append(("/inmobiliaria/privacidad/", "Política de privacidad · Petra Inmobiliaria", _pr_desc))
 
 
 # --- /privacidad/ y /terminos/ (Soy Petra SAS). Texto base; conviene que lo revise un abogado.
