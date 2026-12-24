@@ -1,6 +1,6 @@
 # Datos que faltan
 
-Generado el 2026-12-23 por `pi/web/generar_paginas.py`. Mientras falten, la web muestra «Consultar».
+Generado el 2026-12-24 por `pi/web/generar_paginas.py`. Mientras falten, la web muestra «Consultar».
 
 
 ## Torres de Sevilla II
@@ -356,10 +356,6 @@ Generado el 2026-12-23 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - conjunto: faltan videos (YouTube)
 - conjunto: faltan zonas comunes
 - conjunto: falta texto propio (~300 palabras; hoy 0)
-- TAP-36427: falta precio
-- TAP-36427: falta m²
-- TAP-36427: falta habitaciones
-- TAP-36427: falta baños
 - TAP-36429: falta precio
 - TAP-36429: falta m²
 - TAP-36429: falta habitaciones
@@ -458,8 +454,6 @@ Generado el 2026-12-23 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - GUA-36462: falta m²
 - GUA-36462: falta habitaciones
 - GUA-36462: falta baños
-- GUA-36463: falta precio
-- GUA-36463: falta m²
 - GUA-36463: falta habitaciones
 - GUA-36463: falta baños
 - GUA-36464: falta precio

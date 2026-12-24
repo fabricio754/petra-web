@@ -1348,15 +1348,6 @@
       "texto": [],
       "inmuebles": [
         {
-          "ref": "TAP-36427",
-          "codigo": "TAP-36427",
-          "id_db": 36427,
-          "tipo": "apartamento",
-          "operacion": "venta",
-          "publicado": "2026-12-02",
-          "wa_anunciante": "573112206637"
-        },
-        {
           "ref": "TAP-36429",
           "codigo": "TAP-36429",
           "id_db": 36429,
@@ -1646,6 +1637,8 @@
           "id_db": 36463,
           "tipo": "apartamento",
           "operacion": "arriendo",
+          "precio": 1500000,
+          "m2": 46,
           "publicado": "2026-12-03",
           "wa_anunciante": "573134607126"
         },

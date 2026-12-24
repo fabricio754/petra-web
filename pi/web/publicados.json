@@ -1404,9 +1404,10 @@
  "/conjuntos/conjunto-guayacan-bogota/apartamento-en-arriendo-gua-36463/": {
   "cj": "conjunto-guayacan-bogota",
   "c": "GUA-36463",
-  "t": "Apartamento en arriendo en Conjunto Guayacán, Hacienda El Bosque – Guaymaral (Suba), Bogotá · Código GUA-36463",
+  "t": "Apartamento en arriendo en Conjunto Guayacán, Hacienda El Bosque – Guaymaral (Suba), Bogotá · 46 m² · Código GUA-36463",
   "op": "arriendo",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 1500000
  },
  "/conjuntos/conjunto-guayacan-bogota/apartamento-en-arriendo-gua-36464/": {
   "cj": "conjunto-guayacan-bogota",
@@ -1418,7 +1419,7 @@
  "/conjuntos/conjunto-guayacan-bogota/apartamento-en-arriendo-gua-36465/": {
   "cj": "conjunto-guayacan-bogota",
   "c": "GUA-36465",
-  "t": "Apartamento en arriendo en Conjunto Guayacán, Hacienda El Bosque – Guaymaral (Suba), Bogotá · 46 m²",
+  "t": "Apartamento en arriendo en Conjunto Guayacán, Hacienda El Bosque – Guaymaral (Suba), Bogotá · 46 m² · Código GUA-36465",
   "op": "arriendo",
   "tipo": "Apartamento",
   "p": 1800000
@@ -2572,7 +2573,7 @@
  "/conjuntos/conjunto-residencial-toscana-apartamentos-p-h-madrid-cundinamarca/apartamento-en-venta-tap-36443/": {
   "cj": "conjunto-residencial-toscana-apartamentos-p-h-madrid-cundinamarca",
   "c": "TAP-36443",
-  "t": "Apartamento en venta en Conjunto Residencial Toscana Apartamentos P.H., Vía variante Madrid–Facatativá, Madrid (Cundinamarca) · Código TAP-36443",
+  "t": "Apartamento en venta en Conjunto Residencial Toscana Apartamentos P.H., Vía variante Madrid–Facatativá, Madrid (Cundinamarca)",
   "op": "venta",
   "tipo": "Apartamento"
  },
