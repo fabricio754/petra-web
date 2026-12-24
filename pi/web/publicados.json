@@ -2458,9 +2458,10 @@
  "/conjuntos/conjunto-residencial-tierra-buena-reservado-2-bogota/apartamento-en-venta-tbr-36535/": {
   "cj": "conjunto-residencial-tierra-buena-reservado-2-bogota",
   "c": "TBR-36535",
-  "t": "Apartamento en venta en Conjunto Residencial Tierra Buena Reservado 2, Kennedy, Bogotá · Código TBR-36535",
+  "t": "Apartamento en venta en Conjunto Residencial Tierra Buena Reservado 2, Kennedy, Bogotá · 54 m²",
   "op": "venta",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 190000000
  },
  "/conjuntos/conjunto-residencial-tierra-buena-reservado-2-bogota/apartamento-en-venta-tbr-36536/": {
   "cj": "conjunto-residencial-tierra-buena-reservado-2-bogota",

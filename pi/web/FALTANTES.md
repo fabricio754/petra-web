@@ -298,8 +298,6 @@ Generado el 2026-12-24 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - TBR-36532: falta baños
 - TBR-36533: falta precio
 - TBR-36533: falta m²
-- TBR-36535: falta precio
-- TBR-36535: falta m²
 - TBR-36535: falta habitaciones
 - TBR-36535: falta baños
 - TBR-36536: falta precio

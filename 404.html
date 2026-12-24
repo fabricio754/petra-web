@@ -1106,9 +1106,9 @@ window.petraFavBind=function(r){(r||document).querySelectorAll('.fav[data-cod]:n
  D.innerHTML='<div class="fvd-c"><button type="button" class="fvd-x" aria-label="Cerrar">×</button><h2 id="fvd-t">Mis inmuebles favoritos</h2><p class="fvd-s">Envíalos en un solo mensaje y te ayudamos a agendar las visitas.</p><ol class="fvd-l"></ol><div class="fvd-cmp" hidden></div><button type="button" class="fvd-ct" hidden>Comparar lado a lado</button><div class="fvd-plan" hidden></div><button type="button" class="fvd-ct fvd-pv" hidden>Planear visitas</button><div class="fvd-ccv" hidden></div><button type="button" class="fvd-ct fvd-cc" hidden>Comparar mis conjuntos favoritos</button><button type="button" class="fvd-wa"></button><button type="button" class="fvd-ct fvd-sh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Compartir esta lista</button><button type="button" class="fvd-b">Borrar todos</button><div class="fvd-bq" hidden><h3>Mis búsquedas guardadas</h3><ol class="fvd-bl"></ol></div><div class="fvd-nv" hidden><h3>Novedades en tus conjuntos favoritos</h3><ol class="fvd-bl fvd-nl"></ol></div></div>';document.body.appendChild(D);
  var L=D.querySelector('.fvd-l'),ST={},STV=0;function $m(n){return '$'+(+n).toLocaleString('es-CO')}
  function estado(k){var d=FD[k]||{};if(!STV)return '';if(!(k in ST))return 'no';var c=+ST[k],a=+d.pr;if(c>0&&a>0&&c<a)return 'bajo';if(c>0&&a>0&&c>a)return 'sube';return ''}
- function cargarST(){if(!FV.length||STV)return;fetch('/datos/fav.json?v=a60c9519').then(function(r){return r.json()}).then(function(j){ST=j;STV=1;petraFavPinta();var n=FV.filter(function(k){var e=estado(k);return e=='bajo'||e=='no'}).length;if(n)window.gtag&&gtag('event','favoritos_aviso',{n:n})}).catch(function(){})}
+ function cargarST(){if(!FV.length||STV)return;fetch('/datos/fav.json?v=1f758c25').then(function(r){return r.json()}).then(function(j){ST=j;STV=1;petraFavPinta();var n=FV.filter(function(k){var e=estado(k);return e=='bajo'||e=='no'}).length;if(n)window.gtag&&gtag('event','favoritos_aviso',{n:n})}).catch(function(){})}
  function E(t){return String(t||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
- var BQD=null,BQC=0;function cargarBQ(){if(BQC||!petraBQ().length)return;BQC=1;fetch('/datos/busq.json?v=b05d08a2').then(function(r){return r.json()}).then(function(j){BQD=j;
+ var BQD=null,BQC=0;function cargarBQ(){if(BQC||!petraBQ().length)return;BQC=1;fetch('/datos/busq.json?v=ab2ea6fe').then(function(r){return r.json()}).then(function(j){BQD=j;
   var BQ=petraBQ(),cm=0;BQ.forEach(function(b){if(!b.s){b.s=bqCods(b.u);cm=1}});if(cm)bqG(BQ);
   var nn=BQ.reduce(function(a,b){return a+bqNuevos(b).length},0);if(nn)window.gtag&&gtag('event','busqueda_nuevos',{n:nn});petraFavPinta()}).catch(function(){BQC=0})}
  function bqG(BQ){try{localStorage.setItem('petra_busq',JSON.stringify(BQ))}catch(e){}}
@@ -1126,7 +1126,7 @@ window.petraFavBind=function(r){(r||document).querySelectorAll('.fav[data-cod]:n
   if(N.length&&l){var p=document.createElement('p');p.className='nov-b';p.textContent=(N.length==1?'1 inmueble nuevo':N.length+' inmuebles nuevos')+' desde tu última visita';l.parentNode.insertBefore(p,l);
    N.forEach(function(k){var f=l.querySelector('.fav[data-cod="'+k+'"]'),a=f&&f.closest('.ivc');if(a){a.classList.add('nov-c');var t=document.createElement('span');t.className='nov-t';t.textContent='Nuevo para ti';(a.querySelector('.ivc-f')||a).appendChild(t)}});window.gtag&&gtag('event','novedades_conjunto',{conjunto:sl,n:N.length})}
   NB[sl]=NC[sl][2].slice();nbG()}
- function cargarNC(){if(NCC||!fcg().length)return;NCC=1;fetch('/datos/novconj.json?v=8656cee1').then(function(r){return r.json()}).then(function(j){NC=j;try{NB=JSON.parse(localStorage.getItem('petra_favc_base')||'{}')}catch(e){NB={}}var F=fcg(),cm=0;
+ function cargarNC(){if(NCC||!fcg().length)return;NCC=1;fetch('/datos/novconj.json?v=fe9adfac').then(function(r){return r.json()}).then(function(j){NC=j;try{NB=JSON.parse(localStorage.getItem('petra_favc_base')||'{}')}catch(e){NB={}}var F=fcg(),cm=0;
   F.forEach(function(sl){if(NC[sl]&&!NB[sl]){NB[sl]=NC[sl][2].slice();cm=1}});Object.keys(NB).forEach(function(sl){if(F.indexOf(sl)<0){delete NB[sl];cm=1}});if(cm)nbG();marcarPag();petraFavPinta()}).catch(function(){NCC=0})}
  window.petraNovCargar=function(){NCC=0;cargarNC()};
  BQL.addEventListener('click',function(ev){var a=ev.target.closest('a[data-bq]');if(a&&BQD){var BQ=petraBQ(),nn=0;BQ.forEach(function(b){if(b.u==a.dataset.bq){nn=bqNuevos(b).length;b.s=bqCods(b.u)}});bqG(BQ);window.gtag&&gtag('event','abrir_busqueda',{nuevos:nn})}
@@ -1151,7 +1151,7 @@ window.petraFavBind=function(r){(r||document).querySelectorAll('.fav[data-cod]:n
  function vistaC(on){enC=on&&FV.length>1;CM.hidden=!enC;L.hidden=enC;if(enC)CM.innerHTML=tabla();CT.textContent=enC?'Volver a la lista':'Comparar lado a lado';D.classList.toggle('cmp-on',enC);if(enC)window.gtag&&gtag('event','favoritos_comparar',{n:FV.length})}
  CT.addEventListener('click',function(){if(enP)vistaP(false);if(enK)vistaK(false);vistaC(!enC)});
  var PV=D.querySelector('.fvd-pv'),PL=D.querySelector('.fvd-plan'),enP=false,YO=null,PM=null,PCAPA=null;
- function ncP(){return NC?Promise.resolve(NC):fetch('/datos/novconj.json?v=8656cee1').then(function(r){return r.json()}).then(function(j){NC=NC||j;return NC})}
+ function ncP(){return NC?Promise.resolve(NC):fetch('/datos/novconj.json?v=fe9adfac').then(function(r){return r.json()}).then(function(j){NC=NC||j;return NC})}
  function kmP(a,b){var R=6371,r=Math.PI/180,dl=(b[0]-a[0])*r,dn=(b[1]-a[1])*r,x=Math.sin(dl/2)*Math.sin(dl/2)+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(dn/2)*Math.sin(dn/2);return 2*R*Math.asin(Math.sqrt(x))}
  function kmT(d){return d<1?Math.max(100,Math.round(d*10)*100)+' m':(d<10?d.toFixed(1).replace('.',','):Math.round(d))+' km'}
  function paradas(){var S={},sin=[];FV.forEach(function(k){var sl=null;Object.keys(NC).some(function(s){if(NC[s][2].indexOf(k)>-1){sl=s;return true}});var d=FD[k]||{};
@@ -1180,7 +1180,7 @@ window.petraFavBind=function(r){(r||document).querySelectorAll('.fav[data-cod]:n
  function vistaP(on){enP=on&&FV.length>0;if(enP&&enC)vistaC(false);PL.hidden=!enP;L.hidden=enP||enC;PV.textContent=enP?'Volver a la lista':'Planear visitas';D.classList.toggle('pl-on',enP);if(enP){pintaPlan();window.gtag&&gtag('event','favoritos_planear',{n:FV.length})}}
  PV.addEventListener('click',function(){if(enK)vistaK(false);vistaP(!enP)});
  var KB=D.querySelector('.fvd-cc'),KV=D.querySelector('.fvd-ccv'),enK=false,CCD=null;
- function ccP(){return CCD?Promise.resolve(CCD):fetch('/datos/cmpconj.json?v=e16ad933').then(function(r){return r.json()}).then(function(j){CCD=j;return j})}
+ function ccP(){return CCD?Promise.resolve(CCD):fetch('/datos/cmpconj.json?v=16487e74').then(function(r){return r.json()}).then(function(j){CCD=j;return j})}
  function pcorto(v){return v>=1e6?'$'+(Math.round(v/1e5)/10).toString().replace('.',',')+' M':'$'+Math.round(v/1000)+' mil'}
  function tablaK(){var F=fcg().filter(function(s){return CCD[s]}),X=F.map(function(s){var x=CCD[s];return {s:s,n:x[0],u:x[1],ci:x[2],ba:x[3],na:x[4],nv:x[5],pa:x[6],pv:x[7],m2:x[8],zc:x[9]}});
   function cons(){return '<span class="cs">Consultar</span>'}
@@ -1218,7 +1218,7 @@ window.petraFavBind=function(r){(r||document).querySelectorAll('.fav[data-cod]:n
   window.open('https://wa.me/?text='+encodeURIComponent(t+' '+u),'_blank','noopener')});
  (function(){var q=new URLSearchParams(location.search).get('favs');if(!q)return;var K=q.split(',').map(function(x){return x.trim()}).filter(Boolean).slice(0,30);if(!K.length)return;
   try{var U=new URL(location.href);U.searchParams.delete('favs');history.replaceState(null,'',U.pathname+U.search+U.hash)}catch(e){}
-  Promise.all([fetch('/datos/codigos.json').then(function(r){return r.json()}),fetch('/datos/fav.json?v=a60c9519').then(function(r){return r.json()})]).then(function(R){var C=R[0],PR=R[1];
+  Promise.all([fetch('/datos/codigos.json').then(function(r){return r.json()}),fetch('/datos/fav.json?v=1f758c25').then(function(r){return r.json()})]).then(function(R){var C=R[0],PR=R[1];
    var X=K.map(function(k){var c=C[nk(k)];return c?{k:c[1],u:c[0],t:c[2],p:PR[c[1]]}:{k:k,no:1}});
    var R2=document.createElement('dialog');R2.id='fvr';R2.setAttribute('aria-labelledby','fvr-t');
    R2.innerHTML='<div class="fvd-c"><button type="button" class="fvd-x" aria-label="Cerrar">×</button><h2 id="fvr-t">Te compartieron '+(X.length==1?'un inmueble':X.length+' inmuebles')+'</h2><p class="fvd-s">Ábrelos para ver fotos y detalles, o guárdalos en tus favoritos.</p><ol class="fvd-l">'
