@@ -40,12 +40,9 @@ Generado el 2026-12-24 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - CT1-145: falta m²
 - CT1-145: falta habitaciones
 - CT1-145: falta baños
-- CT1-146: falta precio
 - CT1-146: falta m²
 - CT1-146: falta habitaciones
 - CT1-146: falta baños
-- CT1-150: falta precio
-- CT1-150: falta m²
 - CT1-150: falta habitaciones
 - CT1-150: falta baños
 - CT1-151: falta precio
@@ -56,10 +53,6 @@ Generado el 2026-12-24 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - CT1-152: falta baños
 - CT1-154: falta habitaciones
 - CT1-154: falta baños
-- CT1-155: falta precio
-- CT1-155: falta m²
-- CT1-155: falta habitaciones
-- CT1-155: falta baños
 - CT1-156: falta baños
 - CT1-157: falta precio
 - CT1-157: falta m²
@@ -208,7 +201,6 @@ Generado el 2026-12-24 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - MIT-82: falta baños
 - MIT-84: falta habitaciones
 - MIT-84: falta baños
-- MIT-85: falta precio
 - MIT-85: falta m²
 - MIT-85: falta habitaciones
 - MIT-85: falta baños
@@ -226,10 +218,6 @@ Generado el 2026-12-24 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - MIT-92: falta baños
 - MIT-94: falta habitaciones
 - MIT-94: falta baños
-- MIT-96: falta precio
-- MIT-96: falta m²
-- MIT-96: falta habitaciones
-- MIT-96: falta baños
 - MIT-98: falta habitaciones
 - MIT-98: falta baños
 - MIT-99: falta habitaciones
@@ -292,7 +280,6 @@ Generado el 2026-12-24 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - conjunto: faltan videos (YouTube)
 - conjunto: faltan zonas comunes
 - conjunto: falta texto propio (~300 palabras; hoy 0)
-- TBR-36532: falta precio
 - TBR-36532: falta m²
 - TBR-36532: falta habitaciones
 - TBR-36532: falta baños
@@ -334,10 +321,6 @@ Generado el 2026-12-24 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - TA-36415: falta m²
 - TA-36415: falta habitaciones
 - TA-36415: falta baños
-- TA-36418: falta precio
-- TA-36418: falta m²
-- TA-36418: falta habitaciones
-- TA-36418: falta baños
 - TA-36422: falta precio
 - TA-36422: falta m²
 - TA-36440: falta precio
@@ -384,7 +367,6 @@ Generado el 2026-12-24 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - conjunto: faltan videos (YouTube)
 - conjunto: faltan zonas comunes
 - conjunto: falta texto propio (~300 palabras; hoy 0)
-- CSE-36448: falta precio
 - CSE-36448: falta m²
 - CSE-36448: falta habitaciones
 - CSE-36448: falta baños

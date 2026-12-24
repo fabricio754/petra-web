@@ -984,14 +984,16 @@
   "c": "CT1-146",
   "t": "Casa en venta en Ciudad Tintal, Nueva Castilla, Bogotá · Código CT1-146",
   "op": "venta",
-  "tipo": "Casa"
+  "tipo": "Casa",
+  "p": 225000000
  },
  "/conjuntos/ciudad-tintal-sm3-sl1-bogota/casa-en-venta-ct1-150/": {
   "cj": "ciudad-tintal-sm3-sl1-bogota",
   "c": "CT1-150",
-  "t": "Casa en venta en Ciudad Tintal, Nueva Castilla, Bogotá · Código CT1-150",
+  "t": "Casa en venta en Ciudad Tintal, Nueva Castilla, Bogotá · 62 m² · Código CT1-150",
   "op": "venta",
-  "tipo": "Casa"
+  "tipo": "Casa",
+  "p": 235000000
  },
  "/conjuntos/ciudad-tintal-sm3-sl1-bogota/casa-en-venta-ct1-151/": {
   "cj": "ciudad-tintal-sm3-sl1-bogota",
@@ -2439,7 +2441,8 @@
   "c": "TBR-36532",
   "t": "Apartamento en venta en Conjunto Residencial Tierra Buena Reservado 2, Kennedy, Bogotá · Código TBR-36532",
   "op": "venta",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 170000000
  },
  "/conjuntos/conjunto-residencial-tierra-buena-reservado-2-bogota/apartamento-en-venta-tbr-36533/": {
   "cj": "conjunto-residencial-tierra-buena-reservado-2-bogota",
@@ -3860,7 +3863,8 @@
   "c": "MIT-85",
   "t": "Apartamento en venta en Mitika, Zipaquirá · Código MIT-85",
   "op": "venta",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 380000000
  },
  "/conjuntos/mitika-zipaquira/apartamento-en-venta-mit-86/": {
   "cj": "mitika-zipaquira",
@@ -4296,7 +4300,8 @@
   "c": "CSE-36448",
   "t": "Habitación en arriendo en Parque Central Salitre Etapa II, Barrios Unidos (Salitre), Bogotá · Código CSE-36448",
   "op": "arriendo",
-  "tipo": "Habitación"
+  "tipo": "Habitación",
+  "p": 700000
  },
  "/conjuntos/parque-central-salitre-etapa-ii-bogota/habitacion-en-arriendo-cse-36450/": {
   "cj": "parque-central-salitre-etapa-ii-bogota",
