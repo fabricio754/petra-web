@@ -1,6 +1,6 @@
 # Datos que faltan
 
-Generado el 2026-12-24 por `pi/web/generar_paginas.py`. Mientras falten, la web muestra «Consultar».
+Generado el 2026-12-25 por `pi/web/generar_paginas.py`. Mientras falten, la web muestra «Consultar».
 
 
 ## Torres de Sevilla II
@@ -390,7 +390,6 @@ Generado el 2026-12-24 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - PIM-36453: falta habitaciones
 - PIM-36453: falta baños
 - PIM-36454: falta precio
-- PIM-36454: falta m²
 - PIM-36454: falta habitaciones
 - PIM-36454: falta baños
 - PIM-36455: falta precio
