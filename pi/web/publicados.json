@@ -2577,9 +2577,10 @@
  "/conjuntos/conjunto-residencial-toscana-apartamentos-p-h-madrid-cundinamarca/apartamento-en-venta-tap-36443/": {
   "cj": "conjunto-residencial-toscana-apartamentos-p-h-madrid-cundinamarca",
   "c": "TAP-36443",
-  "t": "Apartamento en venta en Conjunto Residencial Toscana Apartamentos P.H., Vía variante Madrid–Facatativá, Madrid (Cundinamarca)",
+  "t": "Apartamento en venta en Conjunto Residencial Toscana Apartamentos P.H., Vía variante Madrid–Facatativá, Madrid (Cundinamarca) · 63 m²",
   "op": "venta",
-  "tipo": "Apartamento"
+  "tipo": "Apartamento",
+  "p": 205000000
  },
  "/conjuntos/conjunto-residencial-ventura-madrid-cundinamarca/apartamento-en-arriendo-ven-37109/": {
   "cj": "conjunto-residencial-ventura-madrid-cundinamarca",

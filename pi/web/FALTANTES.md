@@ -357,8 +357,6 @@ Generado el 2026-12-26 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - TAP-36438: falta m²
 - TAP-36438: falta habitaciones
 - TAP-36438: falta baños
-- TAP-36443: falta precio
-- TAP-36443: falta m²
 - TAP-36443: falta habitaciones
 - TAP-36443: falta baños
 

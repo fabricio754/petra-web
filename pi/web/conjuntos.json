@@ -1391,6 +1391,8 @@
           "id_db": 36443,
           "tipo": "apartamento",
           "operacion": "venta",
+          "precio": 205000000,
+          "m2": 63,
           "publicado": "2026-12-02",
           "wa_anunciante": "573223704885"
         }
