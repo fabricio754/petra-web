@@ -392,10 +392,6 @@ Generado el 2026-12-27 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - PIM-36459: falta m²
 - PIM-36459: falta habitaciones
 - PIM-36459: falta baños
-- PIM-36460: falta precio
-- PIM-36460: falta m²
-- PIM-36460: falta habitaciones
-- PIM-36460: falta baños
 - PIM-36461: falta precio
 - PIM-36461: falta m²
 - PIM-36461: falta habitaciones
@@ -460,8 +456,6 @@ Generado el 2026-12-27 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - ROB-36468: falta m²
 - ROB-36468: falta habitaciones
 - ROB-36468: falta baños
-- ROB-36469: falta habitaciones
-- ROB-36469: falta baños
 - ROB-36470: falta precio
 - ROB-36470: falta m²
 - ROB-36470: falta habitaciones

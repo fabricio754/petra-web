@@ -1524,15 +1524,6 @@
           "wa_anunciante": "573107546559"
         },
         {
-          "ref": "PIM-36460",
-          "codigo": "PIM-36460",
-          "id_db": 36460,
-          "tipo": "apartamento",
-          "operacion": "venta",
-          "publicado": "2026-12-03",
-          "wa_anunciante": "573004296595"
-        },
-        {
           "ref": "PIM-36461",
           "codigo": "PIM-36461",
           "id_db": 36461,
@@ -1714,17 +1705,6 @@
           "operacion": "arriendo",
           "publicado": "2026-12-03",
           "wa_anunciante": "573162691247"
-        },
-        {
-          "ref": "ROB-36469",
-          "codigo": "ROB-36469",
-          "id_db": 36469,
-          "tipo": "apartamento",
-          "operacion": "arriendo",
-          "precio": 1600000,
-          "m2": 42,
-          "publicado": "2026-12-03",
-          "wa_anunciante": "573171559397"
         },
         {
           "ref": "ROB-36470",
