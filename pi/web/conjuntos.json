@@ -3877,6 +3877,8 @@
           "id_db": 218,
           "tipo": "local",
           "operacion": "arriendo",
+          "precio": 5500000,
+          "m2": 44,
           "publicado": "2026-11-27",
           "wa_anunciante": "573184530174"
         },

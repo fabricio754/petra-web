@@ -1,6 +1,6 @@
 # Datos que faltan
 
-Generado el 2026-12-28 por `pi/web/generar_paginas.py`. Mientras falten, la web muestra «Consultar».
+Generado el 2026-12-29 por `pi/web/generar_paginas.py`. Mientras falten, la web muestra «Consultar».
 
 
 ## Torres de Sevilla II
@@ -1034,8 +1034,6 @@ Generado el 2026-12-28 por `pi/web/generar_paginas.py`. Mientras falten, la web 
 - conjunto: falta texto propio (~300 palabras; hoy 0)
 - MM-217: falta habitaciones
 - MM-217: falta baños
-- MM-218: falta precio
-- MM-218: falta m²
 - MM-218: falta habitaciones
 - MM-218: falta baños
 - MM-219: falta habitaciones

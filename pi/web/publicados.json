@@ -3622,9 +3622,10 @@
  "/conjuntos/mirador-manizales-manizales/local-en-arriendo-mm-218/": {
   "cj": "mirador-manizales-manizales",
   "c": "MM-218",
-  "t": "Local en arriendo en Mirador Manizales, Manizales",
+  "t": "Local en arriendo en Mirador Manizales, Manizales · 44 m²",
   "op": "arriendo",
-  "tipo": "Local"
+  "tipo": "Local",
+  "p": 5500000
  },
  "/conjuntos/mirador-manizales-manizales/local-en-arriendo-mm-219/": {
   "cj": "mirador-manizales-manizales",
