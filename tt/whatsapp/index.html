@@ -27,6 +27,17 @@ body{margin:0;background:#F8F8FB;color:#111318;font-family:-apple-system,BlinkMa
 @media (max-width:380px){.num{font-size:14px;padding:10px;gap:6px;letter-spacing:-.2px}.copy{padding:6px 9px;font-size:13px}}
 .contacto{display:block;margin:10px 0 0;padding:12px;border:1px solid #D5D7E0;border-radius:999px;color:#111318;text-decoration:none;font-size:16px;font-weight:600;text-align:center}
 .resalta{background:#FFF4E5;border-radius:12px;padding:10px 12px;margin-left:-12px;margin-right:-12px}
+/* iPhone dentro de TikTok: primero y más grande, «Copiar número» */
+.copia-1 #op3{border-top:0;padding-top:0}
+.copia-1 #op1{border-top:1px solid #E9EAF0;padding-top:16px}
+.copia-1 #op3 .op-t{justify-content:center;text-align:center;font-size:17px}
+.copia-1 #op3-n{display:none}
+.copia-1 .num{display:block;background:none;border:0;padding:0;text-align:center;font-size:22px;font-weight:700;letter-spacing:0}
+.copia-1 .copy{display:block;width:100%;margin-top:14px;background:#25D366;border:0;border-radius:999px;color:#fff;padding:22px 12px;font-size:23px;font-weight:700;font-family:inherit}
+.copia-1 .copy:active{transform:scale(.98)}
+.copia-1 .wa{background:#fff;color:#111318;border:1px solid #D5D7E0;padding:12px;font-size:16px;font-weight:600}
+.copia-1 .wa svg{width:20px;height:20px;fill:#25D366}
+@media (max-width:380px){.copia-1 #op3 .op-t{font-size:14px}.copia-1 .num{font-size:20px}}
 </style>
 </head>
 <body>
@@ -87,6 +98,15 @@ body{margin:0;background:#F8F8FB;color:#111318;font-family:-apple-system,BlinkMa
     document.getElementById('walabel').textContent='Mantén presionado aquí';
     op2.hidden=false;
     op3.textContent='Escríbeme directo a mi WhatsApp:';
+    if(/musical_ly|BytedanceWebview|TikTok|trill/i.test(ua)){
+      // iPhone dentro de TikTok: tocar el enlace no abre WhatsApp. Copiar el número va de primero.
+      card.classList.add('copia-1');
+      card.insertBefore(document.getElementById('op3'),document.getElementById('op1'));
+      op3.textContent='Cópialo y escríbeme en WhatsApp:';
+      op1.innerHTML='O <b>mantén presionado</b> este botón y elige <b>«Abrir enlace»</b>.';
+      document.getElementById('op1').querySelector('.n').textContent='1';
+      document.getElementById('copy').textContent='Copiar número';
+    }
     document.getElementById('wa').addEventListener('click',function(e){
       e.preventDefault();
       var t=document.getElementById('op1').querySelector('.op-t');
@@ -99,8 +119,8 @@ body{margin:0;background:#F8F8FB;color:#111318;font-family:-apple-system,BlinkMa
 <script>
 document.getElementById('wa').addEventListener('click',function(){petraC('toque')});
 document.getElementById('copy').addEventListener('click',function(){petraC('copia');
-  var b=this,t='3181419767';
-  function ok(){b.textContent='Copiado';setTimeout(function(){b.textContent='Copiar'},2000)}
+  var b=this,t='3181419767',antes=b.dataset.texto||(b.dataset.texto=b.textContent);
+  function ok(){b.textContent='Copiado';setTimeout(function(){b.textContent=antes},2000)}
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}
   function fb(){var i=document.createElement('input');i.value=t;document.body.appendChild(i);i.select();try{document.execCommand('copy');ok()}catch(e){}document.body.removeChild(i)}
 });

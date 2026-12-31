@@ -6,15 +6,21 @@
 <meta name="robots" content="noindex">
 <title>Escríbele a Del Mar · PETRA</title>
 <link rel="icon" type="image/png" href="/favicon.png">
-<meta http-equiv="refresh" content="0; url=https://wa.me/573181419767?text=Hola%20Del%20Mar%2C%20vi%20tu%20video%20en%20Facebook%20%F0%9F%91%8B">
+<noscript><meta http-equiv="refresh" content="0; url=https://wa.me/573181419767?text=Hola%20Del%20Mar%2C%20vi%20tu%20video%20en%20Facebook%20%F0%9F%91%8B"></noscript>
 <script>try{navigator.sendBeacon('https://api.soypetra.com/social/_c/fb/visita')}catch(x){}</script>
-<script>location.replace("https://wa.me/573181419767?text=Hola%20Del%20Mar%2C%20vi%20tu%20video%20en%20Facebook%20%F0%9F%91%8B");</script>
+<script>
+// ?v=V0123F (código del video): va en el mensaje, igual que en los enlaces del Publicador.
+var petraU="https://wa.me/573181419767?text=Hola%20Del%20Mar%2C%20vi%20tu%20video%20en%20Facebook%20%F0%9F%91%8B",petraV=(location.search.match(/[?&]v=(V[0-9]{4}F)(?:&|$)/)||[])[1];
+if(petraV)petraU="https://wa.me/573181419767?text=Quiero%20m%C3%A1s%20info%20"+petraV;
+location.replace(petraU);
+</script>
 <style>body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#F8F8FB;color:#111318;display:flex;min-height:100vh;align-items:center;justify-content:center;padding:24px;text-align:center}a{display:inline-block;margin-top:16px;background:#25D366;color:#fff;text-decoration:none;border-radius:999px;padding:14px 22px;font-weight:700}</style>
 </head>
 <body>
 <main>
 <p>Abriendo WhatsApp…</p>
 <a href="https://wa.me/573181419767?text=Hola%20Del%20Mar%2C%20vi%20tu%20video%20en%20Facebook%20%F0%9F%91%8B">Escríbele a Del Mar por WhatsApp</a>
+<script>document.querySelector("a").href=petraU</script>
 <p style="color:#555B69;font-size:15px">O escribe directo al WhatsApp 318 141 9767</p>
 </main>
 </body>
