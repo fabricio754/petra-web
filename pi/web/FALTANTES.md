@@ -1,6 +1,6 @@
 # Datos que faltan
 
-Generado el 2027-01-01 por `pi/web/generar_paginas.py`. Mientras falten, la web muestra «Consultar».
+Generado el 2027-01-02 por `pi/web/generar_paginas.py`. Mientras falten, la web muestra «Consultar».
 
 
 ## Torres de Sevilla II
