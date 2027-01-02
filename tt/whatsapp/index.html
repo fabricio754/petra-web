@@ -27,7 +27,7 @@ body{margin:0;background:#F8F8FB;color:#111318;font-family:-apple-system,BlinkMa
 @media (max-width:380px){.num{font-size:14px;padding:10px;gap:6px;letter-spacing:-.2px}.copy{padding:6px 9px;font-size:13px}}
 .contacto{display:block;margin:10px 0 0;padding:12px;border:1px solid #D5D7E0;border-radius:999px;color:#111318;text-decoration:none;font-size:16px;font-weight:600;text-align:center}
 .resalta{background:#FFF4E5;border-radius:12px;padding:10px 12px;margin-left:-12px;margin-right:-12px}
-/* iPhone dentro de TikTok: primero y más grande, «Copiar número» */
+/* Dentro de TikTok (iPhone y Android): primero y más grande, «Copiar número» */
 .copia-1 #op3{border-top:0;padding-top:0}
 .copia-1 #op1{border-top:1px solid #E9EAF0;padding-top:16px}
 .copia-1 #op3 .op-t{justify-content:center;text-align:center;font-size:17px}
@@ -77,6 +77,7 @@ body{margin:0;background:#F8F8FB;color:#111318;font-family:-apple-system,BlinkMa
     return;
   }
   var android=/Android/i.test(ua);
+  var tiktok=/musical_ly|BytedanceWebview|TikTok|trill/i.test(ua);
   var op1=document.getElementById('op1-texto');
   var op2=document.getElementById('op2');
   var op3=document.getElementById('op3-texto');
@@ -98,21 +99,20 @@ body{margin:0;background:#F8F8FB;color:#111318;font-family:-apple-system,BlinkMa
     document.getElementById('walabel').textContent='Mantén presionado aquí';
     op2.hidden=false;
     op3.textContent='Escríbeme directo a mi WhatsApp:';
-    if(/musical_ly|BytedanceWebview|TikTok|trill/i.test(ua)){
-      // iPhone dentro de TikTok: tocar el enlace no abre WhatsApp. Copiar el número va de primero.
-      card.classList.add('copia-1');
-      card.insertBefore(document.getElementById('op3'),document.getElementById('op1'));
-      op3.textContent='Cópialo y escríbeme en WhatsApp:';
-      op1.innerHTML='O <b>mantén presionado</b> este botón y elige <b>«Abrir enlace»</b>.';
-      document.getElementById('op1').querySelector('.n').textContent='1';
-      document.getElementById('copy').textContent='Copiar número';
-    }
     document.getElementById('wa').addEventListener('click',function(e){
       e.preventDefault();
       var t=document.getElementById('op1').querySelector('.op-t');
       t.classList.add('resalta');
       t.scrollIntoView({behavior:'smooth',block:'center'});
     });
+  }
+  if(tiktok){
+    // Dentro de TikTok tocar el botón de WhatsApp puede no abrir nada: copiar el número va de primero.
+    card.classList.add('copia-1');
+    card.insertBefore(document.getElementById('op3'),document.getElementById('op1'));
+    op3.textContent='Cópialo y escríbeme en WhatsApp:';
+    op1.innerHTML=android?'O toca este botón para abrir WhatsApp:':'O <b>mantén presionado</b> este botón y elige <b>«Abrir enlace»</b>.';
+    document.getElementById('copy').textContent='Copiar número';
   }
 })();
 </script>
